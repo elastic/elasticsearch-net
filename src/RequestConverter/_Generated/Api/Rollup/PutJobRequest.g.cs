@@ -124,7 +124,7 @@ public partial class PutJobRequest : RequestConverter.IClientCallFormattable
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("Groups", (w) => { Groups.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Groups", (w) => { Groups.FormatCode(w); }, (w) => { Groups.FormatCode(w); });
 		}
 
 		if (Headers is not null)

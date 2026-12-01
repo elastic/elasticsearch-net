@@ -85,15 +85,12 @@ public sealed partial class MoreLikeThisQuery
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#min_word_length']/*"/>
 	public int? MinWordLength { get; set; }
 	public string? QueryName { get; set; }
-	public string? Routing { get; set; }
 
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#stop_words']/*"/>
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? StopWords { get; set; }
 
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#unlike']/*"/>
 	public System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Like>? Unlike { get; set; }
-	public long? Version { get; set; }
-	public Elastic.Clients.Elasticsearch.VersionType? VersionType { get; set; }
 }
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery']/*"/>
@@ -247,12 +244,6 @@ public readonly partial struct MoreLikeThisQueryDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor<TDocument> Routing(string? value)
-	{
-		Instance.Routing = value;
-		return this;
-	}
-
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#stop_words']/*"/>
 	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor<TDocument> StopWords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
@@ -284,18 +275,6 @@ public readonly partial struct MoreLikeThisQueryDescriptor<TDocument>
 		}
 
 		Instance.Unlike = items;
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor<TDocument> Version(long? value)
-	{
-		Instance.Version = value;
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor<TDocument> VersionType(Elastic.Clients.Elasticsearch.VersionType? value)
-	{
-		Instance.VersionType = value;
 		return this;
 	}
 
@@ -472,12 +451,6 @@ public readonly partial struct MoreLikeThisQueryDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor Routing(string? value)
-	{
-		Instance.Routing = value;
-		return this;
-	}
-
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#stop_words']/*"/>
 	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor StopWords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
@@ -522,18 +495,6 @@ public readonly partial struct MoreLikeThisQueryDescriptor
 		}
 
 		Instance.Unlike = items;
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor Version(long? value)
-	{
-		Instance.Version = value;
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor VersionType(Elastic.Clients.Elasticsearch.VersionType? value)
-	{
-		Instance.VersionType = value;
 		return this;
 	}
 

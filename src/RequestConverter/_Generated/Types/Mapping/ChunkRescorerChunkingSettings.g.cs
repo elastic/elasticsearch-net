@@ -29,8 +29,9 @@ public partial class ChunkRescorerChunkingSettings : RequestConverter.ICodeForma
 	{
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
+			if (MaxChunkSize is not null)
 			{
-				writer.WriteFluentCall("MaxChunkSize", (w) => { w.WriteValue(MaxChunkSize); });
+				writer.WriteFluentCall("MaxChunkSize", (w) => { w.WriteValue(MaxChunkSize.Value); });
 			}
 
 			if (Overlap is not null)
@@ -61,9 +62,10 @@ public partial class ChunkRescorerChunkingSettings : RequestConverter.ICodeForma
 		else
 		{
 			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettings", false);
+			if (MaxChunkSize is not null)
 			{
 				initializer.Property("MaxChunkSize");
-				writer.WriteValue(MaxChunkSize);
+				writer.WriteValue(MaxChunkSize.Value);
 			}
 
 			if (Overlap is not null)

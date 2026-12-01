@@ -134,6 +134,7 @@ public partial class DataStream : RequestConverter.ICodeFormattable
 			writer.WriteValue(System.Value);
 		}
 
+		if (Template is not null)
 		{
 			initializer.Property("Template");
 			writer.WriteString(Template);

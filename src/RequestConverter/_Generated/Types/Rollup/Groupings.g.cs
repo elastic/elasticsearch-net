@@ -29,7 +29,6 @@ public partial class Groupings : RequestConverter.ICodeFormattable
 	{
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
-			if (DateHistogram is not null)
 			{
 				writer.WriteFluentDescriptorCall("DateHistogram", (w) => { DateHistogram.FormatCode(w); }, (w) => { DateHistogram.FormatCode(w); });
 			}
@@ -47,7 +46,6 @@ public partial class Groupings : RequestConverter.ICodeFormattable
 		else
 		{
 			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Rollup.Groupings", false);
-			if (DateHistogram is not null)
 			{
 				initializer.Property("DateHistogram");
 				DateHistogram.FormatCode(writer);

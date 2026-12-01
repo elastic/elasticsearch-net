@@ -67,7 +67,7 @@ public sealed partial class DataStreamConverter : System.Text.Json.Serialization
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings> propSettings = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.HealthStatus> propStatus = default;
 		LocalJsonValue<bool?> propSystem = default;
-		LocalJsonValue<string> propTemplate = default;
+		LocalJsonValue<string?> propTemplate = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.DataStreamTimestampField> propTimestampField = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{

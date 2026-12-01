@@ -103,11 +103,6 @@ public partial class MoreLikeThisQuery : RequestConverter.ICodeFormattable
 				writer.WriteFluentCall("QueryName", (w) => { w.WriteString(QueryName); });
 			}
 
-			if (Routing is not null)
-			{
-				writer.WriteFluentCall("Routing", (w) => { w.WriteString(Routing); });
-			}
-
 			if (StopWords is not null)
 			{
 				writer.WriteFluentCall("StopWords", (w) => { if (StopWords.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1) { Elastic.Clients.Elasticsearch.Analysis.StopWordLanguageCodeFormatter.FormatCode(StopWords.Value1, w); } else { w.Write("new "); w.WriteTypeRef("string"); w.Write("[] "); w.WriteInlineList(StopWords.Value2, (w, item) => { w.WriteString(item); }, "{ ", " }", ", "); } });
@@ -116,16 +111,6 @@ public partial class MoreLikeThisQuery : RequestConverter.ICodeFormattable
 			if (Unlike is not null)
 			{
 				writer.WriteFluentCall("Unlike", (w) => { w.WriteInlineList(Unlike, (w, item) => { item.FormatCode(w); }); });
-			}
-
-			if (Version is not null)
-			{
-				writer.WriteFluentCall("Version", (w) => { w.WriteValue(Version.Value); w.Write("L"); });
-			}
-
-			if (VersionType is not null)
-			{
-				writer.WriteFluentCall("VersionType", (w) => { Elastic.Clients.Elasticsearch.VersionTypeCodeFormatter.FormatCode(VersionType.Value, w); });
 			}
 		}
 		else
@@ -222,12 +207,6 @@ public partial class MoreLikeThisQuery : RequestConverter.ICodeFormattable
 				writer.WriteString(QueryName);
 			}
 
-			if (Routing is not null)
-			{
-				initializer.Property("Routing");
-				writer.WriteString(Routing);
-			}
-
 			if (StopWords is not null)
 			{
 				initializer.Property("StopWords");
@@ -248,19 +227,6 @@ public partial class MoreLikeThisQuery : RequestConverter.ICodeFormattable
 			{
 				initializer.Property("Unlike");
 				writer.WriteInlineList(Unlike, (w, item) => { item.FormatCode(w); });
-			}
-
-			if (Version is not null)
-			{
-				initializer.Property("Version");
-				writer.WriteValue(Version.Value);
-				writer.Write("L");
-			}
-
-			if (VersionType is not null)
-			{
-				initializer.Property("VersionType");
-				Elastic.Clients.Elasticsearch.VersionTypeCodeFormatter.FormatCode(VersionType.Value, writer);
 			}
 
 			initializer.Dispose();
