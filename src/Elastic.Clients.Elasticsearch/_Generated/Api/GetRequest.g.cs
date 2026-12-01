@@ -74,11 +74,6 @@ public sealed partial class GetRequest : Elastic.Clients.Elasticsearch.Requests.
 	{
 	}
 
-	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public GetRequest(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id) : base(r => r.Required("index", index).Optional("_slice", routeSlice).Required("id", id))
-	{
-	}
-
 	public GetRequest()
 	{
 	}
@@ -158,11 +153,6 @@ public readonly partial struct GetRequestDescriptor
 	public GetRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, Elastic.Clients.Elasticsearch.Id id)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.GetRequest(index, id);
-	}
-
-	public GetRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.GetRequest(index, routeSlice, id);
 	}
 
 	[System.Obsolete("The use of the parameterless constructor is not permitted for this type.")]
@@ -405,11 +395,6 @@ public readonly partial struct GetRequestDescriptor<TDocument>
 	public GetRequestDescriptor(Elastic.Clients.Elasticsearch.Id id)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.GetRequest(typeof(TDocument), id);
-	}
-
-	public GetRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.GetRequest(index, routeSlice, id);
 	}
 
 	[System.Obsolete("The use of the parameterless constructor is not permitted for this type.")]

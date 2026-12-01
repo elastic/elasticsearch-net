@@ -74,11 +74,6 @@ public sealed partial class UpdateRequest<TDocument, TPartialDocument> : Elastic
 	{
 	}
 
-	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public UpdateRequest(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id) : base(r => r.Required("index", index).Optional("_slice", routeSlice).Required("id", id))
-	{
-	}
-
 	public UpdateRequest()
 	{
 	}
@@ -179,11 +174,6 @@ public readonly partial struct UpdateRequestDescriptor<TDocument, TPartialDocume
 	public UpdateRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, Elastic.Clients.Elasticsearch.Id id)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.UpdateRequest<TDocument, TPartialDocument>(index, id);
-	}
-
-	public UpdateRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.UpdateRequest<TDocument, TPartialDocument>(index, routeSlice, id);
 	}
 
 	[System.Obsolete("The use of the parameterless constructor is not permitted for this type.")]

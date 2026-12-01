@@ -33,6 +33,9 @@ public sealed partial class GetIndexTemplateRequestParameters : Elastic.Transpor
 	/// <include file="GetIndexTemplateRequest.g.xml" path="doc/member[@key='indices.get_index_template.Request#include_defaults']/*"/>
 	public bool? IncludeDefaults { get => Q<bool?>("include_defaults"); set => Q("include_defaults", value); }
 
+	/// <include file="GetIndexTemplateRequest.g.xml" path="doc/member[@key='indices.get_index_template.Request#include_managed_fields']/*"/>
+	public bool? IncludeManagedFields { get => Q<bool?>("include_managed_fields"); set => Q("include_managed_fields", value); }
+
 	/// <include file="GetIndexTemplateRequest.g.xml" path="doc/member[@key='indices.get_index_template.Request#local']/*"/>
 	[System.Obsolete("Deprecated in '9.0.0'. This parameter has no effect, is now deprecated, and will be removed in a future version.")]
 	public bool? Local { get => Q<bool?>("local"); set => Q("local", value); }
@@ -76,6 +79,9 @@ public sealed partial class GetIndexTemplateRequest : Elastic.Clients.Elasticsea
 
 	/// <include file="GetIndexTemplateRequest.g.xml" path="doc/member[@key='indices.get_index_template.Request#include_defaults']/*"/>
 	public bool? IncludeDefaults { get => Q<bool?>("include_defaults"); set => Q("include_defaults", value); }
+
+	/// <include file="GetIndexTemplateRequest.g.xml" path="doc/member[@key='indices.get_index_template.Request#include_managed_fields']/*"/>
+	public bool? IncludeManagedFields { get => Q<bool?>("include_managed_fields"); set => Q("include_managed_fields", value); }
 
 	/// <include file="GetIndexTemplateRequest.g.xml" path="doc/member[@key='indices.get_index_template.Request#local']/*"/>
 	[System.Obsolete("Deprecated in '9.0.0'. This parameter has no effect, is now deprecated, and will be removed in a future version.")]
@@ -128,6 +134,13 @@ public readonly partial struct GetIndexTemplateRequestDescriptor
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndexTemplateRequestDescriptor IncludeDefaults(bool? value = true)
 	{
 		Instance.IncludeDefaults = value;
+		return this;
+	}
+
+	/// <include file="GetIndexTemplateRequest.g.xml" path="doc/member[@key='indices.get_index_template.Request#include_managed_fields']/*"/>
+	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndexTemplateRequestDescriptor IncludeManagedFields(bool? value = true)
+	{
+		Instance.IncludeManagedFields = value;
 		return this;
 	}
 

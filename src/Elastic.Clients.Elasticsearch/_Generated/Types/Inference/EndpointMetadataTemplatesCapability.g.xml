@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="inference._types.EndpointMetadataTemplatesCapability#policy"><summary><para>
+Whether the endpoint requires chat completion requests to carry a prompt template.
+Elasticsearch displays the policy so that clients can choose the request shape, but it doesn't enforce it.
+</para></summary></member>
+</doc>

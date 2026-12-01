@@ -10,6 +10,11 @@ For data streams, the API retrieves the current lifecycle status for the stream'
 <para>
 The response indicates when the index entered each lifecycle state, provides the definition of the running phase, and information about any failures.
 </para></summary></member>
+  <member key="ilm.explain_lifecycle.Request#expand_wildcards"><summary><para>
+Type of index that wildcard patterns can match.
+If the request can target data streams, this argument determines whether wildcard expressions match hidden data streams.
+Supports comma-separated values, such as <c>open,hidden</c>.
+</para></summary></member>
   <member key="ilm.explain_lifecycle.Request#index"><summary><para>
 Comma-separated list of data streams, indices, and aliases to target. Supports wildcards (<c>*</c>).
 To target all data streams and indices, use <c>*</c> or <c>_all</c>.

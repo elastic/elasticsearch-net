@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="inference._types.EndpointMetadataModelIdentity#creator"><summary><para>
+The model creator or lab, for example <c>anthropic</c>, <c>openai</c> or <c>jina</c>.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadataModelIdentity#family"><summary><para>
+The model family within the creator, for example <c>claude</c>, <c>gpt</c> or <c>gemini</c>.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadataModelIdentity#tier"><summary><para>
+The performance or size tier within the family, for example <c>sonnet</c> or <c>mini</c>.
+It is not set if the model has no tier variants.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadataModelIdentity#version"><summary><para>
+The version of the model.
+</para></summary></member>
+</doc>

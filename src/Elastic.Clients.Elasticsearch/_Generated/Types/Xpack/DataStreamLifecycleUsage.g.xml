@@ -22,4 +22,8 @@ Statistics about the configured <c>frozen_after</c> (searchable snapshot) tier t
   <member key="xpack.usage.DataStreamLifecycleUsage#global_retention"><summary><para>
 Statistics about the cluster's global default and maximum retention settings.
 </para></summary></member>
+  <member key="xpack.usage.DataStreamLifecycleUsage#minimum_lifecycle_count"><summary><para>
+The number of time series data streams without a configured lifecycle that are managed by the minimum lifecycle.
+Not reported in serverless.
+</para></summary></member>
 </doc>

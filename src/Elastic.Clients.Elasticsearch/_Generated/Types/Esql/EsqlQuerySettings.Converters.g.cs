@@ -29,6 +29,8 @@ public sealed partial class EsqlQuerySettingsConverter : System.Text.Json.Serial
 	private static readonly System.Text.Json.JsonEncodedText PropColumnMetadata = System.Text.Json.JsonEncodedText.Encode("column_metadata"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropProjectRouting = System.Text.Json.JsonEncodedText.Encode("project_routing"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropTimeZone = System.Text.Json.JsonEncodedText.Encode("time_zone"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropWildcardsMatchDatasets = System.Text.Json.JsonEncodedText.Encode("wildcards_match_datasets"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropWildcardsMatchViews = System.Text.Json.JsonEncodedText.Encode("wildcards_match_views"u8);
 
 	public override Elastic.Clients.Elasticsearch.Esql.EsqlQuerySettings Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
@@ -37,6 +39,8 @@ public sealed partial class EsqlQuerySettingsConverter : System.Text.Json.Serial
 		LocalJsonValue<bool?> propColumnMetadata = default;
 		LocalJsonValue<string?> propProjectRouting = default;
 		LocalJsonValue<string?> propTimeZone = default;
+		LocalJsonValue<bool?> propWildcardsMatchDatasets = default;
+		LocalJsonValue<bool?> propWildcardsMatchViews = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
 			if (propApproximation.TryReadProperty(ref reader, options, PropApproximation, static Elastic.Clients.Elasticsearch.Union<bool, Elastic.Clients.Elasticsearch.Esql.EsqlApproximationSettings>? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadUnionValue<bool, Elastic.Clients.Elasticsearch.Esql.EsqlApproximationSettings>(o, static (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => JsonUnionSelector.ByTokenType(ref r, o, Elastic.Clients.Elasticsearch.Serialization.JsonTokenTypes.True | Elastic.Clients.Elasticsearch.Serialization.JsonTokenTypes.False, Elastic.Clients.Elasticsearch.Serialization.JsonTokenTypes.StartObject), null, null)))
@@ -59,6 +63,16 @@ public sealed partial class EsqlQuerySettingsConverter : System.Text.Json.Serial
 				continue;
 			}
 
+			if (propWildcardsMatchDatasets.TryReadProperty(ref reader, options, PropWildcardsMatchDatasets, static bool? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<bool>(o)))
+			{
+				continue;
+			}
+
+			if (propWildcardsMatchViews.TryReadProperty(ref reader, options, PropWildcardsMatchViews, static bool? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<bool>(o)))
+			{
+				continue;
+			}
+
 			if (options.UnmappedMemberHandling is System.Text.Json.Serialization.JsonUnmappedMemberHandling.Skip)
 			{
 				reader.SafeSkip();
@@ -74,7 +88,9 @@ public sealed partial class EsqlQuerySettingsConverter : System.Text.Json.Serial
 			Approximation = propApproximation.Value,
 			ColumnMetadata = propColumnMetadata.Value,
 			ProjectRouting = propProjectRouting.Value,
-			TimeZone = propTimeZone.Value
+			TimeZone = propTimeZone.Value,
+			WildcardsMatchDatasets = propWildcardsMatchDatasets.Value,
+			WildcardsMatchViews = propWildcardsMatchViews.Value
 		};
 	}
 
@@ -85,6 +101,8 @@ public sealed partial class EsqlQuerySettingsConverter : System.Text.Json.Serial
 		writer.WriteProperty(options, PropColumnMetadata, value.ColumnMetadata, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropProjectRouting, value.ProjectRouting, null, null);
 		writer.WriteProperty(options, PropTimeZone, value.TimeZone, null, null);
+		writer.WriteProperty(options, PropWildcardsMatchDatasets, value.WildcardsMatchDatasets, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
+		writer.WriteProperty(options, PropWildcardsMatchViews, value.WildcardsMatchViews, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteEndObject();
 	}
 }

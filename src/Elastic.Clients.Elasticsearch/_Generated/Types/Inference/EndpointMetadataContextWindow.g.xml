@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="inference._types.EndpointMetadataContextWindow#max_input_tokens"><summary><para>
+The maximum number of input tokens that the model accepts.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadataContextWindow#max_output_tokens"><summary><para>
+The maximum number of output tokens that the model generates.
+</para></summary></member>
+</doc>

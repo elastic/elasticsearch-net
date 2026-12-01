@@ -144,18 +144,6 @@ public partial class CreateRequest<TDocument> : RequestConverter.IClientCallForm
 		}
 
 		writer.Write(", ");
-		writer.WriteInlineArgumentLabel("routeSlice");
-		if (RouteSlice is not null)
-		{
-			using var _oi = writer.ForceObjectInitializer();
-			writer.WriteString(RouteSlice);
-		}
-		else
-		{
-			writer.Write("null");
-		}
-
-		writer.Write(", ");
 		writer.WriteInlineArgumentLabel("id");
 		{
 			using var _oi = writer.ForceObjectInitializer();
@@ -166,6 +154,11 @@ public partial class CreateRequest<TDocument> : RequestConverter.IClientCallForm
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
+		if (RouteSlice is not null)
+		{
+			writer.WriteFluentCall("RouteSlice", (w) => { w.WriteString(RouteSlice); });
+		}
+
 		if (IncludeSourceOnError is not null)
 		{
 			writer.WriteFluentCall("IncludeSourceOnError", (w) => { w.WriteValue(IncludeSourceOnError.Value); });

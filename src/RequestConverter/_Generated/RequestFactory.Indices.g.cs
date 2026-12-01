@@ -2470,6 +2470,13 @@ internal static partial class RequestFactory
 							continue;
 						}
 
+					case "include_managed_fields":
+						{
+							if (parameter.Value is string value)
+								request.IncludeManagedFields = bool.Parse(value);
+							continue;
+						}
+
 					case "local":
 						{
 							if (parameter.Value is string value)

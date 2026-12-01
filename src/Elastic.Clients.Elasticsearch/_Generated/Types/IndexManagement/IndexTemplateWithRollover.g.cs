@@ -79,6 +79,9 @@ public sealed partial class IndexTemplateWithRollover
 	/// <include file="IndexTemplateWithRollover.g.xml" path="doc/member[@key='indices._types.IndexTemplateWithRollover#priority']/*"/>
 	public long? Priority { get; set; }
 
+	/// <include file="IndexTemplateWithRollover.g.xml" path="doc/member[@key='indices._types.IndexTemplateWithRollover#registry_installed']/*"/>
+	public bool? RegistryInstalled { get; set; }
+
 	/// <include file="IndexTemplateWithRollover.g.xml" path="doc/member[@key='indices._types.IndexTemplateWithRollover#template']/*"/>
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryWithRollover? Template { get; set; }
 

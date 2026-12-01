@@ -36,6 +36,10 @@ Contains the configuration for the data stream lifecycle of this data stream.
 The mappings specific to this data stream that will take precedence over the mappings in the matching index
 template.
 </para></summary></member>
+  <member key="indices._types.DataStream#minimum_lifecycle_enabled"><summary><para>
+If <c>true</c>, the data stream is managed by the minimum data stream lifecycle, because it is a time series data stream
+without a configured lifecycle and the minimum lifecycle is enabled. Only present when <c>true</c>.
+</para></summary></member>
   <member key="indices._types.DataStream#name"><summary><para>
 Name of the data stream.
 </para></summary></member>
@@ -65,6 +69,8 @@ If <c>true</c>, the data stream is created and managed by an Elastic stack compo
   <member key="indices._types.DataStream#template"><summary><para>
 Name of the index template used to create the data stream’s backing indices.
 The template’s index pattern must match the name of this data stream.
+This property is omitted if no index template currently matches the data stream, for example on a cross-cluster replication follower cluster that has no matching local template.
+For replicated data streams (<c>replicated</c> is <c>true</c>), the value is the local index template that matches the data stream name, which might not be the template that created the backing indices on the leader cluster.
 </para></summary></member>
   <member key="indices._types.DataStream#timestamp_field"><summary><para>
 Information about the <c>@timestamp</c> field in the data stream.

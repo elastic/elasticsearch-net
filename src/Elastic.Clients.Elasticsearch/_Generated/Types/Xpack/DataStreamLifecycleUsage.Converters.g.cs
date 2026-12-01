@@ -33,6 +33,7 @@ public sealed partial class DataStreamLifecycleUsageConverter : System.Text.Json
 	private static readonly System.Text.Json.JsonEncodedText PropEnabled = System.Text.Json.JsonEncodedText.Encode("enabled"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropFrozenAfter = System.Text.Json.JsonEncodedText.Encode("frozen_after"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropGlobalRetention = System.Text.Json.JsonEncodedText.Encode("global_retention"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropMinimumLifecycleCount = System.Text.Json.JsonEncodedText.Encode("minimum_lifecycle_count"u8);
 
 	public override Elastic.Clients.Elasticsearch.Xpack.DataStreamLifecycleUsage Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
@@ -45,6 +46,7 @@ public sealed partial class DataStreamLifecycleUsageConverter : System.Text.Json
 		LocalJsonValue<bool> propEnabled = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Xpack.DataStreamLifecycleRetentionStats?> propFrozenAfter = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Xpack.DataStreamLifecycleGlobalRetention?> propGlobalRetention = default;
+		LocalJsonValue<long?> propMinimumLifecycleCount = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
 			if (propAvailable.TryReadProperty(ref reader, options, PropAvailable, null))
@@ -87,6 +89,11 @@ public sealed partial class DataStreamLifecycleUsageConverter : System.Text.Json
 				continue;
 			}
 
+			if (propMinimumLifecycleCount.TryReadProperty(ref reader, options, PropMinimumLifecycleCount, static long? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<long>(o)))
+			{
+				continue;
+			}
+
 			if (options.UnmappedMemberHandling is System.Text.Json.Serialization.JsonUnmappedMemberHandling.Skip)
 			{
 				reader.SafeSkip();
@@ -106,7 +113,8 @@ public sealed partial class DataStreamLifecycleUsageConverter : System.Text.Json
 			EffectiveRetention = propEffectiveRetention.Value,
 			Enabled = propEnabled.Value,
 			FrozenAfter = propFrozenAfter.Value,
-			GlobalRetention = propGlobalRetention.Value
+			GlobalRetention = propGlobalRetention.Value,
+			MinimumLifecycleCount = propMinimumLifecycleCount.Value
 		};
 	}
 
@@ -121,6 +129,7 @@ public sealed partial class DataStreamLifecycleUsageConverter : System.Text.Json
 		writer.WriteProperty(options, PropEnabled, value.Enabled, null, null);
 		writer.WriteProperty(options, PropFrozenAfter, value.FrozenAfter, null, null);
 		writer.WriteProperty(options, PropGlobalRetention, value.GlobalRetention, null, null);
+		writer.WriteProperty(options, PropMinimumLifecycleCount, value.MinimumLifecycleCount, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, long? v) => w.WriteNullableValue<long>(o, v));
 		writer.WriteEndObject();
 	}
 }

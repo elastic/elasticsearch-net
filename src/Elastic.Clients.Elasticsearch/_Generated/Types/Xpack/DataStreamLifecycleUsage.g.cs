@@ -65,4 +65,7 @@ public sealed partial class DataStreamLifecycleUsage
 
 	/// <include file="DataStreamLifecycleUsage.g.xml" path="doc/member[@key='xpack.usage.DataStreamLifecycleUsage#global_retention']/*"/>
 	public Elastic.Clients.Elasticsearch.Xpack.DataStreamLifecycleGlobalRetention? GlobalRetention { get; set; }
+
+	/// <include file="DataStreamLifecycleUsage.g.xml" path="doc/member[@key='xpack.usage.DataStreamLifecycleUsage#minimum_lifecycle_count']/*"/>
+	public long? MinimumLifecycleCount { get; set; }
 }

@@ -23,4 +23,14 @@ Excluded projects are not queried, which can reduce cost and latency.
 The default timezone to be used in the query.
 It defaults to UTC and overrides the <c>time_zone</c> request parameter.
 </para></summary></member>
+  <member key="esql._types.EsqlQuerySettings#wildcards_match_datasets"><summary><para>
+Whether a wildcard in <c>FROM</c> also matches datasets.
+When <c>false</c>, a wildcard does not match a dataset, and a dataset is reached by its exact name.
+Other abstractions that a wildcard matches are unaffected.
+</para></summary></member>
+  <member key="esql._types.EsqlQuerySettings#wildcards_match_views"><summary><para>
+Whether a wildcard in <c>FROM</c> also matches views.
+When <c>false</c>, a wildcard does not match a view, and a view is reached by its exact name.
+Other abstractions that a wildcard matches are unaffected.
+</para></summary></member>
 </doc>

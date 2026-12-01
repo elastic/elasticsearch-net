@@ -47,6 +47,9 @@ public sealed partial class IntegerNumberProperty : Elastic.Clients.Elasticsearc
 	public bool? IgnoreMalformed { get; set; }
 	public bool? Index { get; set; }
 
+	/// <include file="IntegerNumberProperty.g.xml" path="doc/member[@key='_types.mapping.IntegerNumberProperty#index_terms']/*"/>
+	public bool? IndexTerms { get; set; }
+
 	/// <include file="IntegerNumberProperty.g.xml" path="doc/member[@key='_types.mapping.IntegerNumberProperty#meta']/*"/>
 	public System.Collections.Generic.IDictionary<string, string>? Meta { get; set; }
 	public int? NullValue { get; set; }
@@ -148,6 +151,13 @@ public readonly partial struct IntegerNumberPropertyDescriptor<TDocument>
 	public Elastic.Clients.Elasticsearch.Mapping.IntegerNumberPropertyDescriptor<TDocument> Index(bool? value = true)
 	{
 		Instance.Index = value;
+		return this;
+	}
+
+	/// <include file="IntegerNumberProperty.g.xml" path="doc/member[@key='_types.mapping.IntegerNumberProperty#index_terms']/*"/>
+	public Elastic.Clients.Elasticsearch.Mapping.IntegerNumberPropertyDescriptor<TDocument> IndexTerms(bool? value = true)
+	{
+		Instance.IndexTerms = value;
 		return this;
 	}
 
@@ -350,6 +360,13 @@ public readonly partial struct IntegerNumberPropertyDescriptor
 	public Elastic.Clients.Elasticsearch.Mapping.IntegerNumberPropertyDescriptor Index(bool? value = true)
 	{
 		Instance.Index = value;
+		return this;
+	}
+
+	/// <include file="IntegerNumberProperty.g.xml" path="doc/member[@key='_types.mapping.IntegerNumberProperty#index_terms']/*"/>
+	public Elastic.Clients.Elasticsearch.Mapping.IntegerNumberPropertyDescriptor IndexTerms(bool? value = true)
+	{
+		Instance.IndexTerms = value;
 		return this;
 	}
 

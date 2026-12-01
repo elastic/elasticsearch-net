@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="inference._types.EndpointMetadataReasoningCapability#default_effort_level"><summary><para>
+The reasoning effort level that the endpoint uses by default.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadataReasoningCapability#supported_effort_levels"><summary><para>
+The reasoning effort levels that the endpoint supports.
+</para></summary></member>
+</doc>

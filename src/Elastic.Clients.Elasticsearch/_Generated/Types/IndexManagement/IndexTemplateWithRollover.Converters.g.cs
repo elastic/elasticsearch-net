@@ -37,6 +37,7 @@ public sealed partial class IndexTemplateWithRolloverConverter : System.Text.Jso
 	private static readonly System.Text.Json.JsonEncodedText PropModifiedDate = System.Text.Json.JsonEncodedText.Encode("modified_date"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropModifiedDateMillis = System.Text.Json.JsonEncodedText.Encode("modified_date_millis"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropPriority = System.Text.Json.JsonEncodedText.Encode("priority"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropRegistryInstalled = System.Text.Json.JsonEncodedText.Encode("registry_installed"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropTemplate = System.Text.Json.JsonEncodedText.Encode("template"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropVersion = System.Text.Json.JsonEncodedText.Encode("version"u8);
 
@@ -55,6 +56,7 @@ public sealed partial class IndexTemplateWithRolloverConverter : System.Text.Jso
 		LocalJsonValue<System.DateTimeOffset?> propModifiedDate = default;
 		LocalJsonValue<System.DateTimeOffset?> propModifiedDateMillis = default;
 		LocalJsonValue<long?> propPriority = default;
+		LocalJsonValue<bool?> propRegistryInstalled = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryWithRollover?> propTemplate = default;
 		LocalJsonValue<long?> propVersion = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
@@ -119,6 +121,11 @@ public sealed partial class IndexTemplateWithRolloverConverter : System.Text.Jso
 				continue;
 			}
 
+			if (propRegistryInstalled.TryReadProperty(ref reader, options, PropRegistryInstalled, static bool? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<bool>(o)))
+			{
+				continue;
+			}
+
 			if (propTemplate.TryReadProperty(ref reader, options, PropTemplate, null))
 			{
 				continue;
@@ -153,6 +160,7 @@ public sealed partial class IndexTemplateWithRolloverConverter : System.Text.Jso
 			ModifiedDate = propModifiedDate.Value,
 			ModifiedDateMillis = propModifiedDateMillis.Value,
 			Priority = propPriority.Value,
+			RegistryInstalled = propRegistryInstalled.Value,
 			Template = propTemplate.Value,
 			Version = propVersion.Value
 		};
@@ -173,6 +181,7 @@ public sealed partial class IndexTemplateWithRolloverConverter : System.Text.Jso
 		writer.WriteProperty(options, PropModifiedDate, value.ModifiedDate, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.DateTimeOffset? v) => w.WriteNullableValueEx<System.DateTimeOffset>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.DateTimeMarker)));
 		writer.WriteProperty(options, PropModifiedDateMillis, value.ModifiedDateMillis, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.DateTimeOffset? v) => w.WriteNullableValueEx<System.DateTimeOffset>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.DateTimeMillisMarker)));
 		writer.WriteProperty(options, PropPriority, value.Priority, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, long? v) => w.WriteNullableValue<long>(o, v));
+		writer.WriteProperty(options, PropRegistryInstalled, value.RegistryInstalled, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropTemplate, value.Template, null, null);
 		writer.WriteProperty(options, PropVersion, value.Version, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, long? v) => w.WriteNullableValue<long>(o, v));
 		writer.WriteEndObject();

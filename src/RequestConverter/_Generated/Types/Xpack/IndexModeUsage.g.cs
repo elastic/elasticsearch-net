@@ -45,9 +45,17 @@ public partial class IndexModeUsage : RequestConverter.ICodeFormattable
 			writer.Write("L");
 		}
 
+		if (DataStreamsManagedByIlm is not null)
 		{
 			initializer.Property("DataStreamsManagedByIlm");
-			writer.WriteValue(DataStreamsManagedByIlm);
+			writer.WriteValue(DataStreamsManagedByIlm.Value);
+			writer.Write("L");
+		}
+
+		if (DataStreamsManagedByMinimumLifecycle is not null)
+		{
+			initializer.Property("DataStreamsManagedByMinimumLifecycle");
+			writer.WriteValue(DataStreamsManagedByMinimumLifecycle.Value);
 			writer.Write("L");
 		}
 

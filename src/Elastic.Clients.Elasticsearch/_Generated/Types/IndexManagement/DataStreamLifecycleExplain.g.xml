@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="indices.explain_data_lifecycle.DataStreamLifecycleExplain#tail_merge_date"><summary><para>
+The date the index tail was last merged. Only returned if the <c>human</c> query parameter is <c>true</c>.
+</para></summary></member>
+  <member key="indices.explain_data_lifecycle.DataStreamLifecycleExplain#tail_merge_date_millis"><summary><para>
+The date the index tail was last merged, in milliseconds since the epoch.
+</para></summary></member>
+</doc>

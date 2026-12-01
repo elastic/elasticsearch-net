@@ -24,6 +24,9 @@ The number of allocations assigned to this node.
   <member key="ml._types.TrainedModelDeploymentNodesStats#number_of_pending_requests"><summary><para>
 The number of inference requests queued to be processed.
 </para></summary></member>
+  <member key="ml._types.TrainedModelDeploymentNodesStats#peak_inference_process_memory_rss_bytes"><summary><para>
+The peak native memory (resident set size) of the inference process on this node.
+</para></summary></member>
   <member key="ml._types.TrainedModelDeploymentNodesStats#rejected_execution_count"><summary><para>
 The number of inference requests that were not processed because the queue was full.
 </para></summary></member>

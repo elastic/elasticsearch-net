@@ -53,6 +53,9 @@ public sealed partial class InferenceEndpointInfo
 	/// <include file="InferenceEndpointInfo.g.xml" path="doc/member[@key='inference._types.InferenceEndpointInfo#inference_id']/*"/>
 	public required string InferenceId { get; set; }
 
+	/// <include file="InferenceEndpointInfo.g.xml" path="doc/member[@key='inference._types.InferenceEndpointInfo#metadata']/*"/>
+	public Elastic.Clients.Elasticsearch.Inference.EndpointMetadata? Metadata { get; set; }
+
 	/// <include file="InferenceEndpointInfo.g.xml" path="doc/member[@key='inference._types.InferenceEndpointInfo#service']/*"/>
 	public required string Service { get; set; }
 

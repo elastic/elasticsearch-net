@@ -83,10 +83,6 @@ public partial class CountRequest : Elastic.Clients.Elasticsearch.Requests.Plain
 	{
 	}
 
-	public CountRequest(Elastic.Clients.Elasticsearch.Indices? indices, System.Collections.Generic.ICollection<string>? routeSlice) : base(r => r.Optional("index", indices).Optional("_slice", routeSlice))
-	{
-	}
-
 	public CountRequest()
 	{
 	}
@@ -179,11 +175,6 @@ public readonly partial struct CountRequestDescriptor
 	public CountRequestDescriptor(Elastic.Clients.Elasticsearch.Indices? indices)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.CountRequest(indices);
-	}
-
-	public CountRequestDescriptor(Elastic.Clients.Elasticsearch.Indices? indices, System.Collections.Generic.ICollection<string>? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.CountRequest(indices, routeSlice);
 	}
 
 	public CountRequestDescriptor()
@@ -439,11 +430,6 @@ public readonly partial struct CountRequestDescriptor<TDocument>
 	public CountRequestDescriptor(Elastic.Clients.Elasticsearch.Indices? indices)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.CountRequest(indices);
-	}
-
-	public CountRequestDescriptor(Elastic.Clients.Elasticsearch.Indices? indices, System.Collections.Generic.ICollection<string>? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.CountRequest(indices, routeSlice);
 	}
 
 	public CountRequestDescriptor()
