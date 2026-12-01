@@ -80,7 +80,9 @@ kept concise and free of stack traces. Failures are classified:
 - **Structurally invalid bodies** (e.g. an array where an object is expected) report the token
   mismatch with a location, e.g. `Expected JSON 'StartObject' token, but got 'StartArray'. (at $, line 1, column 2)`.
 - **Unsupported endpoints** report a converter coverage gap naming the request, e.g. `The .NET request
-  converter does not yet support the 'xpack.info' endpoint (GET /_xpack).`
+  converter does not yet support the 'xpack.info' endpoint (GET /_xpack).` The response also carries
+  `"code": "unsupported_endpoint"` and `"api": "xpack.info"`, so a host can tell an endpoint the client
+  does not ship from a request that failed to convert without matching the message.
 - **Bad path/query parameters** and other failures get a clear, endpoint-named message.
 - In a **batch**, the message is prefixed with the failing request's index and API.
 

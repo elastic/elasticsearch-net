@@ -73,7 +73,7 @@ public sealed class RequestConverter
 		var request = RequestFactory.Materialize(requestResponseSerializer, id, queryParameters, pathParameters, body ?? "{}", unsupportedParameters);
 		if (request is null)
 		{
-			throw new NotSupportedException($"Endpoint '{id}' is not supported.");
+			throw new UnsupportedEndpointException(id);
 		}
 
 		if (request is not ICodeFormattable formattable)
