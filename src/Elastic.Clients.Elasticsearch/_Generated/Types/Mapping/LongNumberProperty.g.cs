@@ -47,6 +47,9 @@ public sealed partial class LongNumberProperty : Elastic.Clients.Elasticsearch.M
 	public bool? IgnoreMalformed { get; set; }
 	public bool? Index { get; set; }
 
+	/// <include file="LongNumberProperty.g.xml" path="doc/member[@key='_types.mapping.LongNumberProperty#index_terms']/*"/>
+	public bool? IndexTerms { get; set; }
+
 	/// <include file="LongNumberProperty.g.xml" path="doc/member[@key='_types.mapping.LongNumberProperty#meta']/*"/>
 	public System.Collections.Generic.IDictionary<string, string>? Meta { get; set; }
 	public long? NullValue { get; set; }
@@ -148,6 +151,13 @@ public readonly partial struct LongNumberPropertyDescriptor<TDocument>
 	public Elastic.Clients.Elasticsearch.Mapping.LongNumberPropertyDescriptor<TDocument> Index(bool? value = true)
 	{
 		Instance.Index = value;
+		return this;
+	}
+
+	/// <include file="LongNumberProperty.g.xml" path="doc/member[@key='_types.mapping.LongNumberProperty#index_terms']/*"/>
+	public Elastic.Clients.Elasticsearch.Mapping.LongNumberPropertyDescriptor<TDocument> IndexTerms(bool? value = true)
+	{
+		Instance.IndexTerms = value;
 		return this;
 	}
 
@@ -350,6 +360,13 @@ public readonly partial struct LongNumberPropertyDescriptor
 	public Elastic.Clients.Elasticsearch.Mapping.LongNumberPropertyDescriptor Index(bool? value = true)
 	{
 		Instance.Index = value;
+		return this;
+	}
+
+	/// <include file="LongNumberProperty.g.xml" path="doc/member[@key='_types.mapping.LongNumberProperty#index_terms']/*"/>
+	public Elastic.Clients.Elasticsearch.Mapping.LongNumberPropertyDescriptor IndexTerms(bool? value = true)
+	{
+		Instance.IndexTerms = value;
 		return this;
 	}
 

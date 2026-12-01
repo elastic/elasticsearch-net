@@ -32,7 +32,10 @@ public sealed partial class DataStreamLifecycleExplainConverter : System.Text.Js
 	private static readonly System.Text.Json.JsonEncodedText PropIndexCreationDateMillis = System.Text.Json.JsonEncodedText.Encode("index_creation_date_millis"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropLifecycle = System.Text.Json.JsonEncodedText.Encode("lifecycle"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropManagedByLifecycle = System.Text.Json.JsonEncodedText.Encode("managed_by_lifecycle"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropMinimumLifecycleEnabled = System.Text.Json.JsonEncodedText.Encode("minimum_lifecycle_enabled"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropRolloverDateMillis = System.Text.Json.JsonEncodedText.Encode("rollover_date_millis"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropTailMergeDate = System.Text.Json.JsonEncodedText.Encode("tail_merge_date"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropTailMergeDateMillis = System.Text.Json.JsonEncodedText.Encode("tail_merge_date_millis"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropTimeSinceIndexCreation = System.Text.Json.JsonEncodedText.Encode("time_since_index_creation"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropTimeSinceRollover = System.Text.Json.JsonEncodedText.Encode("time_since_rollover"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropUnmanagedReason = System.Text.Json.JsonEncodedText.Encode("unmanaged_reason"u8);
@@ -47,7 +50,10 @@ public sealed partial class DataStreamLifecycleExplainConverter : System.Text.Js
 		LocalJsonValue<System.DateTimeOffset?> propIndexCreationDateMillis = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleWithRollover?> propLifecycle = default;
 		LocalJsonValue<bool> propManagedByLifecycle = default;
+		LocalJsonValue<bool?> propMinimumLifecycleEnabled = default;
 		LocalJsonValue<System.DateTimeOffset?> propRolloverDateMillis = default;
+		LocalJsonValue<System.DateTimeOffset?> propTailMergeDate = default;
+		LocalJsonValue<System.DateTimeOffset?> propTailMergeDateMillis = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Duration?> propTimeSinceIndexCreation = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Duration?> propTimeSinceRollover = default;
 		LocalJsonValue<string?> propUnmanagedReason = default;
@@ -88,7 +94,22 @@ public sealed partial class DataStreamLifecycleExplainConverter : System.Text.Js
 				continue;
 			}
 
+			if (propMinimumLifecycleEnabled.TryReadProperty(ref reader, options, PropMinimumLifecycleEnabled, static bool? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<bool>(o)))
+			{
+				continue;
+			}
+
 			if (propRolloverDateMillis.TryReadProperty(ref reader, options, PropRolloverDateMillis, static System.DateTimeOffset? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValueEx<System.DateTimeOffset>(o, typeof(Elastic.Clients.Elasticsearch.Serialization.DateTimeMillisMarker))))
+			{
+				continue;
+			}
+
+			if (propTailMergeDate.TryReadProperty(ref reader, options, PropTailMergeDate, static System.DateTimeOffset? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValueEx<System.DateTimeOffset>(o, typeof(Elastic.Clients.Elasticsearch.Serialization.DateTimeMarker))))
+			{
+				continue;
+			}
+
+			if (propTailMergeDateMillis.TryReadProperty(ref reader, options, PropTailMergeDateMillis, static System.DateTimeOffset? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValueEx<System.DateTimeOffset>(o, typeof(Elastic.Clients.Elasticsearch.Serialization.DateTimeMillisMarker))))
 			{
 				continue;
 			}
@@ -127,7 +148,10 @@ public sealed partial class DataStreamLifecycleExplainConverter : System.Text.Js
 			IndexCreationDateMillis = propIndexCreationDateMillis.Value,
 			Lifecycle = propLifecycle.Value,
 			ManagedByLifecycle = propManagedByLifecycle.Value,
+			MinimumLifecycleEnabled = propMinimumLifecycleEnabled.Value,
 			RolloverDateMillis = propRolloverDateMillis.Value,
+			TailMergeDate = propTailMergeDate.Value,
+			TailMergeDateMillis = propTailMergeDateMillis.Value,
 			TimeSinceIndexCreation = propTimeSinceIndexCreation.Value,
 			TimeSinceRollover = propTimeSinceRollover.Value,
 			UnmanagedReason = propUnmanagedReason.Value
@@ -144,7 +168,10 @@ public sealed partial class DataStreamLifecycleExplainConverter : System.Text.Js
 		writer.WriteProperty(options, PropIndexCreationDateMillis, value.IndexCreationDateMillis, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.DateTimeOffset? v) => w.WriteNullableValueEx<System.DateTimeOffset>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.DateTimeMillisMarker)));
 		writer.WriteProperty(options, PropLifecycle, value.Lifecycle, null, null);
 		writer.WriteProperty(options, PropManagedByLifecycle, value.ManagedByLifecycle, null, null);
+		writer.WriteProperty(options, PropMinimumLifecycleEnabled, value.MinimumLifecycleEnabled, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropRolloverDateMillis, value.RolloverDateMillis, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.DateTimeOffset? v) => w.WriteNullableValueEx<System.DateTimeOffset>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.DateTimeMillisMarker)));
+		writer.WriteProperty(options, PropTailMergeDate, value.TailMergeDate, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.DateTimeOffset? v) => w.WriteNullableValueEx<System.DateTimeOffset>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.DateTimeMarker)));
+		writer.WriteProperty(options, PropTailMergeDateMillis, value.TailMergeDateMillis, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.DateTimeOffset? v) => w.WriteNullableValueEx<System.DateTimeOffset>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.DateTimeMillisMarker)));
 		writer.WriteProperty(options, PropTimeSinceIndexCreation, value.TimeSinceIndexCreation, null, null);
 		writer.WriteProperty(options, PropTimeSinceRollover, value.TimeSinceRollover, null, null);
 		writer.WriteProperty(options, PropUnmanagedReason, value.UnmanagedReason, null, null);

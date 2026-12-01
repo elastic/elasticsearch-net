@@ -43,6 +43,9 @@ public sealed partial class UpdateInferenceResponse : Elastic.Transport.Products
 	/// <include file="UpdateInferenceResponse.g.xml" path="doc/member[@key='inference.update.Response#inference_id']/*"/>
 	public required string InferenceId { get; set; }
 
+	/// <include file="UpdateInferenceResponse.g.xml" path="doc/member[@key='inference.update.Response#metadata']/*"/>
+	public Elastic.Clients.Elasticsearch.Inference.EndpointMetadata? Metadata { get; set; }
+
 	/// <include file="UpdateInferenceResponse.g.xml" path="doc/member[@key='inference.update.Response#service']/*"/>
 	public required string Service { get; set; }
 

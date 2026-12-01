@@ -45,6 +45,9 @@ public sealed partial class TextSimilarityReranker
 		_ = sentinel;
 	}
 
+	/// <include file="TextSimilarityReranker.g.xml" path="doc/member[@key='_types.TextSimilarityReranker#allow_rerank_failures']/*"/>
+	public bool? AllowRerankFailures { get; set; }
+
 	/// <include file="TextSimilarityReranker.g.xml" path="doc/member[@key='_types.TextSimilarityReranker#chunk_rescorer']/*"/>
 	public Elastic.Clients.Elasticsearch.ChunkRescorer? ChunkRescorer { get; set; }
 
@@ -92,6 +95,13 @@ public readonly partial struct TextSimilarityRerankerDescriptor<TDocument>
 
 	public static explicit operator Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor<TDocument>(Elastic.Clients.Elasticsearch.TextSimilarityReranker instance) => new Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.TextSimilarityReranker(Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor<TDocument> descriptor) => descriptor.Instance;
+
+	/// <include file="TextSimilarityReranker.g.xml" path="doc/member[@key='_types.TextSimilarityReranker#allow_rerank_failures']/*"/>
+	public Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor<TDocument> AllowRerankFailures(bool? value = true)
+	{
+		Instance.AllowRerankFailures = value;
+		return this;
+	}
 
 	/// <include file="TextSimilarityReranker.g.xml" path="doc/member[@key='_types.TextSimilarityReranker#chunk_rescorer']/*"/>
 	public Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor<TDocument> ChunkRescorer(Elastic.Clients.Elasticsearch.ChunkRescorer? value)
@@ -225,6 +235,13 @@ public readonly partial struct TextSimilarityRerankerDescriptor
 
 	public static explicit operator Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor(Elastic.Clients.Elasticsearch.TextSimilarityReranker instance) => new Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.TextSimilarityReranker(Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor descriptor) => descriptor.Instance;
+
+	/// <include file="TextSimilarityReranker.g.xml" path="doc/member[@key='_types.TextSimilarityReranker#allow_rerank_failures']/*"/>
+	public Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor AllowRerankFailures(bool? value = true)
+	{
+		Instance.AllowRerankFailures = value;
+		return this;
+	}
 
 	/// <include file="TextSimilarityReranker.g.xml" path="doc/member[@key='_types.TextSimilarityReranker#chunk_rescorer']/*"/>
 	public Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor ChunkRescorer(Elastic.Clients.Elasticsearch.ChunkRescorer? value)

@@ -44,5 +44,8 @@ public sealed partial class DataStreamWithLifecycle
 	}
 
 	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleWithRollover? Lifecycle { get; set; }
+
+	/// <include file="DataStreamWithLifecycle.g.xml" path="doc/member[@key='indices.get_data_lifecycle.DataStreamWithLifecycle#minimum_lifecycle_enabled']/*"/>
+	public bool? MinimumLifecycleEnabled { get; set; }
 	public required string Name { get; set; }
 }

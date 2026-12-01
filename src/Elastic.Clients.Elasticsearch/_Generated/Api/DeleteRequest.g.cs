@@ -62,11 +62,6 @@ public partial class DeleteRequest : Elastic.Clients.Elasticsearch.Requests.Plai
 	{
 	}
 
-	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public DeleteRequest(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id) : base(r => r.Required("index", index).Optional("_slice", routeSlice).Required("id", id))
-	{
-	}
-
 	public DeleteRequest()
 	{
 	}
@@ -134,11 +129,6 @@ public readonly partial struct DeleteRequestDescriptor
 	public DeleteRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, Elastic.Clients.Elasticsearch.Id id)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.DeleteRequest(index, id);
-	}
-
-	public DeleteRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.DeleteRequest(index, routeSlice, id);
 	}
 
 	[System.Obsolete("The use of the parameterless constructor is not permitted for this type.")]
@@ -318,11 +308,6 @@ public readonly partial struct DeleteRequestDescriptor<TDocument>
 	public DeleteRequestDescriptor(Elastic.Clients.Elasticsearch.Id id)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.DeleteRequest(typeof(TDocument), id);
-	}
-
-	public DeleteRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.DeleteRequest(index, routeSlice, id);
 	}
 
 	[System.Obsolete("The use of the parameterless constructor is not permitted for this type.")]

@@ -102,6 +102,7 @@ public sealed partial class Aggregation
 	public Elastic.Clients.Elasticsearch.Aggregations.RareTermsAggregation? RareTerms { get => GetVariant<Elastic.Clients.Elasticsearch.Aggregations.RareTermsAggregation>("rare_terms"); set => SetVariant("rare_terms", value); }
 	public Elastic.Clients.Elasticsearch.Aggregations.RateAggregation? Rate { get => GetVariant<Elastic.Clients.Elasticsearch.Aggregations.RateAggregation>("rate"); set => SetVariant("rate", value); }
 	public Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregation? ReverseNested { get => GetVariant<Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregation>("reverse_nested"); set => SetVariant("reverse_nested", value); }
+	public Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregation? RoaringBitmap { get => GetVariant<Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregation>("roaring_bitmap"); set => SetVariant("roaring_bitmap", value); }
 	public Elastic.Clients.Elasticsearch.Aggregations.SamplerAggregation? Sampler { get => GetVariant<Elastic.Clients.Elasticsearch.Aggregations.SamplerAggregation>("sampler"); set => SetVariant("sampler", value); }
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregation? ScriptedMetric { get => GetVariant<Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregation>("scripted_metric"); set => SetVariant("scripted_metric", value); }
 	public Elastic.Clients.Elasticsearch.Aggregations.SerialDifferencingAggregation? SerialDiff { get => GetVariant<Elastic.Clients.Elasticsearch.Aggregations.SerialDifferencingAggregation>("serial_diff"); set => SetVariant("serial_diff", value); }
@@ -188,6 +189,7 @@ public sealed partial class Aggregation
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.Aggregation(Elastic.Clients.Elasticsearch.Aggregations.RareTermsAggregation value) => new Elastic.Clients.Elasticsearch.Aggregations.Aggregation { RareTerms = value };
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.Aggregation(Elastic.Clients.Elasticsearch.Aggregations.RateAggregation value) => new Elastic.Clients.Elasticsearch.Aggregations.Aggregation { Rate = value };
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.Aggregation(Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregation value) => new Elastic.Clients.Elasticsearch.Aggregations.Aggregation { ReverseNested = value };
+	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.Aggregation(Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregation value) => new Elastic.Clients.Elasticsearch.Aggregations.Aggregation { RoaringBitmap = value };
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.Aggregation(Elastic.Clients.Elasticsearch.Aggregations.SamplerAggregation value) => new Elastic.Clients.Elasticsearch.Aggregations.Aggregation { Sampler = value };
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.Aggregation(Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregation value) => new Elastic.Clients.Elasticsearch.Aggregations.Aggregation { ScriptedMetric = value };
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.Aggregation(Elastic.Clients.Elasticsearch.Aggregations.SerialDifferencingAggregation value) => new Elastic.Clients.Elasticsearch.Aggregations.Aggregation { SerialDiff = value };
@@ -1329,6 +1331,18 @@ public readonly partial struct AggregationDescriptor<TDocument>
 	public Elastic.Clients.Elasticsearch.Aggregations.AggregationDescriptor<TDocument> ReverseNested(System.Action<Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregationDescriptor<TDocument>>? action)
 	{
 		Instance.ReverseNested = Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregationDescriptor<TDocument>.Build(action);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Aggregations.AggregationDescriptor<TDocument> RoaringBitmap(Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregation? value)
+	{
+		Instance.RoaringBitmap = value;
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Aggregations.AggregationDescriptor<TDocument> RoaringBitmap(System.Action<Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregationDescriptor<TDocument>> action)
+	{
+		Instance.RoaringBitmap = Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregationDescriptor<TDocument>.Build(action);
 		return this;
 	}
 
@@ -3059,6 +3073,24 @@ public readonly partial struct AggregationDescriptor
 	public Elastic.Clients.Elasticsearch.Aggregations.AggregationDescriptor ReverseNested<T>(System.Action<Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregationDescriptor<T>>? action)
 	{
 		Instance.ReverseNested = Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregationDescriptor<T>.Build(action);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Aggregations.AggregationDescriptor RoaringBitmap(Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregation? value)
+	{
+		Instance.RoaringBitmap = value;
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Aggregations.AggregationDescriptor RoaringBitmap(System.Action<Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregationDescriptor> action)
+	{
+		Instance.RoaringBitmap = Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregationDescriptor.Build(action);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Aggregations.AggregationDescriptor RoaringBitmap<T>(System.Action<Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregationDescriptor<T>> action)
+	{
+		Instance.RoaringBitmap = Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregationDescriptor<T>.Build(action);
 		return this;
 	}
 

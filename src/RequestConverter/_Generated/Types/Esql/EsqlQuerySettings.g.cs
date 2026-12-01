@@ -48,6 +48,16 @@ public partial class EsqlQuerySettings : RequestConverter.ICodeFormattable
 			{
 				writer.WriteFluentCall("TimeZone", (w) => { w.WriteString(TimeZone); });
 			}
+
+			if (WildcardsMatchDatasets is not null)
+			{
+				writer.WriteFluentCall("WildcardsMatchDatasets", (w) => { w.WriteValue(WildcardsMatchDatasets.Value); });
+			}
+
+			if (WildcardsMatchViews is not null)
+			{
+				writer.WriteFluentCall("WildcardsMatchViews", (w) => { w.WriteValue(WildcardsMatchViews.Value); });
+			}
 		}
 		else
 		{
@@ -81,6 +91,18 @@ public partial class EsqlQuerySettings : RequestConverter.ICodeFormattable
 			{
 				initializer.Property("TimeZone");
 				writer.WriteString(TimeZone);
+			}
+
+			if (WildcardsMatchDatasets is not null)
+			{
+				initializer.Property("WildcardsMatchDatasets");
+				writer.WriteValue(WildcardsMatchDatasets.Value);
+			}
+
+			if (WildcardsMatchViews is not null)
+			{
+				initializer.Property("WildcardsMatchViews");
+				writer.WriteValue(WildcardsMatchViews.Value);
 			}
 
 			initializer.Dispose();

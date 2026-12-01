@@ -49,16 +49,6 @@ public sealed partial class TermVectorsRequest<TDocument> : Elastic.Clients.Elas
 	{
 	}
 
-	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public TermVectorsRequest(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id? id) : base(r => r.Required("index", index).Optional("_slice", routeSlice).Optional("id", id))
-	{
-	}
-
-	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public TermVectorsRequest(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice) : base(r => r.Required("index", index).Optional("_slice", routeSlice))
-	{
-	}
-
 	public TermVectorsRequest()
 	{
 	}
@@ -154,16 +144,6 @@ public readonly partial struct TermVectorsRequestDescriptor<TDocument>
 	public TermVectorsRequestDescriptor()
 	{
 		Instance = new Elastic.Clients.Elasticsearch.TermVectorsRequest<TDocument>(typeof(TDocument));
-	}
-
-	public TermVectorsRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id? id)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.TermVectorsRequest<TDocument>(index, routeSlice, id);
-	}
-
-	public TermVectorsRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.TermVectorsRequest<TDocument>(index, routeSlice);
 	}
 
 	public static explicit operator Elastic.Clients.Elasticsearch.TermVectorsRequestDescriptor<TDocument>(Elastic.Clients.Elasticsearch.TermVectorsRequest<TDocument> instance) => new Elastic.Clients.Elasticsearch.TermVectorsRequestDescriptor<TDocument>(instance);

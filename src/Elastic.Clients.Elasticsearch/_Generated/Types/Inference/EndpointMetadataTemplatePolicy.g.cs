@@ -23,26 +23,9 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Inference;
 
-public static class ContentTypeCodeFormatter
+[System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Inference.Json.EndpointMetadataTemplatePolicyConverter))]
+public enum EndpointMetadataTemplatePolicy
 {
-	public static void FormatCode(Elastic.Clients.Elasticsearch.Inference.ContentType instance, RequestConverter.CodeWriter writer)
-	{
-		switch (instance)
-		{
-			case Elastic.Clients.Elasticsearch.Inference.ContentType.File:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Inference.ContentType");
-				writer.Write(".File");
-				break;
-			case Elastic.Clients.Elasticsearch.Inference.ContentType.ImageUrl:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Inference.ContentType");
-				writer.Write(".ImageUrl");
-				break;
-			case Elastic.Clients.Elasticsearch.Inference.ContentType.Text:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Inference.ContentType");
-				writer.Write(".Text");
-				break;
-			default:
-				throw new System.ArgumentOutOfRangeException(nameof(instance), instance, "Unexpected ContentType value.");
-		}
-	}
+	[System.Runtime.Serialization.EnumMember(Value = "required")]
+	Required
 }

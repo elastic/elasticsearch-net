@@ -26,13 +26,17 @@ namespace Elastic.Clients.Elasticsearch.MachineLearning.Json;
 public sealed partial class TrainedModelSizeStatsConverter : System.Text.Json.Serialization.JsonConverter<Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelSizeStats>
 {
 	private static readonly System.Text.Json.JsonEncodedText PropModelSizeBytes = System.Text.Json.JsonEncodedText.Encode("model_size_bytes"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropPeakRuntimeNativeMemoryBytes = System.Text.Json.JsonEncodedText.Encode("peak_runtime_native_memory_bytes"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropRequiredNativeMemoryBytes = System.Text.Json.JsonEncodedText.Encode("required_native_memory_bytes"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropRuntimeNativeMemoryBytes = System.Text.Json.JsonEncodedText.Encode("runtime_native_memory_bytes"u8);
 
 	public override Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelSizeStats Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
 		LocalJsonValue<Elastic.Clients.Elasticsearch.ByteSize> propModelSizeBytes = default;
+		LocalJsonValue<Elastic.Clients.Elasticsearch.ByteSize?> propPeakRuntimeNativeMemoryBytes = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.ByteSize> propRequiredNativeMemoryBytes = default;
+		LocalJsonValue<Elastic.Clients.Elasticsearch.ByteSize?> propRuntimeNativeMemoryBytes = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
 			if (propModelSizeBytes.TryReadProperty(ref reader, options, PropModelSizeBytes, null))
@@ -40,7 +44,17 @@ public sealed partial class TrainedModelSizeStatsConverter : System.Text.Json.Se
 				continue;
 			}
 
+			if (propPeakRuntimeNativeMemoryBytes.TryReadProperty(ref reader, options, PropPeakRuntimeNativeMemoryBytes, null))
+			{
+				continue;
+			}
+
 			if (propRequiredNativeMemoryBytes.TryReadProperty(ref reader, options, PropRequiredNativeMemoryBytes, null))
+			{
+				continue;
+			}
+
+			if (propRuntimeNativeMemoryBytes.TryReadProperty(ref reader, options, PropRuntimeNativeMemoryBytes, null))
 			{
 				continue;
 			}
@@ -58,7 +72,9 @@ public sealed partial class TrainedModelSizeStatsConverter : System.Text.Json.Se
 		return new Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelSizeStats(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance)
 		{
 			ModelSizeBytes = propModelSizeBytes.Value,
-			RequiredNativeMemoryBytes = propRequiredNativeMemoryBytes.Value
+			PeakRuntimeNativeMemoryBytes = propPeakRuntimeNativeMemoryBytes.Value,
+			RequiredNativeMemoryBytes = propRequiredNativeMemoryBytes.Value,
+			RuntimeNativeMemoryBytes = propRuntimeNativeMemoryBytes.Value
 		};
 	}
 
@@ -66,7 +82,9 @@ public sealed partial class TrainedModelSizeStatsConverter : System.Text.Json.Se
 	{
 		writer.WriteStartObject();
 		writer.WriteProperty(options, PropModelSizeBytes, value.ModelSizeBytes, null, null);
+		writer.WriteProperty(options, PropPeakRuntimeNativeMemoryBytes, value.PeakRuntimeNativeMemoryBytes, null, null);
 		writer.WriteProperty(options, PropRequiredNativeMemoryBytes, value.RequiredNativeMemoryBytes, null, null);
+		writer.WriteProperty(options, PropRuntimeNativeMemoryBytes, value.RuntimeNativeMemoryBytes, null, null);
 		writer.WriteEndObject();
 	}
 }

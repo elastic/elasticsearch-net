@@ -12,6 +12,9 @@ If true, returns settings in flat format.
   <member key="indices.get_index_template.Request#include_defaults"><summary><para>
 If true, returns all relevant default configurations for the index template.
 </para></summary></member>
+  <member key="indices.get_index_template.Request#include_managed_fields"><summary><para>
+If true, the response includes internally managed fields, such as <c>registry_installed</c>, that are hidden by default.
+</para></summary></member>
   <member key="indices.get_index_template.Request#local"><summary><para>
 If true, the request retrieves information from the local node only. Defaults to false, which means information is retrieved from the master node.
 </para></summary></member>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="ilm.explain_lifecycle.LifecycleExplainUnmanaged#unmanaged_reason"><summary><para>
+The reason why the index is not managed by index lifecycle management.
+</para></summary></member>
+</doc>

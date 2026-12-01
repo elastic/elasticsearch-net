@@ -49,6 +49,12 @@ public sealed partial class EsqlQuerySettings
 
 	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#time_zone']/*"/>
 	public string? TimeZone { get; set; }
+
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#wildcards_match_datasets']/*"/>
+	public bool? WildcardsMatchDatasets { get; set; }
+
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#wildcards_match_views']/*"/>
+	public bool? WildcardsMatchViews { get; set; }
 }
 
 /// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings']/*"/>
@@ -97,6 +103,20 @@ public readonly partial struct EsqlQuerySettingsDescriptor
 	public Elastic.Clients.Elasticsearch.Esql.EsqlQuerySettingsDescriptor TimeZone(string? value)
 	{
 		Instance.TimeZone = value;
+		return this;
+	}
+
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#wildcards_match_datasets']/*"/>
+	public Elastic.Clients.Elasticsearch.Esql.EsqlQuerySettingsDescriptor WildcardsMatchDatasets(bool? value = true)
+	{
+		Instance.WildcardsMatchDatasets = value;
+		return this;
+	}
+
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#wildcards_match_views']/*"/>
+	public Elastic.Clients.Elasticsearch.Esql.EsqlQuerySettingsDescriptor WildcardsMatchViews(bool? value = true)
+	{
+		Instance.WildcardsMatchViews = value;
 		return this;
 	}
 

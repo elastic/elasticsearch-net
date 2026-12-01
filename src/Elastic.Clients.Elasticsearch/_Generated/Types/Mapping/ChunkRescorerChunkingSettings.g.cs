@@ -27,12 +27,6 @@ namespace Elastic.Clients.Elasticsearch.Mapping;
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Mapping.Json.ChunkRescorerChunkingSettingsConverter))]
 public sealed partial class ChunkRescorerChunkingSettings
 {
-	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public ChunkRescorerChunkingSettings(int maxChunkSize)
-	{
-		MaxChunkSize = maxChunkSize;
-	}
-
 	public ChunkRescorerChunkingSettings()
 	{
 	}
@@ -44,7 +38,7 @@ public sealed partial class ChunkRescorerChunkingSettings
 	}
 
 	/// <include file="ChunkRescorerChunkingSettings.g.xml" path="doc/member[@key='_types.mapping.ChunkRescorerChunkingSettings#max_chunk_size']/*"/>
-	public required int MaxChunkSize { get; set; }
+	public int? MaxChunkSize { get; set; }
 
 	/// <include file="ChunkRescorerChunkingSettings.g.xml" path="doc/member[@key='_types.mapping.ChunkRescorerChunkingSettings#overlap']/*"/>
 	public int? Overlap { get; set; }
@@ -83,7 +77,7 @@ public readonly partial struct ChunkRescorerChunkingSettingsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettings(Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettingsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="ChunkRescorerChunkingSettings.g.xml" path="doc/member[@key='_types.mapping.ChunkRescorerChunkingSettings#max_chunk_size']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettingsDescriptor MaxChunkSize(int value)
+	public Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettingsDescriptor MaxChunkSize(int? value)
 	{
 		Instance.MaxChunkSize = value;
 		return this;
@@ -132,8 +126,13 @@ public readonly partial struct ChunkRescorerChunkingSettingsDescriptor
 	}
 
 	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-	internal static Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettings Build(System.Action<Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettingsDescriptor> action)
+	internal static Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettings Build(System.Action<Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettingsDescriptor>? action)
 	{
+		if (action is null)
+		{
+			return new Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettings(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance);
+		}
+
 		var builder = new Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettingsDescriptor(new Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettings(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance));
 		action.Invoke(builder);
 		return builder.Instance;

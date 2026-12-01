@@ -814,6 +814,10 @@ internal static class KnownNamespaces
 				"ReverseNestedAggregation",
 				"ReverseNestedAggregationDescriptor",
 				"ReverseNestedAggregationDescriptorT",
+				"RoaringBitmapAggregate",
+				"RoaringBitmapAggregation",
+				"RoaringBitmapAggregationDescriptor",
+				"RoaringBitmapAggregationDescriptorT",
 				"SamplerAggregate",
 				"SamplerAggregation",
 				"SamplerAggregationDescriptor",
@@ -1402,6 +1406,8 @@ internal static class KnownNamespaces
 				"RateModeConverter",
 				"ReverseNestedAggregateConverter",
 				"ReverseNestedAggregationConverter",
+				"RoaringBitmapAggregateConverter",
+				"RoaringBitmapAggregationConverter",
 				"SamplerAggregateConverter",
 				"SamplerAggregationConverter",
 				"SamplerAggregationExecutionHintConverter",
@@ -1579,6 +1585,13 @@ internal static class KnownNamespaces
 		},
 		{
 			"Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregationDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregationDescriptorT",
 			new(System.StringComparer.Ordinal)
 			{
 				"TDocument"
@@ -6478,8 +6491,7 @@ internal static class KnownNamespaces
 				"CompletionToolDescriptor",
 				"CompletionToolFunction",
 				"CompletionToolFunctionDescriptor",
-				"ContentObject",
-				"ContentType",
+				"ContentObjects",
 				"ContextualAIServiceSettings",
 				"ContextualAITaskSettings",
 				"ContextualAiServiceSettingsDescriptor",
@@ -6552,7 +6564,19 @@ internal static class KnownNamespaces
 				"EmbeddingResponse",
 				"EncryptedReasoningDetail",
 				"EncryptedReasoningDetailDescriptor",
+				"EndpointMetadata",
+				"EndpointMetadataCapabilities",
+				"EndpointMetadataContextWindow",
+				"EndpointMetadataDisplay",
+				"EndpointMetadataHeuristics",
+				"EndpointMetadataModelIdentity",
+				"EndpointMetadataReasoningCapability",
+				"EndpointMetadataRegion",
+				"EndpointMetadataStatus",
+				"EndpointMetadataTemplatePolicy",
+				"EndpointMetadataTemplatesCapability",
 				"FileContent",
+				"FileContentPart",
 				"FireworksAIServiceSettings",
 				"FireworksAISimilarityType",
 				"FireworksAITaskSettings",
@@ -6584,10 +6608,12 @@ internal static class KnownNamespaces
 				"HuggingFaceTaskSettings",
 				"HuggingFaceTaskSettingsDescriptor",
 				"HuggingFaceTaskType",
+				"IContentObject",
 				"IDecisionAnswer",
 				"IDecisionQuestion",
 				"IReasoningDetail",
 				"ImageUrl",
+				"ImageUrlContent",
 				"ImageUrlDetail",
 				"InferenceChunkingSettings",
 				"InferenceChunkingSettingsDescriptor",
@@ -6818,6 +6844,7 @@ internal static class KnownNamespaces
 				"TaskTypeOpenShiftAi",
 				"TaskTypeVoyageAI",
 				"TaskTypeWatsonx",
+				"TextContent",
 				"TextEmbeddingInferenceResult",
 				"TextEmbeddingRequest",
 				"TextEmbeddingRequestDescriptor",
@@ -6899,8 +6926,7 @@ internal static class KnownNamespaces
 				"CompletionToolChoiceFunctionConverter",
 				"CompletionToolConverter",
 				"CompletionToolFunctionConverter",
-				"ContentObjectConverter",
-				"ContentTypeConverter",
+				"ContentObjectsConverter",
 				"ContextualAIServiceSettingsConverter",
 				"ContextualAITaskSettingsConverter",
 				"CspRegionConverter",
@@ -6946,7 +6972,19 @@ internal static class KnownNamespaces
 				"EmbeddingRequestConverter",
 				"EmbeddingResponseConverter",
 				"EncryptedReasoningDetailConverter",
+				"EndpointMetadataCapabilitiesConverter",
+				"EndpointMetadataContextWindowConverter",
+				"EndpointMetadataConverter",
+				"EndpointMetadataDisplayConverter",
+				"EndpointMetadataHeuristicsConverter",
+				"EndpointMetadataModelIdentityConverter",
+				"EndpointMetadataReasoningCapabilityConverter",
+				"EndpointMetadataRegionConverter",
+				"EndpointMetadataStatusConverter",
+				"EndpointMetadataTemplatePolicyConverter",
+				"EndpointMetadataTemplatesCapabilityConverter",
 				"FileContentConverter",
+				"FileContentPartConverter",
 				"FireworksAIServiceSettingsConverter",
 				"FireworksAISimilarityTypeConverter",
 				"FireworksAITaskSettingsConverter",
@@ -6966,9 +7004,11 @@ internal static class KnownNamespaces
 				"HuggingFaceServiceSettingsConverter",
 				"HuggingFaceTaskSettingsConverter",
 				"HuggingFaceTaskTypeConverter",
+				"IContentObjectConverter",
 				"IDecisionAnswerConverter",
 				"IDecisionQuestionConverter",
 				"IReasoningDetailConverter",
+				"ImageUrlContentConverter",
 				"ImageUrlConverter",
 				"ImageUrlDetailConverter",
 				"InferenceChunkingSettingsConverter",
@@ -7111,6 +7151,7 @@ internal static class KnownNamespaces
 				"TaskTypeOpenShiftAiConverter",
 				"TaskTypeVoyageAIConverter",
 				"TaskTypeWatsonxConverter",
+				"TextContentConverter",
 				"TextEmbeddingInferenceResultConverter",
 				"TextEmbeddingRequestConverter",
 				"TextEmbeddingResponseConverter",
@@ -10850,6 +10891,9 @@ internal static class KnownNamespaces
 			"Elastic.Clients.Elasticsearch.QueryDsl",
 			new(System.StringComparer.Ordinal)
 			{
+				"BitmapTermsQuery",
+				"BitmapTermsQueryDescriptor",
+				"BitmapTermsQueryDescriptorT",
 				"BoolQuery",
 				"BoolQueryDescriptor",
 				"BoolQueryDescriptorT",
@@ -11172,6 +11216,13 @@ internal static class KnownNamespaces
 			}
 		},
 		{
+			"Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQueryDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
 			"Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptorT",
 			new(System.StringComparer.Ordinal)
 			{
@@ -11470,6 +11521,7 @@ internal static class KnownNamespaces
 			"Elastic.Clients.Elasticsearch.QueryDsl.Json",
 			new(System.StringComparer.Ordinal)
 			{
+				"BitmapTermsQueryConverter",
 				"BoolQueryConverter",
 				"BoostingQueryConverter",
 				"ChildScoreModeConverter",
@@ -14305,7 +14357,10 @@ internal static class KnownNamespaces
 				"EqlFeaturesKeys",
 				"EqlFeaturesPipes",
 				"EqlFeaturesSequences",
+				"Esql",
 				"EsqlLoggingConfig",
+				"EsqlQueries",
+				"EsqlTook",
 				"Feature",
 				"FeatureToggle",
 				"Features",
@@ -14404,7 +14459,10 @@ internal static class KnownNamespaces
 				"EqlFeaturesKeysConverter",
 				"EqlFeaturesPipesConverter",
 				"EqlFeaturesSequencesConverter",
+				"EsqlConverter",
 				"EsqlLoggingConfigConverter",
+				"EsqlQueriesConverter",
+				"EsqlTookConverter",
 				"FeatureConverter",
 				"FeatureToggleConverter",
 				"FeaturesConverter",

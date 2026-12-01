@@ -73,6 +73,9 @@ public sealed partial class TrainedModelDeploymentNodesStats
 
 	/// <include file="TrainedModelDeploymentNodesStats.g.xml" path="doc/member[@key='ml._types.TrainedModelDeploymentNodesStats#number_of_pending_requests']/*"/>
 	public int? NumberOfPendingRequests { get; set; }
+
+	/// <include file="TrainedModelDeploymentNodesStats.g.xml" path="doc/member[@key='ml._types.TrainedModelDeploymentNodesStats#peak_inference_process_memory_rss_bytes']/*"/>
+	public Elastic.Clients.Elasticsearch.ByteSize? PeakInferenceProcessMemoryRssBytes { get; set; }
 	public required long PeakThroughputPerMinute { get; set; }
 
 	/// <include file="TrainedModelDeploymentNodesStats.g.xml" path="doc/member[@key='ml._types.TrainedModelDeploymentNodesStats#rejected_execution_count']/*"/>
