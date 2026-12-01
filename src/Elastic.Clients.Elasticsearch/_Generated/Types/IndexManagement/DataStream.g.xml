@@ -58,6 +58,8 @@ If <c>true</c>, the data stream is created and managed by an Elastic stack compo
   <member key="indices._types.DataStream#template"><summary><para>
 Name of the index template used to create the data stream’s backing indices.
 The template’s index pattern must match the name of this data stream.
+This property is omitted if no index template currently matches the data stream, for example on a cross-cluster replication follower cluster that has no matching local template.
+For replicated data streams (<c>replicated</c> is <c>true</c>), the value is the local index template that matches the data stream name, which might not be the template that created the backing indices on the leader cluster.
 </para></summary></member>
   <member key="indices._types.DataStream#timestamp_field"><summary><para>
 Information about the <c>@timestamp</c> field in the data stream.

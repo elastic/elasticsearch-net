@@ -112,14 +112,7 @@ public readonly partial struct SemanticTextPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#index_options']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor<TDocument> IndexOptions()
-	{
-		Instance.IndexOptions = Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor.Build(null);
-		return this;
-	}
-
-	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#index_options']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor<TDocument> IndexOptions(System.Action<Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor>? action)
+	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor<TDocument> IndexOptions(System.Action<Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor> action)
 	{
 		Instance.IndexOptions = Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor.Build(action);
 		return this;
@@ -241,14 +234,7 @@ public readonly partial struct SemanticTextPropertyDescriptor
 	}
 
 	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#index_options']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor IndexOptions()
-	{
-		Instance.IndexOptions = Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor.Build(null);
-		return this;
-	}
-
-	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#index_options']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor IndexOptions(System.Action<Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor>? action)
+	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor IndexOptions(System.Action<Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor> action)
 	{
 		Instance.IndexOptions = Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor.Build(action);
 		return this;

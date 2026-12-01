@@ -2,6 +2,9 @@
 <doc>
   <member key="_global.bulk.ResponseItem#_id"><summary><para>
 The document ID associated with the operation.
+It is <c>null</c> when an <c>index</c> or <c>create</c> operation without an explicit <c>_id</c> fails before Elasticsearch generates an ID for the document.
+Elasticsearch generates the ID when it routes the document to a shard, so the ID is still <c>null</c> for failures that happen earlier, such as an ingest pipeline error, a missing or closed target index, a failed <c>require_alias</c> or <c>require_data_stream</c> check, or missing required routing.
+<c>update</c> and <c>delete</c> operations always include an ID.
 </para></summary></member>
   <member key="_global.bulk.ResponseItem#_index"><summary><para>
 The name of the index associated with the operation.

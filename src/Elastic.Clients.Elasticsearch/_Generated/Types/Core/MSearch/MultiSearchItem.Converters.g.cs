@@ -54,7 +54,7 @@ public sealed partial class MultiSearchItemConverter<TDocument> : System.Text.Js
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Core.Search.Profile?> propProfile = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.ScrollId?> propScrollId = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.ShardStatistics> propShards = default;
-		LocalJsonValue<int?> propStatus = default;
+		LocalJsonValue<int> propStatus = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Core.Search.SuggestDictionary<TDocument>?> propSuggest = default;
 		LocalJsonValue<bool?> propTerminatedEarly = default;
 		LocalJsonValue<bool> propTimedOut = default;
@@ -111,7 +111,7 @@ public sealed partial class MultiSearchItemConverter<TDocument> : System.Text.Js
 				continue;
 			}
 
-			if (propStatus.TryReadProperty(ref reader, options, PropStatus, static int? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<int>(o)))
+			if (propStatus.TryReadProperty(ref reader, options, PropStatus, null))
 			{
 				continue;
 			}
@@ -179,7 +179,7 @@ public sealed partial class MultiSearchItemConverter<TDocument> : System.Text.Js
 		writer.WriteProperty(options, PropProfile, value.Profile, null, null);
 		writer.WriteProperty(options, PropScrollId, value.ScrollId, null, null);
 		writer.WriteProperty(options, PropShards, value.Shards, null, null);
-		writer.WriteProperty(options, PropStatus, value.Status, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, int? v) => w.WriteNullableValue<int>(o, v));
+		writer.WriteProperty(options, PropStatus, value.Status, null, null);
 		writer.WriteProperty(options, PropSuggest, value.Suggest, null, null);
 		writer.WriteProperty(options, PropTerminatedEarly, value.TerminatedEarly, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropTimedOut, value.TimedOut, null, null);

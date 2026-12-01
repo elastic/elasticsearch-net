@@ -28,7 +28,7 @@ namespace Elastic.Clients.Elasticsearch.IndexManagement;
 public sealed partial class DataStream
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public DataStream(int generation, bool hidden, System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.IndexManagement.DataStreamIndex> indices, string name, Elastic.Clients.Elasticsearch.IndexManagement.ManagedBy nextGenerationManagedBy, bool preferIlm, bool rolloverOnWrite, Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings settings, Elastic.Clients.Elasticsearch.HealthStatus status, string template, Elastic.Clients.Elasticsearch.IndexManagement.DataStreamTimestampField timestampField)
+	public DataStream(int generation, bool hidden, System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.IndexManagement.DataStreamIndex> indices, string name, Elastic.Clients.Elasticsearch.IndexManagement.ManagedBy nextGenerationManagedBy, bool preferIlm, bool rolloverOnWrite, Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings settings, Elastic.Clients.Elasticsearch.HealthStatus status, Elastic.Clients.Elasticsearch.IndexManagement.DataStreamTimestampField timestampField)
 	{
 		Generation = generation;
 		Hidden = hidden;
@@ -39,7 +39,6 @@ public sealed partial class DataStream
 		RolloverOnWrite = rolloverOnWrite;
 		Settings = settings;
 		Status = status;
-		Template = template;
 		TimestampField = timestampField;
 	}
 
@@ -102,7 +101,7 @@ public sealed partial class DataStream
 	public bool? System { get; set; }
 
 	/// <include file="DataStream.g.xml" path="doc/member[@key='indices._types.DataStream#template']/*"/>
-	public required string Template { get; set; }
+	public string? Template { get; set; }
 
 	/// <include file="DataStream.g.xml" path="doc/member[@key='indices._types.DataStream#timestamp_field']/*"/>
 	public required Elastic.Clients.Elasticsearch.IndexManagement.DataStreamTimestampField TimestampField { get; set; }
