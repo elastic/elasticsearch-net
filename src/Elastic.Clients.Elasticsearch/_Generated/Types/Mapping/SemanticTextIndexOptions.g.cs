@@ -23,10 +23,12 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Mapping;
 
-/// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.mapping.SemanticTextIndexOptions']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Mapping.Json.SemanticTextIndexOptionsConverter))]
 public sealed partial class SemanticTextIndexOptions
 {
+	internal string? VariantType { get; set; }
+	internal object? Variant { get; set; }
+
 	public SemanticTextIndexOptions()
 	{
 	}
@@ -37,10 +39,40 @@ public sealed partial class SemanticTextIndexOptions
 		_ = sentinel;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptions? DenseVector { get; set; }
+	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptions? DenseVector { get => GetVariant<Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptions>("dense_vector"); set => SetVariant("dense_vector", value); }
+
+	public static implicit operator Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions(Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptions value) => new Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions { DenseVector = value };
+
+	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+	private T? GetVariant<T>(string type)
+	{
+		if (string.Equals(VariantType, type, System.StringComparison.Ordinal) && Variant is T result)
+		{
+			return result;
+		}
+
+		return default;
+	}
+
+	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+	private T? GetVariantValue<T>(string type) where T : struct
+	{
+		if (string.Equals(VariantType, type, System.StringComparison.Ordinal) && Variant is T result)
+		{
+			return result;
+		}
+
+		return default;
+	}
+
+	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+	private void SetVariant<T>(string type, T? value)
+	{
+		VariantType = type;
+		Variant = value;
+	}
 }
 
-/// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.mapping.SemanticTextIndexOptions']/*"/>
 public readonly partial struct SemanticTextIndexOptionsDescriptor
 {
 	internal Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions Instance { get; init; }
@@ -73,13 +105,8 @@ public readonly partial struct SemanticTextIndexOptionsDescriptor
 	}
 
 	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-	internal static Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions Build(System.Action<Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor>? action)
+	internal static Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions Build(System.Action<Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor> action)
 	{
-		if (action is null)
-		{
-			return new Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance);
-		}
-
 		var builder = new Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor(new Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance));
 		action.Invoke(builder);
 		return builder.Instance;

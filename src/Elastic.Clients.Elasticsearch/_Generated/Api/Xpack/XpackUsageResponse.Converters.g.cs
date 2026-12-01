@@ -35,6 +35,7 @@ public sealed partial class XpackUsageResponseConverter : System.Text.Json.Seria
 	private static readonly System.Text.Json.JsonEncodedText PropDataTiers = System.Text.Json.JsonEncodedText.Encode("data_tiers"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropEnrich = System.Text.Json.JsonEncodedText.Encode("enrich"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropEql = System.Text.Json.JsonEncodedText.Encode("eql"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropEsql = System.Text.Json.JsonEncodedText.Encode("esql"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropFlattened = System.Text.Json.JsonEncodedText.Encode("flattened"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropFrozenIndices = System.Text.Json.JsonEncodedText.Encode("frozen_indices"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropGraph = System.Text.Json.JsonEncodedText.Encode("graph"u8);
@@ -68,6 +69,7 @@ public sealed partial class XpackUsageResponseConverter : System.Text.Json.Seria
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Xpack.DataTiers> propDataTiers = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Xpack.Base?> propEnrich = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Xpack.Eql> propEql = default;
+		LocalJsonValue<Elastic.Clients.Elasticsearch.Xpack.Esql> propEsql = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Xpack.Flattened?> propFlattened = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Xpack.FrozenIndices> propFrozenIndices = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Xpack.Base> propGraph = default;
@@ -135,6 +137,11 @@ public sealed partial class XpackUsageResponseConverter : System.Text.Json.Seria
 			}
 
 			if (propEql.TryReadProperty(ref reader, options, PropEql, null))
+			{
+				continue;
+			}
+
+			if (propEsql.TryReadProperty(ref reader, options, PropEsql, null))
 			{
 				continue;
 			}
@@ -256,6 +263,7 @@ public sealed partial class XpackUsageResponseConverter : System.Text.Json.Seria
 			DataTiers = propDataTiers.Value,
 			Enrich = propEnrich.Value,
 			Eql = propEql.Value,
+			Esql = propEsql.Value,
 			Flattened = propFlattened.Value,
 			FrozenIndices = propFrozenIndices.Value,
 			Graph = propGraph.Value,
@@ -291,6 +299,7 @@ public sealed partial class XpackUsageResponseConverter : System.Text.Json.Seria
 		writer.WriteProperty(options, PropDataTiers, value.DataTiers, null, null);
 		writer.WriteProperty(options, PropEnrich, value.Enrich, null, null);
 		writer.WriteProperty(options, PropEql, value.Eql, null, null);
+		writer.WriteProperty(options, PropEsql, value.Esql, null, null);
 		writer.WriteProperty(options, PropFlattened, value.Flattened, null, null);
 		writer.WriteProperty(options, PropFrozenIndices, value.FrozenIndices, null, null);
 		writer.WriteProperty(options, PropGraph, value.Graph, null, null);

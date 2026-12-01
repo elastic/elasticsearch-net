@@ -47,6 +47,7 @@ public sealed partial class XpackUsageResponse : Elastic.Transport.Products.Elas
 	public required Elastic.Clients.Elasticsearch.Xpack.DataTiers DataTiers { get; set; }
 	public Elastic.Clients.Elasticsearch.Xpack.Base? Enrich { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.Eql Eql { get; set; }
+	public required Elastic.Clients.Elasticsearch.Xpack.Esql Esql { get; set; }
 	public Elastic.Clients.Elasticsearch.Xpack.Flattened? Flattened { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.FrozenIndices FrozenIndices { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.Base Graph { get; set; }

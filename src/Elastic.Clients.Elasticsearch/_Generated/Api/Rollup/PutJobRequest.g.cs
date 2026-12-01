@@ -144,21 +144,14 @@ public readonly partial struct PutJobRequestDescriptor
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='rollup.put_job.Request#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor Groups()
-	{
-		Instance.Groups = Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor.Build(null);
-		return this;
-	}
-
-	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='rollup.put_job.Request#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor Groups(System.Action<Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor>? action)
+	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor Groups(System.Action<Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor> action)
 	{
 		Instance.Groups = Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor.Build(action);
 		return this;
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='rollup.put_job.Request#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor Groups<T>(System.Action<Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<T>>? action)
+	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor Groups<T>(System.Action<Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<T>> action)
 	{
 		Instance.Groups = Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<T>.Build(action);
 		return this;
@@ -370,14 +363,7 @@ public readonly partial struct PutJobRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='rollup.put_job.Request#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor<TDocument> Groups()
-	{
-		Instance.Groups = Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<TDocument>.Build(null);
-		return this;
-	}
-
-	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='rollup.put_job.Request#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor<TDocument> Groups(System.Action<Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<TDocument>>? action)
+	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor<TDocument> Groups(System.Action<Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<TDocument>> action)
 	{
 		Instance.Groups = Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<TDocument>.Build(action);
 		return this;

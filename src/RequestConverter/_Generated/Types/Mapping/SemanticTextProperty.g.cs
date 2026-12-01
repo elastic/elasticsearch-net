@@ -41,7 +41,7 @@ public partial class SemanticTextProperty : RequestConverter.ICodeFormattable
 
 			if (IndexOptions is not null)
 			{
-				writer.WriteFluentDescriptorCall("IndexOptions", (w) => { IndexOptions.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("IndexOptions", (w) => { IndexOptions.FormatCode(w); }, (w) => { IndexOptions.FormatCode(w); });
 			}
 
 			if (InferenceId is not null)

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="xpack.usage.Esql#features"><summary><para>
+Per-feature usage counters, keyed by ES|QL source command or language
+feature (for example <c>where</c>, <c>sort</c>, <c>stats</c>, <c>lookup_join</c>). Each value
+counts how many queries used that feature. Every known feature has an
+entry; unused features report 0.
+</para></summary></member>
+  <member key="xpack.usage.Esql#functions"><summary><para>
+Per-function usage counters, keyed by ES|QL function name (for example
+<c>max</c>, <c>coalesce</c>, <c>to_long</c>). Each value counts how many queries used that
+function. Every registered function has an entry; unused functions report
+0.
+</para></summary></member>
+  <member key="xpack.usage.Esql#queries"><summary><para>
+Query counters keyed by client type, plus an <c>_all</c> entry that aggregates
+every client type. Currently all queries are recorded under <c>rest</c>, so
+<c>kibana</c> is always 0; <c>_all</c> holds the total.
+</para></summary></member>
+</doc>

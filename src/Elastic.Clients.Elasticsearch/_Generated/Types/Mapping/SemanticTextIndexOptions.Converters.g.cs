@@ -25,16 +25,20 @@ namespace Elastic.Clients.Elasticsearch.Mapping.Json;
 
 public sealed partial class SemanticTextIndexOptionsConverter : System.Text.Json.Serialization.JsonConverter<Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions>
 {
-	private static readonly System.Text.Json.JsonEncodedText PropDenseVector = System.Text.Json.JsonEncodedText.Encode("dense_vector"u8);
+	private static readonly System.Text.Json.JsonEncodedText VariantDenseVector = System.Text.Json.JsonEncodedText.Encode("dense_vector");
 
 	public override Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
-		LocalJsonValue<Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptions?> propDenseVector = default;
+		string? variantType = null;
+		object? variant = null;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
-			if (propDenseVector.TryReadProperty(ref reader, options, PropDenseVector, null))
+			if (reader.ValueTextEquals(VariantDenseVector))
 			{
+				variantType = VariantDenseVector.Value;
+				reader.Read();
+				variant = reader.ReadValue<Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptions>(options, null);
 				continue;
 			}
 
@@ -50,14 +54,25 @@ public sealed partial class SemanticTextIndexOptionsConverter : System.Text.Json
 		reader.ValidateToken(System.Text.Json.JsonTokenType.EndObject);
 		return new Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance)
 		{
-			DenseVector = propDenseVector.Value
+			VariantType = variantType,
+			Variant = variant
 		};
 	}
 
 	public override void Write(System.Text.Json.Utf8JsonWriter writer, Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions value, System.Text.Json.JsonSerializerOptions options)
 	{
 		writer.WriteStartObject();
-		writer.WriteProperty(options, PropDenseVector, value.DenseVector, null, null);
+		switch (value.VariantType)
+		{
+			case null:
+				break;
+			case "dense_vector":
+				writer.WriteProperty(options, value.VariantType, (Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptions)value.Variant, null, null);
+				break;
+			default:
+				throw new System.Text.Json.JsonException($"Variant '{value.VariantType}' is not supported for type '{nameof(Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions)}'.");
+		}
+
 		writer.WriteEndObject();
 	}
 }
