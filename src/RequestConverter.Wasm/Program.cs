@@ -33,11 +33,16 @@ internal readonly record struct ErrorResponse
 {
 	public required string? Error { get; init; }
 
-	/// <summary>A stable code for errors a host may handle, for example <c>unsupported_endpoint</c>.</summary>
-	public string? Code { get; init; }
+	/// <summary>A stable code for errors a host may handle.</summary>
+	public ErrorCode? Code { get; init; }
+}
 
-	/// <summary>The API name the code refers to.</summary>
-	public string? Api { get; init; }
+[JsonConverter(typeof(JsonStringEnumConverter<ErrorCode>))]
+internal enum ErrorCode
+{
+	/// <summary>The client does not ship the endpoint, as opposed to a request that failed to convert.</summary>
+	[JsonStringEnumMemberName("unsupported_endpoint")]
+	UnsupportedEndpoint
 }
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower,
@@ -53,7 +58,7 @@ internal partial class SerializerContext : JsonSerializerContext;
 /// <c>RequestConverter</c> to avoid colliding with the <see cref="RequestConverter"/> namespace it calls into.
 /// Input and output are plain JSON strings of the form <c>{"requests": [...], "options": {...}}</c> and
 /// <c>{"return": ...}</c> / <c>{"error": "..."}</c>; the host raises on a present <c>error</c>. An error for an
-/// endpoint the client does not ship also carries <c>"code": "unsupported_endpoint"</c> and <c>"api"</c>.
+/// endpoint the client does not ship also carries <c>"code": "unsupported_endpoint"</c>.
 /// </summary>
 [SupportedOSPlatform("browser")]
 internal static partial class Exporter
@@ -120,9 +125,7 @@ internal static partial class Exporter
 				{
 					// A single failing request fails the whole conversion; report it with its context.
 					var message = DescribeError(e, requests[i], i, requests.Count, debug);
-					return e is UnsupportedEndpointException unsupported
-						? ErrorResponse(message, UnsupportedEndpointCode, unsupported.Api)
-						: ErrorResponse(message);
+					return ErrorResponse(message, e is UnsupportedEndpointException ? ErrorCode.UnsupportedEndpoint : null);
 				}
 
 				declarations.Add(result.Code);
@@ -252,9 +255,6 @@ internal static partial class Exporter
 	private static string StringResponse(string result) =>
 		JsonSerializer.Serialize(new SuccessResponse<string> { Return = result }, SerializerContext.Default.SuccessResponseString);
 
-	// Hosts check for this code to tell an endpoint the client does not ship from a request that failed to convert.
-	private const string UnsupportedEndpointCode = "unsupported_endpoint";
-
-	private static string ErrorResponse(string error, string? code = null, string? api = null) =>
-		JsonSerializer.Serialize(new ErrorResponse { Error = error, Code = code, Api = api }, SerializerContext.Default.ErrorResponse);
+	private static string ErrorResponse(string error, ErrorCode? code = null) =>
+		JsonSerializer.Serialize(new ErrorResponse { Error = error, Code = code }, SerializerContext.Default.ErrorResponse);
 }

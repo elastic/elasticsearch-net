@@ -12,8 +12,7 @@ namespace RequestConverter;
 /// </summary>
 public sealed class UnsupportedEndpointException : NotSupportedException
 {
-	public UnsupportedEndpointException(string api) : base($"Endpoint '{api}' is not supported.") => Api = api;
-
-	/// <summary>The API name, for example <c>cat.indices</c>.</summary>
-	public string Api { get; }
+	public UnsupportedEndpointException(string api) : base($"Endpoint '{api}' is not supported.")
+	{
+	}
 }

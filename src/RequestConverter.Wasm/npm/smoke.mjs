@@ -50,7 +50,7 @@ if (!converted.return.includes("new SearchRequestDescriptor<MyDocument>()")) {
 // An endpoint the client does not ship carries a stable code, so hosts need not match the message.
 const unsupportedPayload = { ...payload, requests: [{ ...payload.requests[0], api: "no_such_namespace.no_such_api" }] };
 const unsupported = JSON.parse(convert(JSON.stringify(unsupportedPayload)));
-if (unsupported.code !== "unsupported_endpoint" || unsupported.api !== "no_such_namespace.no_such_api" || !unsupported.error) {
+if (unsupported.code !== "unsupported_endpoint" || "api" in unsupported || !unsupported.error) {
   console.error("unexpected unsupported-endpoint response:", JSON.stringify(unsupported));
   process.exit(1);
 }
