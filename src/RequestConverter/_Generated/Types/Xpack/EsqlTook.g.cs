@@ -21,28 +21,73 @@ using System;
 using System.Linq;
 using Elastic.Clients.Elasticsearch.Serialization;
 
-namespace Elastic.Clients.Elasticsearch.Inference;
+namespace Elastic.Clients.Elasticsearch.Xpack;
 
-public static class ContentTypeCodeFormatter
+public partial class EsqlTook : RequestConverter.ICodeFormattable
 {
-	public static void FormatCode(Elastic.Clients.Elasticsearch.Inference.ContentType instance, RequestConverter.CodeWriter writer)
+	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		switch (instance)
+		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Xpack.EsqlTook", false);
 		{
-			case Elastic.Clients.Elasticsearch.Inference.ContentType.File:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Inference.ContentType");
-				writer.Write(".File");
-				break;
-			case Elastic.Clients.Elasticsearch.Inference.ContentType.ImageUrl:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Inference.ContentType");
-				writer.Write(".ImageUrl");
-				break;
-			case Elastic.Clients.Elasticsearch.Inference.ContentType.Text:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Inference.ContentType");
-				writer.Write(".Text");
-				break;
-			default:
-				throw new System.ArgumentOutOfRangeException(nameof(instance), instance, "Unexpected ContentType value.");
+			initializer.Property("Gt1d");
+			writer.WriteValue(Gt1d);
+			writer.Write("L");
 		}
+
+		{
+			initializer.Property("Lt100ms");
+			writer.WriteValue(Lt100ms);
+			writer.Write("L");
+		}
+
+		{
+			initializer.Property("Lt10h");
+			writer.WriteValue(Lt10h);
+			writer.Write("L");
+		}
+
+		{
+			initializer.Property("Lt10m");
+			writer.WriteValue(Lt10m);
+			writer.Write("L");
+		}
+
+		{
+			initializer.Property("Lt10ms");
+			writer.WriteValue(Lt10ms);
+			writer.Write("L");
+		}
+
+		{
+			initializer.Property("Lt10s");
+			writer.WriteValue(Lt10s);
+			writer.Write("L");
+		}
+
+		{
+			initializer.Property("Lt1d");
+			writer.WriteValue(Lt1d);
+			writer.Write("L");
+		}
+
+		{
+			initializer.Property("Lt1h");
+			writer.WriteValue(Lt1h);
+			writer.Write("L");
+		}
+
+		{
+			initializer.Property("Lt1m");
+			writer.WriteValue(Lt1m);
+			writer.Write("L");
+		}
+
+		{
+			initializer.Property("Lt1s");
+			writer.WriteValue(Lt1s);
+			writer.Write("L");
+		}
+
+		initializer.Dispose();
 	}
 }

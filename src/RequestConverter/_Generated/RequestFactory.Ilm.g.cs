@@ -109,6 +109,21 @@ internal static partial class RequestFactory
 			{
 				switch (parameter.Key.ToLowerInvariant())
 				{
+					case "expand_wildcards":
+						{
+							if (parameter.Value is string value)
+							{
+								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								{
+									continue;
+								}
+
+								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+							}
+
+							continue;
+						}
+
 					case "master_timeout":
 						{
 							if (parameter.Value is string value)

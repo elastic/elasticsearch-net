@@ -28,10 +28,11 @@ namespace Elastic.Clients.Elasticsearch.Core.MSearch;
 public partial class MultiSearchItem<TDocument>
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public MultiSearchItem(Elastic.Clients.Elasticsearch.Core.Search.HitsMetadata<TDocument> hitsMetadata, Elastic.Clients.Elasticsearch.ShardStatistics shards, bool timedOut, long took)
+	public MultiSearchItem(Elastic.Clients.Elasticsearch.Core.Search.HitsMetadata<TDocument> hitsMetadata, Elastic.Clients.Elasticsearch.ShardStatistics shards, int status, bool timedOut, long took)
 	{
 		HitsMetadata = hitsMetadata;
 		Shards = shards;
+		Status = status;
 		TimedOut = timedOut;
 		Took = took;
 	}
@@ -62,7 +63,7 @@ public partial class MultiSearchItem<TDocument>
 
 	/// <include file="MultiSearchItem.g.xml" path="doc/member[@key='_global.msearch.MultiSearchItem#_shards']/*"/>
 	public required Elastic.Clients.Elasticsearch.ShardStatistics Shards { get; set; }
-	public int? Status { get; set; }
+	public required int Status { get; set; }
 	public Elastic.Clients.Elasticsearch.Core.Search.SuggestDictionary<TDocument>? Suggest { get; set; }
 	public bool? TerminatedEarly { get; set; }
 

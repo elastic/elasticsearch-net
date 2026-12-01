@@ -2,8 +2,9 @@
 <doc>
   <member key="_types.mapping.ChunkRescorerChunkingSettings#max_chunk_size"><summary><para>
 The maximum size of a chunk in words.
-This value cannot be lower than <c>20</c> (for <c>sentence</c> strategy) or <c>10</c> (for <c>word</c> strategy).
-This value should not exceed the window size for the associated model.
+It is required for the <c>sentence</c>, <c>word</c> and <c>recursive</c> strategies, and not allowed for the <c>none</c> strategy.
+If it is the only setting, the documents are chunked by sentence, without overlap.
+If no chunking settings are given, the documents are chunked by sentence, without overlap, and the maximum size of a chunk is the window size of the reranking model.
 </para></summary></member>
   <member key="_types.mapping.ChunkRescorerChunkingSettings#overlap"><summary><para>
 The number of overlapping words for chunks.

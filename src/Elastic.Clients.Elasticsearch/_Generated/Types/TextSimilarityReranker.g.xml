@@ -3,6 +3,10 @@
   <member key="_types.TextSimilarityReranker#_name"><summary><para>
 Retriever name.
 </para></summary></member>
+  <member key="_types.TextSimilarityReranker#allow_rerank_failures"><summary><para>
+Whether to return the documents from the nested retriever as they are, without reranking them, if the reranking fails.
+If <c>false</c>, a reranking failure fails the request.
+</para></summary></member>
   <member key="_types.TextSimilarityReranker#chunk_rescorer"><summary><para>
 Whether to rescore on only the best matching chunks.
 </para></summary></member>
