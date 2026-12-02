@@ -46,7 +46,8 @@ public sealed class ConversionFailureTests
 	{
 		var queryParameters = new Dictionary<string, string> { ["typed_keys"] = "not a boolean" };
 
-		var e = Assert.Throws<ConversionException>(() => Convert("search", "{}", queryParameters));
+		// ThrowsAny, because regenerated factories throw the InvalidParameterException subclass.
+		var e = Assert.ThrowsAny<ConversionException>(() => Convert("search", "{}", queryParameters));
 
 		Assert.Equal(ErrorCode.InvalidParameter, e.Code);
 	}
