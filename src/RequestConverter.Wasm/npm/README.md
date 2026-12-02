@@ -53,8 +53,10 @@ names are snake_case throughout.
   It is a yes/no probe: a request the converter cannot handle (unsupported endpoint, invalid body,
   ...) makes it return `false` rather than an error.
 - `convert(input)` - input `{"requests": ParsedRequest[], "options": ConvertOptions}`; output
-  `{"return": <string>, "error"?: "..."}`. On failure, `error` is a concise, user-facing message (no
-  stack trace) naming the failing request and the reason.
+  `{"return": <string>, "error"?: "...", "code"?: "...", "index"?: <int>}`. On failure, `error` is a concise,
+  user-facing message (no stack trace) naming the failing request and the reason. `index` is the zero-based position of
+  that request in `requests`. `code` names the class of the failure when the converter can classify it: `invalid_body`,
+  `invalid_parameter`, or `unsupported_endpoint` for an endpoint the client has no request type for.
 
 `ParsedRequest` is produced by the host's parser (turning Dev Console text into an API name and URL
 parameters needs the Elasticsearch schema, which this package does not carry), so this package only

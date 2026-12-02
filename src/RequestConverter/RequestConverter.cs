@@ -43,6 +43,9 @@ public sealed class RequestConverter
 	/// Materializes the request for endpoint <paramref name="id"/> and converts it to C# source, returning the code,
 	/// the target request type, and the namespaces the code references.
 	/// </summary>
+	/// <exception cref="ConversionException">
+	/// The request cannot be converted, and <see cref="ConversionException.Code"/> names the class of the failure.
+	/// </exception>
 	public static ConversionResult Convert(
 		Serializer requestResponseSerializer,
 		string id,
@@ -71,10 +74,6 @@ public sealed class RequestConverter
 	{
 		var unsupportedParameters = new List<string>();
 		var request = RequestFactory.Materialize(requestResponseSerializer, id, queryParameters, pathParameters, body ?? "{}", unsupportedParameters);
-		if (request is null)
-		{
-			throw new NotSupportedException($"Endpoint '{id}' is not supported.");
-		}
 
 		if (request is not ICodeFormattable formattable)
 		{
