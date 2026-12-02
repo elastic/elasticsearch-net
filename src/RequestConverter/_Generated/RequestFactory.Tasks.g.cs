@@ -25,26 +25,33 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateTasksCancel(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateTasksCancel(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Tasks.CancelRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Tasks.CancelRequest>(serializer, body, "tasks.cancel");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "task_id":
-						{
-							if (parameter.Value is string value)
-								request.TaskId = Elastic.Clients.Elasticsearch.TaskId.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "task_id":
+							{
+								if (parameter.Value is string value)
+									request.TaskId = Elastic.Clients.Elasticsearch.TaskId.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'tasks.cancel'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("tasks.cancel", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("tasks.cancel", parameter.Key, e);
 				}
 			}
 		}
@@ -53,57 +60,64 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "actions":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "actions":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.Actions = list.Select(x => x).ToList();
 								}
 
-								request.Actions = list.Select(x => x).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "nodes":
-						{
-							if (parameter.Value is string value)
+						case "nodes":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.Nodes = list.Select(x => x).ToList();
 								}
 
-								request.Nodes = list.Select(x => x).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "parent_task_id":
+							{
+								if (parameter.Value is string value)
+									request.ParentTaskId = value;
+								continue;
+							}
 
-					case "parent_task_id":
-						{
-							if (parameter.Value is string value)
-								request.ParentTaskId = value;
-							continue;
-						}
+						case "wait_for_completion":
+							{
+								if (parameter.Value is string value)
+									request.WaitForCompletion = bool.Parse(value);
+								continue;
+							}
 
-					case "wait_for_completion":
-						{
-							if (parameter.Value is string value)
-								request.WaitForCompletion = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("tasks.cancel", parameter.Key, e);
 				}
 			}
 		}
@@ -111,25 +125,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateTasksGet(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateTasksGet(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Tasks.GetTasksRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Tasks.GetTasksRequest>(serializer, body, "tasks.get");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "task_id":
-						{
-							request.TaskId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "task_id":
+							{
+								request.TaskId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'tasks.get'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("tasks.get", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("tasks.get", parameter.Key, e);
 				}
 			}
 		}
@@ -138,27 +159,34 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "wait_for_completion":
-						{
-							if (parameter.Value is string value)
-								request.WaitForCompletion = bool.Parse(value);
-							continue;
-						}
+						case "wait_for_completion":
+							{
+								if (parameter.Value is string value)
+									request.WaitForCompletion = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("tasks.get", parameter.Key, e);
 				}
 			}
 		}
@@ -166,77 +194,84 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateTasksList(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateTasksList(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Tasks.ListRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Tasks.ListRequest>(serializer, body, "tasks.list");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "actions":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "actions":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.Actions = list.Select(x => x).ToList();
 								}
 
-								request.Actions = list.Select(x => x).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "detailed":
+							{
+								if (parameter.Value is string value)
+									request.Detailed = bool.Parse(value);
+								continue;
+							}
 
-					case "detailed":
-						{
-							if (parameter.Value is string value)
-								request.Detailed = bool.Parse(value);
-							continue;
-						}
+						case "group_by":
+							{
+								if (parameter.Value is string value)
+									request.GroupBy = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Tasks.GroupBy>.Parse(value);
+								continue;
+							}
 
-					case "group_by":
-						{
-							if (parameter.Value is string value)
-								request.GroupBy = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Tasks.GroupBy>.Parse(value);
-							continue;
-						}
+						case "nodes":
+							{
+								if (parameter.Value is string value)
+									request.Nodes = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "nodes":
-						{
-							if (parameter.Value is string value)
-								request.Nodes = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "parent_task_id":
+							{
+								if (parameter.Value is string value)
+									request.ParentTaskId = Elastic.Clients.Elasticsearch.Id.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "parent_task_id":
-						{
-							if (parameter.Value is string value)
-								request.ParentTaskId = Elastic.Clients.Elasticsearch.Id.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "wait_for_completion":
+							{
+								if (parameter.Value is string value)
+									request.WaitForCompletion = bool.Parse(value);
+								continue;
+							}
 
-					case "wait_for_completion":
-						{
-							if (parameter.Value is string value)
-								request.WaitForCompletion = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("tasks.list", parameter.Key, e);
 				}
 			}
 		}
