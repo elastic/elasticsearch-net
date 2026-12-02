@@ -25,25 +25,32 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateStreamsLogsDisable(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateStreamsLogsDisable(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Streams.LogsDisableRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Streams.LogsDisableRequest>(serializer, body, "streams.logs_disable");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Streams.StreamType>.Parse(parameter.Value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Streams.StreamType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'streams.logs_disable'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("streams.logs_disable", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("streams.logs_disable", parameter.Key, e);
 				}
 			}
 		}
@@ -52,27 +59,34 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("streams.logs_disable", parameter.Key, e);
 				}
 			}
 		}
@@ -80,25 +94,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateStreamsLogsEnable(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateStreamsLogsEnable(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Streams.LogsEnableRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Streams.LogsEnableRequest>(serializer, body, "streams.logs_enable");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Streams.StreamType>.Parse(parameter.Value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Streams.StreamType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'streams.logs_enable'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("streams.logs_enable", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("streams.logs_enable", parameter.Key, e);
 				}
 			}
 		}
@@ -107,27 +128,34 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("streams.logs_enable", parameter.Key, e);
 				}
 			}
 		}
@@ -135,27 +163,34 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateStreamsStatus(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateStreamsStatus(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Streams.StreamsStatusRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Streams.StreamsStatusRequest>(serializer, body, "streams.status");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("streams.status", parameter.Key, e);
 				}
 			}
 		}

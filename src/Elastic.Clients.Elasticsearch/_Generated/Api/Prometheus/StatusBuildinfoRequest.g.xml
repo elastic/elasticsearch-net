@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="prometheus.status_buildinfo.Request"><summary><para>
+Get Prometheus build information.
+</para>
+<para>
+Get Elasticsearch build information in the format of the Prometheus <c>/api/v1/status/buildinfo</c> endpoint.
+Prometheus-compatible clients, such as Grafana, call this endpoint to identify the backend and the features it supports.
+</para></summary></member>
+  <member key="prometheus.status_buildinfo.Request#index"><summary><para>
+An index pattern, accepted for consistency with the other Prometheus endpoints.
+The response doesn't depend on it.
+</para></summary></member>
+</doc>

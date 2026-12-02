@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="prometheus.metadata.Request"><summary><para>
+Get Prometheus metric metadata.
+</para>
+<para>
+Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.
+The <c>help</c> field is always an empty string.
+The endpoint mirrors the Prometheus <c>/api/v1/metadata</c> endpoint, without <c>match[]</c>, <c>start</c> and <c>end</c>.
+</para></summary></member>
+  <member key="prometheus.metadata.Request#index"><summary><para>
+An index expression that restricts which indices are considered, for example <c>metrics-generic.prometheus-*</c>.
+If you omit it, the default expression <c>metrics-*</c> is used.
+Only indices with <c>index.mode: time_series</c> are considered.
+</para></summary></member>
+  <member key="prometheus.metadata.Request#limit"><summary><para>
+The maximum number of distinct metrics to return. <c>0</c> means no limit from the request.
+</para></summary></member>
+  <member key="prometheus.metadata.Request#limit_per_metric"><summary><para>
+The maximum number of metadata entries to return for each metric. <c>0</c> means no limit from the request.
+</para></summary></member>
+  <member key="prometheus.metadata.Request#metric"><summary><para>
+Restricts the response to one metric name.
+</para></summary></member>
+</doc>

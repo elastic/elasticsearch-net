@@ -25,606 +25,103 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesAddBlock(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesAddBlock(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.AddBlockRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.AddBlockRequest>(serializer, body, "indices.add_block");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "block":
-						{
-							request.Block = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.IndexManagement.IndicesBlockOptions>.Parse(parameter.Value);
-							continue;
-						}
-
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.add_block'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "block":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								request.Block = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.IndexManagement.IndicesBlockOptions>.Parse(parameter.Value);
+								continue;
 							}
 
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesAnalyze(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.analyze'.");
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesCancelMigrateReindex(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.CancelMigrateReindexRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.cancel_migrate_reindex'.");
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesClearCache(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ClearCacheRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.clear_cache'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+						case "index":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
 							}
 
-							continue;
-						}
-
-					case "fielddata":
-						{
-							if (parameter.Value is string value)
-								request.Fielddata = bool.Parse(value);
-							continue;
-						}
-
-					case "fields":
-						{
-							if (parameter.Value is string value)
-								request.Fields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "query":
-						{
-							if (parameter.Value is string value)
-								request.Query = bool.Parse(value);
-							continue;
-						}
-
-					case "request":
-						{
-							if (parameter.Value is string value)
-								request.Request = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesClone(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.CloneIndexRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "target":
-						{
-							request.Target = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.clone'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "wait_for_active_shards":
-						{
-							if (parameter.Value is string value)
-								request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesClose(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.CloseIndexRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.close'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+						default:
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
+								throw UnknownPathParameter("indices.add_block", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.add_block", parameter.Key, e);
+				}
+			}
+		}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
 							}
 
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "wait_for_active_shards":
-						{
-							if (parameter.Value is string value)
-								request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesCreate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.CreateIndexRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.create'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "wait_for_active_shards":
-						{
-							if (parameter.Value is string value)
-								request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesCreateDataStream(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.CreateDataStreamRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.DataStreamName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.create_data_stream'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesCreateFrom(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.CreateFromRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "dest":
-						{
-							request.Dest = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "source":
-						{
-							request.Source = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.create_from'.");
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesDataStreamsStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.DataStreamsStatsRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							if (parameter.Value is string value)
-								request.Name = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.data_streams_stats'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+						case "expand_wildcards":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.add_block", parameter.Key, e);
 				}
 			}
 		}
@@ -632,25 +129,100 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesDelete(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesAnalyze(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.DeleteIndexRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequest>(serializer, body, "indices.analyze");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.delete'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.analyze", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.analyze", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesCancelMigrateReindex(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.CancelMigrateReindexRequest>(serializer, body, "indices.cancel_migrate_reindex");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.cancel_migrate_reindex", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.cancel_migrate_reindex", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesClearCache(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ClearCacheRequest>(serializer, body, "indices.clear_cache");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.clear_cache", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.clear_cache", parameter.Key, e);
 				}
 			}
 		}
@@ -659,187 +231,264 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesDeleteAlias(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.DeleteAliasRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.delete_alias'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesDeleteDataLifecycle(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.DeleteDataLifecycleRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.delete_data_lifecycle'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+						case "fielddata":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.Fielddata = bool.Parse(value);
+								continue;
+							}
+
+						case "fields":
+							{
+								if (parameter.Value is string value)
+									request.Fields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "query":
+							{
+								if (parameter.Value is string value)
+									request.Query = bool.Parse(value);
+								continue;
+							}
+
+						case "request":
+							{
+								if (parameter.Value is string value)
+									request.Request = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.clear_cache", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesClone(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.CloneIndexRequest>(serializer, body, "indices.clone");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "target":
+							{
+								request.Target = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.clone", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.clone", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "wait_for_active_shards":
+							{
+								if (parameter.Value is string value)
+									request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.clone", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesClose(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.CloseIndexRequest>(serializer, body, "indices.close");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.close", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.close", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
 
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						case "wait_for_active_shards":
+							{
+								if (parameter.Value is string value)
+									request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.close", parameter.Key, e);
 				}
 			}
 		}
@@ -847,25 +496,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesDeleteDataStream(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesCreate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.DeleteDataStreamRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.CreateIndexRequest>(serializer, body, "indices.create");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.delete_data_stream'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.create", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.create", parameter.Key, e);
 				}
 			}
 		}
@@ -874,35 +530,220 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "wait_for_active_shards":
+							{
+								if (parameter.Value is string value)
+									request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.create", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesCreateDataStream(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.CreateDataStreamRequest>(serializer, body, "indices.create_data_stream");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.DataStreamName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.create_data_stream", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.create_data_stream", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.create_data_stream", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesCreateFrom(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.CreateFromRequest>(serializer, body, "indices.create_from");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "dest":
+							{
+								request.Dest = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "source":
+							{
+								request.Source = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.create_from", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.create_from", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesDataStreamsStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.DataStreamsStatsRequest>(serializer, body, "indices.data_streams_stats");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								if (parameter.Value is string value)
+									request.Name = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.data_streams_stats", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.data_streams_stats", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.data_streams_stats", parameter.Key, e);
 				}
 			}
 		}
@@ -910,25 +751,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesDeleteDataStreamOptions(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesDelete(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.DeleteDataStreamOptionsRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.DeleteIndexRequest>(serializer, body, "indices.delete");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.delete_data_stream_options'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.delete", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete", parameter.Key, e);
 				}
 			}
 		}
@@ -937,236 +785,222 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesDeleteIndexTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.DeleteIndexTemplateRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.delete_index_template'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesDeleteTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.DeleteTemplateRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.delete_template'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesDiskUsage(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.DiskUsageRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.disk_usage'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+						case "ignore_unavailable":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesDeleteAlias(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.DeleteAliasRequest>(serializer, body, "indices.delete_alias");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.delete_alias", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete_alias", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete_alias", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesDeleteDataLifecycle(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.DeleteDataLifecycleRequest>(serializer, body, "indices.delete_data_lifecycle");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.delete_data_lifecycle", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete_data_lifecycle", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "flush":
-						{
-							if (parameter.Value is string value)
-								request.Flush = bool.Parse(value);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "run_expensive_tasks":
-						{
-							if (parameter.Value is string value)
-								request.RunExpensiveTasks = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete_data_lifecycle", parameter.Key, e);
 				}
 			}
 		}
@@ -1174,62 +1008,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesDownsample(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesDeleteDataStream(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.DownsampleRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.DeleteDataStreamRequest>(serializer, body, "indices.delete_data_stream");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "target_index":
-						{
-							request.TargetIndex = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.downsample'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.delete_data_stream", parameter.Key);
+							}
+					}
 				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesExists(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ExistsRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
+				catch (System.Exception e) when (IsValueParseFailure(e))
 				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.exists'.");
-						}
+					throw InvalidParameter("indices.delete_data_stream", parameter.Key, e);
 				}
 			}
 		}
@@ -1238,63 +1042,42 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "expand_wildcards":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "flat_settings":
-						{
-							if (parameter.Value is string value)
-								request.FlatSettings = bool.Parse(value);
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "include_defaults":
-						{
-							if (parameter.Value is string value)
-								request.IncludeDefaults = bool.Parse(value);
-							continue;
-						}
-
-					case "local":
-						{
-							if (parameter.Value is string value)
-								request.Local = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete_data_stream", parameter.Key, e);
 				}
 			}
 		}
@@ -1302,32 +1085,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesExistsAlias(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesDeleteDataStreamOptions(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ExistsAliasRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.DeleteDataStreamOptionsRequest>(serializer, body, "indices.delete_data_stream_options");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.exists_alias'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.delete_data_stream_options", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete_data_stream_options", parameter.Key, e);
 				}
 			}
 		}
@@ -1336,310 +1119,684 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "expand_wildcards":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesExistsIndexTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ExistsIndexTemplateRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.exists_index_template'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "flat_settings":
-						{
-							if (parameter.Value is string value)
-								request.FlatSettings = bool.Parse(value);
-							continue;
-						}
-
-					case "local":
-						{
-							if (parameter.Value is string value)
-								request.Local = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesExistsTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ExistsTemplateRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.exists_template'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "flat_settings":
-						{
-							if (parameter.Value is string value)
-								request.FlatSettings = bool.Parse(value);
-							continue;
-						}
-
-					case "local":
-						{
-							if (parameter.Value is string value)
+						case "master_timeout":
 							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete_data_stream_options", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesDeleteIndexTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.DeleteIndexTemplateRequest>(serializer, body, "indices.delete_index_template");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.delete_index_template", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete_index_template", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete_index_template", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesDeleteTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.DeleteTemplateRequest>(serializer, body, "indices.delete_template");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.delete_template", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete_template", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.delete_template", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesDiskUsage(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.DiskUsageRequest>(serializer, body, "indices.disk_usage");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.disk_usage", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.disk_usage", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						case "flush":
+							{
+								if (parameter.Value is string value)
+									request.Flush = bool.Parse(value);
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "run_expensive_tasks":
+							{
+								if (parameter.Value is string value)
+									request.RunExpensiveTasks = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.disk_usage", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesDownsample(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.IndexManagement.DownsampleRequest>(serializer, body, "indices.downsample");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "target_index":
+							{
+								request.TargetIndex = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.downsample", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.downsample", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesExists(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ExistsRequest>(serializer, body, "indices.exists");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.exists", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.exists", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						case "flat_settings":
+							{
+								if (parameter.Value is string value)
+									request.FlatSettings = bool.Parse(value);
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "include_defaults":
+							{
+								if (parameter.Value is string value)
+									request.IncludeDefaults = bool.Parse(value);
+								continue;
+							}
+
+						case "local":
+							{
+								if (parameter.Value is string value)
+									request.Local = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.exists", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesExistsAlias(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ExistsAliasRequest>(serializer, body, "indices.exists_alias");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.exists_alias", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.exists_alias", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.exists_alias", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesExistsIndexTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ExistsIndexTemplateRequest>(serializer, body, "indices.exists_index_template");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.exists_index_template", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.exists_index_template", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "flat_settings":
+							{
+								if (parameter.Value is string value)
+									request.FlatSettings = bool.Parse(value);
+								continue;
+							}
+
+						case "local":
+							{
+								if (parameter.Value is string value)
+									request.Local = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.exists_index_template", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesExistsTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ExistsTemplateRequest>(serializer, body, "indices.exists_template");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.exists_template", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.exists_template", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "flat_settings":
+							{
+								if (parameter.Value is string value)
+									request.FlatSettings = bool.Parse(value);
+								continue;
+							}
+
+						case "local":
+							{
+								if (parameter.Value is string value)
+								{
 #pragma warning disable CS0618
-								request.Local = bool.Parse(value);
+									request.Local = bool.Parse(value);
 #pragma warning restore CS0618
-							}
-
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesExplainDataLifecycle(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ExplainDataLifecycleRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.explain_data_lifecycle'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "include_defaults":
-						{
-							if (parameter.Value is string value)
-								request.IncludeDefaults = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesFieldUsageStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.FieldUsageStatsRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.field_usage_stats'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
-							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "fields":
-						{
-							if (parameter.Value is string value)
-								request.Fields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.exists_template", parameter.Key, e);
 				}
 			}
 		}
@@ -1647,26 +1804,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesFlush(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesExplainDataLifecycle(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.FlushRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ExplainDataLifecycleRequest>(serializer, body, "indices.explain_data_lifecycle");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.flush'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.explain_data_lifecycle", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.explain_data_lifecycle", parameter.Key, e);
 				}
 			}
 		}
@@ -1675,56 +1838,125 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "include_defaults":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.IncludeDefaults = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.explain_data_lifecycle", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesFieldUsageStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.FieldUsageStatsRequest>(serializer, body, "indices.field_usage_stats");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.field_usage_stats", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.field_usage_stats", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "fields":
+							{
+								if (parameter.Value is string value)
+									request.Fields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "force":
-						{
-							if (parameter.Value is string value)
-								request.Force = bool.Parse(value);
-							continue;
-						}
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
 
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "wait_if_ongoing":
-						{
-							if (parameter.Value is string value)
-								request.WaitIfOngoing = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.field_usage_stats", parameter.Key, e);
 				}
 			}
 		}
@@ -1732,26 +1964,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesForcemerge(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesFlush(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ForcemergeRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.FlushRequest>(serializer, body, "indices.flush");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.forcemerge'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.flush", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.flush", parameter.Key, e);
 				}
 			}
 		}
@@ -1760,70 +1999,63 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "force":
+							{
+								if (parameter.Value is string value)
+									request.Force = bool.Parse(value);
+								continue;
+							}
 
-					case "flush":
-						{
-							if (parameter.Value is string value)
-								request.Flush = bool.Parse(value);
-							continue;
-						}
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
 
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
+						case "wait_if_ongoing":
+							{
+								if (parameter.Value is string value)
+									request.WaitIfOngoing = bool.Parse(value);
+								continue;
+							}
 
-					case "max_num_segments":
-						{
-							if (parameter.Value is string value)
-								request.MaxNumSegments = long.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "only_expunge_deletes":
-						{
-							if (parameter.Value is string value)
-								request.OnlyExpungeDeletes = bool.Parse(value);
-							continue;
-						}
-
-					case "wait_for_completion":
-						{
-							if (parameter.Value is string value)
-								request.WaitForCompletion = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.flush", parameter.Key, e);
 				}
 			}
 		}
@@ -1831,25 +2063,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGet(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesForcemerge(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetIndexRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ForcemergeRequest>(serializer, body, "indices.forcemerge");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.forcemerge", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.forcemerge", parameter.Key, e);
 				}
 			}
 		}
@@ -1858,170 +2098,204 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "features":
-						{
-							if (parameter.Value is string value)
+						case "flush":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.Flush = bool.Parse(value);
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "max_num_segments":
+							{
+								if (parameter.Value is string value)
+									request.MaxNumSegments = long.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "only_expunge_deletes":
+							{
+								if (parameter.Value is string value)
+									request.OnlyExpungeDeletes = bool.Parse(value);
+								continue;
+							}
+
+						case "wait_for_completion":
+							{
+								if (parameter.Value is string value)
+									request.WaitForCompletion = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.forcemerge", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGet(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetIndexRequest>(serializer, body, "indices.get");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.get", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.Features = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.IndexManagement.Feature>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "flat_settings":
-						{
-							if (parameter.Value is string value)
-								request.FlatSettings = bool.Parse(value);
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "include_defaults":
-						{
-							if (parameter.Value is string value)
-								request.IncludeDefaults = bool.Parse(value);
-							continue;
-						}
-
-					case "local":
-						{
-							if (parameter.Value is string value)
-								request.Local = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetAlias(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetAliasRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "name":
-						{
-							if (parameter.Value is string value)
-								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get_alias'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+						case "features":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.Features = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.IndexManagement.Feature>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "flat_settings":
+							{
+								if (parameter.Value is string value)
+									request.FlatSettings = bool.Parse(value);
+								continue;
+							}
 
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
 
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "include_defaults":
+							{
+								if (parameter.Value is string value)
+									request.IncludeDefaults = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						case "local":
+							{
+								if (parameter.Value is string value)
+									request.Local = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get", parameter.Key, e);
 				}
 			}
 		}
@@ -2029,25 +2303,40 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetDataLifecycle(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetAlias(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetDataLifecycleRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetAliasRequest>(serializer, body, "indices.get_alias");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get_data_lifecycle'.");
-						}
+						case "name":
+							{
+								if (parameter.Value is string value)
+									request.Name = Elastic.Clients.Elasticsearch.Names.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.get_alias", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_alias", parameter.Key, e);
 				}
 			}
 		}
@@ -2056,42 +2345,56 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
 
-					case "include_defaults":
-						{
-							if (parameter.Value is string value)
-								request.IncludeDefaults = bool.Parse(value);
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_alias", parameter.Key, e);
 				}
 			}
 		}
@@ -2099,32 +2402,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetDataLifecycleStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetDataLifecycle(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetDataLifecycleStatsRequest>(serializer, body);
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetDataStream(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetDataStreamRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetDataLifecycleRequest>(serializer, body, "indices.get_data_lifecycle");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							if (parameter.Value is string value)
-								request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get_data_stream'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.get_data_lifecycle", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_data_lifecycle", parameter.Key, e);
 				}
 			}
 		}
@@ -2133,292 +2436,286 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "expand_wildcards":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "include_defaults":
-						{
-							if (parameter.Value is string value)
-								request.IncludeDefaults = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "verbose":
-						{
-							if (parameter.Value is string value)
-								request.Verbose = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetDataStreamMappings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetDataStreamMappingsRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get_data_stream_mappings'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetDataStreamOptions(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetDataStreamOptionsRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get_data_stream_options'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+						case "include_defaults":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.IncludeDefaults = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_data_lifecycle", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetDataLifecycleStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetDataLifecycleStatsRequest>(serializer, body, "indices.get_data_lifecycle_stats");
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetDataStream(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetDataStreamRequest>(serializer, body, "indices.get_data_stream");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								if (parameter.Value is string value)
+									request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.get_data_stream", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_data_stream", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetDataStreamSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetDataStreamSettingsRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get_data_stream_settings'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetFieldMapping(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetFieldMappingRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "fields":
-						{
-							request.Fields = Elastic.Clients.Elasticsearch.Fields.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get_field_mapping'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+						case "include_defaults":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.IncludeDefaults = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "verbose":
+							{
+								if (parameter.Value is string value)
+									request.Verbose = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_data_stream", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetDataStreamMappings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetDataStreamMappingsRequest>(serializer, body, "indices.get_data_stream_mappings");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.get_data_stream_mappings", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_data_stream_mappings", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_data_stream_mappings", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetDataStreamOptions(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetDataStreamOptionsRequest>(serializer, body, "indices.get_data_stream_options");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.get_data_stream_options", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_data_stream_options", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "include_defaults":
-						{
-							if (parameter.Value is string value)
-								request.IncludeDefaults = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_data_stream_options", parameter.Key, e);
 				}
 			}
 		}
@@ -2426,26 +2723,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetIndexTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetDataStreamSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetIndexTemplateRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetDataStreamSettingsRequest>(serializer, body, "indices.get_data_stream_settings");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							if (parameter.Value is string value)
-								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get_index_template'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.get_data_stream_settings", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_data_stream_settings", parameter.Key, e);
 				}
 			}
 		}
@@ -2454,53 +2757,221 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "flat_settings":
-						{
-							if (parameter.Value is string value)
-								request.FlatSettings = bool.Parse(value);
-							continue;
-						}
-
-					case "include_defaults":
-						{
-							if (parameter.Value is string value)
-								request.IncludeDefaults = bool.Parse(value);
-							continue;
-						}
-
-					case "include_managed_fields":
-						{
-							if (parameter.Value is string value)
-								request.IncludeManagedFields = bool.Parse(value);
-							continue;
-						}
-
-					case "local":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
 							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_data_stream_settings", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetFieldMapping(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetFieldMappingRequest>(serializer, body, "indices.get_field_mapping");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "fields":
+							{
+								request.Fields = Elastic.Clients.Elasticsearch.Fields.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.get_field_mapping", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_field_mapping", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "include_defaults":
+							{
+								if (parameter.Value is string value)
+									request.IncludeDefaults = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_field_mapping", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetIndexTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetIndexTemplateRequest>(serializer, body, "indices.get_index_template");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								if (parameter.Value is string value)
+									request.Name = Elastic.Clients.Elasticsearch.Name.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.get_index_template", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_index_template", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "flat_settings":
+							{
+								if (parameter.Value is string value)
+									request.FlatSettings = bool.Parse(value);
+								continue;
+							}
+
+						case "include_defaults":
+							{
+								if (parameter.Value is string value)
+									request.IncludeDefaults = bool.Parse(value);
+								continue;
+							}
+
+						case "include_managed_fields":
+							{
+								if (parameter.Value is string value)
+									request.IncludeManagedFields = bool.Parse(value);
+								continue;
+							}
+
+						case "local":
+							{
+								if (parameter.Value is string value)
+								{
 #pragma warning disable CS0618
-								request.Local = bool.Parse(value);
+									request.Local = bool.Parse(value);
 #pragma warning restore CS0618
+								}
+
+								continue;
 							}
 
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_index_template", parameter.Key, e);
 				}
 			}
 		}
@@ -2508,26 +2979,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetMapping(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetMapping(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetMappingRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetMappingRequest>(serializer, body, "indices.get_mapping");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get_mapping'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.get_mapping", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_mapping", parameter.Key, e);
 				}
 			}
 		}
@@ -2536,61 +3014,68 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
 							}
 
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "local":
-						{
-							if (parameter.Value is string value)
+						case "expand_wildcards":
 							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "local":
+							{
+								if (parameter.Value is string value)
+								{
 #pragma warning disable CS0618
-								request.Local = bool.Parse(value);
+									request.Local = bool.Parse(value);
 #pragma warning restore CS0618
+								}
+
+								continue;
 							}
 
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_mapping", parameter.Key, e);
 				}
 			}
 		}
@@ -2598,25 +3083,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetMigrateReindexStatus(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetMigrateReindexStatus(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetMigrateReindexStatusRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetMigrateReindexStatusRequest>(serializer, body, "indices.get_migrate_reindex_status");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get_migrate_reindex_status'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.get_migrate_reindex_status", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_migrate_reindex_status", parameter.Key, e);
 				}
 			}
 		}
@@ -2624,33 +3116,40 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetIndicesSettingsRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetIndicesSettingsRequest>(serializer, body, "indices.get_settings");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "name":
-						{
-							if (parameter.Value is string value)
-								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "name":
+							{
+								if (parameter.Value is string value)
+									request.Name = Elastic.Clients.Elasticsearch.Names.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get_settings'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.get_settings", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_settings", parameter.Key, e);
 				}
 			}
 		}
@@ -2659,75 +3158,82 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
 							}
 
-							continue;
-						}
-
-					case "flat_settings":
-						{
-							if (parameter.Value is string value)
-								request.FlatSettings = bool.Parse(value);
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "include_defaults":
-						{
-							if (parameter.Value is string value)
-								request.IncludeDefaults = bool.Parse(value);
-							continue;
-						}
-
-					case "local":
-						{
-							if (parameter.Value is string value)
+						case "expand_wildcards":
 							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						case "flat_settings":
+							{
+								if (parameter.Value is string value)
+									request.FlatSettings = bool.Parse(value);
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "include_defaults":
+							{
+								if (parameter.Value is string value)
+									request.IncludeDefaults = bool.Parse(value);
+								continue;
+							}
+
+						case "local":
+							{
+								if (parameter.Value is string value)
+								{
 #pragma warning disable CS0618
-								request.Local = bool.Parse(value);
+									request.Local = bool.Parse(value);
 #pragma warning restore CS0618
+								}
+
+								continue;
 							}
 
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_settings", parameter.Key, e);
 				}
 			}
 		}
@@ -2735,26 +3241,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesGetTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesGetTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.GetTemplateRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.GetTemplateRequest>(serializer, body, "indices.get_template");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							if (parameter.Value is string value)
-								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								if (parameter.Value is string value)
+									request.Name = Elastic.Clients.Elasticsearch.Names.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.get_template'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.get_template", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_template", parameter.Key, e);
 				}
 			}
 		}
@@ -2763,743 +3276,613 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "flat_settings":
-						{
-							if (parameter.Value is string value)
-								request.FlatSettings = bool.Parse(value);
-							continue;
-						}
-
-					case "local":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "flat_settings":
 							{
+								if (parameter.Value is string value)
+									request.FlatSettings = bool.Parse(value);
+								continue;
+							}
+
+						case "local":
+							{
+								if (parameter.Value is string value)
+								{
 #pragma warning disable CS0618
-								request.Local = bool.Parse(value);
+									request.Local = bool.Parse(value);
 #pragma warning restore CS0618
-							}
-
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesMigrateReindex(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.MigrateReindexRequest>(serializer, body);
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesMigrateToDataStream(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.MigrateToDataStreamRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.migrate_to_data_stream'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesModifyDataStream(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ModifyDataStreamRequest>(serializer, body);
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesOpen(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.OpenIndexRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.open'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
-							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "wait_for_active_shards":
-						{
-							if (parameter.Value is string value)
-								request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesPromoteDataStream(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.PromoteDataStreamRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.promote_data_stream'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesPutAlias(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.PutAliasRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.put_alias'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesPutDataLifecycle(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.PutDataLifecycleRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.put_data_lifecycle'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+						case "master_timeout":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.get_template", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesMigrateReindex(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.IndexManagement.MigrateReindexRequest>(serializer, body, "indices.migrate_reindex");
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesMigrateToDataStream(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.MigrateToDataStreamRequest>(serializer, body, "indices.migrate_to_data_stream");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.migrate_to_data_stream", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.migrate_to_data_stream", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.migrate_to_data_stream", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesModifyDataStream(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.IndexManagement.ModifyDataStreamRequest>(serializer, body, "indices.modify_data_stream");
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesOpen(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.OpenIndexRequest>(serializer, body, "indices.open");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.open", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.open", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesPutDataStreamMappings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.PutDataStreamMappingsRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.put_data_stream_mappings'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "dry_run":
-						{
-							if (parameter.Value is string value)
-								request.DryRun = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesPutDataStreamOptions(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.PutDataStreamOptionsRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.put_data_stream_options'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+						case "ignore_unavailable":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "wait_for_active_shards":
+							{
+								if (parameter.Value is string value)
+									request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.open", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesPromoteDataStream(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.PromoteDataStreamRequest>(serializer, body, "indices.promote_data_stream");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.promote_data_stream", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.promote_data_stream", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.promote_data_stream", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesPutAlias(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.PutAliasRequest>(serializer, body, "indices.put_alias");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.put_alias", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_alias", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_alias", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesPutDataLifecycle(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.PutDataLifecycleRequest>(serializer, body, "indices.put_data_lifecycle");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.put_data_lifecycle", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_data_lifecycle", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesPutDataStreamSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.PutDataStreamSettingsRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.put_data_stream_settings'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "dry_run":
-						{
-							if (parameter.Value is string value)
-								request.DryRun = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesPutIndexTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.put_index_template'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "cause":
-						{
-							if (parameter.Value is string value)
-								request.Cause = value;
-							continue;
-						}
-
-					case "create":
-						{
-							if (parameter.Value is string value)
-								request.Create = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesPutMapping(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.put_mapping'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+						case "master_timeout":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_data_lifecycle", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesPutDataStreamMappings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.IndexManagement.PutDataStreamMappingsRequest>(serializer, body, "indices.put_data_stream_mappings");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.put_data_stream_mappings", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_data_stream_mappings", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "dry_run":
+							{
+								if (parameter.Value is string value)
+									request.DryRun = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_data_stream_mappings", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesPutDataStreamOptions(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.PutDataStreamOptionsRequest>(serializer, body, "indices.put_data_stream_options");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.DataStreamNames.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.put_data_stream_options", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_data_stream_options", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "write_index_only":
-						{
-							if (parameter.Value is string value)
-								request.WriteIndexOnly = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_data_stream_options", parameter.Key, e);
 				}
 			}
 		}
@@ -3507,31 +3890,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesPutSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesPutDataStreamSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.PutIndicesSettingsRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.IndexManagement.PutDataStreamSettingsRequest>(serializer, body, "indices.put_data_stream_settings");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.put_settings'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.put_data_stream_settings", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_data_stream_settings", parameter.Key, e);
 				}
 			}
 		}
@@ -3540,224 +3924,342 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "dry_run":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.DryRun = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_data_stream_settings", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesPutIndexTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequest>(serializer, body, "indices.put_index_template");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.put_index_template", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_index_template", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "cause":
+							{
+								if (parameter.Value is string value)
+									request.Cause = value;
+								continue;
+							}
+
+						case "create":
+							{
+								if (parameter.Value is string value)
+									request.Create = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_index_template", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesPutMapping(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequest>(serializer, body, "indices.put_mapping");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.put_mapping", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_mapping", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "flat_settings":
-						{
-							if (parameter.Value is string value)
-								request.FlatSettings = bool.Parse(value);
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "preserve_existing":
-						{
-							if (parameter.Value is string value)
-								request.PreserveExisting = bool.Parse(value);
-							continue;
-						}
-
-					case "reopen":
-						{
-							if (parameter.Value is string value)
-								request.Reopen = bool.Parse(value);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesPutTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.put_template'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "cause":
-						{
-							if (parameter.Value is string value)
-								request.Cause = value;
-							continue;
-						}
-
-					case "create":
-						{
-							if (parameter.Value is string value)
-								request.Create = bool.Parse(value);
-							continue;
-						}
-
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesRecovery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.RecoveryRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.recovery'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "active_only":
-						{
-							if (parameter.Value is string value)
-								request.ActiveOnly = bool.Parse(value);
-							continue;
-						}
-
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "detailed":
-						{
-							if (parameter.Value is string value)
-								request.Detailed = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+						case "ignore_unavailable":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "write_index_only":
+							{
+								if (parameter.Value is string value)
+									request.WriteIndexOnly = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_mapping", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesPutSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.IndexManagement.PutIndicesSettingsRequest>(serializer, body, "indices.put_settings");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.put_settings", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_settings", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "flat_settings":
+							{
+								if (parameter.Value is string value)
+									request.FlatSettings = bool.Parse(value);
+								continue;
+							}
 
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "preserve_existing":
+							{
+								if (parameter.Value is string value)
+									request.PreserveExisting = bool.Parse(value);
+								continue;
+							}
+
+						case "reopen":
+							{
+								if (parameter.Value is string value)
+									request.Reopen = bool.Parse(value);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_settings", parameter.Key, e);
 				}
 			}
 		}
@@ -3765,26 +4267,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesRefresh(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesPutTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.RefreshRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequest>(serializer, body, "indices.put_template");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.refresh'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.put_template", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_template", parameter.Key, e);
 				}
 			}
 		}
@@ -3793,42 +4301,41 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "cause":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.Cause = value;
+								continue;
 							}
 
-							continue;
-						}
+						case "create":
+							{
+								if (parameter.Value is string value)
+									request.Create = bool.Parse(value);
+								continue;
+							}
 
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.put_template", parameter.Key, e);
 				}
 			}
 		}
@@ -3836,25 +4343,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesReloadSearchAnalyzers(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesRecovery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ReloadSearchAnalyzersRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.RecoveryRequest>(serializer, body, "indices.recovery");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.reload_search_analyzers'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.recovery", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.recovery", parameter.Key, e);
 				}
 			}
 		}
@@ -3863,49 +4378,63 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "active_only":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.ActiveOnly = bool.Parse(value);
+								continue;
 							}
 
-							continue;
-						}
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
 
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
+						case "detailed":
+							{
+								if (parameter.Value is string value)
+									request.Detailed = bool.Parse(value);
+								continue;
+							}
 
-					case "resource":
-						{
-							if (parameter.Value is string value)
-								request.Resource = value;
-							continue;
-						}
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.recovery", parameter.Key, e);
 				}
 			}
 		}
@@ -3913,31 +4442,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesRemoveBlock(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesRefresh(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.RemoveBlockRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.RefreshRequest>(serializer, body, "indices.refresh");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "block":
-						{
-							request.Block = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.IndexManagement.IndicesBlockOptions>.Parse(parameter.Value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "index":
-						{
-							request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.remove_block'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.refresh", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.refresh", parameter.Key, e);
 				}
 			}
 		}
@@ -3946,56 +4477,49 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
 							}
 
-							continue;
-						}
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
 
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
 
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.refresh", parameter.Key, e);
 				}
 			}
 		}
@@ -4003,26 +4527,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesResolveCluster(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesReloadSearchAnalyzers(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ResolveClusterRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ReloadSearchAnalyzersRequest>(serializer, body, "indices.reload_search_analyzers");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							if (parameter.Value is string value)
-								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.resolve_cluster'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.reload_search_analyzers", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.reload_search_analyzers", parameter.Key, e);
 				}
 			}
 		}
@@ -4031,61 +4561,264 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
 							}
 
-							continue;
-						}
-
-					case "ignore_throttled":
-						{
-							if (parameter.Value is string value)
+						case "expand_wildcards":
 							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "resource":
+							{
+								if (parameter.Value is string value)
+									request.Resource = value;
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.reload_search_analyzers", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesRemoveBlock(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.RemoveBlockRequest>(serializer, body, "indices.remove_block");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "block":
+							{
+								request.Block = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.IndexManagement.IndicesBlockOptions>.Parse(parameter.Value);
+								continue;
+							}
+
+						case "index":
+							{
+								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.remove_block", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.remove_block", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.remove_block", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesResolveCluster(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ResolveClusterRequest>(serializer, body, "indices.resolve_cluster");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								if (parameter.Value is string value)
+									request.Name = Elastic.Clients.Elasticsearch.Names.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.resolve_cluster", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.resolve_cluster", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						case "ignore_throttled":
+							{
+								if (parameter.Value is string value)
+								{
 #pragma warning disable CS0618
-								request.IgnoreThrottled = bool.Parse(value);
+									request.IgnoreThrottled = bool.Parse(value);
 #pragma warning restore CS0618
+								}
+
+								continue;
 							}
 
-							continue;
-						}
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
 
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.resolve_cluster", parameter.Key, e);
 				}
 			}
 		}
@@ -4093,25 +4826,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesResolveIndex(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesResolveIndex(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ResolveIndexRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ResolveIndexRequest>(serializer, body, "indices.resolve_index");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.resolve_index'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.resolve_index", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.resolve_index", parameter.Key, e);
 				}
 			}
 		}
@@ -4120,57 +4860,64 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
 							}
 
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "mode":
-						{
-							if (parameter.Value is string value)
+						case "expand_wildcards":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.Mode = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.IndexManagement.IndexMode>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						case "mode":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.Mode = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.IndexManagement.IndexMode>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.resolve_index", parameter.Key, e);
 				}
 			}
 		}
@@ -4178,32 +4925,39 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesRollover(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesRollover(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequest>(serializer, body, "indices.rollover");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "alias":
-						{
-							request.Alias = Elastic.Clients.Elasticsearch.IndexAlias.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "alias":
+							{
+								request.Alias = Elastic.Clients.Elasticsearch.IndexAlias.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "new_index":
-						{
-							if (parameter.Value is string value)
-								request.NewIndex = Elastic.Clients.Elasticsearch.IndexName.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "new_index":
+							{
+								if (parameter.Value is string value)
+									request.NewIndex = Elastic.Clients.Elasticsearch.IndexName.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.rollover'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.rollover", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.rollover", parameter.Key, e);
 				}
 			}
 		}
@@ -4212,48 +4966,55 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "dry_run":
-						{
-							if (parameter.Value is string value)
-								request.DryRun = bool.Parse(value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "dry_run":
+							{
+								if (parameter.Value is string value)
+									request.DryRun = bool.Parse(value);
+								continue;
+							}
 
-					case "lazy":
-						{
-							if (parameter.Value is string value)
-								request.Lazy = bool.Parse(value);
-							continue;
-						}
+						case "lazy":
+							{
+								if (parameter.Value is string value)
+									request.Lazy = bool.Parse(value);
+								continue;
+							}
 
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "wait_for_active_shards":
-						{
-							if (parameter.Value is string value)
-								request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "wait_for_active_shards":
+							{
+								if (parameter.Value is string value)
+									request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.rollover", parameter.Key, e);
 				}
 			}
 		}
@@ -4261,26 +5022,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesSegments(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesSegments(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.SegmentsRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.SegmentsRequest>(serializer, body, "indices.segments");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.segments'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.segments", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.segments", parameter.Key, e);
 				}
 			}
 		}
@@ -4289,56 +5057,63 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
 							}
 
-							continue;
-						}
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
 
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
 
-					case "include_auto_calibration":
-						{
-							if (parameter.Value is string value)
-								request.IncludeAutoCalibration = bool.Parse(value);
-							continue;
-						}
+								continue;
+							}
 
-					case "vector_formats":
-						{
-							if (parameter.Value is string value)
-								request.VectorFormats = bool.Parse(value);
-							continue;
-						}
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						case "include_auto_calibration":
+							{
+								if (parameter.Value is string value)
+									request.IncludeAutoCalibration = bool.Parse(value);
+								continue;
+							}
+
+						case "vector_formats":
+							{
+								if (parameter.Value is string value)
+									request.VectorFormats = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.segments", parameter.Key, e);
 				}
 			}
 		}
@@ -4346,26 +5121,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesShardStores(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesShardStores(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ShardStoresRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ShardStoresRequest>(serializer, body, "indices.shard_stores");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.shard_stores'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.shard_stores", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.shard_stores", parameter.Key, e);
 				}
 			}
 		}
@@ -4374,57 +5156,64 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
 							}
 
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "status":
-						{
-							if (parameter.Value is string value)
+						case "expand_wildcards":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.Status = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.IndexManagement.ShardStoreStatus>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						case "status":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.Status = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.IndexManagement.ShardStoreStatus>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.shard_stores", parameter.Key, e);
 				}
 			}
 		}
@@ -4432,31 +5221,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesShrink(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesShrink(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ShrinkIndexRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ShrinkIndexRequest>(serializer, body, "indices.shrink");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "target":
-						{
-							request.Target = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "target":
+							{
+								request.Target = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.shrink'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.shrink", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.shrink", parameter.Key, e);
 				}
 			}
 		}
@@ -4465,34 +5261,41 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "wait_for_active_shards":
-						{
-							if (parameter.Value is string value)
-								request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "wait_for_active_shards":
+							{
+								if (parameter.Value is string value)
+									request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.shrink", parameter.Key, e);
 				}
 			}
 		}
@@ -4500,25 +5303,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesSimulateIndexTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesSimulateIndexTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.SimulateIndexTemplateRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.SimulateIndexTemplateRequest>(serializer, body, "indices.simulate_index_template");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.simulate_index_template'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.simulate_index_template", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.simulate_index_template", parameter.Key, e);
 				}
 			}
 		}
@@ -4527,41 +5337,48 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "cause":
-						{
-							if (parameter.Value is string value)
-								request.Cause = value;
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "cause":
+							{
+								if (parameter.Value is string value)
+									request.Cause = value;
+								continue;
+							}
 
-					case "create":
-						{
-							if (parameter.Value is string value)
-								request.Create = bool.Parse(value);
-							continue;
-						}
+						case "create":
+							{
+								if (parameter.Value is string value)
+									request.Create = bool.Parse(value);
+								continue;
+							}
 
-					case "include_defaults":
-						{
-							if (parameter.Value is string value)
-								request.IncludeDefaults = bool.Parse(value);
-							continue;
-						}
+						case "include_defaults":
+							{
+								if (parameter.Value is string value)
+									request.IncludeDefaults = bool.Parse(value);
+								continue;
+							}
 
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.simulate_index_template", parameter.Key, e);
 				}
 			}
 		}
@@ -4569,26 +5386,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesSimulateTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesSimulateTemplate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequest>(serializer, body, "indices.simulate_template");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							if (parameter.Value is string value)
-								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								if (parameter.Value is string value)
+									request.Name = Elastic.Clients.Elasticsearch.Name.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.simulate_template'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.simulate_template", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.simulate_template", parameter.Key, e);
 				}
 			}
 		}
@@ -4597,41 +5421,48 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "cause":
-						{
-							if (parameter.Value is string value)
-								request.Cause = value;
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "cause":
+							{
+								if (parameter.Value is string value)
+									request.Cause = value;
+								continue;
+							}
 
-					case "create":
-						{
-							if (parameter.Value is string value)
-								request.Create = bool.Parse(value);
-							continue;
-						}
+						case "create":
+							{
+								if (parameter.Value is string value)
+									request.Create = bool.Parse(value);
+								continue;
+							}
 
-					case "include_defaults":
-						{
-							if (parameter.Value is string value)
-								request.IncludeDefaults = bool.Parse(value);
-							continue;
-						}
+						case "include_defaults":
+							{
+								if (parameter.Value is string value)
+									request.IncludeDefaults = bool.Parse(value);
+								continue;
+							}
 
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.simulate_template", parameter.Key, e);
 				}
 			}
 		}
@@ -4639,31 +5470,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesSplit(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesSplit(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.SplitIndexRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.SplitIndexRequest>(serializer, body, "indices.split");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "target":
-						{
-							request.Target = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "target":
+							{
+								request.Target = Elastic.Clients.Elasticsearch.IndexName.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.split'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.split", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.split", parameter.Key, e);
 				}
 			}
 		}
@@ -4672,34 +5510,41 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "wait_for_active_shards":
-						{
-							if (parameter.Value is string value)
-								request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "wait_for_active_shards":
+							{
+								if (parameter.Value is string value)
+									request.WaitForActiveShards = Elastic.Clients.Elasticsearch.WaitForActiveShards.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.split", parameter.Key, e);
 				}
 			}
 		}
@@ -4707,41 +5552,48 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.IndicesStatsRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.IndicesStatsRequest>(serializer, body, "indices.stats");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "metric":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.Metric = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.CommonStatsFlag>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
 							}
 
-							continue;
-						}
+						case "metric":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.stats'.");
-						}
+									request.Metric = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.CommonStatsFlag>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("indices.stats", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.stats", parameter.Key, e);
 				}
 			}
 		}
@@ -4750,99 +5602,106 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "completion_fields":
-						{
-							if (parameter.Value is string value)
-								request.CompletionFields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "completion_fields":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.CompletionFields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
 							}
 
-							continue;
-						}
-
-					case "fielddata_fields":
-						{
-							if (parameter.Value is string value)
-								request.FielddataFields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "fields":
-						{
-							if (parameter.Value is string value)
-								request.Fields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "forbid_closed_indices":
-						{
-							if (parameter.Value is string value)
-								request.ForbidClosedIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "groups":
-						{
-							if (parameter.Value is string value)
+						case "expand_wildcards":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
 								}
 
-								request.Groups = list.Select(x => x).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "fielddata_fields":
+							{
+								if (parameter.Value is string value)
+									request.FielddataFields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "include_auto_calibration":
-						{
-							if (parameter.Value is string value)
-								request.IncludeAutoCalibration = bool.Parse(value);
-							continue;
-						}
+						case "fields":
+							{
+								if (parameter.Value is string value)
+									request.Fields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "include_segment_file_sizes":
-						{
-							if (parameter.Value is string value)
-								request.IncludeSegmentFileSizes = bool.Parse(value);
-							continue;
-						}
+						case "forbid_closed_indices":
+							{
+								if (parameter.Value is string value)
+									request.ForbidClosedIndices = bool.Parse(value);
+								continue;
+							}
 
-					case "include_unloaded_segments":
-						{
-							if (parameter.Value is string value)
-								request.IncludeUnloadedSegments = bool.Parse(value);
-							continue;
-						}
+						case "groups":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
 
-					case "level":
-						{
-							if (parameter.Value is string value)
-								request.Level = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Level>.Parse(value);
-							continue;
-						}
+									request.Groups = list.Select(x => x).ToList();
+								}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+								continue;
+							}
+
+						case "include_auto_calibration":
+							{
+								if (parameter.Value is string value)
+									request.IncludeAutoCalibration = bool.Parse(value);
+								continue;
+							}
+
+						case "include_segment_file_sizes":
+							{
+								if (parameter.Value is string value)
+									request.IncludeSegmentFileSizes = bool.Parse(value);
+								continue;
+							}
+
+						case "include_unloaded_segments":
+							{
+								if (parameter.Value is string value)
+									request.IncludeUnloadedSegments = bool.Parse(value);
+								continue;
+							}
+
+						case "level":
+							{
+								if (parameter.Value is string value)
+									request.Level = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Level>.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.stats", parameter.Key, e);
 				}
 			}
 		}
@@ -4850,34 +5709,41 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesUpdateAliases(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesUpdateAliases(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.UpdateAliasesRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.UpdateAliasesRequest>(serializer, body, "indices.update_aliases");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.update_aliases", parameter.Key, e);
 				}
 			}
 		}
@@ -4885,26 +5751,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateIndicesValidateQuery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateIndicesValidateQuery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.IndexManagement.ValidateQueryRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.IndexManagement.ValidateQueryRequest>(serializer, body, "indices.validate_query");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'indices.validate_query'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("indices.validate_query", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.validate_query", parameter.Key, e);
 				}
 			}
 		}
@@ -4913,127 +5786,134 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "all_shards":
-						{
-							if (parameter.Value is string value)
-								request.AllShards = bool.Parse(value);
-							continue;
-						}
-
-					case "analyzer":
-						{
-							if (parameter.Value is string value)
-								request.Analyzer = value;
-							continue;
-						}
-
-					case "analyze_wildcard":
-						{
-							if (parameter.Value is string value)
-								request.AnalyzeWildcard = bool.Parse(value);
-							continue;
-						}
-
-					case "default_operator":
-						{
-							if (parameter.Value is string value)
-								request.DefaultOperator = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.QueryDsl.Operator>.Parse(value);
-							continue;
-						}
-
-					case "df":
-						{
-							if (parameter.Value is string value)
-								request.Df = value;
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
 							}
 
-							continue;
-						}
-
-					case "explain":
-						{
-							if (parameter.Value is string value)
-								request.Explain = bool.Parse(value);
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					case "lenient":
-						{
-							if (parameter.Value is string value)
-								request.Lenient = bool.Parse(value);
-							continue;
-						}
-
-					case "q":
-						{
-							if (parameter.Value is string value)
-								request.QueryLuceneSyntax = value;
-							continue;
-						}
-
-					case "rewrite":
-						{
-							if (parameter.Value is string value)
-								request.Rewrite = bool.Parse(value);
-							continue;
-						}
-
-					case "_slice":
-						{
-							if (parameter.Value is string value)
+						case "all_shards":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.RouteSlice = list.Select(x => x).ToList();
+								if (parameter.Value is string value)
+									request.AllShards = bool.Parse(value);
+								continue;
 							}
 
-							continue;
-						}
+						case "analyzer":
+							{
+								if (parameter.Value is string value)
+									request.Analyzer = value;
+								continue;
+							}
 
-					case "routing":
-						{
-							if (parameter.Value is string value)
-								request.Routing = Elastic.Clients.Elasticsearch.Routing.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "analyze_wildcard":
+							{
+								if (parameter.Value is string value)
+									request.AnalyzeWildcard = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						case "default_operator":
+							{
+								if (parameter.Value is string value)
+									request.DefaultOperator = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.QueryDsl.Operator>.Parse(value);
+								continue;
+							}
+
+						case "df":
+							{
+								if (parameter.Value is string value)
+									request.Df = value;
+								continue;
+							}
+
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						case "explain":
+							{
+								if (parameter.Value is string value)
+									request.Explain = bool.Parse(value);
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						case "lenient":
+							{
+								if (parameter.Value is string value)
+									request.Lenient = bool.Parse(value);
+								continue;
+							}
+
+						case "q":
+							{
+								if (parameter.Value is string value)
+									request.QueryLuceneSyntax = value;
+								continue;
+							}
+
+						case "rewrite":
+							{
+								if (parameter.Value is string value)
+									request.Rewrite = bool.Parse(value);
+								continue;
+							}
+
+						case "_slice":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.RouteSlice = list.Select(x => x).ToList();
+								}
+
+								continue;
+							}
+
+						case "routing":
+							{
+								if (parameter.Value is string value)
+									request.Routing = Elastic.Clients.Elasticsearch.Routing.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("indices.validate_query", parameter.Key, e);
 				}
 			}
 		}

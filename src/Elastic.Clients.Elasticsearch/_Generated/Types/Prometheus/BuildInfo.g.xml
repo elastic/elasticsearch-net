@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="prometheus.status_buildinfo.BuildInfo#application"><summary><para>
+The name of the application. It is always <c>Elasticsearch</c>.
+</para></summary></member>
+  <member key="prometheus.status_buildinfo.BuildInfo#buildDate"><summary><para>
+The date of the Elasticsearch build.
+</para></summary></member>
+  <member key="prometheus.status_buildinfo.BuildInfo#revision"><summary><para>
+The commit hash of the Elasticsearch build.
+</para></summary></member>
+  <member key="prometheus.status_buildinfo.BuildInfo#version"><summary><para>
+The Elasticsearch version.
+</para></summary></member>
+</doc>
