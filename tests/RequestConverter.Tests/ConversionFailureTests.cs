@@ -10,9 +10,13 @@ namespace RequestConverter.Tests;
 
 public sealed class ConversionFailureTests
 {
-	private static ConversionResult Convert(string api, string body, IReadOnlyDictionary<string, string>? queryParameters = null) =>
+	private static ConversionResult Convert(
+		string api,
+		string body,
+		IReadOnlyDictionary<string, string>? queryParameters = null,
+		IReadOnlyDictionary<string, string>? pathParameters = null) =>
 		global::RequestConverter.RequestConverter.Convert(
-			global::RequestConverter.RequestConverter.DefaultSerializer, api, null, queryParameters, body, new FormattingOptions());
+			global::RequestConverter.RequestConverter.DefaultSerializer, api, pathParameters, queryParameters, body, new FormattingOptions());
 
 	[Fact]
 	public void Unknown_endpoint_throws_unsupported_endpoint()
@@ -42,13 +46,35 @@ public sealed class ConversionFailureTests
 		Assert.Throws<InvalidBodyException>(() => Convert("search", "null"));
 
 	[Fact]
-	public void Unparsable_query_parameter_throws_invalid_parameter()
+	public void Missing_required_body_throws_invalid_body() =>
+		Assert.Throws<InvalidBodyException>(() => Convert("eql.search", ""));
+
+	[Fact]
+	public void Unparsable_query_parameter_throws_invalid_parameter_that_names_it()
 	{
 		var queryParameters = new Dictionary<string, string> { ["typed_keys"] = "not a boolean" };
 
-		// ThrowsAny, because regenerated factories throw the InvalidParameterException subclass.
-		var e = Assert.ThrowsAny<ConversionException>(() => Convert("search", "{}", queryParameters));
+		var e = Assert.Throws<InvalidParameterException>(() => Convert("search", "{}", queryParameters));
 
-		Assert.Equal(ErrorCode.InvalidParameter, e.Code);
+		Assert.Equal("typed_keys", e.Name);
+	}
+
+	[Fact]
+	public void Unknown_path_parameter_throws_invalid_parameter_that_names_it()
+	{
+		var pathParameters = new Dictionary<string, string> { ["no_such_parameter"] = "x" };
+
+		var e = Assert.Throws<InvalidParameterException>(() => Convert("search", "{}", pathParameters: pathParameters));
+
+		Assert.Equal("no_such_parameter", e.Name);
+	}
+
+	// The body helper has to reject the null body before the factory applies a parameter to the missing request.
+	[Fact]
+	public void Null_body_with_a_path_parameter_throws_invalid_body()
+	{
+		var pathParameters = new Dictionary<string, string> { ["index"] = "my-index" };
+
+		Assert.Throws<InvalidBodyException>(() => Convert("search", "null", pathParameters: pathParameters));
 	}
 }
