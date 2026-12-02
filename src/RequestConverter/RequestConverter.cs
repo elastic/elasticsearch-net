@@ -4,7 +4,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Text.Json;
 
 using Elastic.Clients.Elasticsearch;
 using Elastic.Clients.Elasticsearch.Serialization;
@@ -73,39 +72,8 @@ public sealed class RequestConverter
 		string? body,
 		FormattingOptions? options = null)
 	{
-		// Checked here so that a caller's argument mistake does not count as a parameter failure of the request below.
-		ArgumentNullException.ThrowIfNull(requestResponseSerializer);
-		ArgumentException.ThrowIfNullOrEmpty(id);
-
-		body ??= "{}";
-
 		var unsupportedParameters = new List<string>();
-		Elastic.Clients.Elasticsearch.Requests.Request? request;
-		try
-		{
-			request = RequestFactory.Materialize(requestResponseSerializer, id, queryParameters, pathParameters, body, unsupportedParameters);
-		}
-		catch (JsonException e)
-		{
-			throw new InvalidBodyException(e);
-		}
-		catch (Exception e) when (IsValueParseFailure(e))
-		{
-			// The parsers throw these types for a parameter value, and a client converter can throw them for a body
-			// value. The body is the cause when it fails without the parameters too.
-			if (!BodyMaterializes(requestResponseSerializer, id, body))
-			{
-				throw new InvalidBodyException($"Could not read the body of the '{id}' request: {e.Message}", e);
-			}
-
-			throw new ConversionException(
-				ErrorCode.InvalidParameter, $"Could not parse a path or query parameter for the '{id}' request: {e.Message}", e);
-		}
-
-		if (request is null)
-		{
-			throw new InvalidBodyException($"The body of the '{id}' request must be a JSON object.");
-		}
+		var request = RequestFactory.Materialize(requestResponseSerializer, id, queryParameters, pathParameters, body ?? "{}", unsupportedParameters);
 
 		if (request is not ICodeFormattable formattable)
 		{
@@ -156,22 +124,6 @@ public sealed class RequestConverter
 		}
 
 		return (request, new ConversionResult(writer.ToString(), request.GetType(), writer.Namespaces, unsupportedParameters, clientCall));
-	}
-
-	private static bool IsValueParseFailure(Exception e) =>
-		e is ArgumentException or FormatException or OverflowException;
-
-	private static bool BodyMaterializes(Serializer serializer, string id, string body)
-	{
-		try
-		{
-			_ = RequestFactory.Materialize(serializer, id, null, null, body, []);
-			return true;
-		}
-		catch (Exception e) when (IsValueParseFailure(e))
-		{
-			return false;
-		}
 	}
 
 	/// <summary>
