@@ -46,4 +46,16 @@ if (!converted.return.includes("new SearchRequestDescriptor<MyDocument>()")) {
   console.error("unexpected output:\n" + converted.return);
   process.exit(1);
 }
+
+// A failed batch names the failing request by its index and the failure class by a stable code, so hosts need
+// not match the message. The second request targets an endpoint the client does not ship.
+const unsupportedPayload = {
+  ...payload,
+  requests: [payload.requests[0], { ...payload.requests[0], api: "no_such_namespace.no_such_api" }],
+};
+const unsupported = JSON.parse(convert(JSON.stringify(unsupportedPayload)));
+if (unsupported.code !== "unsupported_endpoint" || unsupported.index !== 1 || !unsupported.error) {
+  console.error("unexpected unsupported-endpoint response:", JSON.stringify(unsupported));
+  process.exit(1);
+}
 console.log("smoke OK");

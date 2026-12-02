@@ -76,7 +76,7 @@ public sealed class RoundtripRegressionTests
 						parameterFailures.Add($"{source.Api} [{example.Digest}]: unsupported query parameters: {string.Join(", ", result.UnsupportedParameters)}");
 					}
 				}
-				catch (NotSupportedException)
+				catch (ConversionException e) when (e.Code is ErrorCode.UnsupportedEndpoint)
 				{
 					// The converter doesn't (yet) support this endpoint; not a regression.
 					skippedUnsupported++;
@@ -285,7 +285,7 @@ public sealed class RoundtripRegressionTests
 						serializer, source.Api, source.PathParameters, source.QueryParameters, body, options);
 					converted++;
 				}
-				catch (NotSupportedException)
+				catch (ConversionException e) when (e.Code is ErrorCode.UnsupportedEndpoint)
 				{
 					// The converter doesn't (yet) support this endpoint; not a regression (mirrors the Theory above).
 					skippedUnsupported++;
