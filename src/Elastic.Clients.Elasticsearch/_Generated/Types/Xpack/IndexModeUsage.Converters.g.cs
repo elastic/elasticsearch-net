@@ -29,6 +29,7 @@ public sealed partial class IndexModeUsageConverter : System.Text.Json.Serializa
 	private static readonly System.Text.Json.JsonEncodedText PropDataStreamsCount = System.Text.Json.JsonEncodedText.Encode("data_streams_count"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropDataStreamsManagedByDlm = System.Text.Json.JsonEncodedText.Encode("data_streams_managed_by_dlm"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropDataStreamsManagedByIlm = System.Text.Json.JsonEncodedText.Encode("data_streams_managed_by_ilm"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropDataStreamsManagedByMinimumLifecycle = System.Text.Json.JsonEncodedText.Encode("data_streams_managed_by_minimum_lifecycle"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropEnabled = System.Text.Json.JsonEncodedText.Encode("enabled"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropIndicesCount = System.Text.Json.JsonEncodedText.Encode("indices_count"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropIndicesWithSyntheticSource = System.Text.Json.JsonEncodedText.Encode("indices_with_synthetic_source"u8);
@@ -41,7 +42,8 @@ public sealed partial class IndexModeUsageConverter : System.Text.Json.Serializa
 		LocalJsonValue<bool> propAvailable = default;
 		LocalJsonValue<long> propDataStreamsCount = default;
 		LocalJsonValue<long> propDataStreamsManagedByDlm = default;
-		LocalJsonValue<long> propDataStreamsManagedByIlm = default;
+		LocalJsonValue<long?> propDataStreamsManagedByIlm = default;
+		LocalJsonValue<long?> propDataStreamsManagedByMinimumLifecycle = default;
 		LocalJsonValue<bool> propEnabled = default;
 		LocalJsonValue<long> propIndicesCount = default;
 		LocalJsonValue<long> propIndicesWithSyntheticSource = default;
@@ -64,7 +66,12 @@ public sealed partial class IndexModeUsageConverter : System.Text.Json.Serializa
 				continue;
 			}
 
-			if (propDataStreamsManagedByIlm.TryReadProperty(ref reader, options, PropDataStreamsManagedByIlm, null))
+			if (propDataStreamsManagedByIlm.TryReadProperty(ref reader, options, PropDataStreamsManagedByIlm, static long? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<long>(o)))
+			{
+				continue;
+			}
+
+			if (propDataStreamsManagedByMinimumLifecycle.TryReadProperty(ref reader, options, PropDataStreamsManagedByMinimumLifecycle, static long? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<long>(o)))
 			{
 				continue;
 			}
@@ -110,6 +117,7 @@ public sealed partial class IndexModeUsageConverter : System.Text.Json.Serializa
 			DataStreamsCount = propDataStreamsCount.Value,
 			DataStreamsManagedByDlm = propDataStreamsManagedByDlm.Value,
 			DataStreamsManagedByIlm = propDataStreamsManagedByIlm.Value,
+			DataStreamsManagedByMinimumLifecycle = propDataStreamsManagedByMinimumLifecycle.Value,
 			Enabled = propEnabled.Value,
 			IndicesCount = propIndicesCount.Value,
 			IndicesWithSyntheticSource = propIndicesWithSyntheticSource.Value,
@@ -124,7 +132,8 @@ public sealed partial class IndexModeUsageConverter : System.Text.Json.Serializa
 		writer.WriteProperty(options, PropAvailable, value.Available, null, null);
 		writer.WriteProperty(options, PropDataStreamsCount, value.DataStreamsCount, null, null);
 		writer.WriteProperty(options, PropDataStreamsManagedByDlm, value.DataStreamsManagedByDlm, null, null);
-		writer.WriteProperty(options, PropDataStreamsManagedByIlm, value.DataStreamsManagedByIlm, null, null);
+		writer.WriteProperty(options, PropDataStreamsManagedByIlm, value.DataStreamsManagedByIlm, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, long? v) => w.WriteNullableValue<long>(o, v));
+		writer.WriteProperty(options, PropDataStreamsManagedByMinimumLifecycle, value.DataStreamsManagedByMinimumLifecycle, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, long? v) => w.WriteNullableValue<long>(o, v));
 		writer.WriteProperty(options, PropEnabled, value.Enabled, null, null);
 		writer.WriteProperty(options, PropIndicesCount, value.IndicesCount, null, null);
 		writer.WriteProperty(options, PropIndicesWithSyntheticSource, value.IndicesWithSyntheticSource, null, null);

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="prometheus.query_exemplars.Exemplar#labels"><summary><para>
+The labels of the exemplar, such as <c>trace_id</c>.
+</para></summary></member>
+  <member key="prometheus.query_exemplars.Exemplar#timestamp"><summary><para>
+The exemplar timestamp, in Unix seconds.
+</para></summary></member>
+  <member key="prometheus.query_exemplars.Exemplar#value"><summary><para>
+The exemplar value, as a string.
+</para></summary></member>
+</doc>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="esql._types.EsqlUnmappedFields#DEFAULT"><summary><para>
+A query that references a fully unmapped field fails.
+</para></summary></member>
+  <member key="esql._types.EsqlUnmappedFields#LOAD"><summary><para>
+Referenced unmapped fields are loaded from <c>_source</c> as <c>keyword</c>.
+Partially mapped fields are also loaded from <c>_source</c> in the indices where they are unmapped.
+</para></summary></member>
+  <member key="esql._types.EsqlUnmappedFields#LOAD_ALL"><summary><para>
+Does everything <c>LOAD</c> does, and also returns all unmapped fields in a single <c>_unmapped_fields</c> column.
+</para></summary></member>
+  <member key="esql._types.EsqlUnmappedFields#NULLIFY"><summary><para>
+A referenced unmapped field is treated as <c>null</c>.
+</para></summary></member>
+</doc>

@@ -33,9 +33,6 @@ public sealed partial class ListRecoveriesRequestParameters : Elastic.Transport.
 	/// <include file="ListRecoveriesRequest.g.xml" path="doc/member[@key='data_recovery.list_recoveries.Request#search_after_recovery_id']/*"/>
 	public Elastic.Clients.Elasticsearch.Id? SearchAfterRecoveryId { get => Q<Elastic.Clients.Elasticsearch.Id?>("search_after_recovery_id"); set => Q("search_after_recovery_id", value); }
 
-	/// <include file="ListRecoveriesRequest.g.xml" path="doc/member[@key='data_recovery.list_recoveries.Request#search_after_started_at']/*"/>
-	public System.DateTimeOffset? SearchAfterStartedAt { get => Q<System.DateTimeOffset?>("search_after_started_at"); set => Q("search_after_started_at", value); }
-
 	/// <include file="ListRecoveriesRequest.g.xml" path="doc/member[@key='data_recovery.list_recoveries.Request#size']/*"/>
 	public int? Size { get => Q<int?>("size"); set => Q("size", value); }
 
@@ -77,9 +74,6 @@ public sealed partial class ListRecoveriesRequest : Elastic.Clients.Elasticsearc
 
 	/// <include file="ListRecoveriesRequest.g.xml" path="doc/member[@key='data_recovery.list_recoveries.Request#search_after_recovery_id']/*"/>
 	public Elastic.Clients.Elasticsearch.Id? SearchAfterRecoveryId { get => Q<Elastic.Clients.Elasticsearch.Id?>("search_after_recovery_id"); set => Q("search_after_recovery_id", value); }
-
-	/// <include file="ListRecoveriesRequest.g.xml" path="doc/member[@key='data_recovery.list_recoveries.Request#search_after_started_at']/*"/>
-	public System.DateTimeOffset? SearchAfterStartedAt { get => Q<System.DateTimeOffset?>("search_after_started_at"); set => Q("search_after_started_at", value); }
 
 	/// <include file="ListRecoveriesRequest.g.xml" path="doc/member[@key='data_recovery.list_recoveries.Request#size']/*"/>
 	public int? Size { get => Q<int?>("size"); set => Q("size", value); }
@@ -125,13 +119,6 @@ public readonly partial struct ListRecoveriesRequestDescriptor
 	public Elastic.Clients.Elasticsearch.DataRecovery.ListRecoveriesRequestDescriptor SearchAfterRecoveryId(Elastic.Clients.Elasticsearch.Id? value)
 	{
 		Instance.SearchAfterRecoveryId = value;
-		return this;
-	}
-
-	/// <include file="ListRecoveriesRequest.g.xml" path="doc/member[@key='data_recovery.list_recoveries.Request#search_after_started_at']/*"/>
-	public Elastic.Clients.Elasticsearch.DataRecovery.ListRecoveriesRequestDescriptor SearchAfterStartedAt(System.DateTimeOffset? value)
-	{
-		Instance.SearchAfterStartedAt = value;
 		return this;
 	}
 

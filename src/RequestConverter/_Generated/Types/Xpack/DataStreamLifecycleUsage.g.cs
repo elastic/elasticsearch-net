@@ -75,6 +75,13 @@ public partial class DataStreamLifecycleUsage : RequestConverter.ICodeFormattabl
 			GlobalRetention.FormatCode(writer);
 		}
 
+		if (MinimumLifecycleCount is not null)
+		{
+			initializer.Property("MinimumLifecycleCount");
+			writer.WriteValue(MinimumLifecycleCount.Value);
+			writer.Write("L");
+		}
+
 		initializer.Dispose();
 	}
 }

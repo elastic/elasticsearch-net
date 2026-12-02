@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.analysis.SmartcnWordTokenFilter"><summary><para>
+Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility.
+</para></summary></member>
+</doc>

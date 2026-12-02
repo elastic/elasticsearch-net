@@ -34,6 +34,12 @@ public partial class DataStreamWithLifecycle : RequestConverter.ICodeFormattable
 			Lifecycle.FormatCode(writer);
 		}
 
+		if (MinimumLifecycleEnabled is not null)
+		{
+			initializer.Property("MinimumLifecycleEnabled");
+			writer.WriteValue(MinimumLifecycleEnabled.Value);
+		}
+
 		{
 			initializer.Property("Name");
 			writer.WriteString(Name);

@@ -56,6 +56,12 @@ public partial class GetIndexTemplateRequest : RequestConverter.IClientCallForma
 				initializer.Property("IncludeDefaults");
 				writer.WriteValue(IncludeDefaults.Value);
 			}
+
+			if (IncludeManagedFields is not null)
+			{
+				initializer.Property("IncludeManagedFields");
+				writer.WriteValue(IncludeManagedFields.Value);
+			}
 #pragma warning disable CS0618
 			if (Local is not null)
 			{
@@ -93,6 +99,11 @@ public partial class GetIndexTemplateRequest : RequestConverter.IClientCallForma
 		if (IncludeDefaults is not null)
 		{
 			writer.WriteFluentCall("IncludeDefaults", (w) => { w.WriteValue(IncludeDefaults.Value); });
+		}
+
+		if (IncludeManagedFields is not null)
+		{
+			writer.WriteFluentCall("IncludeManagedFields", (w) => { w.WriteValue(IncludeManagedFields.Value); });
 		}
 #pragma warning disable CS0618
 		if (Local is not null)

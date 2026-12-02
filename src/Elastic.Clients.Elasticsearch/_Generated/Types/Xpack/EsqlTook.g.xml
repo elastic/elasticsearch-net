@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="xpack.usage.EsqlTook#gt_1d"><summary><para>
+Queries that took 1 day or more.
+</para></summary></member>
+  <member key="xpack.usage.EsqlTook#lt_100ms"><summary><para>
+Queries that took at least 10 milliseconds and less than 100 milliseconds.
+</para></summary></member>
+  <member key="xpack.usage.EsqlTook#lt_10h"><summary><para>
+Queries that took at least 1 hour and less than 10 hours.
+</para></summary></member>
+  <member key="xpack.usage.EsqlTook#lt_10m"><summary><para>
+Queries that took at least 1 minute and less than 10 minutes.
+</para></summary></member>
+  <member key="xpack.usage.EsqlTook#lt_10ms"><summary><para>
+Queries that took less than 10 milliseconds.
+</para></summary></member>
+  <member key="xpack.usage.EsqlTook#lt_10s"><summary><para>
+Queries that took at least 1 second and less than 10 seconds.
+</para></summary></member>
+  <member key="xpack.usage.EsqlTook#lt_1d"><summary><para>
+Queries that took at least 10 hours and less than 1 day.
+</para></summary></member>
+  <member key="xpack.usage.EsqlTook#lt_1h"><summary><para>
+Queries that took at least 10 minutes and less than 1 hour.
+</para></summary></member>
+  <member key="xpack.usage.EsqlTook#lt_1m"><summary><para>
+Queries that took at least 10 seconds and less than 1 minute.
+</para></summary></member>
+  <member key="xpack.usage.EsqlTook#lt_1s"><summary><para>
+Queries that took at least 100 milliseconds and less than 1 second.
+</para></summary></member>
+</doc>

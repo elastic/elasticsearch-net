@@ -26,16 +26,23 @@ namespace Elastic.Clients.Elasticsearch.IndexManagement.Json;
 public sealed partial class DataStreamWithLifecycleConverter : System.Text.Json.Serialization.JsonConverter<Elastic.Clients.Elasticsearch.IndexManagement.DataStreamWithLifecycle>
 {
 	private static readonly System.Text.Json.JsonEncodedText PropLifecycle = System.Text.Json.JsonEncodedText.Encode("lifecycle"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropMinimumLifecycleEnabled = System.Text.Json.JsonEncodedText.Encode("minimum_lifecycle_enabled"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropName = System.Text.Json.JsonEncodedText.Encode("name"u8);
 
 	public override Elastic.Clients.Elasticsearch.IndexManagement.DataStreamWithLifecycle Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleWithRollover?> propLifecycle = default;
+		LocalJsonValue<bool?> propMinimumLifecycleEnabled = default;
 		LocalJsonValue<string> propName = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
 			if (propLifecycle.TryReadProperty(ref reader, options, PropLifecycle, null))
+			{
+				continue;
+			}
+
+			if (propMinimumLifecycleEnabled.TryReadProperty(ref reader, options, PropMinimumLifecycleEnabled, static bool? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<bool>(o)))
 			{
 				continue;
 			}
@@ -58,6 +65,7 @@ public sealed partial class DataStreamWithLifecycleConverter : System.Text.Json.
 		return new Elastic.Clients.Elasticsearch.IndexManagement.DataStreamWithLifecycle(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance)
 		{
 			Lifecycle = propLifecycle.Value,
+			MinimumLifecycleEnabled = propMinimumLifecycleEnabled.Value,
 			Name = propName.Value
 		};
 	}
@@ -66,6 +74,7 @@ public sealed partial class DataStreamWithLifecycleConverter : System.Text.Json.
 	{
 		writer.WriteStartObject();
 		writer.WriteProperty(options, PropLifecycle, value.Lifecycle, null, null);
+		writer.WriteProperty(options, PropMinimumLifecycleEnabled, value.MinimumLifecycleEnabled, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropName, value.Name, null, null);
 		writer.WriteEndObject();
 	}

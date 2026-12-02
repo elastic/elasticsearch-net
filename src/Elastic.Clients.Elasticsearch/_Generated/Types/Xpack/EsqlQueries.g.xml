@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="xpack.usage.EsqlQueries#failed"><summary><para>
+Number of queries from this client type that failed.
+</para></summary></member>
+  <member key="xpack.usage.EsqlQueries#total"><summary><para>
+Number of queries run by this client type.
+</para></summary></member>
+</doc>

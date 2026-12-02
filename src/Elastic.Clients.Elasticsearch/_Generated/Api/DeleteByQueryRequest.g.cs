@@ -119,11 +119,6 @@ public sealed partial class DeleteByQueryRequest : Elastic.Clients.Elasticsearch
 	{
 	}
 
-	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public DeleteByQueryRequest(Elastic.Clients.Elasticsearch.Indices indices, System.Collections.Generic.ICollection<string>? routeSlice) : base(r => r.Required("index", indices).Optional("_slice", routeSlice))
-	{
-	}
-
 	public DeleteByQueryRequest()
 	{
 	}
@@ -260,11 +255,6 @@ public readonly partial struct DeleteByQueryRequestDescriptor
 	public DeleteByQueryRequestDescriptor(Elastic.Clients.Elasticsearch.Indices indices)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.DeleteByQueryRequest(indices);
-	}
-
-	public DeleteByQueryRequestDescriptor(Elastic.Clients.Elasticsearch.Indices indices, System.Collections.Generic.ICollection<string>? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.DeleteByQueryRequest(indices, routeSlice);
 	}
 
 	[System.Obsolete("The use of the parameterless constructor is not permitted for this type.")]
@@ -742,11 +732,6 @@ public readonly partial struct DeleteByQueryRequestDescriptor<TDocument>
 	public DeleteByQueryRequestDescriptor()
 	{
 		Instance = new Elastic.Clients.Elasticsearch.DeleteByQueryRequest(typeof(TDocument));
-	}
-
-	public DeleteByQueryRequestDescriptor(Elastic.Clients.Elasticsearch.Indices indices, System.Collections.Generic.ICollection<string>? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.DeleteByQueryRequest(indices, routeSlice);
 	}
 
 	public static explicit operator Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument>(Elastic.Clients.Elasticsearch.DeleteByQueryRequest instance) => new Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument>(instance);

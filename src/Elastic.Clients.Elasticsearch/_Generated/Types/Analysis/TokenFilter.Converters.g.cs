@@ -97,6 +97,8 @@ public sealed partial class ITokenFilterConverter : System.Text.Json.Serializati
 			"persian_normalization" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PersianNormalizationTokenFilter>(options, null),
 			"persian_stem" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PersianStemTokenFilter>(options, null),
 			"phonetic" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PhoneticTokenFilter>(options, null),
+			"polish_stem" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilter>(options, null),
+			"polish_stop" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilter>(options, null),
 			"porter_stem" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PorterStemTokenFilter>(options, null),
 			"predicate_token_filter" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PredicateTokenFilter>(options, null),
 			"remove_duplicates" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.RemoveDuplicatesTokenFilter>(options, null),
@@ -106,6 +108,8 @@ public sealed partial class ITokenFilterConverter : System.Text.Json.Serializati
 			"scandinavian_normalization" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.ScandinavianNormalizationTokenFilter>(options, null),
 			"serbian_normalization" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SerbianNormalizationTokenFilter>(options, null),
 			"shingle" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.ShingleTokenFilter>(options, null),
+			"smartcn_stop" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilter>(options, null),
+			"smartcn_word" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilter>(options, null),
 			"snowball" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SnowballTokenFilter>(options, null),
 			"sorani_normalization" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SoraniNormalizationTokenFilter>(options, null),
 			"stemmer" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.StemmerTokenFilter>(options, null),
@@ -283,6 +287,12 @@ public sealed partial class ITokenFilterConverter : System.Text.Json.Serializati
 			case "phonetic":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.PhoneticTokenFilter)value, null);
 				break;
+			case "polish_stem":
+				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilter)value, null);
+				break;
+			case "polish_stop":
+				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilter)value, null);
+				break;
 			case "porter_stem":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.PorterStemTokenFilter)value, null);
 				break;
@@ -309,6 +319,12 @@ public sealed partial class ITokenFilterConverter : System.Text.Json.Serializati
 				break;
 			case "shingle":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.ShingleTokenFilter)value, null);
+				break;
+			case "smartcn_stop":
+				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilter)value, null);
+				break;
+			case "smartcn_word":
+				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilter)value, null);
 				break;
 			case "snowball":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SnowballTokenFilter)value, null);

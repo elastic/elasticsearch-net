@@ -51,7 +51,14 @@ public sealed partial class DataStreamLifecycleExplain
 	public System.DateTimeOffset? IndexCreationDateMillis { get; set; }
 	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleWithRollover? Lifecycle { get; set; }
 	public required bool ManagedByLifecycle { get; set; }
+	public bool? MinimumLifecycleEnabled { get; set; }
 	public System.DateTimeOffset? RolloverDateMillis { get; set; }
+
+	/// <include file="DataStreamLifecycleExplain.g.xml" path="doc/member[@key='indices.explain_data_lifecycle.DataStreamLifecycleExplain#tail_merge_date']/*"/>
+	public System.DateTimeOffset? TailMergeDate { get; set; }
+
+	/// <include file="DataStreamLifecycleExplain.g.xml" path="doc/member[@key='indices.explain_data_lifecycle.DataStreamLifecycleExplain#tail_merge_date_millis']/*"/>
+	public System.DateTimeOffset? TailMergeDateMillis { get; set; }
 	public Elastic.Clients.Elasticsearch.Duration? TimeSinceIndexCreation { get; set; }
 	public Elastic.Clients.Elasticsearch.Duration? TimeSinceRollover { get; set; }
 	public string? UnmanagedReason { get; set; }

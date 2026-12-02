@@ -43,6 +43,9 @@ public sealed partial class PutInferenceResponse : Elastic.Transport.Products.El
 	/// <include file="PutInferenceResponse.g.xml" path="doc/member[@key='inference.put.Response#inference_id']/*"/>
 	public required string InferenceId { get; set; }
 
+	/// <include file="PutInferenceResponse.g.xml" path="doc/member[@key='inference.put.Response#metadata']/*"/>
+	public Elastic.Clients.Elasticsearch.Inference.EndpointMetadata? Metadata { get; set; }
+
 	/// <include file="PutInferenceResponse.g.xml" path="doc/member[@key='inference.put.Response#service']/*"/>
 	public required string Service { get; set; }
 

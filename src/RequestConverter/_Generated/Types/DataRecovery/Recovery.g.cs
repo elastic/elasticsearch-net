@@ -71,6 +71,12 @@ public partial class Recovery : RequestConverter.ICodeFormattable
 			RecoveryPoint.FormatCode(writer);
 		}
 
+		if (RenameStrategy is not null)
+		{
+			initializer.Property("RenameStrategy");
+			RenameStrategy.FormatCode(writer);
+		}
+
 		{
 			initializer.Property("Sources");
 			writer.WriteInlineList(Sources, (w, item) => { item.FormatCode(w); });

@@ -58,6 +58,9 @@ public sealed partial class GetRecoveryResponse : Elastic.Transport.Products.Ela
 	/// <include file="GetRecoveryResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery.Response#recovery_point']/*"/>
 	public required Elastic.Clients.Elasticsearch.DataRecovery.Point RecoveryPoint { get; set; }
 
+	/// <include file="GetRecoveryResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery.Response#rename_strategy']/*"/>
+	public Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategy? RenameStrategy { get; set; }
+
 	/// <include file="GetRecoveryResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery.Response#sources']/*"/>
 	public required System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.ResolvedRecoverySource> Sources { get; set; }
 

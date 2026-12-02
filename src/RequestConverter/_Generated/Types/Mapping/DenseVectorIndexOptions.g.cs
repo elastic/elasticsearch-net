@@ -69,6 +69,11 @@ public partial class DenseVectorIndexOptions : RequestConverter.ICodeFormattable
 				writer.WriteFluentCall("M", (w) => { w.WriteValue(M.Value); });
 			}
 
+			if (OnDiskMerge is not null)
+			{
+				writer.WriteFluentCall("OnDiskMerge", (w) => { w.WriteValue(OnDiskMerge.Value); });
+			}
+
 			if (OnDiskRescore is not null)
 			{
 				writer.WriteFluentCall("OnDiskRescore", (w) => { w.WriteValue(OnDiskRescore.Value); });
@@ -139,6 +144,12 @@ public partial class DenseVectorIndexOptions : RequestConverter.ICodeFormattable
 			{
 				initializer.Property("M");
 				writer.WriteValue(M.Value);
+			}
+
+			if (OnDiskMerge is not null)
+			{
+				initializer.Property("OnDiskMerge");
+				writer.WriteValue(OnDiskMerge.Value);
 			}
 
 			if (OnDiskRescore is not null)

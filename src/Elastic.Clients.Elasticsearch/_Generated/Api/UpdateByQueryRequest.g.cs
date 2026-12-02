@@ -125,11 +125,6 @@ public sealed partial class UpdateByQueryRequest : Elastic.Clients.Elasticsearch
 	{
 	}
 
-	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public UpdateByQueryRequest(Elastic.Clients.Elasticsearch.Indices indices, System.Collections.Generic.ICollection<string>? routeSlice) : base(r => r.Required("index", indices).Optional("_slice", routeSlice))
-	{
-	}
-
 	public UpdateByQueryRequest()
 	{
 	}
@@ -275,11 +270,6 @@ public readonly partial struct UpdateByQueryRequestDescriptor
 	public UpdateByQueryRequestDescriptor(Elastic.Clients.Elasticsearch.Indices indices)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.UpdateByQueryRequest(indices);
-	}
-
-	public UpdateByQueryRequestDescriptor(Elastic.Clients.Elasticsearch.Indices indices, System.Collections.Generic.ICollection<string>? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.UpdateByQueryRequest(indices, routeSlice);
 	}
 
 	[System.Obsolete("The use of the parameterless constructor is not permitted for this type.")]
@@ -766,11 +756,6 @@ public readonly partial struct UpdateByQueryRequestDescriptor<TDocument>
 	public UpdateByQueryRequestDescriptor()
 	{
 		Instance = new Elastic.Clients.Elasticsearch.UpdateByQueryRequest(typeof(TDocument));
-	}
-
-	public UpdateByQueryRequestDescriptor(Elastic.Clients.Elasticsearch.Indices indices, System.Collections.Generic.ICollection<string>? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.UpdateByQueryRequest(indices, routeSlice);
 	}
 
 	public static explicit operator Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument>(Elastic.Clients.Elasticsearch.UpdateByQueryRequest instance) => new Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument>(instance);

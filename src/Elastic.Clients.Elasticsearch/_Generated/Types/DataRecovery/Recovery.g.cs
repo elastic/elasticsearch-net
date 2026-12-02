@@ -73,6 +73,9 @@ public sealed partial class Recovery
 	/// <include file="Recovery.g.xml" path="doc/member[@key='data_recovery._types.Recovery#recovery_point']/*"/>
 	public required Elastic.Clients.Elasticsearch.DataRecovery.Point RecoveryPoint { get; set; }
 
+	/// <include file="Recovery.g.xml" path="doc/member[@key='data_recovery._types.Recovery#rename_strategy']/*"/>
+	public Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategy? RenameStrategy { get; set; }
+
 	/// <include file="Recovery.g.xml" path="doc/member[@key='data_recovery._types.Recovery#sources']/*"/>
 	public required System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.ResolvedRecoverySource> Sources { get; set; }
 

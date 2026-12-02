@@ -68,10 +68,28 @@ public partial class DataStreamLifecycleExplain : RequestConverter.ICodeFormatta
 			writer.WriteValue(ManagedByLifecycle);
 		}
 
+		if (MinimumLifecycleEnabled is not null)
+		{
+			initializer.Property("MinimumLifecycleEnabled");
+			writer.WriteValue(MinimumLifecycleEnabled.Value);
+		}
+
 		if (RolloverDateMillis is not null)
 		{
 			initializer.Property("RolloverDateMillis");
 			writer.WriteValue(RolloverDateMillis.Value);
+		}
+
+		if (TailMergeDate is not null)
+		{
+			initializer.Property("TailMergeDate");
+			writer.WriteValue(TailMergeDate.Value);
+		}
+
+		if (TailMergeDateMillis is not null)
+		{
+			initializer.Property("TailMergeDateMillis");
+			writer.WriteValue(TailMergeDateMillis.Value);
 		}
 
 		if (TimeSinceIndexCreation is not null)

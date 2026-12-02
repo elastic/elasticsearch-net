@@ -3,7 +3,16 @@
   <member key="ml._types.TrainedModelSizeStats#model_size_bytes"><summary><para>
 The size of the model in bytes.
 </para></summary></member>
+  <member key="ml._types.TrainedModelSizeStats#peak_runtime_native_memory_bytes"><summary><para>
+The sum, across the nodes the deployment runs on, of the peak native memory (resident set size) of each node's inference process since it started.
+It is returned only after the native process has reported a measurement.
+</para></summary></member>
   <member key="ml._types.TrainedModelSizeStats#required_native_memory_bytes"><summary><para>
 The amount of memory required to load the model in bytes.
+</para></summary></member>
+  <member key="ml._types.TrainedModelSizeStats#runtime_native_memory_bytes"><summary><para>
+The sum, across the nodes the deployment runs on, of the average memory of each node's inference process since it started.
+Unlike <c>required_native_memory_bytes</c>, which is an estimate, this is a measured value.
+It is returned only after the native process has reported a measurement.
 </para></summary></member>
 </doc>

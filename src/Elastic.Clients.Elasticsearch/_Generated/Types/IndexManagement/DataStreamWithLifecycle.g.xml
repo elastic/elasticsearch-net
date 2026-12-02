@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="indices.get_data_lifecycle.DataStreamWithLifecycle#minimum_lifecycle_enabled"><summary><para>
+If <c>true</c>, the data stream is managed by the minimum data stream lifecycle. Only present when <c>true</c>.
+</para></summary></member>
+</doc>

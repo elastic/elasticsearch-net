@@ -33,6 +33,12 @@ public partial class LifecycleExplainUnmanaged : RequestConverter.ICodeFormattab
 			writer.WriteString(Index);
 		}
 
+		if (UnmanagedReason is not null)
+		{
+			initializer.Property("UnmanagedReason");
+			writer.WriteString(UnmanagedReason);
+		}
+
 		initializer.Dispose();
 	}
 }

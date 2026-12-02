@@ -226,6 +226,36 @@ public readonly partial struct TokenizerFactory
 		return Elastic.Clients.Elasticsearch.Analysis.SimplePatternSplitTokenizerDescriptor.Build(action);
 	}
 
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenizer SmartcnSentence(Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizer value)
+	{
+		return value;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenizer SmartcnSentence()
+	{
+		return Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizerDescriptor.Build(null);
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenizer SmartcnSentence(System.Action<Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizerDescriptor>? action)
+	{
+		return Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizerDescriptor.Build(action);
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenizer Smartcn(Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizer value)
+	{
+		return value;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenizer Smartcn()
+	{
+		return Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizerDescriptor.Build(null);
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenizer Smartcn(System.Action<Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizerDescriptor>? action)
+	{
+		return Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizerDescriptor.Build(action);
+	}
+
 	public Elastic.Clients.Elasticsearch.Analysis.ITokenizer Standard(Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer value)
 	{
 		return value;

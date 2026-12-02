@@ -95,10 +95,9 @@ public partial class MultiSearchItem<TDocument> : RequestConverter.ICodeFormatta
 			Shards.FormatCode(writer);
 		}
 
-		if (Status is not null)
 		{
 			initializer.Property("Status");
-			writer.WriteValue(Status.Value);
+			writer.WriteValue(Status);
 		}
 
 		if (Suggest is not null)

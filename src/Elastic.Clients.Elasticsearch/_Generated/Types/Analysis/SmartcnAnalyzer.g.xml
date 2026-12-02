@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.analysis.SmartcnAnalyzer"><summary><para>
+An analyzer for Simplified Chinese or mixed Chinese-English text, provided by the <c>analysis-smartcn</c> plugin.
+It uses probabilistic knowledge to find the optimal word segmentation.
+The analyzer is not configurable.
+</para></summary></member>
+</doc>

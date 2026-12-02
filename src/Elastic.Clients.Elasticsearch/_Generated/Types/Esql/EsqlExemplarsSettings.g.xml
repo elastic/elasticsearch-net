@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="esql._types.EsqlExemplarsSettings#include_timeseries"><summary><para>
+When enabled, a <c>_timeseries</c> column is returned, holding the dimensions that identify the series each exemplar belongs to.
+</para></summary></member>
+  <member key="esql._types.EsqlExemplarsSettings#limit"><summary><para>
+The maximum number of exemplars to return.
+Without it, the default limit of a regular query applies.
+</para></summary></member>
+</doc>

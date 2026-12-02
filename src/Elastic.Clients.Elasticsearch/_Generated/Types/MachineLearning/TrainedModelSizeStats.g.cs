@@ -47,6 +47,12 @@ public sealed partial class TrainedModelSizeStats
 	/// <include file="TrainedModelSizeStats.g.xml" path="doc/member[@key='ml._types.TrainedModelSizeStats#model_size_bytes']/*"/>
 	public required Elastic.Clients.Elasticsearch.ByteSize ModelSizeBytes { get; set; }
 
+	/// <include file="TrainedModelSizeStats.g.xml" path="doc/member[@key='ml._types.TrainedModelSizeStats#peak_runtime_native_memory_bytes']/*"/>
+	public Elastic.Clients.Elasticsearch.ByteSize? PeakRuntimeNativeMemoryBytes { get; set; }
+
 	/// <include file="TrainedModelSizeStats.g.xml" path="doc/member[@key='ml._types.TrainedModelSizeStats#required_native_memory_bytes']/*"/>
 	public required Elastic.Clients.Elasticsearch.ByteSize RequiredNativeMemoryBytes { get; set; }
+
+	/// <include file="TrainedModelSizeStats.g.xml" path="doc/member[@key='ml._types.TrainedModelSizeStats#runtime_native_memory_bytes']/*"/>
+	public Elastic.Clients.Elasticsearch.ByteSize? RuntimeNativeMemoryBytes { get; set; }
 }

@@ -814,6 +814,10 @@ internal static class KnownNamespaces
 				"ReverseNestedAggregation",
 				"ReverseNestedAggregationDescriptor",
 				"ReverseNestedAggregationDescriptorT",
+				"RoaringBitmapAggregate",
+				"RoaringBitmapAggregation",
+				"RoaringBitmapAggregationDescriptor",
+				"RoaringBitmapAggregationDescriptorT",
 				"SamplerAggregate",
 				"SamplerAggregation",
 				"SamplerAggregationDescriptor",
@@ -1402,6 +1406,8 @@ internal static class KnownNamespaces
 				"RateModeConverter",
 				"ReverseNestedAggregateConverter",
 				"ReverseNestedAggregationConverter",
+				"RoaringBitmapAggregateConverter",
+				"RoaringBitmapAggregationConverter",
 				"SamplerAggregateConverter",
 				"SamplerAggregationConverter",
 				"SamplerAggregationExecutionHintConverter",
@@ -1579,6 +1585,13 @@ internal static class KnownNamespaces
 		},
 		{
 			"Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregationDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregationDescriptorT",
 			new(System.StringComparer.Ordinal)
 			{
 				"TDocument"
@@ -1942,6 +1955,12 @@ internal static class KnownNamespaces
 				"PhoneticRuleType",
 				"PhoneticTokenFilter",
 				"PhoneticTokenFilterDescriptor",
+				"PolishAnalyzer",
+				"PolishAnalyzerDescriptor",
+				"PolishStemTokenFilter",
+				"PolishStemTokenFilterDescriptor",
+				"PolishStopTokenFilter",
+				"PolishStopTokenFilterDescriptor",
 				"PorterStemTokenFilter",
 				"PorterStemTokenFilterDescriptor",
 				"PortugueseAnalyzer",
@@ -1974,6 +1993,16 @@ internal static class KnownNamespaces
 				"SimplePatternSplitTokenizerDescriptor",
 				"SimplePatternTokenizer",
 				"SimplePatternTokenizerDescriptor",
+				"SmartcnAnalyzer",
+				"SmartcnAnalyzerDescriptor",
+				"SmartcnSentenceTokenizer",
+				"SmartcnSentenceTokenizerDescriptor",
+				"SmartcnStopTokenFilter",
+				"SmartcnStopTokenFilterDescriptor",
+				"SmartcnTokenizer",
+				"SmartcnTokenizerDescriptor",
+				"SmartcnWordTokenFilter",
+				"SmartcnWordTokenFilterDescriptor",
 				"SnowballAnalyzer",
 				"SnowballAnalyzerDescriptor",
 				"SnowballLanguage",
@@ -2178,6 +2207,9 @@ internal static class KnownNamespaces
 				"PhoneticNameTypeConverter",
 				"PhoneticRuleTypeConverter",
 				"PhoneticTokenFilterConverter",
+				"PolishAnalyzerConverter",
+				"PolishStemTokenFilterConverter",
+				"PolishStopTokenFilterConverter",
 				"PorterStemTokenFilterConverter",
 				"PortugueseAnalyzerConverter",
 				"PredicateTokenFilterConverter",
@@ -2194,6 +2226,11 @@ internal static class KnownNamespaces
 				"SimpleAnalyzerConverter",
 				"SimplePatternSplitTokenizerConverter",
 				"SimplePatternTokenizerConverter",
+				"SmartcnAnalyzerConverter",
+				"SmartcnSentenceTokenizerConverter",
+				"SmartcnStopTokenFilterConverter",
+				"SmartcnTokenizerConverter",
+				"SmartcnWordTokenFilterConverter",
 				"SnowballAnalyzerConverter",
 				"SnowballLanguageConverter",
 				"SnowballTokenFilterConverter",
@@ -4221,6 +4258,7 @@ internal static class KnownNamespaces
 				"ESQLDataset",
 				"ESQLView",
 				"EsqlApproximationSettings",
+				"EsqlExemplarsSettings",
 				"EsqlFormat",
 				"EsqlNamespacedClient",
 				"EsqlQueryInfo",
@@ -4230,6 +4268,7 @@ internal static class KnownNamespaces
 				"EsqlQueryRequestParameters",
 				"EsqlQuerySettings",
 				"EsqlQuerySettingsDescriptor",
+				"EsqlUnmappedFields",
 				"GetDataSourceRequest",
 				"GetDataSourceRequestDescriptor",
 				"GetDataSourceRequestParameters",
@@ -4308,10 +4347,12 @@ internal static class KnownNamespaces
 				"ESQLDatasetConverter",
 				"ESQLViewConverter",
 				"EsqlApproximationSettingsConverter",
+				"EsqlExemplarsSettingsConverter",
 				"EsqlFormatConverter",
 				"EsqlQueryInfoConverter",
 				"EsqlQueryRequestConverter",
 				"EsqlQuerySettingsConverter",
+				"EsqlUnmappedFieldsConverter",
 				"GetDataSourceRequestConverter",
 				"GetDataSourceResponseConverter",
 				"GetDatasetRequestConverter",
@@ -6448,6 +6489,13 @@ internal static class KnownNamespaces
 				"ChatCompletionCompletionTokensDetails",
 				"ChatCompletionMessage",
 				"ChatCompletionPromptTokensDetails",
+				"ChatCompletionRequest",
+				"ChatCompletionRequestDescriptor",
+				"ChatCompletionRequestParameters",
+				"ChatCompletionResponse",
+				"ChatCompletionStreamingRequest",
+				"ChatCompletionStreamingRequestDescriptor",
+				"ChatCompletionStreamingRequestParameters",
 				"ChatCompletionToolCall",
 				"ChatCompletionToolCallFunction",
 				"ChatCompletionUnifiedRequest",
@@ -6551,6 +6599,17 @@ internal static class KnownNamespaces
 				"EmbeddingResponse",
 				"EncryptedReasoningDetail",
 				"EncryptedReasoningDetailDescriptor",
+				"EndpointMetadata",
+				"EndpointMetadataCapabilities",
+				"EndpointMetadataContextWindow",
+				"EndpointMetadataDisplay",
+				"EndpointMetadataHeuristics",
+				"EndpointMetadataModelIdentity",
+				"EndpointMetadataReasoningCapability",
+				"EndpointMetadataRegion",
+				"EndpointMetadataStatus",
+				"EndpointMetadataTemplatePolicy",
+				"EndpointMetadataTemplatesCapability",
 				"FileContent",
 				"FileContentPart",
 				"FireworksAIServiceSettings",
@@ -6619,10 +6678,6 @@ internal static class KnownNamespaces
 				"MistralServiceSettings",
 				"MistralServiceSettingsDescriptor",
 				"MistralTaskType",
-				"NonStreamingChatCompletionRequest",
-				"NonStreamingChatCompletionRequestDescriptor",
-				"NonStreamingChatCompletionRequestParameters",
-				"NonStreamingChatCompletionResponse",
 				"NvidiaInputType",
 				"NvidiaServiceSettings",
 				"NvidiaServiceSettingsDescriptor",
@@ -6881,6 +6936,9 @@ internal static class KnownNamespaces
 				"ChatCompletionCompletionTokensDetailsConverter",
 				"ChatCompletionMessageConverter",
 				"ChatCompletionPromptTokensDetailsConverter",
+				"ChatCompletionRequestConverter",
+				"ChatCompletionResponseConverter",
+				"ChatCompletionStreamingRequestConverter",
 				"ChatCompletionToolCallConverter",
 				"ChatCompletionToolCallFunctionConverter",
 				"ChatCompletionUnifiedRequestConverter",
@@ -6948,6 +7006,17 @@ internal static class KnownNamespaces
 				"EmbeddingRequestConverter",
 				"EmbeddingResponseConverter",
 				"EncryptedReasoningDetailConverter",
+				"EndpointMetadataCapabilitiesConverter",
+				"EndpointMetadataContextWindowConverter",
+				"EndpointMetadataConverter",
+				"EndpointMetadataDisplayConverter",
+				"EndpointMetadataHeuristicsConverter",
+				"EndpointMetadataModelIdentityConverter",
+				"EndpointMetadataReasoningCapabilityConverter",
+				"EndpointMetadataRegionConverter",
+				"EndpointMetadataStatusConverter",
+				"EndpointMetadataTemplatePolicyConverter",
+				"EndpointMetadataTemplatesCapabilityConverter",
 				"FileContentConverter",
 				"FileContentPartConverter",
 				"FireworksAIServiceSettingsConverter",
@@ -6994,8 +7063,6 @@ internal static class KnownNamespaces
 				"MessageConverter",
 				"MistralServiceSettingsConverter",
 				"MistralTaskTypeConverter",
-				"NonStreamingChatCompletionRequestConverter",
-				"NonStreamingChatCompletionResponseConverter",
 				"NvidiaInputTypeConverter",
 				"NvidiaServiceSettingsConverter",
 				"NvidiaSimilarityTypeConverter",
@@ -10853,9 +10920,147 @@ internal static class KnownNamespaces
 			}
 		},
 		{
+			"Elastic.Clients.Elasticsearch.Prometheus",
+			new(System.StringComparer.Ordinal)
+			{
+				"BuildInfo",
+				"Exemplar",
+				"ExemplarSeries",
+				"LabelValuesRequest",
+				"LabelValuesRequestDescriptor",
+				"LabelValuesRequestDescriptorT",
+				"LabelValuesRequestParameters",
+				"LabelValuesResponse",
+				"LabelsRequest",
+				"LabelsRequestDescriptor",
+				"LabelsRequestDescriptorT",
+				"LabelsRequestParameters",
+				"LabelsResponse",
+				"MetadataRequest",
+				"MetadataRequestDescriptor",
+				"MetadataRequestDescriptorT",
+				"MetadataRequestParameters",
+				"MetadataResponse",
+				"MetricMetadata",
+				"PrometheusNamespacedClient",
+				"QueryExemplarsRequest",
+				"QueryExemplarsRequestDescriptor",
+				"QueryExemplarsRequestDescriptorT",
+				"QueryExemplarsRequestParameters",
+				"QueryExemplarsResponse",
+				"QueryRangeRequest",
+				"QueryRangeRequestDescriptor",
+				"QueryRangeRequestDescriptorT",
+				"QueryRangeRequestParameters",
+				"QueryRangeResponse",
+				"QueryRequest",
+				"QueryRequestDescriptor",
+				"QueryRequestDescriptorT",
+				"QueryRequestParameters",
+				"QueryResponse",
+				"QueryResult",
+				"SeriesRequest",
+				"SeriesRequestDescriptor",
+				"SeriesRequestDescriptorT",
+				"SeriesRequestParameters",
+				"SeriesResponse",
+				"StatusBuildinfoRequest",
+				"StatusBuildinfoRequestDescriptor",
+				"StatusBuildinfoRequestDescriptorT",
+				"StatusBuildinfoRequestParameters",
+				"StatusBuildinfoResponse"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.Json",
+			new(System.StringComparer.Ordinal)
+			{
+				"BuildInfoConverter",
+				"ExemplarConverter",
+				"ExemplarSeriesConverter",
+				"LabelValuesRequestConverter",
+				"LabelValuesResponseConverter",
+				"LabelsRequestConverter",
+				"LabelsResponseConverter",
+				"MetadataRequestConverter",
+				"MetadataResponseConverter",
+				"MetricMetadataConverter",
+				"QueryExemplarsRequestConverter",
+				"QueryExemplarsResponseConverter",
+				"QueryRangeRequestConverter",
+				"QueryRangeResponseConverter",
+				"QueryRequestConverter",
+				"QueryResponseConverter",
+				"QueryResultConverter",
+				"SeriesRequestConverter",
+				"SeriesResponseConverter",
+				"StatusBuildinfoRequestConverter",
+				"StatusBuildinfoResponseConverter"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.LabelValuesRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.LabelsRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.MetadataRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.QueryExemplarsRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.QueryRangeRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.QueryRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.SeriesRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.StatusBuildinfoRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
 			"Elastic.Clients.Elasticsearch.QueryDsl",
 			new(System.StringComparer.Ordinal)
 			{
+				"BitmapTermsQuery",
+				"BitmapTermsQueryDescriptor",
+				"BitmapTermsQueryDescriptorT",
 				"BoolQuery",
 				"BoolQueryDescriptor",
 				"BoolQueryDescriptorT",
@@ -11178,6 +11383,13 @@ internal static class KnownNamespaces
 			}
 		},
 		{
+			"Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQueryDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
 			"Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptorT",
 			new(System.StringComparer.Ordinal)
 			{
@@ -11476,6 +11688,7 @@ internal static class KnownNamespaces
 			"Elastic.Clients.Elasticsearch.QueryDsl.Json",
 			new(System.StringComparer.Ordinal)
 			{
+				"BitmapTermsQueryConverter",
 				"BoolQueryConverter",
 				"BoostingQueryConverter",
 				"ChildScoreModeConverter",
@@ -14311,7 +14524,10 @@ internal static class KnownNamespaces
 				"EqlFeaturesKeys",
 				"EqlFeaturesPipes",
 				"EqlFeaturesSequences",
+				"Esql",
 				"EsqlLoggingConfig",
+				"EsqlQueries",
+				"EsqlTook",
 				"Feature",
 				"FeatureToggle",
 				"Features",
@@ -14410,7 +14626,10 @@ internal static class KnownNamespaces
 				"EqlFeaturesKeysConverter",
 				"EqlFeaturesPipesConverter",
 				"EqlFeaturesSequencesConverter",
+				"EsqlConverter",
 				"EsqlLoggingConfigConverter",
+				"EsqlQueriesConverter",
+				"EsqlTookConverter",
 				"FeatureConverter",
 				"FeatureToggleConverter",
 				"FeaturesConverter",

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="prometheus.labels.Request"><summary><para>
+Get Prometheus label names.
+</para>
+<para>
+Get the sorted names of the labels present on the matching time series.
+The endpoint mirrors the Prometheus <c>/api/v1/labels</c> endpoint.
+</para>
+<para>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <c>application/x-www-form-urlencoded</c> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <c>400</c> with the standard Elasticsearch error body.
+</para></summary></member>
+  <member key="prometheus.labels.Request#end"><summary><para>
+The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.
+Defaults to the current time.
+</para></summary></member>
+  <member key="prometheus.labels.Request#index"><summary><para>
+An index expression that restricts which indices are considered, for example <c>metrics-generic.prometheus-*</c>.
+If you omit it, the default expression <c>metrics-*</c> is used.
+Only indices with <c>index.mode: time_series</c> are considered.
+An alias is accepted and index privileges are checked against that alias name.
+</para></summary></member>
+  <member key="prometheus.labels.Request#limit"><summary><para>
+The maximum number of label names to return.
+<c>0</c> means no limit from the request.
+The cluster can still truncate the response with the <c>esql.query.result_truncation_max_size</c> setting.
+</para></summary></member>
+  <member key="prometheus.labels.Request#match[]"><summary><para>
+Repeated series selectors, for example <c>up{job="prometheus"}</c>. If you omit all of them, every series in the time range is considered.
+</para></summary></member>
+  <member key="prometheus.labels.Request#start"><summary><para>
+The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.
+Defaults to 24 hours before <c>end</c>.
+</para></summary></member>
+</doc>

@@ -107,6 +107,12 @@ public partial class TrainedModelDeploymentNodesStats : RequestConverter.ICodeFo
 			writer.WriteValue(NumberOfPendingRequests.Value);
 		}
 
+		if (PeakInferenceProcessMemoryRssBytes is not null)
+		{
+			initializer.Property("PeakInferenceProcessMemoryRssBytes");
+			PeakInferenceProcessMemoryRssBytes.FormatCode(writer);
+		}
+
 		{
 			initializer.Property("PeakThroughputPerMinute");
 			writer.WriteValue(PeakThroughputPerMinute);
