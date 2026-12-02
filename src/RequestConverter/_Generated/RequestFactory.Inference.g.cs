@@ -25,30 +25,32 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferenceChatCompletionUnified(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferenceChatCompletionUnified(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.ChatCompletionUnifiedRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.ChatCompletionUnifiedRequest>(serializer, body, "inference.chat_completion_unified");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "inference_id":
-						{
-							request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "inference_id":
+							{
+								request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.chat_completion_unified'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.chat_completion_unified", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.chat_completion_unified", parameter.Key, e);
 				}
 			}
 		}
@@ -57,20 +59,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.chat_completion_unified", parameter.Key, e);
 				}
 			}
 		}
@@ -78,30 +87,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferenceCompletion(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferenceCompletion(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.CompletionRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.CompletionRequest>(serializer, body, "inference.completion");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "inference_id":
-						{
-							request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "inference_id":
+							{
+								request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.completion'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.completion", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.completion", parameter.Key, e);
 				}
 			}
 		}
@@ -110,20 +121,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.completion", parameter.Key, e);
 				}
 			}
 		}
@@ -131,32 +149,39 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferenceDelete(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferenceDelete(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.DeleteInferenceRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Inference.DeleteInferenceRequest>(serializer, body, "inference.delete");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "inference_id":
-						{
-							request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "inference_id":
+							{
+								request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							if (parameter.Value is string value)
-								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskType>.Parse(value);
-							continue;
-						}
+						case "task_type":
+							{
+								if (parameter.Value is string value)
+									request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskType>.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.delete'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.delete", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.delete", parameter.Key, e);
 				}
 			}
 		}
@@ -165,27 +190,34 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "dry_run":
-						{
-							if (parameter.Value is string value)
-								request.DryRun = bool.Parse(value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "dry_run":
+							{
+								if (parameter.Value is string value)
+									request.DryRun = bool.Parse(value);
+								continue;
+							}
 
-					case "force":
-						{
-							if (parameter.Value is string value)
-								request.Force = bool.Parse(value);
-							continue;
-						}
+						case "force":
+							{
+								if (parameter.Value is string value)
+									request.Force = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.delete", parameter.Key, e);
 				}
 			}
 		}
@@ -193,33 +225,40 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferenceGet(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferenceGet(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.GetInferenceRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Inference.GetInferenceRequest>(serializer, body, "inference.get");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "inference_id":
-						{
-							if (parameter.Value is string value)
-								request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "inference_id":
+							{
+								if (parameter.Value is string value)
+									request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							if (parameter.Value is string value)
-								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskType>.Parse(value);
-							continue;
-						}
+						case "task_type":
+							{
+								if (parameter.Value is string value)
+									request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskType>.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.get'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.get", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.get", parameter.Key, e);
 				}
 			}
 		}
@@ -227,37 +266,39 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferenceInference(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferenceInference(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.InferenceRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.InferenceRequest>(serializer, body, "inference.inference");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "inference_id":
-						{
-							request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "inference_id":
+							{
+								request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							if (parameter.Value is string value)
-								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskType>.Parse(value);
-							continue;
-						}
+						case "task_type":
+							{
+								if (parameter.Value is string value)
+									request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskType>.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.inference'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.inference", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.inference", parameter.Key, e);
 				}
 			}
 		}
@@ -266,20 +307,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.inference", parameter.Key, e);
 				}
 			}
 		}
@@ -287,37 +335,39 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePut(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePut(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutInferenceRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutInferenceRequest>(serializer, body, "inference.put");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "inference_id":
-						{
-							request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "inference_id":
+							{
+								request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							if (parameter.Value is string value)
-								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskType>.Parse(value);
-							continue;
-						}
+						case "task_type":
+							{
+								if (parameter.Value is string value)
+									request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskType>.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put", parameter.Key, e);
 				}
 			}
 		}
@@ -326,20 +376,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put", parameter.Key, e);
 				}
 			}
 		}
@@ -347,36 +404,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutAlibabacloud(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutAlibabacloud(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutAlibabacloudRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutAlibabacloudRequest>(serializer, body, "inference.put_alibabacloud");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "alibabacloud_inference_id":
-						{
-							request.AlibabacloudInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "alibabacloud_inference_id":
+							{
+								request.AlibabacloudInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.AlibabaCloudTaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.AlibabaCloudTaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_alibabacloud'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_alibabacloud", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_alibabacloud", parameter.Key, e);
 				}
 			}
 		}
@@ -385,20 +444,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_alibabacloud", parameter.Key, e);
 				}
 			}
 		}
@@ -406,36 +472,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutAmazonbedrock(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutAmazonbedrock(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutAmazonbedrockRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutAmazonbedrockRequest>(serializer, body, "inference.put_amazonbedrock");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "amazonbedrock_inference_id":
-						{
-							request.AmazonbedrockInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "amazonbedrock_inference_id":
+							{
+								request.AmazonbedrockInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.AmazonBedrockTaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.AmazonBedrockTaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_amazonbedrock'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_amazonbedrock", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_amazonbedrock", parameter.Key, e);
 				}
 			}
 		}
@@ -444,20 +512,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_amazonbedrock", parameter.Key, e);
 				}
 			}
 		}
@@ -465,36 +540,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutAmazonsagemaker(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutAmazonsagemaker(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutAmazonsagemakerRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutAmazonsagemakerRequest>(serializer, body, "inference.put_amazonsagemaker");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "amazonsagemaker_inference_id":
-						{
-							request.AmazonsagemakerInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "amazonsagemaker_inference_id":
+							{
+								request.AmazonsagemakerInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskTypeAmazonSageMaker>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskTypeAmazonSageMaker>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_amazonsagemaker'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_amazonsagemaker", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_amazonsagemaker", parameter.Key, e);
 				}
 			}
 		}
@@ -503,20 +580,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_amazonsagemaker", parameter.Key, e);
 				}
 			}
 		}
@@ -524,36 +608,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutAnthropic(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutAnthropic(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutAnthropicRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutAnthropicRequest>(serializer, body, "inference.put_anthropic");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "anthropic_inference_id":
-						{
-							request.AnthropicInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "anthropic_inference_id":
+							{
+								request.AnthropicInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.AnthropicTaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.AnthropicTaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_anthropic'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_anthropic", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_anthropic", parameter.Key, e);
 				}
 			}
 		}
@@ -562,20 +648,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_anthropic", parameter.Key, e);
 				}
 			}
 		}
@@ -583,36 +676,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutAzureaistudio(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutAzureaistudio(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutAzureaistudioRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutAzureaistudioRequest>(serializer, body, "inference.put_azureaistudio");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "azureaistudio_inference_id":
-						{
-							request.AzureaistudioInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "azureaistudio_inference_id":
+							{
+								request.AzureaistudioInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.AzureAiStudioTaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.AzureAiStudioTaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_azureaistudio'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_azureaistudio", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_azureaistudio", parameter.Key, e);
 				}
 			}
 		}
@@ -621,20 +716,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_azureaistudio", parameter.Key, e);
 				}
 			}
 		}
@@ -642,36 +744,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutAzureopenai(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutAzureopenai(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutAzureopenaiRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutAzureopenaiRequest>(serializer, body, "inference.put_azureopenai");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "azureopenai_inference_id":
-						{
-							request.AzureopenaiInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "azureopenai_inference_id":
+							{
+								request.AzureopenaiInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.AzureOpenAITaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.AzureOpenAITaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_azureopenai'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_azureopenai", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_azureopenai", parameter.Key, e);
 				}
 			}
 		}
@@ -680,20 +784,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_azureopenai", parameter.Key, e);
 				}
 			}
 		}
@@ -701,36 +812,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutCohere(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutCohere(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutCohereRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutCohereRequest>(serializer, body, "inference.put_cohere");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "cohere_inference_id":
-						{
-							request.CohereInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "cohere_inference_id":
+							{
+								request.CohereInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.CohereTaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.CohereTaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_cohere'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_cohere", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_cohere", parameter.Key, e);
 				}
 			}
 		}
@@ -739,20 +852,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_cohere", parameter.Key, e);
 				}
 			}
 		}
@@ -760,36 +880,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutCustom(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutCustom(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutCustomRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutCustomRequest>(serializer, body, "inference.put_custom");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "custom_inference_id":
-						{
-							request.CustomInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "custom_inference_id":
+							{
+								request.CustomInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.CustomTaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.CustomTaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_custom'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_custom", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_custom", parameter.Key, e);
 				}
 			}
 		}
@@ -797,36 +919,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutDeepseek(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutDeepseek(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutDeepseekRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutDeepseekRequest>(serializer, body, "inference.put_deepseek");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "deepseek_inference_id":
-						{
-							request.DeepseekInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "deepseek_inference_id":
+							{
+								request.DeepseekInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskTypeDeepSeek>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskTypeDeepSeek>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_deepseek'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_deepseek", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_deepseek", parameter.Key, e);
 				}
 			}
 		}
@@ -835,20 +959,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_deepseek", parameter.Key, e);
 				}
 			}
 		}
@@ -856,36 +987,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutElasticsearch(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutElasticsearch(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutElasticsearchRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutElasticsearchRequest>(serializer, body, "inference.put_elasticsearch");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "elasticsearch_inference_id":
-						{
-							request.ElasticsearchInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "elasticsearch_inference_id":
+							{
+								request.ElasticsearchInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.ElasticsearchTaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.ElasticsearchTaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_elasticsearch'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_elasticsearch", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_elasticsearch", parameter.Key, e);
 				}
 			}
 		}
@@ -894,20 +1027,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_elasticsearch", parameter.Key, e);
 				}
 			}
 		}
@@ -915,36 +1055,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutElser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutElser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutElserRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutElserRequest>(serializer, body, "inference.put_elser");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "elser_inference_id":
-						{
-							request.ElserInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "elser_inference_id":
+							{
+								request.ElserInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.ElserTaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.ElserTaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_elser'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_elser", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_elser", parameter.Key, e);
 				}
 			}
 		}
@@ -953,20 +1095,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_elser", parameter.Key, e);
 				}
 			}
 		}
@@ -974,36 +1123,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutGoogleaistudio(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutGoogleaistudio(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutGoogleaistudioRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutGoogleaistudioRequest>(serializer, body, "inference.put_googleaistudio");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "googleaistudio_inference_id":
-						{
-							request.GoogleaistudioInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "googleaistudio_inference_id":
+							{
+								request.GoogleaistudioInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.GoogleAiStudioTaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.GoogleAiStudioTaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_googleaistudio'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_googleaistudio", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_googleaistudio", parameter.Key, e);
 				}
 			}
 		}
@@ -1012,20 +1163,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_googleaistudio", parameter.Key, e);
 				}
 			}
 		}
@@ -1033,36 +1191,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutGooglevertexai(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutGooglevertexai(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutGooglevertexaiRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutGooglevertexaiRequest>(serializer, body, "inference.put_googlevertexai");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "googlevertexai_inference_id":
-						{
-							request.GooglevertexaiInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "googlevertexai_inference_id":
+							{
+								request.GooglevertexaiInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.GoogleVertexAITaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.GoogleVertexAITaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_googlevertexai'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_googlevertexai", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_googlevertexai", parameter.Key, e);
 				}
 			}
 		}
@@ -1071,20 +1231,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_googlevertexai", parameter.Key, e);
 				}
 			}
 		}
@@ -1092,36 +1259,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutHuggingFace(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutHuggingFace(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutHuggingFaceRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutHuggingFaceRequest>(serializer, body, "inference.put_hugging_face");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "huggingface_inference_id":
-						{
-							request.HuggingfaceInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "huggingface_inference_id":
+							{
+								request.HuggingfaceInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.HuggingFaceTaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.HuggingFaceTaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_hugging_face'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_hugging_face", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_hugging_face", parameter.Key, e);
 				}
 			}
 		}
@@ -1130,20 +1299,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_hugging_face", parameter.Key, e);
 				}
 			}
 		}
@@ -1151,36 +1327,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutJinaai(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutJinaai(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutJinaaiRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutJinaaiRequest>(serializer, body, "inference.put_jinaai");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "jinaai_inference_id":
-						{
-							request.JinaaiInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "jinaai_inference_id":
+							{
+								request.JinaaiInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.JinaAITaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.JinaAITaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_jinaai'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_jinaai", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_jinaai", parameter.Key, e);
 				}
 			}
 		}
@@ -1189,20 +1367,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_jinaai", parameter.Key, e);
 				}
 			}
 		}
@@ -1210,36 +1395,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutMistral(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutMistral(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutMistralRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutMistralRequest>(serializer, body, "inference.put_mistral");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "mistral_inference_id":
-						{
-							request.MistralInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "mistral_inference_id":
+							{
+								request.MistralInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.MistralTaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.MistralTaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_mistral'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_mistral", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_mistral", parameter.Key, e);
 				}
 			}
 		}
@@ -1248,20 +1435,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_mistral", parameter.Key, e);
 				}
 			}
 		}
@@ -1269,36 +1463,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutOpenai(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutOpenai(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutOpenaiRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutOpenaiRequest>(serializer, body, "inference.put_openai");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "openai_inference_id":
-						{
-							request.OpenaiInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "openai_inference_id":
+							{
+								request.OpenaiInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.OpenAITaskType>.Parse(parameter.Value);
-							continue;
-						}
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.OpenAITaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_openai'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_openai", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_openai", parameter.Key, e);
 				}
 			}
 		}
@@ -1307,20 +1503,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_openai", parameter.Key, e);
 				}
 			}
 		}
@@ -1328,36 +1531,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutVoyageai(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutVoyageai(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutVoyageaiRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutVoyageaiRequest>(serializer, body, "inference.put_voyageai");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.VoyageAITaskType>.Parse(parameter.Value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.VoyageAITaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					case "voyageai_inference_id":
-						{
-							request.VoyageaiInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "voyageai_inference_id":
+							{
+								request.VoyageaiInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_voyageai'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_voyageai", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_voyageai", parameter.Key, e);
 				}
 			}
 		}
@@ -1366,20 +1571,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_voyageai", parameter.Key, e);
 				}
 			}
 		}
@@ -1387,36 +1599,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferencePutWatsonx(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferencePutWatsonx(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.PutWatsonxRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.PutWatsonxRequest>(serializer, body, "inference.put_watsonx");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "task_type":
-						{
-							request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.WatsonxTaskType>.Parse(parameter.Value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "task_type":
+							{
+								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.WatsonxTaskType>.Parse(parameter.Value);
+								continue;
+							}
 
-					case "watsonx_inference_id":
-						{
-							request.WatsonxInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "watsonx_inference_id":
+							{
+								request.WatsonxInferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.put_watsonx'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.put_watsonx", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_watsonx", parameter.Key, e);
 				}
 			}
 		}
@@ -1425,20 +1639,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.put_watsonx", parameter.Key, e);
 				}
 			}
 		}
@@ -1446,30 +1667,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferenceRerank(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferenceRerank(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.RerankRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.RerankRequest>(serializer, body, "inference.rerank");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "inference_id":
-						{
-							request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "inference_id":
+							{
+								request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.rerank'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.rerank", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.rerank", parameter.Key, e);
 				}
 			}
 		}
@@ -1478,20 +1701,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.rerank", parameter.Key, e);
 				}
 			}
 		}
@@ -1499,30 +1729,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferenceSparseEmbedding(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferenceSparseEmbedding(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.SparseEmbeddingRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.SparseEmbeddingRequest>(serializer, body, "inference.sparse_embedding");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "inference_id":
-						{
-							request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "inference_id":
+							{
+								request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.sparse_embedding'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.sparse_embedding", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.sparse_embedding", parameter.Key, e);
 				}
 			}
 		}
@@ -1531,20 +1763,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.sparse_embedding", parameter.Key, e);
 				}
 			}
 		}
@@ -1552,30 +1791,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferenceStreamCompletion(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferenceStreamCompletion(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.StreamCompletionRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.StreamCompletionRequest>(serializer, body, "inference.stream_completion");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "inference_id":
-						{
-							request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "inference_id":
+							{
+								request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.stream_completion'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.stream_completion", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.stream_completion", parameter.Key, e);
 				}
 			}
 		}
@@ -1584,20 +1825,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.stream_completion", parameter.Key, e);
 				}
 			}
 		}
@@ -1605,30 +1853,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferenceTextEmbedding(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferenceTextEmbedding(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.TextEmbeddingRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.TextEmbeddingRequest>(serializer, body, "inference.text_embedding");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "inference_id":
-						{
-							request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "inference_id":
+							{
+								request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.text_embedding'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.text_embedding", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.text_embedding", parameter.Key, e);
 				}
 			}
 		}
@@ -1637,20 +1887,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.text_embedding", parameter.Key, e);
 				}
 			}
 		}
@@ -1658,37 +1915,39 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateInferenceUpdate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateInferenceUpdate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Inference.UpdateInferenceRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Inference.UpdateInferenceRequest>(serializer, body, "inference.update");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "inference_id":
-						{
-							request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "inference_id":
+							{
+								request.InferenceId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "task_type":
-						{
-							if (parameter.Value is string value)
-								request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskType>.Parse(value);
-							continue;
-						}
+						case "task_type":
+							{
+								if (parameter.Value is string value)
+									request.TaskType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Inference.TaskType>.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'inference.update'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("inference.update", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("inference.update", parameter.Key, e);
 				}
 			}
 		}

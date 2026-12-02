@@ -25,156 +25,33 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchableSnapshotsCacheStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchableSnapshotsCacheStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchableSnapshots.CacheStatsRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.SearchableSnapshots.CacheStatsRequest>(serializer, body, "searchable_snapshots.cache_stats");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "node_id":
-						{
-							if (parameter.Value is string value)
-								request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'searchable_snapshots.cache_stats'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchableSnapshotsClearCache(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchableSnapshots.ClearCacheRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'searchable_snapshots.clear_cache'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "allow_no_indices":
-						{
-							if (parameter.Value is string value)
-								request.AllowNoIndices = bool.Parse(value);
-							continue;
-						}
-
-					case "expand_wildcards":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "node_id":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								if (parameter.Value is string value)
+									request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
 							}
 
-							continue;
-						}
-
-					case "ignore_unavailable":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreUnavailable = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								throw UnknownPathParameter("searchable_snapshots.cache_stats", parameter.Key);
+							}
+					}
 				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchableSnapshotsMount(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchableSnapshots.MountRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
+				catch (System.Exception e) when (IsValueParseFailure(e))
 				{
-					case "repository":
-						{
-							request.Repository = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "snapshot":
-						{
-							request.Snapshot = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'searchable_snapshots.mount'.");
-						}
+					throw InvalidParameter("searchable_snapshots.cache_stats", parameter.Key, e);
 				}
 			}
 		}
@@ -183,34 +60,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "storage":
-						{
-							if (parameter.Value is string value)
-								request.Storage = value;
-							continue;
-						}
-
-					case "wait_for_completion":
-						{
-							if (parameter.Value is string value)
-								request.WaitForCompletion = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("searchable_snapshots.cache_stats", parameter.Key, e);
 				}
 			}
 		}
@@ -218,26 +88,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchableSnapshotsStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchableSnapshotsClearCache(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchableSnapshots.SearchableSnapshotsStatsRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.SearchableSnapshots.ClearCacheRequest>(serializer, body, "searchable_snapshots.clear_cache");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'searchable_snapshots.stats'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("searchable_snapshots.clear_cache", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("searchable_snapshots.clear_cache", parameter.Key, e);
 				}
 			}
 		}
@@ -246,20 +123,194 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "level":
-						{
-							if (parameter.Value is string value)
-								request.Level = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.SearchableSnapshots.StatsLevel>.Parse(value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_no_indices":
+							{
+								if (parameter.Value is string value)
+									request.AllowNoIndices = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						case "expand_wildcards":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ExpandWildcards = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ExpandWildcard>.Parse(x)).ToList();
+								}
+
+								continue;
+							}
+
+						case "ignore_unavailable":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreUnavailable = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("searchable_snapshots.clear_cache", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchableSnapshotsMount(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.SearchableSnapshots.MountRequest>(serializer, body, "searchable_snapshots.mount");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "repository":
+							{
+								request.Repository = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "snapshot":
+							{
+								request.Snapshot = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("searchable_snapshots.mount", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("searchable_snapshots.mount", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "storage":
+							{
+								if (parameter.Value is string value)
+									request.Storage = value;
+								continue;
+							}
+
+						case "wait_for_completion":
+							{
+								if (parameter.Value is string value)
+									request.WaitForCompletion = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("searchable_snapshots.mount", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchableSnapshotsStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.SearchableSnapshots.SearchableSnapshotsStatsRequest>(serializer, body, "searchable_snapshots.stats");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Indices = Elastic.Clients.Elasticsearch.Indices.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("searchable_snapshots.stats", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("searchable_snapshots.stats", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "level":
+							{
+								if (parameter.Value is string value)
+									request.Level = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.SearchableSnapshots.StatsLevel>.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("searchable_snapshots.stats", parameter.Key, e);
 				}
 			}
 		}
