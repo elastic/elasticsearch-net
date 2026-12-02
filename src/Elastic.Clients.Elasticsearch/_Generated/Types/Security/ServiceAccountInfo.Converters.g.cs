@@ -31,7 +31,7 @@ public sealed partial class IServiceAccountInfoConverter : System.Text.Json.Seri
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
 		var readerSnapshot = reader;
-		string? discriminator = null;
+		string? discriminator = "built_in";
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
 			if (reader.TryReadProperty(options, PropDiscriminator, ref discriminator, null))
