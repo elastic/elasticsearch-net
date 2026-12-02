@@ -25,31 +25,38 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateQueryRulesDeleteRule(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateQueryRulesDeleteRule(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.QueryRules.DeleteRuleRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.QueryRules.DeleteRuleRequest>(serializer, body, "query_rules.delete_rule");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "rule_id":
-						{
-							request.RuleId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "rule_id":
+							{
+								request.RuleId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "ruleset_id":
-						{
-							request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "ruleset_id":
+							{
+								request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'query_rules.delete_rule'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("query_rules.delete_rule", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("query_rules.delete_rule", parameter.Key, e);
 				}
 			}
 		}
@@ -57,25 +64,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateQueryRulesDeleteRuleset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateQueryRulesDeleteRuleset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.QueryRules.DeleteRulesetRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.QueryRules.DeleteRulesetRequest>(serializer, body, "query_rules.delete_ruleset");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "ruleset_id":
-						{
-							request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "ruleset_id":
+							{
+								request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'query_rules.delete_ruleset'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("query_rules.delete_ruleset", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("query_rules.delete_ruleset", parameter.Key, e);
 				}
 			}
 		}
@@ -83,31 +97,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateQueryRulesGetRule(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateQueryRulesGetRule(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.QueryRules.GetRuleRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.QueryRules.GetRuleRequest>(serializer, body, "query_rules.get_rule");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "rule_id":
-						{
-							request.RuleId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "rule_id":
+							{
+								request.RuleId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "ruleset_id":
-						{
-							request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "ruleset_id":
+							{
+								request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'query_rules.get_rule'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("query_rules.get_rule", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("query_rules.get_rule", parameter.Key, e);
 				}
 			}
 		}
@@ -115,25 +136,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateQueryRulesGetRuleset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateQueryRulesGetRuleset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.QueryRules.GetRulesetRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.QueryRules.GetRulesetRequest>(serializer, body, "query_rules.get_ruleset");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "ruleset_id":
-						{
-							request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "ruleset_id":
+							{
+								request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'query_rules.get_ruleset'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("query_rules.get_ruleset", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("query_rules.get_ruleset", parameter.Key, e);
 				}
 			}
 		}
@@ -141,34 +169,41 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateQueryRulesListRulesets(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateQueryRulesListRulesets(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.QueryRules.ListRulesetsRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.QueryRules.ListRulesetsRequest>(serializer, body, "query_rules.list_rulesets");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "from":
-						{
-							if (parameter.Value is string value)
-								request.From = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "from":
+							{
+								if (parameter.Value is string value)
+									request.From = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "size":
-						{
-							if (parameter.Value is string value)
-								request.Size = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "size":
+							{
+								if (parameter.Value is string value)
+									request.Size = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("query_rules.list_rulesets", parameter.Key, e);
 				}
 			}
 		}
@@ -176,36 +211,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateQueryRulesPutRule(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateQueryRulesPutRule(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.QueryRules.PutRuleRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.QueryRules.PutRuleRequest>(serializer, body, "query_rules.put_rule");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "rule_id":
-						{
-							request.RuleId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "rule_id":
+							{
+								request.RuleId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "ruleset_id":
-						{
-							request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "ruleset_id":
+							{
+								request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'query_rules.put_rule'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("query_rules.put_rule", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("query_rules.put_rule", parameter.Key, e);
 				}
 			}
 		}
@@ -213,30 +250,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateQueryRulesPutRuleset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateQueryRulesPutRuleset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.QueryRules.PutRulesetRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.QueryRules.PutRulesetRequest>(serializer, body, "query_rules.put_ruleset");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "ruleset_id":
-						{
-							request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "ruleset_id":
+							{
+								request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'query_rules.put_ruleset'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("query_rules.put_ruleset", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("query_rules.put_ruleset", parameter.Key, e);
 				}
 			}
 		}
@@ -244,30 +283,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateQueryRulesTest(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateQueryRulesTest(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.QueryRules.TestRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.QueryRules.TestRequest>(serializer, body, "query_rules.test");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "ruleset_id":
-						{
-							request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "ruleset_id":
+							{
+								request.RulesetId = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'query_rules.test'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("query_rules.test", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("query_rules.test", parameter.Key, e);
 				}
 			}
 		}

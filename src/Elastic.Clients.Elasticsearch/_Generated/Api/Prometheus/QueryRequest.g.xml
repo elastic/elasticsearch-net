@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="prometheus.query.Request"><summary><para>
+Run a PromQL instant query.
+</para>
+<para>
+Evaluate a PromQL expression at a single instant and return vector data.
+The endpoint mirrors the Prometheus <c>/api/v1/query</c> endpoint.
+POST requests carry the parameters as an <c>application/x-www-form-urlencoded</c> body and are accepted only on authenticated TLS connections.
+</para></summary></member>
+  <member key="prometheus.query.Request#index"><summary><para>
+An index expression that restricts which indices are considered, for example <c>metrics-generic.prometheus-*</c>.
+If you omit it, the default expression <c>metrics-*</c> is used.
+Only indices with <c>index.mode: time_series</c> are considered.
+</para></summary></member>
+  <member key="prometheus.query.Request#limit"><summary><para>
+The maximum number of series to return. <c>0</c> means no limit from the request.
+</para></summary></member>
+  <member key="prometheus.query.Request#query"><summary><para>
+The PromQL expression to evaluate.
+</para></summary></member>
+  <member key="prometheus.query.Request#time"><summary><para>
+The evaluation instant, as an RFC 3339 timestamp or Unix time in seconds.
+Defaults to the current time.
+</para></summary></member>
+  <member key="prometheus.query.Request#timeout"><summary><para>
+The evaluation timeout, as a number of seconds or a duration such as <c>30s</c>.
+It must be positive and is capped by the <c>xpack.prometheus.query.timeout</c> cluster setting.
+</para></summary></member>
+</doc>

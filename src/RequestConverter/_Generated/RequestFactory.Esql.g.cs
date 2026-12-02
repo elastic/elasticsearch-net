@@ -25,53 +25,55 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlAsyncQuery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlAsyncQuery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.AsyncQueryRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Esql.AsyncQueryRequest>(serializer, body, "esql.async_query");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_partial_results":
-						{
-							if (parameter.Value is string value)
-								request.AllowPartialResults = bool.Parse(value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_partial_results":
+							{
+								if (parameter.Value is string value)
+									request.AllowPartialResults = bool.Parse(value);
+								continue;
+							}
 
-					case "delimiter":
-						{
-							if (parameter.Value is string value)
-								request.Delimiter = value;
-							continue;
-						}
+						case "delimiter":
+							{
+								if (parameter.Value is string value)
+									request.Delimiter = value;
+								continue;
+							}
 
-					case "drop_null_columns":
-						{
-							if (parameter.Value is string value)
-								request.DropNullColumns = bool.Parse(value);
-							continue;
-						}
+						case "drop_null_columns":
+							{
+								if (parameter.Value is string value)
+									request.DropNullColumns = bool.Parse(value);
+								continue;
+							}
 
-					case "format":
-						{
-							if (parameter.Value is string value)
-								request.Format = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Esql.EsqlFormat>.Parse(value);
-							continue;
-						}
+						case "format":
+							{
+								if (parameter.Value is string value)
+									request.Format = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Esql.EsqlFormat>.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.async_query", parameter.Key, e);
 				}
 			}
 		}
@@ -79,25 +81,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlAsyncQueryDelete(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlAsyncQueryDelete(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.AsyncQueryDeleteRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Esql.AsyncQueryDeleteRequest>(serializer, body, "esql.async_query_delete");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "id":
-						{
-							request.Id = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "id":
+							{
+								request.Id = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.async_query_delete'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("esql.async_query_delete", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.async_query_delete", parameter.Key, e);
 				}
 			}
 		}
@@ -105,94 +114,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlAsyncQueryGet(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlAsyncQueryGet(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.AsyncQueryGetRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Esql.AsyncQueryGetRequest>(serializer, body, "esql.async_query_get");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "id":
-						{
-							request.Id = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "id":
+							{
+								request.Id = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.async_query_get'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("esql.async_query_get", parameter.Key);
+							}
+					}
 				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
+				catch (System.Exception e) when (IsValueParseFailure(e))
 				{
-					case "drop_null_columns":
-						{
-							if (parameter.Value is string value)
-								request.DropNullColumns = bool.Parse(value);
-							continue;
-						}
-
-					case "format":
-						{
-							if (parameter.Value is string value)
-								request.Format = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Esql.EsqlFormat>.Parse(value);
-							continue;
-						}
-
-					case "keep_alive":
-						{
-							if (parameter.Value is string value)
-								request.KeepAlive = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "wait_for_completion_timeout":
-						{
-							if (parameter.Value is string value)
-								request.WaitForCompletionTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlAsyncQueryStop(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.AsyncQueryStopRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "id":
-						{
-							request.Id = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.async_query_stop'.");
-						}
+					throw InvalidParameter("esql.async_query_get", parameter.Key, e);
 				}
 			}
 		}
@@ -201,20 +148,48 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "drop_null_columns":
-						{
-							if (parameter.Value is string value)
-								request.DropNullColumns = bool.Parse(value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "drop_null_columns":
+							{
+								if (parameter.Value is string value)
+									request.DropNullColumns = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						case "format":
+							{
+								if (parameter.Value is string value)
+									request.Format = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Esql.EsqlFormat>.Parse(value);
+								continue;
+							}
+
+						case "keep_alive":
+							{
+								if (parameter.Value is string value)
+									request.KeepAlive = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "wait_for_completion_timeout":
+							{
+								if (parameter.Value is string value)
+									request.WaitForCompletionTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.async_query_get", parameter.Key, e);
 				}
 			}
 		}
@@ -222,25 +197,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlDeleteDataSource(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlAsyncQueryStop(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.DeleteDataSourceRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Esql.AsyncQueryStopRequest>(serializer, body, "esql.async_query_stop");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "id":
+							{
+								request.Id = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.delete_data_source'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("esql.async_query_stop", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.async_query_stop", parameter.Key, e);
 				}
 			}
 		}
@@ -249,27 +231,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "drop_null_columns":
+							{
+								if (parameter.Value is string value)
+									request.DropNullColumns = bool.Parse(value);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.async_query_stop", parameter.Key, e);
 				}
 			}
 		}
@@ -277,25 +259,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlDeleteDataset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlDeleteDataSource(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.DeleteDatasetRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Esql.DeleteDataSourceRequest>(serializer, body, "esql.delete_data_source");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.delete_dataset'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("esql.delete_data_source", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.delete_data_source", parameter.Key, e);
 				}
 			}
 		}
@@ -304,27 +293,34 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.delete_data_source", parameter.Key, e);
 				}
 			}
 		}
@@ -332,52 +328,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlDeleteView(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlDeleteDataset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.DeleteViewRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Esql.DeleteDatasetRequest>(serializer, body, "esql.delete_dataset");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Ids.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.delete_view'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("esql.delete_dataset", parameter.Key);
+							}
+					}
 				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlGetDataSource(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.GetDataSourceRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
+				catch (System.Exception e) when (IsValueParseFailure(e))
 				{
-					case "name":
-						{
-							if (parameter.Value is string value)
-								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.get_data_source'.");
-						}
+					throw InvalidParameter("esql.delete_dataset", parameter.Key, e);
 				}
 			}
 		}
@@ -386,20 +362,34 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.delete_dataset", parameter.Key, e);
 				}
 			}
 		}
@@ -407,26 +397,66 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlGetDataset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlDeleteView(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.GetDatasetRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Esql.DeleteViewRequest>(serializer, body, "esql.delete_view");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							if (parameter.Value is string value)
-								request.Name = Elastic.Clients.Elasticsearch.Names.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Ids.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.get_dataset'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("esql.delete_view", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.delete_view", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlGetDataSource(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Esql.GetDataSourceRequest>(serializer, body, "esql.get_data_source");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								if (parameter.Value is string value)
+									request.Name = Elastic.Clients.Elasticsearch.Names.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("esql.get_data_source", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.get_data_source", parameter.Key, e);
 				}
 			}
 		}
@@ -435,20 +465,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.get_data_source", parameter.Key, e);
 				}
 			}
 		}
@@ -456,89 +493,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlGetQuery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlGetDataset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.GetEsqlQueryRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Esql.GetDatasetRequest>(serializer, body, "esql.get_dataset");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "id":
-						{
-							request.Id = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								if (parameter.Value is string value)
+									request.Name = Elastic.Clients.Elasticsearch.Names.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.get_query'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("esql.get_dataset", parameter.Key);
+							}
+					}
 				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlGetView(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.GetViewRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
+				catch (System.Exception e) when (IsValueParseFailure(e))
 				{
-					case "name":
-						{
-							if (parameter.Value is string value)
-								request.Name = Elastic.Clients.Elasticsearch.Ids.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.get_view'.");
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlListQueries(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.ListQueriesRequest>(serializer, body);
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlPutDataSource(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.PutDataSourceRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.put_data_source'.");
-						}
+					throw InvalidParameter("esql.get_dataset", parameter.Key, e);
 				}
 			}
 		}
@@ -547,27 +528,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.get_dataset", parameter.Key, e);
 				}
 			}
 		}
@@ -575,30 +556,105 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlPutDataset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlGetQuery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.PutDatasetRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Esql.GetEsqlQueryRequest>(serializer, body, "esql.get_query");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "id":
+							{
+								request.Id = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.put_dataset'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("esql.get_query", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.get_query", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlGetView(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Esql.GetViewRequest>(serializer, body, "esql.get_view");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								if (parameter.Value is string value)
+									request.Name = Elastic.Clients.Elasticsearch.Ids.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("esql.get_view", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.get_view", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlListQueries(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Esql.ListQueriesRequest>(serializer, body, "esql.list_queries");
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlPutDataSource(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Esql.PutDataSourceRequest>(serializer, body, "esql.put_data_source");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("esql.put_data_source", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.put_data_source", parameter.Key, e);
 				}
 			}
 		}
@@ -607,27 +663,34 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.put_data_source", parameter.Key, e);
 				}
 			}
 		}
@@ -635,30 +698,68 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlPutView(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlPutDataset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.PutViewRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Esql.PutDatasetRequest>(serializer, body, "esql.put_dataset");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'esql.put_view'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("esql.put_dataset", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.put_dataset", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.put_dataset", parameter.Key, e);
 				}
 			}
 		}
@@ -666,53 +767,88 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEsqlQuery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlPutView(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Esql.PutViewRequest>(serializer, body, "esql.put_view");
+		if (pathParameters is not null)
 		{
-			throw new System.InvalidOperationException("Body is required.");
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Id.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("esql.put_view", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.put_view", parameter.Key, e);
+				}
+			}
 		}
 
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Esql.EsqlQueryRequest>(serializer, body);
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEsqlQuery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Esql.EsqlQueryRequest>(serializer, body, "esql.query");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "allow_partial_results":
-						{
-							if (parameter.Value is string value)
-								request.AllowPartialResults = bool.Parse(value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "allow_partial_results":
+							{
+								if (parameter.Value is string value)
+									request.AllowPartialResults = bool.Parse(value);
+								continue;
+							}
 
-					case "delimiter":
-						{
-							if (parameter.Value is string value)
-								request.Delimiter = value;
-							continue;
-						}
+						case "delimiter":
+							{
+								if (parameter.Value is string value)
+									request.Delimiter = value;
+								continue;
+							}
 
-					case "drop_null_columns":
-						{
-							if (parameter.Value is string value)
-								request.DropNullColumns = bool.Parse(value);
-							continue;
-						}
+						case "drop_null_columns":
+							{
+								if (parameter.Value is string value)
+									request.DropNullColumns = bool.Parse(value);
+								continue;
+							}
 
-					case "format":
-						{
-							if (parameter.Value is string value)
-								request.Format = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Esql.EsqlFormat>.Parse(value);
-							continue;
-						}
+						case "format":
+							{
+								if (parameter.Value is string value)
+									request.Format = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Esql.EsqlFormat>.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("esql.query", parameter.Key, e);
 				}
 			}
 		}

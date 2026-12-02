@@ -363,6 +363,13 @@ internal static class ApiUrlLookup
 	internal static ApiUrls ProjectGetManyRouting = new ApiUrls(new[] { "_project_routing" });
 	internal static ApiUrls ProjectGetRouting = new ApiUrls(new[] { "_project_routing/{name}" });
 	internal static ApiUrls ProjectTags = new ApiUrls(new[] { "_project/tags" });
+	internal static ApiUrls PrometheusLabels = new ApiUrls(new[] { "_prometheus/api/v1/labels", "_prometheus/{index}/api/v1/labels" });
+	internal static ApiUrls PrometheusLabelValues = new ApiUrls(new[] { "_prometheus/api/v1/label/{name}/values", "_prometheus/{index}/api/v1/label/{name}/values" });
+	internal static ApiUrls PrometheusMetadata = new ApiUrls(new[] { "_prometheus/api/v1/metadata", "_prometheus/{index}/api/v1/metadata" });
+	internal static ApiUrls PrometheusQuery = new ApiUrls(new[] { "_prometheus/api/v1/query", "_prometheus/{index}/api/v1/query" });
+	internal static ApiUrls PrometheusQueryRange = new ApiUrls(new[] { "_prometheus/api/v1/query_range", "_prometheus/{index}/api/v1/query_range" });
+	internal static ApiUrls PrometheusSeries = new ApiUrls(new[] { "_prometheus/api/v1/series", "_prometheus/{index}/api/v1/series" });
+	internal static ApiUrls PrometheusStatusBuildinfo = new ApiUrls(new[] { "_prometheus/api/v1/status/buildinfo", "_prometheus/{index}/api/v1/status/buildinfo" });
 	internal static ApiUrls QueryRulesDeleteRule = new ApiUrls(new[] { "_query_rules/{ruleset_id}/_rule/{rule_id}" });
 	internal static ApiUrls QueryRulesDeleteRuleset = new ApiUrls(new[] { "_query_rules/{ruleset_id}" });
 	internal static ApiUrls QueryRulesGetRule = new ApiUrls(new[] { "_query_rules/{ruleset_id}/_rule/{rule_id}" });

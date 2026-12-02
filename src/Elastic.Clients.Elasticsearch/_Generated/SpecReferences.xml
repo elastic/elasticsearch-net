@@ -12866,6 +12866,76 @@
       </para>
     </remarks>
   </member>
+  <member key="prometheus._types.QueryResult">
+    <remarks>
+      <para>
+        <see href="https://github.com/elastic/elasticsearch-specification/blob/cb1cb2c79490959e14389c3e8a16fc714c3f8ad0/specification/prometheus/_types/QueryResult.ts#L22-L31">View specification</see>
+      </para>
+    </remarks>
+  </member>
+  <member key="prometheus.label_values.Request">
+    <remarks>
+      <para>
+        <see href="https://github.com/elastic/elasticsearch-specification/blob/cb1cb2c79490959e14389c3e8a16fc714c3f8ad0/specification/prometheus/label_values/PrometheusLabelValuesRequest.ts#L24-L83">View specification</see>
+      </para>
+    </remarks>
+  </member>
+  <member key="prometheus.labels.Request">
+    <remarks>
+      <para>
+        <see href="https://github.com/elastic/elasticsearch-specification/blob/cb1cb2c79490959e14389c3e8a16fc714c3f8ad0/specification/prometheus/labels/PrometheusLabelsRequest.ts#L24-L77">View specification</see>
+      </para>
+    </remarks>
+  </member>
+  <member key="prometheus.metadata.MetricMetadata">
+    <remarks>
+      <para>
+        <see href="https://github.com/elastic/elasticsearch-specification/blob/cb1cb2c79490959e14389c3e8a16fc714c3f8ad0/specification/prometheus/metadata/types.ts#L20-L33">View specification</see>
+      </para>
+    </remarks>
+  </member>
+  <member key="prometheus.metadata.Request">
+    <remarks>
+      <para>
+        <see href="https://github.com/elastic/elasticsearch-specification/blob/cb1cb2c79490959e14389c3e8a16fc714c3f8ad0/specification/prometheus/metadata/PrometheusMetadataRequest.ts#L24-L71">View specification</see>
+      </para>
+    </remarks>
+  </member>
+  <member key="prometheus.query.Request">
+    <remarks>
+      <para>
+        <see href="https://github.com/elastic/elasticsearch-specification/blob/cb1cb2c79490959e14389c3e8a16fc714c3f8ad0/specification/prometheus/query/PrometheusQueryRequest.ts#L24-L77">View specification</see>
+      </para>
+    </remarks>
+  </member>
+  <member key="prometheus.query_range.Request">
+    <remarks>
+      <para>
+        <see href="https://github.com/elastic/elasticsearch-specification/blob/cb1cb2c79490959e14389c3e8a16fc714c3f8ad0/specification/prometheus/query_range/PrometheusQueryRangeRequest.ts#L24-L83">View specification</see>
+      </para>
+    </remarks>
+  </member>
+  <member key="prometheus.series.Request">
+    <remarks>
+      <para>
+        <see href="https://github.com/elastic/elasticsearch-specification/blob/cb1cb2c79490959e14389c3e8a16fc714c3f8ad0/specification/prometheus/series/PrometheusSeriesRequest.ts#L24-L77">View specification</see>
+      </para>
+    </remarks>
+  </member>
+  <member key="prometheus.status_buildinfo.BuildInfo">
+    <remarks>
+      <para>
+        <see href="https://github.com/elastic/elasticsearch-specification/blob/cb1cb2c79490959e14389c3e8a16fc714c3f8ad0/specification/prometheus/status_buildinfo/types.ts#L23-L40">View specification</see>
+      </para>
+    </remarks>
+  </member>
+  <member key="prometheus.status_buildinfo.Request">
+    <remarks>
+      <para>
+        <see href="https://github.com/elastic/elasticsearch-specification/blob/cb1cb2c79490959e14389c3e8a16fc714c3f8ad0/specification/prometheus/status_buildinfo/PrometheusStatusBuildinfoRequest.ts#L23-L53">View specification</see>
+      </para>
+    </remarks>
+  </member>
   <member key="query_rules._types.QueryRule">
     <remarks>
       <para>

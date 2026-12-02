@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="prometheus.metadata.MetricMetadata#help"><summary><para>
+The help text. It is always an empty string.
+</para></summary></member>
+  <member key="prometheus.metadata.MetricMetadata#type"><summary><para>
+The metric type, such as <c>counter</c>, <c>gauge</c> or <c>histogram</c>.
+</para></summary></member>
+  <member key="prometheus.metadata.MetricMetadata#unit"><summary><para>
+The metric unit, or an empty string if there is none.
+</para></summary></member>
+</doc>

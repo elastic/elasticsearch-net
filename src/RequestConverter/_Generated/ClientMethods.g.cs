@@ -1633,6 +1633,41 @@ internal static class ClientMethods
 		}
 ,
 		{
+			"prometheus.label_values",
+			new ClientCallInfo("Prometheus", "LabelValues", 0, -1)
+		}
+,
+		{
+			"prometheus.labels",
+			new ClientCallInfo("Prometheus", "Labels", 0, 0)
+		}
+,
+		{
+			"prometheus.metadata",
+			new ClientCallInfo("Prometheus", "Metadata", 0, 0)
+		}
+,
+		{
+			"prometheus.query",
+			new ClientCallInfo("Prometheus", "Query", 0, 0)
+		}
+,
+		{
+			"prometheus.query_range",
+			new ClientCallInfo("Prometheus", "QueryRange", 0, 0)
+		}
+,
+		{
+			"prometheus.series",
+			new ClientCallInfo("Prometheus", "Series", 0, 0)
+		}
+,
+		{
+			"prometheus.status_buildinfo",
+			new ClientCallInfo("Prometheus", "StatusBuildinfo", 0, 0)
+		}
+,
+		{
 			"put_script",
 			new ClientCallInfo("", "PutScript", 0, -1)
 		}
