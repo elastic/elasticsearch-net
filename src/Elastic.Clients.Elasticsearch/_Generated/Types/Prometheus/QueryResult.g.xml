@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="prometheus._types.QueryResult#result"><summary><para>
+The result series. Sample values are JSON strings, including <c>NaN</c>, <c>+Inf</c> and <c>-Inf</c>.
+</para></summary></member>
+  <member key="prometheus._types.QueryResult#resultType"><summary><para>
+The type of the result: <c>vector</c> for an instant query, <c>matrix</c> for a range query.
+</para></summary></member>
+</doc>

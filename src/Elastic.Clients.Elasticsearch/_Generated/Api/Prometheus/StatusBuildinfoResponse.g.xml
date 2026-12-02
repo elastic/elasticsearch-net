@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="prometheus.status_buildinfo.Response#data"><summary><para>
+The Elasticsearch build information.
+</para></summary></member>
+  <member key="prometheus.status_buildinfo.Response#status"><summary><para>
+The status of the request. It is always <c>success</c>.
+</para></summary></member>
+</doc>
