@@ -93,11 +93,11 @@ Two more fields let a host handle a failure without matching the message:
   that request only.
 - `code` names the class of the failure. A failure the converter cannot classify has no `code`.
 
-| `code`                 | Meaning                                                                                 |
-|------------------------|-----------------------------------------------------------------------------------------|
-| `invalid_body`         | The body does not fit the endpoint: malformed JSON, a wrong-typed value, or no object.  |
-| `invalid_parameter`    | The value of a path or query parameter could not be parsed.                             |
-| `unsupported_endpoint` | The client has no request type for the endpoint, so no request for it can be converted. |
+| `code`                 | Meaning                                                                                                         |
+|------------------------|-----------------------------------------------------------------------------------------------------------------|
+| `invalid_body`         | The body does not fit the endpoint: malformed JSON, a wrong-typed value, no object, or a missing required body. |
+| `invalid_parameter`    | A parameter does not fit the endpoint: its value does not parse, or the path parameter is unknown.              |
+| `unsupported_endpoint` | The client has no request type for the endpoint, so no request for it can be converted.                         |
 
 Set `options.debug` to `true` to append the full exception (type + stack trace) after a
 `--- debug ---` marker for diagnosing unexpected failures.
