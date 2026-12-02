@@ -13,11 +13,17 @@ namespace RequestConverter;
 [JsonConverter(typeof(JsonStringEnumConverter<ErrorCode>))]
 public enum ErrorCode
 {
-	/// <summary>The body does not fit the endpoint: malformed JSON, a value of the wrong type, or no JSON object.</summary>
+	/// <summary>
+	/// The body does not fit the endpoint: malformed JSON, a value of the wrong type, no JSON object, or no body where the
+	/// endpoint requires one.
+	/// </summary>
 	[JsonStringEnumMemberName("invalid_body")]
 	InvalidBody,
 
-	/// <summary>The value of a path or query parameter could not be parsed.</summary>
+	/// <summary>
+	/// A path or query parameter does not fit the endpoint: its value does not parse, or the endpoint has no path
+	/// parameter of that name.
+	/// </summary>
 	[JsonStringEnumMemberName("invalid_parameter")]
 	InvalidParameter,
 
