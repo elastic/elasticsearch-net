@@ -46,4 +46,7 @@ public sealed partial class LifecycleExplainUnmanaged : Elastic.Clients.Elastics
 	public required string Index { get; set; }
 
 	public bool Managed => false;
+
+	/// <include file="LifecycleExplainUnmanaged.g.xml" path="doc/member[@key='ilm.explain_lifecycle.LifecycleExplainUnmanaged#unmanaged_reason']/*"/>
+	public string? UnmanagedReason { get; set; }
 }

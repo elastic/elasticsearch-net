@@ -12,6 +12,10 @@ The number of data streams in this index mode that are managed by data stream li
   <member key="xpack.usage.IndexModeUsage#data_streams_managed_by_ilm"><summary><para>
 The number of data streams in this index mode that are managed by index lifecycle management.
 </para></summary></member>
+  <member key="xpack.usage.IndexModeUsage#data_streams_managed_by_minimum_lifecycle"><summary><para>
+The number of data streams in this index mode that are managed by the minimum lifecycle. These are also included in <c>data_streams_managed_by_dlm</c>.
+Not reported when index lifecycle management is unavailable.
+</para></summary></member>
   <member key="xpack.usage.IndexModeUsage#indices_count"><summary><para>
 The number of indices in this index mode.
 </para></summary></member>

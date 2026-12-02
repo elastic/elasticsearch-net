@@ -25,7 +25,7 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static readonly System.Collections.Frozen.FrozenDictionary<string, System.Func<Elastic.Transport.Serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>?, System.Collections.Generic.IReadOnlyDictionary<string, string>?, string, System.Collections.Generic.ICollection<string>, Elastic.Clients.Elasticsearch.Requests.Request?>> Lookup = System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary(new System.Collections.Generic.Dictionary<string, System.Func<Elastic.Transport.Serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>?, System.Collections.Generic.IReadOnlyDictionary<string, string>?, string, System.Collections.Generic.ICollection<string>, Elastic.Clients.Elasticsearch.Requests.Request?>>
+	private static readonly System.Collections.Frozen.FrozenDictionary<string, System.Func<Elastic.Transport.Serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>?, System.Collections.Generic.IReadOnlyDictionary<string, string>?, string, System.Collections.Generic.ICollection<string>, Elastic.Clients.Elasticsearch.Requests.Request>> Lookup = System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary(new System.Collections.Generic.Dictionary<string, System.Func<Elastic.Transport.Serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>?, System.Collections.Generic.IReadOnlyDictionary<string, string>?, string, System.Collections.Generic.ICollection<string>, Elastic.Clients.Elasticsearch.Requests.Request>>
 	{
 		{
 			"async_search.delete",
@@ -903,6 +903,16 @@ internal static partial class RequestFactory
 		}
 ,
 		{
+			"inference.chat_completion",
+			CreateInferenceChatCompletion
+		}
+,
+		{
+			"inference.chat_completion_streaming",
+			CreateInferenceChatCompletionStreaming
+		}
+,
+		{
 			"inference.chat_completion_unified",
 			CreateInferenceChatCompletionUnified
 		}
@@ -950,11 +960,6 @@ internal static partial class RequestFactory
 		{
 			"inference.inference",
 			CreateInferenceInference
-		}
-,
-		{
-			"inference.non_streaming_chat_completion",
-			CreateInferenceNonStreamingChatCompletion
 		}
 ,
 		{
@@ -1685,6 +1690,46 @@ internal static partial class RequestFactory
 		{
 			"project.tags",
 			CreateProjectTags
+		}
+,
+		{
+			"prometheus.label_values",
+			CreatePrometheusLabelValues
+		}
+,
+		{
+			"prometheus.labels",
+			CreatePrometheusLabels
+		}
+,
+		{
+			"prometheus.metadata",
+			CreatePrometheusMetadata
+		}
+,
+		{
+			"prometheus.query",
+			CreatePrometheusQuery
+		}
+,
+		{
+			"prometheus.query_exemplars",
+			CreatePrometheusQueryExemplars
+		}
+,
+		{
+			"prometheus.query_range",
+			CreatePrometheusQueryRange
+		}
+,
+		{
+			"prometheus.series",
+			CreatePrometheusSeries
+		}
+,
+		{
+			"prometheus.status_buildinfo",
+			CreatePrometheusStatusBuildinfo
 		}
 ,
 		{

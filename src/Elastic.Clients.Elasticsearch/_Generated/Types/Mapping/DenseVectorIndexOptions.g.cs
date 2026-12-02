@@ -68,6 +68,9 @@ public sealed partial class DenseVectorIndexOptions
 	/// <include file="DenseVectorIndexOptions.g.xml" path="doc/member[@key='_types.mapping.DenseVectorIndexOptions#m']/*"/>
 	public int? M { get; set; }
 
+	/// <include file="DenseVectorIndexOptions.g.xml" path="doc/member[@key='_types.mapping.DenseVectorIndexOptions#on_disk_merge']/*"/>
+	public bool? OnDiskMerge { get; set; }
+
 	/// <include file="DenseVectorIndexOptions.g.xml" path="doc/member[@key='_types.mapping.DenseVectorIndexOptions#on_disk_rescore']/*"/>
 	public bool? OnDiskRescore { get; set; }
 
@@ -155,6 +158,13 @@ public readonly partial struct DenseVectorIndexOptionsDescriptor
 	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptionsDescriptor M(int? value)
 	{
 		Instance.M = value;
+		return this;
+	}
+
+	/// <include file="DenseVectorIndexOptions.g.xml" path="doc/member[@key='_types.mapping.DenseVectorIndexOptions#on_disk_merge']/*"/>
+	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptionsDescriptor OnDiskMerge(bool? value = true)
+	{
+		Instance.OnDiskMerge = value;
 		return this;
 	}
 

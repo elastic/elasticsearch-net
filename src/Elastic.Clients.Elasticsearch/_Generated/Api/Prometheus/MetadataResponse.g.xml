@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="prometheus.metadata.Response#data"><summary><para>
+The metadata entries, keyed by metric name.
+</para></summary></member>
+  <member key="prometheus.metadata.Response#status"><summary><para>
+The status of the request: <c>success</c>.
+</para></summary></member>
+  <member key="prometheus.metadata.Response#warnings"><summary><para>
+Warnings, such as a notice that the results were truncated because of <c>limit</c>.
+</para></summary></member>
+</doc>

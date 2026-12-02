@@ -27,6 +27,7 @@ public sealed partial class PutInferenceResponseConverter : System.Text.Json.Ser
 {
 	private static readonly System.Text.Json.JsonEncodedText PropChunkingSettings = System.Text.Json.JsonEncodedText.Encode("chunking_settings"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropInferenceId = System.Text.Json.JsonEncodedText.Encode("inference_id"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropMetadata = System.Text.Json.JsonEncodedText.Encode("metadata"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropService = System.Text.Json.JsonEncodedText.Encode("service"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropServiceSettings = System.Text.Json.JsonEncodedText.Encode("service_settings"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropTaskSettings = System.Text.Json.JsonEncodedText.Encode("task_settings"u8);
@@ -37,6 +38,7 @@ public sealed partial class PutInferenceResponseConverter : System.Text.Json.Ser
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettings?> propChunkingSettings = default;
 		LocalJsonValue<string> propInferenceId = default;
+		LocalJsonValue<Elastic.Clients.Elasticsearch.Inference.EndpointMetadata?> propMetadata = default;
 		LocalJsonValue<string> propService = default;
 		LocalJsonValue<object> propServiceSettings = default;
 		LocalJsonValue<object?> propTaskSettings = default;
@@ -49,6 +51,11 @@ public sealed partial class PutInferenceResponseConverter : System.Text.Json.Ser
 			}
 
 			if (propInferenceId.TryReadProperty(ref reader, options, PropInferenceId, null))
+			{
+				continue;
+			}
+
+			if (propMetadata.TryReadProperty(ref reader, options, PropMetadata, null))
 			{
 				continue;
 			}
@@ -87,6 +94,7 @@ public sealed partial class PutInferenceResponseConverter : System.Text.Json.Ser
 		{
 			ChunkingSettings = propChunkingSettings.Value,
 			InferenceId = propInferenceId.Value,
+			Metadata = propMetadata.Value,
 			Service = propService.Value,
 			ServiceSettings = propServiceSettings.Value,
 			TaskSettings = propTaskSettings.Value,
@@ -99,6 +107,7 @@ public sealed partial class PutInferenceResponseConverter : System.Text.Json.Ser
 		writer.WriteStartObject();
 		writer.WriteProperty(options, PropChunkingSettings, value.ChunkingSettings, null, null);
 		writer.WriteProperty(options, PropInferenceId, value.InferenceId, null, null);
+		writer.WriteProperty(options, PropMetadata, value.Metadata, null, null);
 		writer.WriteProperty(options, PropService, value.Service, null, null);
 		writer.WriteProperty(options, PropServiceSettings, value.ServiceSettings, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, object v) => w.WriteValueEx<object>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.SourceMarker<object>)));
 		writer.WriteProperty(options, PropTaskSettings, value.TaskSettings, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, object? v) => w.WriteValueEx<object?>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.SourceMarker<object?>)));

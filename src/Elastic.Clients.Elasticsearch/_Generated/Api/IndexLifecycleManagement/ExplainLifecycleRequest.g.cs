@@ -27,6 +27,9 @@ namespace Elastic.Clients.Elasticsearch.IndexLifecycleManagement;
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='ilm.explain_lifecycle.Request']/*"/>
 public sealed partial class ExplainLifecycleRequestParameters : Elastic.Transport.RequestParameters
 {
+	/// <include file="ExplainLifecycleRequest.g.xml" path="doc/member[@key='ilm.explain_lifecycle.Request#expand_wildcards']/*"/>
+	public System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.ExpandWildcard>? ExpandWildcards { get => Q<System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.ExpandWildcard>?>("expand_wildcards"); set => Q("expand_wildcards", value); }
+
 	/// <include file="ExplainLifecycleRequest.g.xml" path="doc/member[@key='ilm.explain_lifecycle.Request#master_timeout']/*"/>
 	public Elastic.Clients.Elasticsearch.Duration? MasterTimeout { get => Q<Elastic.Clients.Elasticsearch.Duration?>("master_timeout"); set => Q("master_timeout", value); }
 
@@ -68,6 +71,9 @@ public sealed partial class ExplainLifecycleRequest : Elastic.Clients.Elasticsea
 	/// <include file="ExplainLifecycleRequest.g.xml" path="doc/member[@key='ilm.explain_lifecycle.Request#index']/*"/>
 	public required Elastic.Clients.Elasticsearch.IndexName Index { get => P<Elastic.Clients.Elasticsearch.IndexName>("index"); set => PR("index", value); }
 
+	/// <include file="ExplainLifecycleRequest.g.xml" path="doc/member[@key='ilm.explain_lifecycle.Request#expand_wildcards']/*"/>
+	public System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.ExpandWildcard>? ExpandWildcards { get => Q<System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.ExpandWildcard>?>("expand_wildcards"); set => Q("expand_wildcards", value); }
+
 	/// <include file="ExplainLifecycleRequest.g.xml" path="doc/member[@key='ilm.explain_lifecycle.Request#master_timeout']/*"/>
 	public Elastic.Clients.Elasticsearch.Duration? MasterTimeout { get => Q<Elastic.Clients.Elasticsearch.Duration?>("master_timeout"); set => Q("master_timeout", value); }
 
@@ -108,6 +114,20 @@ public readonly partial struct ExplainLifecycleRequestDescriptor
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ExplainLifecycleRequestDescriptor Index(Elastic.Clients.Elasticsearch.IndexName value)
 	{
 		Instance.Index = value;
+		return this;
+	}
+
+	/// <include file="ExplainLifecycleRequest.g.xml" path="doc/member[@key='ilm.explain_lifecycle.Request#expand_wildcards']/*"/>
+	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ExplainLifecycleRequestDescriptor ExpandWildcards(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.ExpandWildcard>? value)
+	{
+		Instance.ExpandWildcards = value;
+		return this;
+	}
+
+	/// <include file="ExplainLifecycleRequest.g.xml" path="doc/member[@key='ilm.explain_lifecycle.Request#expand_wildcards']/*"/>
+	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ExplainLifecycleRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	{
+		Instance.ExpandWildcards = [.. values];
 		return this;
 	}
 
@@ -217,6 +237,20 @@ public readonly partial struct ExplainLifecycleRequestDescriptor<TDocument>
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ExplainLifecycleRequestDescriptor<TDocument> Index(Elastic.Clients.Elasticsearch.IndexName value)
 	{
 		Instance.Index = value;
+		return this;
+	}
+
+	/// <include file="ExplainLifecycleRequest.g.xml" path="doc/member[@key='ilm.explain_lifecycle.Request#expand_wildcards']/*"/>
+	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ExplainLifecycleRequestDescriptor<TDocument> ExpandWildcards(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.ExpandWildcard>? value)
+	{
+		Instance.ExpandWildcards = value;
+		return this;
+	}
+
+	/// <include file="ExplainLifecycleRequest.g.xml" path="doc/member[@key='ilm.explain_lifecycle.Request#expand_wildcards']/*"/>
+	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ExplainLifecycleRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	{
+		Instance.ExpandWildcards = [.. values];
 		return this;
 	}
 

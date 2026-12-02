@@ -27,11 +27,13 @@ public sealed partial class LifecycleExplainUnmanagedConverter : System.Text.Jso
 {
 	private static readonly System.Text.Json.JsonEncodedText PropIndex = System.Text.Json.JsonEncodedText.Encode("index"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropManaged = System.Text.Json.JsonEncodedText.Encode("managed"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropUnmanagedReason = System.Text.Json.JsonEncodedText.Encode("unmanaged_reason"u8);
 
 	public override Elastic.Clients.Elasticsearch.IndexLifecycleManagement.LifecycleExplainUnmanaged Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
 		LocalJsonValue<string> propIndex = default;
+		LocalJsonValue<string?> propUnmanagedReason = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
 			if (propIndex.TryReadProperty(ref reader, options, PropIndex, null))
@@ -42,6 +44,11 @@ public sealed partial class LifecycleExplainUnmanagedConverter : System.Text.Jso
 			if (reader.ValueTextEquals(PropManaged))
 			{
 				reader.SafeSkip();
+				continue;
+			}
+
+			if (propUnmanagedReason.TryReadProperty(ref reader, options, PropUnmanagedReason, null))
+			{
 				continue;
 			}
 
@@ -57,7 +64,8 @@ public sealed partial class LifecycleExplainUnmanagedConverter : System.Text.Jso
 		reader.ValidateToken(System.Text.Json.JsonTokenType.EndObject);
 		return new Elastic.Clients.Elasticsearch.IndexLifecycleManagement.LifecycleExplainUnmanaged(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance)
 		{
-			Index = propIndex.Value
+			Index = propIndex.Value,
+			UnmanagedReason = propUnmanagedReason.Value
 		};
 	}
 
@@ -66,6 +74,7 @@ public sealed partial class LifecycleExplainUnmanagedConverter : System.Text.Jso
 		writer.WriteStartObject();
 		writer.WriteProperty(options, PropIndex, value.Index, null, null);
 		writer.WriteProperty(options, PropManaged, value.Managed, null, null);
+		writer.WriteProperty(options, PropUnmanagedReason, value.UnmanagedReason, null, null);
 		writer.WriteEndObject();
 	}
 }

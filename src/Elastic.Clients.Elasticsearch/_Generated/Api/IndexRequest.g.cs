@@ -73,18 +73,6 @@ public sealed partial class IndexRequestParameters : Elastic.Transport.RequestPa
 public partial class IndexRequest<TDocument> : Elastic.Clients.Elasticsearch.Requests.PlainRequest<Elastic.Clients.Elasticsearch.IndexRequestParameters>
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public IndexRequest(TDocument document, Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id? id) : base(r => r.Required("index", index).Optional("_slice", routeSlice).Optional("id", id))
-	{
-		Document = document;
-	}
-
-	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public IndexRequest(TDocument document, Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice) : base(r => r.Required("index", index).Optional("_slice", routeSlice))
-	{
-		Document = document;
-	}
-
-	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 	public IndexRequest(TDocument document, Elastic.Clients.Elasticsearch.IndexName index, Elastic.Clients.Elasticsearch.Id? id) : base(r => r.Required("index", index).Optional("id", id))
 	{
 		Document = document;
@@ -180,16 +168,6 @@ public readonly partial struct IndexRequestDescriptor<TDocument>
 	public IndexRequestDescriptor(Elastic.Clients.Elasticsearch.IndexRequest<TDocument> instance)
 	{
 		Instance = instance;
-	}
-
-	public IndexRequestDescriptor(TDocument document, Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id? id)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.IndexRequest<TDocument>(document, index, routeSlice, id);
-	}
-
-	public IndexRequestDescriptor(TDocument document, Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.IndexRequest<TDocument>(document, index, routeSlice);
 	}
 
 	public IndexRequestDescriptor(TDocument document, Elastic.Clients.Elasticsearch.IndexName index, Elastic.Clients.Elasticsearch.Id? id)

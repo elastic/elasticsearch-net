@@ -53,6 +53,12 @@ public partial class ExplainLifecycleRequest : RequestConverter.IClientCallForma
 				Index.FormatCode(writer);
 			}
 
+			if (ExpandWildcards is not null)
+			{
+				initializer.Property("ExpandWildcards");
+				writer.WriteInlineList(ExpandWildcards, (w, item) => { Elastic.Clients.Elasticsearch.ExpandWildcardCodeFormatter.FormatCode(item, w); });
+			}
+
 			if (MasterTimeout is not null)
 			{
 				initializer.Property("MasterTimeout");
@@ -87,6 +93,11 @@ public partial class ExplainLifecycleRequest : RequestConverter.IClientCallForma
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
+		if (ExpandWildcards is not null)
+		{
+			writer.WriteFluentParams("ExpandWildcards", ExpandWildcards, (w, item) => { Elastic.Clients.Elasticsearch.ExpandWildcardCodeFormatter.FormatCode(item, w); });
+		}
+
 		if (MasterTimeout is not null)
 		{
 			writer.WriteFluentCall("MasterTimeout", (w) => { MasterTimeout.FormatCode(w); });

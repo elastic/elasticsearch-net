@@ -165,18 +165,6 @@ public partial class IndexRequest<TDocument> : RequestConverter.IClientCallForma
 		}
 
 		writer.Write(", ");
-		writer.WriteInlineArgumentLabel("routeSlice");
-		if (RouteSlice is not null)
-		{
-			using var _oi = writer.ForceObjectInitializer();
-			writer.WriteString(RouteSlice);
-		}
-		else
-		{
-			writer.Write("null");
-		}
-
-		writer.Write(", ");
 		writer.WriteInlineArgumentLabel("id");
 		if (Id is not null)
 		{
@@ -192,6 +180,11 @@ public partial class IndexRequest<TDocument> : RequestConverter.IClientCallForma
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
+		if (RouteSlice is not null)
+		{
+			writer.WriteFluentCall("RouteSlice", (w) => { w.WriteString(RouteSlice); });
+		}
+
 		if (IfPrimaryTerm is not null)
 		{
 			writer.WriteFluentCall("IfPrimaryTerm", (w) => { w.WriteValue(IfPrimaryTerm.Value); w.Write("L"); });

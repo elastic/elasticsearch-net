@@ -68,11 +68,6 @@ public sealed partial class ExistsRequest : Elastic.Clients.Elasticsearch.Reques
 	{
 	}
 
-	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public ExistsRequest(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id) : base(r => r.Required("index", index).Optional("_slice", routeSlice).Required("id", id))
-	{
-	}
-
 	public ExistsRequest()
 	{
 	}
@@ -146,11 +141,6 @@ public readonly partial struct ExistsRequestDescriptor
 	public ExistsRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, Elastic.Clients.Elasticsearch.Id id)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.ExistsRequest(index, id);
-	}
-
-	public ExistsRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.ExistsRequest(index, routeSlice, id);
 	}
 
 	[System.Obsolete("The use of the parameterless constructor is not permitted for this type.")]
@@ -379,11 +369,6 @@ public readonly partial struct ExistsRequestDescriptor<TDocument>
 	public ExistsRequestDescriptor(Elastic.Clients.Elasticsearch.Id id)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.ExistsRequest(typeof(TDocument), id);
-	}
-
-	public ExistsRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.ExistsRequest(index, routeSlice, id);
 	}
 
 	[System.Obsolete("The use of the parameterless constructor is not permitted for this type.")]

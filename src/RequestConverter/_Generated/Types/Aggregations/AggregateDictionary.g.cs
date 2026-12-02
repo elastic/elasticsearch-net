@@ -319,153 +319,159 @@ public partial class AggregateDictionary : RequestConverter.ICodeFormattable
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.SamplerAggregate c49)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregate c49)
 				{
-					writer.WriteFluentVariantAdd("Sampler", (w) => { w.WriteString(kvp.Key); }, (w) => { c49.FormatCode(w); });
+					writer.WriteFluentVariantAdd("RoaringBitmap", (w) => { w.WriteString(kvp.Key); }, (w) => { c49.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregate c50)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.SamplerAggregate c50)
 				{
-					writer.WriteFluentVariantAdd("ScriptedMetric", (w) => { w.WriteString(kvp.Key); }, (w) => { c50.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Sampler", (w) => { w.WriteString(kvp.Key); }, (w) => { c50.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.SignificantLongTermsAggregate c51)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregate c51)
 				{
-					writer.WriteFluentVariantAdd("SignificantLongTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c51.FormatCode(w); });
+					writer.WriteFluentVariantAdd("ScriptedMetric", (w) => { w.WriteString(kvp.Key); }, (w) => { c51.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.SignificantStringTermsAggregate c52)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.SignificantLongTermsAggregate c52)
 				{
-					writer.WriteFluentVariantAdd("SignificantStringTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c52.FormatCode(w); });
+					writer.WriteFluentVariantAdd("SignificantLongTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c52.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.CumulativeCardinalityAggregate c53)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.SignificantStringTermsAggregate c53)
 				{
-					writer.WriteFluentVariantAdd("CumulativeCardinality", (w) => { w.WriteString(kvp.Key); }, (w) => { c53.FormatCode(w); });
+					writer.WriteFluentVariantAdd("SignificantStringTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c53.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.SimpleValueAggregate c54)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.CumulativeCardinalityAggregate c54)
 				{
-					writer.WriteFluentVariantAdd("SimpleValue", (w) => { w.WriteString(kvp.Key); }, (w) => { c54.FormatCode(w); });
+					writer.WriteFluentVariantAdd("CumulativeCardinality", (w) => { w.WriteString(kvp.Key); }, (w) => { c54.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.StringRareTermsAggregate c55)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.SimpleValueAggregate c55)
 				{
-					writer.WriteFluentVariantAdd("StringRareTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c55.FormatCode(w); });
+					writer.WriteFluentVariantAdd("SimpleValue", (w) => { w.WriteString(kvp.Key); }, (w) => { c55.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.StatsAggregate c56)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.StringRareTermsAggregate c56)
 				{
-					writer.WriteFluentVariantAdd("Stats", (w) => { w.WriteString(kvp.Key); }, (w) => { c56.FormatCode(w); });
+					writer.WriteFluentVariantAdd("StringRareTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c56.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.StatsBucketAggregate c57)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.StatsAggregate c57)
 				{
-					writer.WriteFluentVariantAdd("StatsBucket", (w) => { w.WriteString(kvp.Key); }, (w) => { c57.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Stats", (w) => { w.WriteString(kvp.Key); }, (w) => { c57.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.StringTermsAggregate c58)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.StatsBucketAggregate c58)
 				{
-					writer.WriteFluentVariantAdd("StringTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c58.FormatCode(w); });
+					writer.WriteFluentVariantAdd("StatsBucket", (w) => { w.WriteString(kvp.Key); }, (w) => { c58.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.StringStatsAggregate c59)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.StringTermsAggregate c59)
 				{
-					writer.WriteFluentVariantAdd("StringStats", (w) => { w.WriteString(kvp.Key); }, (w) => { c59.FormatCode(w); });
+					writer.WriteFluentVariantAdd("StringTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c59.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.SumAggregate c60)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.StringStatsAggregate c60)
 				{
-					writer.WriteFluentVariantAdd("Sum", (w) => { w.WriteString(kvp.Key); }, (w) => { c60.FormatCode(w); });
+					writer.WriteFluentVariantAdd("StringStats", (w) => { w.WriteString(kvp.Key); }, (w) => { c60.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.TTestAggregate c61)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.SumAggregate c61)
 				{
-					writer.WriteFluentVariantAdd("TTest", (w) => { w.WriteString(kvp.Key); }, (w) => { c61.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Sum", (w) => { w.WriteString(kvp.Key); }, (w) => { c61.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.TDigestPercentileRanksAggregate c62)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.TTestAggregate c62)
 				{
-					writer.WriteFluentVariantAdd("TDigestPercentileRanks", (w) => { w.WriteString(kvp.Key); }, (w) => { c62.FormatCode(w); });
+					writer.WriteFluentVariantAdd("TTest", (w) => { w.WriteString(kvp.Key); }, (w) => { c62.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.TDigestPercentilesAggregate c63)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.TDigestPercentileRanksAggregate c63)
 				{
-					writer.WriteFluentVariantAdd("TDigestPercentiles", (w) => { w.WriteString(kvp.Key); }, (w) => { c63.FormatCode(w); });
+					writer.WriteFluentVariantAdd("TDigestPercentileRanks", (w) => { w.WriteString(kvp.Key); }, (w) => { c63.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.TimeSeriesAggregate c64)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.TDigestPercentilesAggregate c64)
 				{
-					writer.WriteFluentVariantAdd("TimeSeries", (w) => { w.WriteString(kvp.Key); }, (w) => { c64.FormatCode(w); });
+					writer.WriteFluentVariantAdd("TDigestPercentiles", (w) => { w.WriteString(kvp.Key); }, (w) => { c64.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregate c65)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.TimeSeriesAggregate c65)
 				{
-					writer.WriteFluentVariantAdd("TopHits", (w) => { w.WriteString(kvp.Key); }, (w) => { c65.FormatCode(w); });
+					writer.WriteFluentVariantAdd("TimeSeries", (w) => { w.WriteString(kvp.Key); }, (w) => { c65.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregate c66)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregate c66)
 				{
-					writer.WriteFluentVariantAdd("TopMetrics", (w) => { w.WriteString(kvp.Key); }, (w) => { c66.FormatCode(w); });
+					writer.WriteFluentVariantAdd("TopHits", (w) => { w.WriteString(kvp.Key); }, (w) => { c66.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.UnmappedRareTermsAggregate c67)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregate c67)
 				{
-					writer.WriteFluentVariantAdd("UnmappedRareTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c67.FormatCode(w); });
+					writer.WriteFluentVariantAdd("TopMetrics", (w) => { w.WriteString(kvp.Key); }, (w) => { c67.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.UnmappedSignificantTermsAggregate c68)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.UnmappedRareTermsAggregate c68)
 				{
-					writer.WriteFluentVariantAdd("UnmappedSignificantTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c68.FormatCode(w); });
+					writer.WriteFluentVariantAdd("UnmappedRareTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c68.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.UnmappedTermsAggregate c69)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.UnmappedSignificantTermsAggregate c69)
 				{
-					writer.WriteFluentVariantAdd("UnmappedTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c69.FormatCode(w); });
+					writer.WriteFluentVariantAdd("UnmappedSignificantTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c69.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.UnmappedSamplerAggregate c70)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.UnmappedTermsAggregate c70)
 				{
-					writer.WriteFluentVariantAdd("UnmappedSampler", (w) => { w.WriteString(kvp.Key); }, (w) => { c70.FormatCode(w); });
+					writer.WriteFluentVariantAdd("UnmappedTerms", (w) => { w.WriteString(kvp.Key); }, (w) => { c70.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.ValueCountAggregate c71)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.UnmappedSamplerAggregate c71)
 				{
-					writer.WriteFluentVariantAdd("ValueCount", (w) => { w.WriteString(kvp.Key); }, (w) => { c71.FormatCode(w); });
+					writer.WriteFluentVariantAdd("UnmappedSampler", (w) => { w.WriteString(kvp.Key); }, (w) => { c71.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.VariableWidthHistogramAggregate c72)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.ValueCountAggregate c72)
 				{
-					writer.WriteFluentVariantAdd("VariableWidthHistogram", (w) => { w.WriteString(kvp.Key); }, (w) => { c72.FormatCode(w); });
+					writer.WriteFluentVariantAdd("ValueCount", (w) => { w.WriteString(kvp.Key); }, (w) => { c72.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.WeightedAverageAggregate c73)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.VariableWidthHistogramAggregate c73)
 				{
-					writer.WriteFluentVariantAdd("WeightedAverage", (w) => { w.WriteString(kvp.Key); }, (w) => { c73.FormatCode(w); });
+					writer.WriteFluentVariantAdd("VariableWidthHistogram", (w) => { w.WriteString(kvp.Key); }, (w) => { c73.FormatCode(w); });
+					continue;
+				}
+
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Aggregations.WeightedAverageAggregate c74)
+				{
+					writer.WriteFluentVariantAdd("WeightedAverage", (w) => { w.WriteString(kvp.Key); }, (w) => { c74.FormatCode(w); });
 					continue;
 				}
 

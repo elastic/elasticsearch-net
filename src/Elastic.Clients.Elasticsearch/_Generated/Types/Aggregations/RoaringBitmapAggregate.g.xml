@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.aggregations.RoaringBitmapAggregate"><summary><para>
+Result of the <c>roaring_bitmap</c> aggregation.
+</para></summary></member>
+  <member key="_types.aggregations.RoaringBitmapAggregate#value"><summary><para>
+The distinct values of the field, as a base64-encoded portable roaring bitmap.
+It is <c>null</c> if the field is unmapped.
+</para></summary></member>
+</doc>

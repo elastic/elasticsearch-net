@@ -26,6 +26,8 @@ namespace Elastic.Clients.Elasticsearch.Core.Search;
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Core.Search.Json.HighlighterOrderConverter))]
 public enum HighlighterOrder
 {
+	[System.Runtime.Serialization.EnumMember(Value = "none")]
+	None,
 	[System.Runtime.Serialization.EnumMember(Value = "score")]
 	Score
 }

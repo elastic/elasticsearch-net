@@ -71,10 +71,6 @@ public partial class SearchTemplateRequest : Elastic.Clients.Elasticsearch.Reque
 	{
 	}
 
-	public SearchTemplateRequest(Elastic.Clients.Elasticsearch.Indices? indices, System.Collections.Generic.ICollection<string>? routeSlice) : base(r => r.Optional("index", indices).Optional("_slice", routeSlice))
-	{
-	}
-
 	public SearchTemplateRequest()
 	{
 	}
@@ -167,11 +163,6 @@ public readonly partial struct SearchTemplateRequestDescriptor
 	public SearchTemplateRequestDescriptor(Elastic.Clients.Elasticsearch.Indices? indices)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.SearchTemplateRequest(indices);
-	}
-
-	public SearchTemplateRequestDescriptor(Elastic.Clients.Elasticsearch.Indices? indices, System.Collections.Generic.ICollection<string>? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.SearchTemplateRequest(indices, routeSlice);
 	}
 
 	public SearchTemplateRequestDescriptor()
@@ -427,11 +418,6 @@ public readonly partial struct SearchTemplateRequestDescriptor<TDocument>
 	public SearchTemplateRequestDescriptor(Elastic.Clients.Elasticsearch.Indices? indices)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.SearchTemplateRequest(indices);
-	}
-
-	public SearchTemplateRequestDescriptor(Elastic.Clients.Elasticsearch.Indices? indices, System.Collections.Generic.ICollection<string>? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.SearchTemplateRequest(indices, routeSlice);
 	}
 
 	public SearchTemplateRequestDescriptor()

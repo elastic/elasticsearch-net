@@ -178,6 +178,8 @@ internal static class ApiUrlLookup
 	internal static ApiUrls IndexManagementStats = new ApiUrls(new[] { "_stats", "_stats/{metric}", "{index}/_stats", "{index}/_stats/{metric}" });
 	internal static ApiUrls IndexManagementUpdateAliases = new ApiUrls(new[] { "_aliases" });
 	internal static ApiUrls IndexManagementValidateQuery = new ApiUrls(new[] { "_validate/query", "{index}/_validate/query" });
+	internal static ApiUrls InferenceChatCompletion = new ApiUrls(new[] { "_inference/chat_completion/{inference_id}" });
+	internal static ApiUrls InferenceChatCompletionStreaming = new ApiUrls(new[] { "_inference/chat_completion/{inference_id}/_stream" });
 	internal static ApiUrls InferenceChatCompletionUnified = new ApiUrls(new[] { "_inference/chat_completion/{inference_id}/_stream" });
 	internal static ApiUrls InferenceCompletion = new ApiUrls(new[] { "_inference/completion/{inference_id}" });
 	internal static ApiUrls InferenceDecision = new ApiUrls(new[] { "_inference/decision/{inference_id}" });
@@ -188,7 +190,6 @@ internal static class ApiUrlLookup
 	internal static ApiUrls InferenceGet = new ApiUrls(new[] { "_inference", "_inference/{inference_id}", "_inference/{task_type}/{inference_id}", "_inference/{task_type}/_all" });
 	internal static ApiUrls InferenceGetRegionPolicy = new ApiUrls(new[] { "_inference/_region_policy" });
 	internal static ApiUrls InferenceInference = new ApiUrls(new[] { "_inference/{inference_id}", "_inference/{task_type}/{inference_id}" });
-	internal static ApiUrls InferenceNonStreamingChatCompletion = new ApiUrls(new[] { "_inference/chat_completion/{inference_id}" });
 	internal static ApiUrls InferencePut = new ApiUrls(new[] { "_inference/{inference_id}", "_inference/{task_type}/{inference_id}" });
 	internal static ApiUrls InferencePutAi21 = new ApiUrls(new[] { "_inference/{task_type}/{ai21_inference_id}" });
 	internal static ApiUrls InferencePutAlibabacloud = new ApiUrls(new[] { "_inference/{task_type}/{alibabacloud_inference_id}" });
@@ -374,6 +375,14 @@ internal static class ApiUrlLookup
 	internal static ApiUrls ProjectGetManyRouting = new ApiUrls(new[] { "_project_routing" });
 	internal static ApiUrls ProjectGetRouting = new ApiUrls(new[] { "_project_routing/{name}" });
 	internal static ApiUrls ProjectTags = new ApiUrls(new[] { "_project/tags" });
+	internal static ApiUrls PrometheusLabels = new ApiUrls(new[] { "_prometheus/api/v1/labels", "_prometheus/{index}/api/v1/labels" });
+	internal static ApiUrls PrometheusLabelValues = new ApiUrls(new[] { "_prometheus/api/v1/label/{name}/values", "_prometheus/{index}/api/v1/label/{name}/values" });
+	internal static ApiUrls PrometheusMetadata = new ApiUrls(new[] { "_prometheus/api/v1/metadata", "_prometheus/{index}/api/v1/metadata" });
+	internal static ApiUrls PrometheusQuery = new ApiUrls(new[] { "_prometheus/api/v1/query", "_prometheus/{index}/api/v1/query" });
+	internal static ApiUrls PrometheusQueryExemplars = new ApiUrls(new[] { "_prometheus/api/v1/query_exemplars", "_prometheus/{index}/api/v1/query_exemplars" });
+	internal static ApiUrls PrometheusQueryRange = new ApiUrls(new[] { "_prometheus/api/v1/query_range", "_prometheus/{index}/api/v1/query_range" });
+	internal static ApiUrls PrometheusSeries = new ApiUrls(new[] { "_prometheus/api/v1/series", "_prometheus/{index}/api/v1/series" });
+	internal static ApiUrls PrometheusStatusBuildinfo = new ApiUrls(new[] { "_prometheus/api/v1/status/buildinfo", "_prometheus/{index}/api/v1/status/buildinfo" });
 	internal static ApiUrls QueryRulesDeleteRule = new ApiUrls(new[] { "_query_rules/{ruleset_id}/_rule/{rule_id}" });
 	internal static ApiUrls QueryRulesDeleteRuleset = new ApiUrls(new[] { "_query_rules/{ruleset_id}" });
 	internal static ApiUrls QueryRulesGetRule = new ApiUrls(new[] { "_query_rules/{ruleset_id}/_rule/{rule_id}" });

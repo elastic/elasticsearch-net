@@ -72,10 +72,6 @@ public partial class BulkRequest : Elastic.Clients.Elasticsearch.Requests.PlainR
 	{
 	}
 
-	public BulkRequest(Elastic.Clients.Elasticsearch.IndexName? index, string? routeSlice) : base(r => r.Optional("index", index).Optional("_slice", routeSlice))
-	{
-	}
-
 	public BulkRequest()
 	{
 	}
@@ -152,11 +148,6 @@ public readonly partial struct BulkRequestDescriptor
 	public BulkRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName? index)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.BulkRequest(index);
-	}
-
-	public BulkRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName? index, string? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.BulkRequest(index, routeSlice);
 	}
 
 	public BulkRequestDescriptor()
@@ -374,11 +365,6 @@ public readonly partial struct BulkRequestDescriptor<TDocument>
 	public BulkRequestDescriptor()
 	{
 		Instance = new Elastic.Clients.Elasticsearch.BulkRequest(typeof(TDocument));
-	}
-
-	public BulkRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName? index, string? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.BulkRequest(index, routeSlice);
 	}
 
 	public static explicit operator Elastic.Clients.Elasticsearch.BulkRequestDescriptor<TDocument>(Elastic.Clients.Elasticsearch.BulkRequest instance) => new Elastic.Clients.Elasticsearch.BulkRequestDescriptor<TDocument>(instance);

@@ -903,6 +903,16 @@ internal static class ClientMethods
 		}
 ,
 		{
+			"inference.chat_completion",
+			new ClientCallInfo("Inference", "ChatCompletion", 0, 0)
+		}
+,
+		{
+			"inference.chat_completion_streaming",
+			new ClientCallInfo("Inference", "ChatCompletionStreaming", 0, 0)
+		}
+,
+		{
 			"inference.chat_completion_unified",
 			new ClientCallInfo("Inference", "ChatCompletionUnified", 0, 0)
 		}
@@ -950,11 +960,6 @@ internal static class ClientMethods
 		{
 			"inference.inference",
 			new ClientCallInfo("Inference", "Inference", 0, -1)
-		}
-,
-		{
-			"inference.non_streaming_chat_completion",
-			new ClientCallInfo("Inference", "NonStreamingChatCompletion", 0, 0)
 		}
 ,
 		{
@@ -1685,6 +1690,46 @@ internal static class ClientMethods
 		{
 			"project.tags",
 			new ClientCallInfo("Project", "Tags", 0, 0)
+		}
+,
+		{
+			"prometheus.label_values",
+			new ClientCallInfo("Prometheus", "LabelValues", 0, -1)
+		}
+,
+		{
+			"prometheus.labels",
+			new ClientCallInfo("Prometheus", "Labels", 0, 0)
+		}
+,
+		{
+			"prometheus.metadata",
+			new ClientCallInfo("Prometheus", "Metadata", 0, 0)
+		}
+,
+		{
+			"prometheus.query",
+			new ClientCallInfo("Prometheus", "Query", 0, 0)
+		}
+,
+		{
+			"prometheus.query_exemplars",
+			new ClientCallInfo("Prometheus", "QueryExemplars", 0, 0)
+		}
+,
+		{
+			"prometheus.query_range",
+			new ClientCallInfo("Prometheus", "QueryRange", 0, 0)
+		}
+,
+		{
+			"prometheus.series",
+			new ClientCallInfo("Prometheus", "Series", 0, 0)
+		}
+,
+		{
+			"prometheus.status_buildinfo",
+			new ClientCallInfo("Prometheus", "StatusBuildinfo", 0, 0)
 		}
 ,
 		{

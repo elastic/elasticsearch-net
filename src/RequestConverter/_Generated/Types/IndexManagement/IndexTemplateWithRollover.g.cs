@@ -106,6 +106,12 @@ public partial class IndexTemplateWithRollover : RequestConverter.ICodeFormattab
 			writer.Write("L");
 		}
 
+		if (RegistryInstalled is not null)
+		{
+			initializer.Property("RegistryInstalled");
+			writer.WriteValue(RegistryInstalled.Value);
+		}
+
 		if (Template is not null)
 		{
 			initializer.Property("Template");

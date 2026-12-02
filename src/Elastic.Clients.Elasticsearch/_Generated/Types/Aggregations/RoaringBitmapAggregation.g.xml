@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.aggregations.RoaringBitmapAggregation#field"><summary><para>
+The <c>integer</c> or <c>long</c> field from which to collect the distinct values.
+Scripts are not supported, so the field must be mapped.
+</para></summary></member>
+  <member key="_types.aggregations.RoaringBitmapAggregation#missing"><summary><para>
+The value to use for documents that do not have a value for the field.
+It must be non-negative and fit the <c>integer</c> or <c>long</c> type of the field.
+By default, documents without a value are ignored.
+</para></summary></member>
+</doc>

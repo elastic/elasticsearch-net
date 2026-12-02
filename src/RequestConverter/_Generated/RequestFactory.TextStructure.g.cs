@@ -25,133 +25,140 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateTextStructureFindFieldStructure(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateTextStructureFindFieldStructure(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.TextStructure.FindFieldStructureRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.TextStructure.FindFieldStructureRequest>(serializer, body, "text_structure.find_field_structure");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "column_names":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "column_names":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ColumnNames = list.Select(x => x).ToList();
 								}
 
-								request.ColumnNames = list.Select(x => x).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "delimiter":
+							{
+								if (parameter.Value is string value)
+									request.Delimiter = value;
+								continue;
+							}
 
-					case "delimiter":
-						{
-							if (parameter.Value is string value)
-								request.Delimiter = value;
-							continue;
-						}
+						case "documents_to_sample":
+							{
+								if (parameter.Value is string value)
+									request.DocumentsToSample = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "documents_to_sample":
-						{
-							if (parameter.Value is string value)
-								request.DocumentsToSample = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "ecs_compatibility":
+							{
+								if (parameter.Value is string value)
+									request.EcsCompatibility = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.TextStructure.EcsCompatibilityType>.Parse(value);
+								continue;
+							}
 
-					case "ecs_compatibility":
-						{
-							if (parameter.Value is string value)
-								request.EcsCompatibility = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.TextStructure.EcsCompatibilityType>.Parse(value);
-							continue;
-						}
+						case "explain":
+							{
+								if (parameter.Value is string value)
+									request.Explain = bool.Parse(value);
+								continue;
+							}
 
-					case "explain":
-						{
-							if (parameter.Value is string value)
-								request.Explain = bool.Parse(value);
-							continue;
-						}
+						case "field":
+							{
+								if (parameter.Value is string value)
+									request.Field = Elastic.Clients.Elasticsearch.Field.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "field":
-						{
-							if (parameter.Value is string value)
-								request.Field = Elastic.Clients.Elasticsearch.Field.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "format":
+							{
+								if (parameter.Value is string value)
+									request.Format = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.TextStructure.FormatType>.Parse(value);
+								continue;
+							}
 
-					case "format":
-						{
-							if (parameter.Value is string value)
-								request.Format = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.TextStructure.FormatType>.Parse(value);
-							continue;
-						}
+						case "grok_pattern":
+							{
+								if (parameter.Value is string value)
+									request.GrokPattern = value;
+								continue;
+							}
 
-					case "grok_pattern":
-						{
-							if (parameter.Value is string value)
-								request.GrokPattern = value;
-							continue;
-						}
+						case "index":
+							{
+								if (parameter.Value is string value)
+									request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "index":
-						{
-							if (parameter.Value is string value)
-								request.Index = Elastic.Clients.Elasticsearch.IndexName.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "quote":
+							{
+								if (parameter.Value is string value)
+									request.Quote = value;
+								continue;
+							}
 
-					case "quote":
-						{
-							if (parameter.Value is string value)
-								request.Quote = value;
-							continue;
-						}
+						case "should_parse_recursively":
+							{
+								if (parameter.Value is string value)
+									request.ShouldParseRecursively = bool.Parse(value);
+								continue;
+							}
 
-					case "should_parse_recursively":
-						{
-							if (parameter.Value is string value)
-								request.ShouldParseRecursively = bool.Parse(value);
-							continue;
-						}
+						case "should_trim_fields":
+							{
+								if (parameter.Value is string value)
+									request.ShouldTrimFields = bool.Parse(value);
+								continue;
+							}
 
-					case "should_trim_fields":
-						{
-							if (parameter.Value is string value)
-								request.ShouldTrimFields = bool.Parse(value);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timestamp_field":
+							{
+								if (parameter.Value is string value)
+									request.TimestampField = Elastic.Clients.Elasticsearch.Field.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timestamp_field":
-						{
-							if (parameter.Value is string value)
-								request.TimestampField = Elastic.Clients.Elasticsearch.Field.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timestamp_format":
+							{
+								if (parameter.Value is string value)
+									request.TimestampFormat = value;
+								continue;
+							}
 
-					case "timestamp_format":
-						{
-							if (parameter.Value is string value)
-								request.TimestampFormat = value;
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("text_structure.find_field_structure", parameter.Key, e);
 				}
 			}
 		}
@@ -159,117 +166,119 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateTextStructureFindMessageStructure(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateTextStructureFindMessageStructure(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.TextStructure.FindMessageStructureRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.TextStructure.FindMessageStructureRequest>(serializer, body, "text_structure.find_message_structure");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "column_names":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "column_names":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.ColumnNames = list.Select(x => x).ToList();
 								}
 
-								request.ColumnNames = list.Select(x => x).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "delimiter":
+							{
+								if (parameter.Value is string value)
+									request.Delimiter = value;
+								continue;
+							}
 
-					case "delimiter":
-						{
-							if (parameter.Value is string value)
-								request.Delimiter = value;
-							continue;
-						}
+						case "ecs_compatibility":
+							{
+								if (parameter.Value is string value)
+									request.EcsCompatibility = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.TextStructure.EcsCompatibilityType>.Parse(value);
+								continue;
+							}
 
-					case "ecs_compatibility":
-						{
-							if (parameter.Value is string value)
-								request.EcsCompatibility = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.TextStructure.EcsCompatibilityType>.Parse(value);
-							continue;
-						}
+						case "explain":
+							{
+								if (parameter.Value is string value)
+									request.Explain = bool.Parse(value);
+								continue;
+							}
 
-					case "explain":
-						{
-							if (parameter.Value is string value)
-								request.Explain = bool.Parse(value);
-							continue;
-						}
+						case "format":
+							{
+								if (parameter.Value is string value)
+									request.Format = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.TextStructure.FormatType>.Parse(value);
+								continue;
+							}
 
-					case "format":
-						{
-							if (parameter.Value is string value)
-								request.Format = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.TextStructure.FormatType>.Parse(value);
-							continue;
-						}
+						case "grok_pattern":
+							{
+								if (parameter.Value is string value)
+									request.GrokPattern = value;
+								continue;
+							}
 
-					case "grok_pattern":
-						{
-							if (parameter.Value is string value)
-								request.GrokPattern = value;
-							continue;
-						}
+						case "quote":
+							{
+								if (parameter.Value is string value)
+									request.Quote = value;
+								continue;
+							}
 
-					case "quote":
-						{
-							if (parameter.Value is string value)
-								request.Quote = value;
-							continue;
-						}
+						case "should_parse_recursively":
+							{
+								if (parameter.Value is string value)
+									request.ShouldParseRecursively = bool.Parse(value);
+								continue;
+							}
 
-					case "should_parse_recursively":
-						{
-							if (parameter.Value is string value)
-								request.ShouldParseRecursively = bool.Parse(value);
-							continue;
-						}
+						case "should_trim_fields":
+							{
+								if (parameter.Value is string value)
+									request.ShouldTrimFields = bool.Parse(value);
+								continue;
+							}
 
-					case "should_trim_fields":
-						{
-							if (parameter.Value is string value)
-								request.ShouldTrimFields = bool.Parse(value);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timestamp_field":
+							{
+								if (parameter.Value is string value)
+									request.TimestampField = Elastic.Clients.Elasticsearch.Field.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timestamp_field":
-						{
-							if (parameter.Value is string value)
-								request.TimestampField = Elastic.Clients.Elasticsearch.Field.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timestamp_format":
+							{
+								if (parameter.Value is string value)
+									request.TimestampFormat = value;
+								continue;
+							}
 
-					case "timestamp_format":
-						{
-							if (parameter.Value is string value)
-								request.TimestampFormat = value;
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("text_structure.find_message_structure", parameter.Key, e);
 				}
 			}
 		}
@@ -277,32 +286,34 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateTextStructureTestGrokPattern(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateTextStructureTestGrokPattern(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.TextStructure.TestGrokPatternRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.TextStructure.TestGrokPatternRequest>(serializer, body, "text_structure.test_grok_pattern");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "ecs_compatibility":
-						{
-							if (parameter.Value is string value)
-								request.EcsCompatibility = value;
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "ecs_compatibility":
+							{
+								if (parameter.Value is string value)
+									request.EcsCompatibility = value;
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("text_structure.test_grok_pattern", parameter.Key, e);
 				}
 			}
 		}

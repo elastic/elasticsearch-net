@@ -64,12 +64,6 @@ public sealed partial class CreateRequestParameters : Elastic.Transport.RequestP
 public sealed partial class CreateRequest<TDocument> : Elastic.Clients.Elasticsearch.Requests.PlainRequest<Elastic.Clients.Elasticsearch.CreateRequestParameters>
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public CreateRequest(TDocument document, Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id) : base(r => r.Required("index", index).Optional("_slice", routeSlice).Required("id", id))
-	{
-		Document = document;
-	}
-
-	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 	public CreateRequest(TDocument document, Elastic.Clients.Elasticsearch.IndexName index, Elastic.Clients.Elasticsearch.Id id) : base(r => r.Required("index", index).Required("id", id))
 	{
 		Document = document;
@@ -156,11 +150,6 @@ public readonly partial struct CreateRequestDescriptor<TDocument>
 	public CreateRequestDescriptor(Elastic.Clients.Elasticsearch.CreateRequest<TDocument> instance)
 	{
 		Instance = instance;
-	}
-
-	public CreateRequestDescriptor(TDocument document, Elastic.Clients.Elasticsearch.IndexName index, string? routeSlice, Elastic.Clients.Elasticsearch.Id id)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.CreateRequest<TDocument>(document, index, routeSlice, id);
 	}
 
 	public CreateRequestDescriptor(TDocument document, Elastic.Clients.Elasticsearch.IndexName index, Elastic.Clients.Elasticsearch.Id id)

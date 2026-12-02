@@ -74,6 +74,11 @@ public partial class LongNumberProperty : RequestConverter.ICodeFormattable
 				writer.WriteFluentCall("Index", (w) => { w.WriteValue(Index.Value); });
 			}
 
+			if (IndexTerms is not null)
+			{
+				writer.WriteFluentCall("IndexTerms", (w) => { w.WriteValue(IndexTerms.Value); });
+			}
+
 			if (Meta is not null)
 			{
 				writer.WriteFluentCall("Meta", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("string"); w.Write(">()"); w.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); }); });
@@ -182,6 +187,12 @@ public partial class LongNumberProperty : RequestConverter.ICodeFormattable
 			{
 				initializer.Property("Index");
 				writer.WriteValue(Index.Value);
+			}
+
+			if (IndexTerms is not null)
+			{
+				initializer.Property("IndexTerms");
+				writer.WriteValue(IndexTerms.Value);
 			}
 
 			if (Meta is not null)

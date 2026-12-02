@@ -36,45 +36,7 @@ internal static partial class RequestFactory
 			throw new ConversionException(ErrorCode.UnsupportedEndpoint, $"Endpoint '{id}' is not supported.");
 		}
 
-		// TODO: remove the two catch blocks and the null check when the generated factories on this branch call
-		// DeserializeBody and InvalidParameter, which classify a failure where it happens.
-		Request? request;
-		try
-		{
-			request = factory(serializer, pathParameters, queryParameters, body, unsupportedParameters);
-		}
-		catch (JsonException e)
-		{
-			throw new InvalidBodyException(e);
-		}
-		catch (Exception e) when (IsValueParseFailure(e))
-		{
-			// The parsers throw these types for a parameter value, and a client converter can throw them for a body
-			// value. The body is the cause when it fails without the parameters too.
-			if (!BodyMaterializes())
-			{
-				throw new InvalidBodyException($"Could not read the body of the '{id}' request: {e.Message}", e);
-			}
-
-			throw new ConversionException(
-				ErrorCode.InvalidParameter, $"Could not parse a path or query parameter for the '{id}' request: {e.Message}", e);
-		}
-
-		// A factory returns the deserialized body, which is null for the JSON literal `null`.
-		return request ?? throw new InvalidBodyException($"The body of the '{id}' request must be a JSON object.");
-
-		bool BodyMaterializes()
-		{
-			try
-			{
-				_ = factory(serializer, null, null, body, []);
-				return true;
-			}
-			catch (Exception e) when (IsValueParseFailure(e))
-			{
-				return false;
-			}
-		}
+		return factory(serializer, pathParameters, queryParameters, body, unsupportedParameters);
 	}
 
 	// The members below are called by the generated factories (_Generated/RequestFactory.*.g.cs). The factories report
