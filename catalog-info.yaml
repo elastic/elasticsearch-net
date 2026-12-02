@@ -1,0 +1,2 @@
+# Keep this file, also when it declares no entities. Backstage reads it through a registered location, and that
+# location fails when the file is missing.
