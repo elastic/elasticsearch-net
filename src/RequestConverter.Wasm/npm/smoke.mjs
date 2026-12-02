@@ -47,10 +47,14 @@ if (!converted.return.includes("new SearchRequestDescriptor<MyDocument>()")) {
   process.exit(1);
 }
 
-// An endpoint the client does not ship carries a stable code, so hosts need not match the message.
-const unsupportedPayload = { ...payload, requests: [{ ...payload.requests[0], api: "no_such_namespace.no_such_api" }] };
+// A failed batch names the failing request by its index and the failure class by a stable code, so hosts need
+// not match the message. The second request targets an endpoint the client does not ship.
+const unsupportedPayload = {
+  ...payload,
+  requests: [payload.requests[0], { ...payload.requests[0], api: "no_such_namespace.no_such_api" }],
+};
 const unsupported = JSON.parse(convert(JSON.stringify(unsupportedPayload)));
-if (unsupported.code !== "unsupported_endpoint" || "api" in unsupported || !unsupported.error) {
+if (unsupported.code !== "unsupported_endpoint" || unsupported.index !== 1 || !unsupported.error) {
   console.error("unexpected unsupported-endpoint response:", JSON.stringify(unsupported));
   process.exit(1);
 }

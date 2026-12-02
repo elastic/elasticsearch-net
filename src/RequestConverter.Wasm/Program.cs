@@ -33,16 +33,11 @@ internal readonly record struct ErrorResponse
 {
 	public required string? Error { get; init; }
 
-	/// <summary>A stable code for errors a host may handle.</summary>
+	/// <summary>The class of the failure, when the converter can name it.</summary>
 	public ErrorCode? Code { get; init; }
-}
 
-[JsonConverter(typeof(JsonStringEnumConverter<ErrorCode>))]
-internal enum ErrorCode
-{
-	/// <summary>The client does not ship the endpoint, as opposed to a request that failed to convert.</summary>
-	[JsonStringEnumMemberName("unsupported_endpoint")]
-	UnsupportedEndpoint
+	/// <summary>The zero-based position of the failing request in <c>requests</c>, when one request caused the failure.</summary>
+	public int? Index { get; init; }
 }
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower,
@@ -57,8 +52,9 @@ internal partial class SerializerContext : JsonSerializerContext;
 /// The WASM entry points the host's <c>ExternalExporter</c> binds to. Named <c>Exporter</c> rather than
 /// <c>RequestConverter</c> to avoid colliding with the <see cref="RequestConverter"/> namespace it calls into.
 /// Input and output are plain JSON strings of the form <c>{"requests": [...], "options": {...}}</c> and
-/// <c>{"return": ...}</c> / <c>{"error": "..."}</c>; the host raises on a present <c>error</c>. An error for an
-/// endpoint the client does not ship also carries <c>"code": "unsupported_endpoint"</c>.
+/// <c>{"return": ...}</c> / <c>{"error": "..."}</c>. The host raises on a present <c>error</c>. An error that one
+/// request caused also carries the <c>index</c> of that request and, when the converter can name the failure class,
+/// a <c>code</c> (an <see cref="ErrorCode"/>).
 /// </summary>
 [SupportedOSPlatform("browser")]
 internal static partial class Exporter
@@ -125,7 +121,7 @@ internal static partial class Exporter
 				{
 					// A single failing request fails the whole conversion; report it with its context.
 					var message = DescribeError(e, requests[i], i, requests.Count, debug);
-					return ErrorResponse(message, e is UnsupportedEndpointException ? ErrorCode.UnsupportedEndpoint : null);
+					return ErrorResponse(message, (e as ConversionException)?.Code, i);
 				}
 
 				declarations.Add(result.Code);
@@ -169,12 +165,11 @@ internal static partial class Exporter
 	{
 		var message = e switch
 		{
-			JsonException json => FormatJsonError(json),
-			UnsupportedEndpointException => FormatUnsupportedEndpoint(request),
+			InvalidBodyException body => FormatInvalidBody(body),
+			ConversionException { Code: ErrorCode.UnsupportedEndpoint } => FormatUnsupportedEndpoint(request),
+			ConversionException => e.Message,
 			NotSupportedException => e.Message,
 			InvalidOperationException => e.Message,
-			FormatException or OverflowException or ArgumentException =>
-				$"Could not parse a path or query parameter for the '{request.Api}' request: {e.Message}",
 			_ => $"Could not convert the '{request.Api}' request. This usually means a required property is missing or a value is not valid for this endpoint."
 		};
 
@@ -193,23 +188,23 @@ internal static partial class Exporter
 	}
 
 	/// <summary>
-	/// Builds the clearest message for a JSON problem. System.Text.Json already appends
+	/// Builds the clearest message for a body problem. System.Text.Json already appends
 	/// <c>Path: ... | LineNumber: ... | BytePositionInLine: ...</c> to the message for malformed JSON and BCL type
 	/// mismatches, but not for converter-thrown messages (e.g. an unknown property). When the message lacks a path we
 	/// compose a human-readable location from the exception's properties (line/column are 0-based, shown 1-based).
 	/// </summary>
-	private static string FormatJsonError(JsonException json)
+	private static string FormatInvalidBody(InvalidBodyException body)
 	{
-		var message = json.Message;
-		if (json.Path is { Length: > 0 } path && !message.Contains(" Path: ", StringComparison.Ordinal))
+		var message = body.Message;
+		if (body.Path is { Length: > 0 } path && !message.Contains(" Path: ", StringComparison.Ordinal))
 		{
 			var location = $" (at {path}";
-			if (json.LineNumber is { } line)
+			if (body.LineNumber is { } line)
 			{
 				location += $", line {line + 1}";
 			}
 
-			if (json.BytePositionInLine is { } column)
+			if (body.BytePositionInLine is { } column)
 			{
 				location += $", column {column + 1}";
 			}
@@ -221,10 +216,8 @@ internal static partial class Exporter
 	}
 
 	/// <summary>
-	/// Turns the library's terse "Endpoint '{id}' is not supported." (an unregistered endpoint) into a message that
-	/// names the request line and frames it as a converter coverage gap rather than a bad request. Other
-	/// <see cref="NotSupportedException"/> messages (missing API name, not code-formattable) are already clear and pass
-	/// through unchanged.
+	/// Describes an endpoint the client does not ship as a converter coverage gap rather than a bad request, and names
+	/// the request line when the host sent one.
 	/// </summary>
 	private static string FormatUnsupportedEndpoint(ParsedRequest request)
 	{
@@ -255,6 +248,6 @@ internal static partial class Exporter
 	private static string StringResponse(string result) =>
 		JsonSerializer.Serialize(new SuccessResponse<string> { Return = result }, SerializerContext.Default.SuccessResponseString);
 
-	private static string ErrorResponse(string error, ErrorCode? code = null) =>
-		JsonSerializer.Serialize(new ErrorResponse { Error = error, Code = code }, SerializerContext.Default.ErrorResponse);
+	private static string ErrorResponse(string error, ErrorCode? code = null, int? index = null) =>
+		JsonSerializer.Serialize(new ErrorResponse { Error = error, Code = code, Index = index }, SerializerContext.Default.ErrorResponse);
 }

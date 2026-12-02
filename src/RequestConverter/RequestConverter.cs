@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 
 using Elastic.Clients.Elasticsearch;
 using Elastic.Clients.Elasticsearch.Serialization;
@@ -43,6 +44,9 @@ public sealed class RequestConverter
 	/// Materializes the request for endpoint <paramref name="id"/> and converts it to C# source, returning the code,
 	/// the target request type, and the namespaces the code references.
 	/// </summary>
+	/// <exception cref="ConversionException">
+	/// The request cannot be converted, and <see cref="ConversionException.Code"/> names the class of the failure.
+	/// </exception>
 	public static ConversionResult Convert(
 		Serializer requestResponseSerializer,
 		string id,
@@ -69,11 +73,38 @@ public sealed class RequestConverter
 		string? body,
 		FormattingOptions? options = null)
 	{
+		// Checked here so that a caller's argument mistake does not count as a parameter failure of the request below.
+		ArgumentNullException.ThrowIfNull(requestResponseSerializer);
+		ArgumentException.ThrowIfNullOrEmpty(id);
+
+		body ??= "{}";
+
 		var unsupportedParameters = new List<string>();
-		var request = RequestFactory.Materialize(requestResponseSerializer, id, queryParameters, pathParameters, body ?? "{}", unsupportedParameters);
+		Elastic.Clients.Elasticsearch.Requests.Request? request;
+		try
+		{
+			request = RequestFactory.Materialize(requestResponseSerializer, id, queryParameters, pathParameters, body, unsupportedParameters);
+		}
+		catch (JsonException e)
+		{
+			throw new InvalidBodyException(e);
+		}
+		catch (Exception e) when (IsValueParseFailure(e))
+		{
+			// The parsers throw these types for a parameter value, and a client converter can throw them for a body
+			// value. The body is the cause when it fails without the parameters too.
+			if (!BodyMaterializes(requestResponseSerializer, id, body))
+			{
+				throw new InvalidBodyException($"Could not read the body of the '{id}' request: {e.Message}", e);
+			}
+
+			throw new ConversionException(
+				ErrorCode.InvalidParameter, $"Could not parse a path or query parameter for the '{id}' request: {e.Message}", e);
+		}
+
 		if (request is null)
 		{
-			throw new UnsupportedEndpointException(id);
+			throw new InvalidBodyException($"The body of the '{id}' request must be a JSON object.");
 		}
 
 		if (request is not ICodeFormattable formattable)
@@ -125,6 +156,22 @@ public sealed class RequestConverter
 		}
 
 		return (request, new ConversionResult(writer.ToString(), request.GetType(), writer.Namespaces, unsupportedParameters, clientCall));
+	}
+
+	private static bool IsValueParseFailure(Exception e) =>
+		e is ArgumentException or FormatException or OverflowException;
+
+	private static bool BodyMaterializes(Serializer serializer, string id, string body)
+	{
+		try
+		{
+			_ = RequestFactory.Materialize(serializer, id, null, null, body, []);
+			return true;
+		}
+		catch (Exception e) when (IsValueParseFailure(e))
+		{
+			return false;
+		}
 	}
 
 	/// <summary>

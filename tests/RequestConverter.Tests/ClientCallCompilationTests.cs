@@ -66,7 +66,7 @@ public sealed class ClientCallCompilationTests
 						serializer, source.Api, source.PathParameters, source.QueryParameters, body, options);
 					codes.Add((result.Code, result.Namespaces));
 				}
-				catch (NotSupportedException)
+				catch (ConversionException e) when (e.Code is ErrorCode.UnsupportedEndpoint)
 				{
 					skippedUnsupported++;
 				}

@@ -25,9 +25,10 @@ internal static partial class RequestFactory
 
 		if (!Lookup.TryGetValue(id, out var factory))
 		{
-			return null;
+			throw new ConversionException(ErrorCode.UnsupportedEndpoint, $"Endpoint '{id}' is not supported.");
 		}
 
+		// A factory returns the deserialized body, which is null for the JSON literal `null`.
 		return factory(serializer, pathParameters, queryParameters, body, unsupportedParameters);
 	}
 }

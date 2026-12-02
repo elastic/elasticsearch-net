@@ -121,7 +121,7 @@ internal class Program
 						Console.WriteLine($"WARN unsupported query parameters ({example.Digest}): {string.Join(", ", result.UnsupportedParameters)}");
 					}
 				}
-				catch (NotSupportedException)
+				catch (ConversionException e) when (e.Code is ErrorCode.UnsupportedEndpoint)
 				{
 					Console.WriteLine("not supported");
 				}
