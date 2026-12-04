@@ -100,10 +100,10 @@ public abstract partial class DateMath
 			"h" => DateMathTimeUnit.Hour,
 			"m" => DateMathTimeUnit.Minute,
 			"s" => DateMathTimeUnit.Second,
-			_ => (DateMathTimeUnit?)null
+			_ => throw new InvalidOperationException("Unexpected date math rounding unit.")
 		};
 
-		return rounding.HasValue ? math.RoundTo(rounding.Value) : math;
+		return math.RoundTo(rounding);
 	}
 
 	internal static bool IsValidDateMathString(string dateMath) => dateMath != null && DateMathRegex.IsMatch(dateMath);
