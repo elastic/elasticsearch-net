@@ -92,6 +92,12 @@ public partial class DataStream : RequestConverter.ICodeFormattable
 			writer.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
 		}
 
+		if (MinimumLifecycleEnabled is not null)
+		{
+			initializer.Property("MinimumLifecycleEnabled");
+			writer.WriteValue(MinimumLifecycleEnabled.Value);
+		}
+
 		{
 			initializer.Property("Name");
 			writer.WriteString(Name);
@@ -134,6 +140,7 @@ public partial class DataStream : RequestConverter.ICodeFormattable
 			writer.WriteValue(System.Value);
 		}
 
+		if (Template is not null)
 		{
 			initializer.Property("Template");
 			writer.WriteString(Template);

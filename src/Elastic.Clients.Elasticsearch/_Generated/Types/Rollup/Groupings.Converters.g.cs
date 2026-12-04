@@ -32,7 +32,7 @@ public sealed partial class GroupingsConverter : System.Text.Json.Serialization.
 	public override Elastic.Clients.Elasticsearch.Rollup.Groupings Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
-		LocalJsonValue<Elastic.Clients.Elasticsearch.Rollup.DateHistogramGrouping?> propDateHistogram = default;
+		LocalJsonValue<Elastic.Clients.Elasticsearch.Rollup.DateHistogramGrouping> propDateHistogram = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Rollup.HistogramGrouping?> propHistogram = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Rollup.TermsGrouping?> propTerms = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)

@@ -25,6 +25,7 @@ namespace Elastic.Clients.Elasticsearch.QueryDsl.Json;
 
 public sealed partial class QueryConverter : System.Text.Json.Serialization.JsonConverter<Elastic.Clients.Elasticsearch.QueryDsl.Query>
 {
+	private static readonly System.Text.Json.JsonEncodedText VariantBitmapTerms = System.Text.Json.JsonEncodedText.Encode("bitmap_terms");
 	private static readonly System.Text.Json.JsonEncodedText VariantBool = System.Text.Json.JsonEncodedText.Encode("bool");
 	private static readonly System.Text.Json.JsonEncodedText VariantBoosting = System.Text.Json.JsonEncodedText.Encode("boosting");
 	private static readonly System.Text.Json.JsonEncodedText VariantCombinedFields = System.Text.Json.JsonEncodedText.Encode("combined_fields");
@@ -96,6 +97,14 @@ public sealed partial class QueryConverter : System.Text.Json.Serialization.Json
 		object? variant = null;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
+			if (reader.ValueTextEquals(VariantBitmapTerms))
+			{
+				variantType = VariantBitmapTerms.Value;
+				reader.Read();
+				variant = reader.ReadValue<Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQuery>(options, null);
+				continue;
+			}
+
 			if (reader.ValueTextEquals(VariantBool))
 			{
 				variantType = VariantBool.Value;
@@ -628,6 +637,9 @@ public sealed partial class QueryConverter : System.Text.Json.Serialization.Json
 		switch (value.VariantType)
 		{
 			case null:
+				break;
+			case "bitmap_terms":
+				writer.WriteProperty(options, value.VariantType, (Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQuery)value.Variant, null, null);
 				break;
 			case "bool":
 				writer.WriteProperty(options, value.VariantType, (Elastic.Clients.Elasticsearch.QueryDsl.BoolQuery)value.Variant, null, null);

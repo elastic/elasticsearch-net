@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <doc>
+  <member key="_types.mapping.LongNumberProperty#index_terms"><summary><para>
+If <c>true</c>, the field's values are indexed in an inverted index instead of a BKD tree.
+This speeds up queries that match a field against many values, such as <c>terms</c> queries, but wide range queries are typically slower than on a BKD tree.
+Requires <c>index</c> to be <c>true</c>.
+</para></summary></member>
   <member key="_types.mapping.LongNumberProperty#meta"><summary><para>
 Metadata about the field.
 </para></summary></member>

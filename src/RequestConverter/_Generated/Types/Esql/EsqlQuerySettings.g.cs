@@ -39,6 +39,11 @@ public partial class EsqlQuerySettings : RequestConverter.ICodeFormattable
 				writer.WriteFluentCall("ColumnMetadata", (w) => { w.WriteValue(ColumnMetadata.Value); });
 			}
 
+			if (Exemplars is not null)
+			{
+				writer.WriteFluentCall("Exemplars", (w) => { if (Exemplars.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1) { w.WriteValue(Exemplars.Value1); } else { Exemplars.Value2.FormatCode(w); } });
+			}
+
 			if (ProjectRouting is not null)
 			{
 				writer.WriteFluentCall("ProjectRouting", (w) => { w.WriteString(ProjectRouting); });
@@ -47,6 +52,21 @@ public partial class EsqlQuerySettings : RequestConverter.ICodeFormattable
 			if (TimeZone is not null)
 			{
 				writer.WriteFluentCall("TimeZone", (w) => { w.WriteString(TimeZone); });
+			}
+
+			if (UnmappedFields is not null)
+			{
+				writer.WriteFluentCall("UnmappedFields", (w) => { Elastic.Clients.Elasticsearch.Esql.EsqlUnmappedFieldsCodeFormatter.FormatCode(UnmappedFields.Value, w); });
+			}
+
+			if (WildcardsMatchDatasets is not null)
+			{
+				writer.WriteFluentCall("WildcardsMatchDatasets", (w) => { w.WriteValue(WildcardsMatchDatasets.Value); });
+			}
+
+			if (WildcardsMatchViews is not null)
+			{
+				writer.WriteFluentCall("WildcardsMatchViews", (w) => { w.WriteValue(WildcardsMatchViews.Value); });
 			}
 		}
 		else
@@ -71,6 +91,19 @@ public partial class EsqlQuerySettings : RequestConverter.ICodeFormattable
 				writer.WriteValue(ColumnMetadata.Value);
 			}
 
+			if (Exemplars is not null)
+			{
+				initializer.Property("Exemplars");
+				if (Exemplars.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1)
+				{
+					writer.WriteValue(Exemplars.Value1);
+				}
+				else
+				{
+					Exemplars.Value2.FormatCode(writer);
+				}
+			}
+
 			if (ProjectRouting is not null)
 			{
 				initializer.Property("ProjectRouting");
@@ -81,6 +114,24 @@ public partial class EsqlQuerySettings : RequestConverter.ICodeFormattable
 			{
 				initializer.Property("TimeZone");
 				writer.WriteString(TimeZone);
+			}
+
+			if (UnmappedFields is not null)
+			{
+				initializer.Property("UnmappedFields");
+				Elastic.Clients.Elasticsearch.Esql.EsqlUnmappedFieldsCodeFormatter.FormatCode(UnmappedFields.Value, writer);
+			}
+
+			if (WildcardsMatchDatasets is not null)
+			{
+				initializer.Property("WildcardsMatchDatasets");
+				writer.WriteValue(WildcardsMatchDatasets.Value);
+			}
+
+			if (WildcardsMatchViews is not null)
+			{
+				initializer.Property("WildcardsMatchViews");
+				writer.WriteValue(WildcardsMatchViews.Value);
 			}
 
 			initializer.Dispose();

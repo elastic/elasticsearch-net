@@ -54,6 +54,10 @@ The number of neighbors each node will be connected to in the HNSW graph.
 <para>
 Only applicable to <c>hnsw</c>, <c>int8_hnsw</c>, <c>bbq_hnsw</c>, and <c>int4_hnsw</c> index types.
 </para></summary></member>
+  <member key="_types.mapping.DenseVectorIndexOptions#on_disk_merge"><summary><para>
+If <c>true</c>, direct I/O is used where possible while merging the vector data of the field, so that a merge does not displace what searches keep in memory.
+It can be changed with a mapping update, which applies to later merges.
+</para></summary></member>
   <member key="_types.mapping.DenseVectorIndexOptions#on_disk_rescore"><summary><para>
 <c>true</c> if vector rescoring should be done on-disk
 </para>

@@ -741,6 +741,36 @@ public readonly partial struct TokenFilterFactory
 		return Elastic.Clients.Elasticsearch.Analysis.PhoneticTokenFilterDescriptor.Build(action);
 	}
 
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter PolishStem(Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilter value)
+	{
+		return value;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter PolishStem()
+	{
+		return Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilterDescriptor.Build(null);
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter PolishStem(System.Action<Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilterDescriptor>? action)
+	{
+		return Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilterDescriptor.Build(action);
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter PolishStop(Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilter value)
+	{
+		return value;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter PolishStop()
+	{
+		return Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilterDescriptor.Build(null);
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter PolishStop(System.Action<Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilterDescriptor>? action)
+	{
+		return Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilterDescriptor.Build(action);
+	}
+
 	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter PorterStem(Elastic.Clients.Elasticsearch.Analysis.PorterStemTokenFilter value)
 	{
 		return value;
@@ -869,6 +899,36 @@ public readonly partial struct TokenFilterFactory
 	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter Shingle(System.Action<Elastic.Clients.Elasticsearch.Analysis.ShingleTokenFilterDescriptor>? action)
 	{
 		return Elastic.Clients.Elasticsearch.Analysis.ShingleTokenFilterDescriptor.Build(action);
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter SmartcnStop(Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilter value)
+	{
+		return value;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter SmartcnStop()
+	{
+		return Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilterDescriptor.Build(null);
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter SmartcnStop(System.Action<Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilterDescriptor>? action)
+	{
+		return Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilterDescriptor.Build(action);
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter SmartcnWord(Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilter value)
+	{
+		return value;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter SmartcnWord()
+	{
+		return Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilterDescriptor.Build(null);
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter SmartcnWord(System.Action<Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilterDescriptor>? action)
+	{
+		return Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilterDescriptor.Build(action);
 	}
 
 	public Elastic.Clients.Elasticsearch.Analysis.ITokenFilter Snowball(Elastic.Clients.Elasticsearch.Analysis.SnowballTokenFilter value)

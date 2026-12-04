@@ -29,12 +29,11 @@ namespace Elastic.Clients.Elasticsearch.Xpack;
 public sealed partial class IndexModeUsage
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public IndexModeUsage(bool available, long dataStreamsCount, long dataStreamsManagedByDlm, long dataStreamsManagedByIlm, bool enabled, long indicesCount, long indicesWithSyntheticSource, long numDocs, long sizeInBytes)
+	public IndexModeUsage(bool available, long dataStreamsCount, long dataStreamsManagedByDlm, bool enabled, long indicesCount, long indicesWithSyntheticSource, long numDocs, long sizeInBytes)
 	{
 		Available = available;
 		DataStreamsCount = dataStreamsCount;
 		DataStreamsManagedByDlm = dataStreamsManagedByDlm;
-		DataStreamsManagedByIlm = dataStreamsManagedByIlm;
 		Enabled = enabled;
 		IndicesCount = indicesCount;
 		IndicesWithSyntheticSource = indicesWithSyntheticSource;
@@ -61,7 +60,10 @@ public sealed partial class IndexModeUsage
 	public required long DataStreamsManagedByDlm { get; set; }
 
 	/// <include file="IndexModeUsage.g.xml" path="doc/member[@key='xpack.usage.IndexModeUsage#data_streams_managed_by_ilm']/*"/>
-	public required long DataStreamsManagedByIlm { get; set; }
+	public long? DataStreamsManagedByIlm { get; set; }
+
+	/// <include file="IndexModeUsage.g.xml" path="doc/member[@key='xpack.usage.IndexModeUsage#data_streams_managed_by_minimum_lifecycle']/*"/>
+	public long? DataStreamsManagedByMinimumLifecycle { get; set; }
 	public required bool Enabled { get; set; }
 
 	/// <include file="IndexModeUsage.g.xml" path="doc/member[@key='xpack.usage.IndexModeUsage#indices_count']/*"/>

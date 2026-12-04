@@ -35,6 +35,7 @@ public sealed partial class DataStreamConverter : System.Text.Json.Serialization
 	private static readonly System.Text.Json.JsonEncodedText PropLifecycle = System.Text.Json.JsonEncodedText.Encode("lifecycle"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropMappings = System.Text.Json.JsonEncodedText.Encode("mappings"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropMeta = System.Text.Json.JsonEncodedText.Encode("_meta"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropMinimumLifecycleEnabled = System.Text.Json.JsonEncodedText.Encode("minimum_lifecycle_enabled"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropName = System.Text.Json.JsonEncodedText.Encode("name"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropNextGenerationManagedBy = System.Text.Json.JsonEncodedText.Encode("next_generation_managed_by"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropPreferIlm = System.Text.Json.JsonEncodedText.Encode("prefer_ilm"u8);
@@ -59,6 +60,7 @@ public sealed partial class DataStreamConverter : System.Text.Json.Serialization
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleWithRollover?> propLifecycle = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Mapping.TypeMapping?> propMappings = default;
 		LocalJsonValue<System.Collections.Generic.IReadOnlyDictionary<string, object>?> propMeta = default;
+		LocalJsonValue<bool?> propMinimumLifecycleEnabled = default;
 		LocalJsonValue<string> propName = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.ManagedBy> propNextGenerationManagedBy = default;
 		LocalJsonValue<bool> propPreferIlm = default;
@@ -67,7 +69,7 @@ public sealed partial class DataStreamConverter : System.Text.Json.Serialization
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings> propSettings = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.HealthStatus> propStatus = default;
 		LocalJsonValue<bool?> propSystem = default;
-		LocalJsonValue<string> propTemplate = default;
+		LocalJsonValue<string?> propTemplate = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.DataStreamTimestampField> propTimestampField = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
@@ -117,6 +119,11 @@ public sealed partial class DataStreamConverter : System.Text.Json.Serialization
 			}
 
 			if (propMeta.TryReadProperty(ref reader, options, PropMeta, static System.Collections.Generic.IReadOnlyDictionary<string, object>? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadDictionaryValue<string, object>(o, null, static object (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadValueEx<object>(o, typeof(Elastic.Clients.Elasticsearch.Serialization.SourceMarker<object>))!)))
+			{
+				continue;
+			}
+
+			if (propMinimumLifecycleEnabled.TryReadProperty(ref reader, options, PropMinimumLifecycleEnabled, static bool? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<bool>(o)))
 			{
 				continue;
 			}
@@ -193,6 +200,7 @@ public sealed partial class DataStreamConverter : System.Text.Json.Serialization
 			Lifecycle = propLifecycle.Value,
 			Mappings = propMappings.Value,
 			Meta = propMeta.Value,
+			MinimumLifecycleEnabled = propMinimumLifecycleEnabled.Value,
 			Name = propName.Value,
 			NextGenerationManagedBy = propNextGenerationManagedBy.Value,
 			PreferIlm = propPreferIlm.Value,
@@ -219,6 +227,7 @@ public sealed partial class DataStreamConverter : System.Text.Json.Serialization
 		writer.WriteProperty(options, PropLifecycle, value.Lifecycle, null, null);
 		writer.WriteProperty(options, PropMappings, value.Mappings, null, null);
 		writer.WriteProperty(options, PropMeta, value.Meta, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.Collections.Generic.IReadOnlyDictionary<string, object>? v) => w.WriteDictionaryValue<string, object>(o, v, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, object v) => w.WriteValueEx<object>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.SourceMarker<object>))));
+		writer.WriteProperty(options, PropMinimumLifecycleEnabled, value.MinimumLifecycleEnabled, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropName, value.Name, null, null);
 		writer.WriteProperty(options, PropNextGenerationManagedBy, value.NextGenerationManagedBy, null, null);
 		writer.WriteProperty(options, PropPreferIlm, value.PreferIlm, null, null);

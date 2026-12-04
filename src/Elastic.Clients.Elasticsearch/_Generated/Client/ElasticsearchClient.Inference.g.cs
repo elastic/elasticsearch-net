@@ -36,6 +36,122 @@ public partial class InferenceNamespacedClient : Elastic.Clients.Elasticsearch.N
 	{
 	}
 
+	/// <include file="../Api/Inference/ChatCompletionRequest.g.xml" path="doc/member[@key='inference.chat_completion.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion.Request']/*"/>
+	public virtual Elastic.Clients.Elasticsearch.Inference.ChatCompletionResponse ChatCompletion(Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequest request)
+	{
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequest, Elastic.Clients.Elasticsearch.Inference.ChatCompletionResponse, Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequestParameters>(request);
+	}
+
+	/// <include file="../Api/Inference/ChatCompletionRequest.g.xml" path="doc/member[@key='inference.chat_completion.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion.Request']/*"/>
+	public virtual Elastic.Clients.Elasticsearch.Inference.ChatCompletionResponse ChatCompletion(Elastic.Clients.Elasticsearch.Id inferenceId)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequestDescriptor(inferenceId);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequest, Elastic.Clients.Elasticsearch.Inference.ChatCompletionResponse, Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequestParameters>(request);
+	}
+
+	/// <include file="../Api/Inference/ChatCompletionRequest.g.xml" path="doc/member[@key='inference.chat_completion.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion.Request']/*"/>
+	public virtual Elastic.Clients.Elasticsearch.Inference.ChatCompletionResponse ChatCompletion(Elastic.Clients.Elasticsearch.Id inferenceId, System.Action<Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequestDescriptor> action)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequestDescriptor(inferenceId);
+		action.Invoke(builder);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequest, Elastic.Clients.Elasticsearch.Inference.ChatCompletionResponse, Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequestParameters>(request);
+	}
+
+	/// <include file="../Api/Inference/ChatCompletionRequest.g.xml" path="doc/member[@key='inference.chat_completion.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.Inference.ChatCompletionResponse> ChatCompletionAsync(Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequest request, System.Threading.CancellationToken cancellationToken = default)
+	{
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequest, Elastic.Clients.Elasticsearch.Inference.ChatCompletionResponse, Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/Inference/ChatCompletionRequest.g.xml" path="doc/member[@key='inference.chat_completion.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.Inference.ChatCompletionResponse> ChatCompletionAsync(Elastic.Clients.Elasticsearch.Id inferenceId, System.Threading.CancellationToken cancellationToken = default)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequestDescriptor(inferenceId);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequest, Elastic.Clients.Elasticsearch.Inference.ChatCompletionResponse, Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/Inference/ChatCompletionRequest.g.xml" path="doc/member[@key='inference.chat_completion.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.Inference.ChatCompletionResponse> ChatCompletionAsync(Elastic.Clients.Elasticsearch.Id inferenceId, System.Action<Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequestDescriptor> action, System.Threading.CancellationToken cancellationToken = default)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequestDescriptor(inferenceId);
+		action.Invoke(builder);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequest, Elastic.Clients.Elasticsearch.Inference.ChatCompletionResponse, Elastic.Clients.Elasticsearch.Inference.ChatCompletionRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/Inference/ChatCompletionStreamingRequest.g.xml" path="doc/member[@key='inference.chat_completion_streaming.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion_streaming.Request']/*"/>
+	public virtual Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse ChatCompletionStreaming(Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequest request)
+	{
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequest, Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse, Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequestParameters>(request);
+	}
+
+	/// <include file="../Api/Inference/ChatCompletionStreamingRequest.g.xml" path="doc/member[@key='inference.chat_completion_streaming.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion_streaming.Request']/*"/>
+	public virtual Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse ChatCompletionStreaming(Elastic.Clients.Elasticsearch.Id inferenceId)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequestDescriptor(inferenceId);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequest, Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse, Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequestParameters>(request);
+	}
+
+	/// <include file="../Api/Inference/ChatCompletionStreamingRequest.g.xml" path="doc/member[@key='inference.chat_completion_streaming.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion_streaming.Request']/*"/>
+	public virtual Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse ChatCompletionStreaming(Elastic.Clients.Elasticsearch.Id inferenceId, System.Action<Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequestDescriptor> action)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequestDescriptor(inferenceId);
+		action.Invoke(builder);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequest, Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse, Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequestParameters>(request);
+	}
+
+	/// <include file="../Api/Inference/ChatCompletionStreamingRequest.g.xml" path="doc/member[@key='inference.chat_completion_streaming.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion_streaming.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse> ChatCompletionStreamingAsync(Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequest request, System.Threading.CancellationToken cancellationToken = default)
+	{
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequest, Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse, Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/Inference/ChatCompletionStreamingRequest.g.xml" path="doc/member[@key='inference.chat_completion_streaming.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion_streaming.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse> ChatCompletionStreamingAsync(Elastic.Clients.Elasticsearch.Id inferenceId, System.Threading.CancellationToken cancellationToken = default)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequestDescriptor(inferenceId);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequest, Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse, Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/Inference/ChatCompletionStreamingRequest.g.xml" path="doc/member[@key='inference.chat_completion_streaming.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion_streaming.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse> ChatCompletionStreamingAsync(Elastic.Clients.Elasticsearch.Id inferenceId, System.Action<Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequestDescriptor> action, System.Threading.CancellationToken cancellationToken = default)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequestDescriptor(inferenceId);
+		action.Invoke(builder);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequest, Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse, Elastic.Clients.Elasticsearch.Inference.ChatCompletionStreamingRequestParameters>(request, cancellationToken);
+	}
+
 	/// <include file="../Api/Inference/ChatCompletionUnifiedRequest.g.xml" path="doc/member[@key='inference.chat_completion_unified.Request']/*"/>
 	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion_unified.Request']/*"/>
 	public virtual Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse ChatCompletionUnified(Elastic.Clients.Elasticsearch.Inference.ChatCompletionUnifiedRequest request)
@@ -46,6 +162,7 @@ public partial class InferenceNamespacedClient : Elastic.Clients.Elasticsearch.N
 
 	/// <include file="../Api/Inference/ChatCompletionUnifiedRequest.g.xml" path="doc/member[@key='inference.chat_completion_unified.Request']/*"/>
 	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion_unified.Request']/*"/>
+	[System.Obsolete("Deprecated in '9.6.0'. Use `inference.chat_completion_streaming` instead, which calls the same endpoint.")]
 	public virtual Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse ChatCompletionUnified(Elastic.Clients.Elasticsearch.Id inferenceId)
 	{
 		var builder = new Elastic.Clients.Elasticsearch.Inference.ChatCompletionUnifiedRequestDescriptor(inferenceId);
@@ -56,6 +173,7 @@ public partial class InferenceNamespacedClient : Elastic.Clients.Elasticsearch.N
 
 	/// <include file="../Api/Inference/ChatCompletionUnifiedRequest.g.xml" path="doc/member[@key='inference.chat_completion_unified.Request']/*"/>
 	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion_unified.Request']/*"/>
+	[System.Obsolete("Deprecated in '9.6.0'. Use `inference.chat_completion_streaming` instead, which calls the same endpoint.")]
 	public virtual Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse ChatCompletionUnified(Elastic.Clients.Elasticsearch.Id inferenceId, System.Action<Elastic.Clients.Elasticsearch.Inference.ChatCompletionUnifiedRequestDescriptor> action)
 	{
 		var builder = new Elastic.Clients.Elasticsearch.Inference.ChatCompletionUnifiedRequestDescriptor(inferenceId);
@@ -75,6 +193,7 @@ public partial class InferenceNamespacedClient : Elastic.Clients.Elasticsearch.N
 
 	/// <include file="../Api/Inference/ChatCompletionUnifiedRequest.g.xml" path="doc/member[@key='inference.chat_completion_unified.Request']/*"/>
 	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion_unified.Request']/*"/>
+	[System.Obsolete("Deprecated in '9.6.0'. Use `inference.chat_completion_streaming` instead, which calls the same endpoint.")]
 	public virtual System.Threading.Tasks.Task<Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse> ChatCompletionUnifiedAsync(Elastic.Clients.Elasticsearch.Id inferenceId, System.Threading.CancellationToken cancellationToken = default)
 	{
 		var builder = new Elastic.Clients.Elasticsearch.Inference.ChatCompletionUnifiedRequestDescriptor(inferenceId);
@@ -85,6 +204,7 @@ public partial class InferenceNamespacedClient : Elastic.Clients.Elasticsearch.N
 
 	/// <include file="../Api/Inference/ChatCompletionUnifiedRequest.g.xml" path="doc/member[@key='inference.chat_completion_unified.Request']/*"/>
 	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.chat_completion_unified.Request']/*"/>
+	[System.Obsolete("Deprecated in '9.6.0'. Use `inference.chat_completion_streaming` instead, which calls the same endpoint.")]
 	public virtual System.Threading.Tasks.Task<Elastic.Transport.Products.Elasticsearch.ElasticsearchStreamResponse> ChatCompletionUnifiedAsync(Elastic.Clients.Elasticsearch.Id inferenceId, System.Action<Elastic.Clients.Elasticsearch.Inference.ChatCompletionUnifiedRequestDescriptor> action, System.Threading.CancellationToken cancellationToken = default)
 	{
 		var builder = new Elastic.Clients.Elasticsearch.Inference.ChatCompletionUnifiedRequestDescriptor(inferenceId);
@@ -824,64 +944,6 @@ public partial class InferenceNamespacedClient : Elastic.Clients.Elasticsearch.N
 		var request = builder.Instance;
 		request.BeforeRequest();
 		return DoRequestAsync<Elastic.Clients.Elasticsearch.Inference.InferenceRequest, Elastic.Clients.Elasticsearch.Inference.InferenceResponse, Elastic.Clients.Elasticsearch.Inference.InferenceRequestParameters>(request, cancellationToken);
-	}
-
-	/// <include file="../Api/Inference/NonStreamingChatCompletionRequest.g.xml" path="doc/member[@key='inference.non_streaming_chat_completion.Request']/*"/>
-	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.non_streaming_chat_completion.Request']/*"/>
-	public virtual Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionResponse NonStreamingChatCompletion(Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequest request)
-	{
-		request.BeforeRequest();
-		return DoRequest<Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequest, Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionResponse, Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequestParameters>(request);
-	}
-
-	/// <include file="../Api/Inference/NonStreamingChatCompletionRequest.g.xml" path="doc/member[@key='inference.non_streaming_chat_completion.Request']/*"/>
-	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.non_streaming_chat_completion.Request']/*"/>
-	public virtual Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionResponse NonStreamingChatCompletion(Elastic.Clients.Elasticsearch.Id inferenceId)
-	{
-		var builder = new Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequestDescriptor(inferenceId);
-		var request = builder.Instance;
-		request.BeforeRequest();
-		return DoRequest<Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequest, Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionResponse, Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequestParameters>(request);
-	}
-
-	/// <include file="../Api/Inference/NonStreamingChatCompletionRequest.g.xml" path="doc/member[@key='inference.non_streaming_chat_completion.Request']/*"/>
-	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.non_streaming_chat_completion.Request']/*"/>
-	public virtual Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionResponse NonStreamingChatCompletion(Elastic.Clients.Elasticsearch.Id inferenceId, System.Action<Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequestDescriptor> action)
-	{
-		var builder = new Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequestDescriptor(inferenceId);
-		action.Invoke(builder);
-		var request = builder.Instance;
-		request.BeforeRequest();
-		return DoRequest<Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequest, Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionResponse, Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequestParameters>(request);
-	}
-
-	/// <include file="../Api/Inference/NonStreamingChatCompletionRequest.g.xml" path="doc/member[@key='inference.non_streaming_chat_completion.Request']/*"/>
-	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.non_streaming_chat_completion.Request']/*"/>
-	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionResponse> NonStreamingChatCompletionAsync(Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequest request, System.Threading.CancellationToken cancellationToken = default)
-	{
-		request.BeforeRequest();
-		return DoRequestAsync<Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequest, Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionResponse, Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequestParameters>(request, cancellationToken);
-	}
-
-	/// <include file="../Api/Inference/NonStreamingChatCompletionRequest.g.xml" path="doc/member[@key='inference.non_streaming_chat_completion.Request']/*"/>
-	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.non_streaming_chat_completion.Request']/*"/>
-	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionResponse> NonStreamingChatCompletionAsync(Elastic.Clients.Elasticsearch.Id inferenceId, System.Threading.CancellationToken cancellationToken = default)
-	{
-		var builder = new Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequestDescriptor(inferenceId);
-		var request = builder.Instance;
-		request.BeforeRequest();
-		return DoRequestAsync<Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequest, Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionResponse, Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequestParameters>(request, cancellationToken);
-	}
-
-	/// <include file="../Api/Inference/NonStreamingChatCompletionRequest.g.xml" path="doc/member[@key='inference.non_streaming_chat_completion.Request']/*"/>
-	/// <include file="../SpecReferences.xml" path="doc/member[@key='inference.non_streaming_chat_completion.Request']/*"/>
-	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionResponse> NonStreamingChatCompletionAsync(Elastic.Clients.Elasticsearch.Id inferenceId, System.Action<Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequestDescriptor> action, System.Threading.CancellationToken cancellationToken = default)
-	{
-		var builder = new Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequestDescriptor(inferenceId);
-		action.Invoke(builder);
-		var request = builder.Instance;
-		request.BeforeRequest();
-		return DoRequestAsync<Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequest, Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionResponse, Elastic.Clients.Elasticsearch.Inference.NonStreamingChatCompletionRequestParameters>(request, cancellationToken);
 	}
 
 	/// <include file="../Api/Inference/PutInferenceRequest.g.xml" path="doc/member[@key='inference.put.Request']/*"/>

@@ -37,6 +37,7 @@ public sealed partial class TrainedModelDeploymentNodesStatsConverter : System.T
 	private static readonly System.Text.Json.JsonEncodedText PropNode = System.Text.Json.JsonEncodedText.Encode("node"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropNumberOfAllocations = System.Text.Json.JsonEncodedText.Encode("number_of_allocations"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropNumberOfPendingRequests = System.Text.Json.JsonEncodedText.Encode("number_of_pending_requests"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropPeakInferenceProcessMemoryRssBytes = System.Text.Json.JsonEncodedText.Encode("peak_inference_process_memory_rss_bytes"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropPeakThroughputPerMinute = System.Text.Json.JsonEncodedText.Encode("peak_throughput_per_minute"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropRejectedExecutionCount = System.Text.Json.JsonEncodedText.Encode("rejected_execution_count"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropRoutingState = System.Text.Json.JsonEncodedText.Encode("routing_state"u8);
@@ -60,6 +61,7 @@ public sealed partial class TrainedModelDeploymentNodesStatsConverter : System.T
 		LocalJsonValue<System.Collections.Generic.KeyValuePair<string, Elastic.Clients.Elasticsearch.MachineLearning.DiscoveryNodeContent>?> propNode = default;
 		LocalJsonValue<int?> propNumberOfAllocations = default;
 		LocalJsonValue<int?> propNumberOfPendingRequests = default;
+		LocalJsonValue<Elastic.Clients.Elasticsearch.ByteSize?> propPeakInferenceProcessMemoryRssBytes = default;
 		LocalJsonValue<long> propPeakThroughputPerMinute = default;
 		LocalJsonValue<int?> propRejectedExecutionCount = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelAssignmentRoutingStateAndReason> propRoutingState = default;
@@ -129,6 +131,11 @@ public sealed partial class TrainedModelDeploymentNodesStatsConverter : System.T
 				continue;
 			}
 
+			if (propPeakInferenceProcessMemoryRssBytes.TryReadProperty(ref reader, options, PropPeakInferenceProcessMemoryRssBytes, null))
+			{
+				continue;
+			}
+
 			if (propPeakThroughputPerMinute.TryReadProperty(ref reader, options, PropPeakThroughputPerMinute, null))
 			{
 				continue;
@@ -188,6 +195,7 @@ public sealed partial class TrainedModelDeploymentNodesStatsConverter : System.T
 			Node = propNode.Value,
 			NumberOfAllocations = propNumberOfAllocations.Value,
 			NumberOfPendingRequests = propNumberOfPendingRequests.Value,
+			PeakInferenceProcessMemoryRssBytes = propPeakInferenceProcessMemoryRssBytes.Value,
 			PeakThroughputPerMinute = propPeakThroughputPerMinute.Value,
 			RejectedExecutionCount = propRejectedExecutionCount.Value,
 			RoutingState = propRoutingState.Value,
@@ -213,6 +221,7 @@ public sealed partial class TrainedModelDeploymentNodesStatsConverter : System.T
 		writer.WriteProperty(options, PropNode, value.Node, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.Collections.Generic.KeyValuePair<string, Elastic.Clients.Elasticsearch.MachineLearning.DiscoveryNodeContent>? v) => w.WriteKeyValuePairValue<string, Elastic.Clients.Elasticsearch.MachineLearning.DiscoveryNodeContent>(o, v, null, null));
 		writer.WriteProperty(options, PropNumberOfAllocations, value.NumberOfAllocations, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, int? v) => w.WriteNullableValue<int>(o, v));
 		writer.WriteProperty(options, PropNumberOfPendingRequests, value.NumberOfPendingRequests, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, int? v) => w.WriteNullableValue<int>(o, v));
+		writer.WriteProperty(options, PropPeakInferenceProcessMemoryRssBytes, value.PeakInferenceProcessMemoryRssBytes, null, null);
 		writer.WriteProperty(options, PropPeakThroughputPerMinute, value.PeakThroughputPerMinute, null, null);
 		writer.WriteProperty(options, PropRejectedExecutionCount, value.RejectedExecutionCount, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, int? v) => w.WriteNullableValue<int>(o, v));
 		writer.WriteProperty(options, PropRoutingState, value.RoutingState, null, null);

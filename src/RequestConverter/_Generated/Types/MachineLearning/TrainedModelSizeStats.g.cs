@@ -33,9 +33,21 @@ public partial class TrainedModelSizeStats : RequestConverter.ICodeFormattable
 			ModelSizeBytes.FormatCode(writer);
 		}
 
+		if (PeakRuntimeNativeMemoryBytes is not null)
+		{
+			initializer.Property("PeakRuntimeNativeMemoryBytes");
+			PeakRuntimeNativeMemoryBytes.FormatCode(writer);
+		}
+
 		{
 			initializer.Property("RequiredNativeMemoryBytes");
 			RequiredNativeMemoryBytes.FormatCode(writer);
+		}
+
+		if (RuntimeNativeMemoryBytes is not null)
+		{
+			initializer.Property("RuntimeNativeMemoryBytes");
+			RuntimeNativeMemoryBytes.FormatCode(writer);
 		}
 
 		initializer.Dispose();

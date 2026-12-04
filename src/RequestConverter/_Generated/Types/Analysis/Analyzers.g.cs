@@ -241,87 +241,99 @@ public partial class Analyzers : RequestConverter.ICodeFormattable
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.PortugueseAnalyzer c36)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.PolishAnalyzer c36)
 				{
-					writer.WriteFluentVariantAdd("Portuguese", (w) => { w.WriteString(kvp.Key); }, (w) => { c36.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Polish", (w) => { w.WriteString(kvp.Key); }, (w) => { c36.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.RomanianAnalyzer c37)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.PortugueseAnalyzer c37)
 				{
-					writer.WriteFluentVariantAdd("Romanian", (w) => { w.WriteString(kvp.Key); }, (w) => { c37.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Portuguese", (w) => { w.WriteString(kvp.Key); }, (w) => { c37.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.RussianAnalyzer c38)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.RomanianAnalyzer c38)
 				{
-					writer.WriteFluentVariantAdd("Russian", (w) => { w.WriteString(kvp.Key); }, (w) => { c38.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Romanian", (w) => { w.WriteString(kvp.Key); }, (w) => { c38.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SerbianAnalyzer c39)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.RussianAnalyzer c39)
 				{
-					writer.WriteFluentVariantAdd("Serbian", (w) => { w.WriteString(kvp.Key); }, (w) => { c39.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Russian", (w) => { w.WriteString(kvp.Key); }, (w) => { c39.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SimpleAnalyzer c40)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SerbianAnalyzer c40)
 				{
-					writer.WriteFluentVariantAdd("Simple", (w) => { w.WriteString(kvp.Key); }, (w) => { c40.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Serbian", (w) => { w.WriteString(kvp.Key); }, (w) => { c40.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SnowballAnalyzer c41)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SimpleAnalyzer c41)
 				{
-					writer.WriteFluentVariantAdd("Snowball", (w) => { w.WriteString(kvp.Key); }, (w) => { c41.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Simple", (w) => { w.WriteString(kvp.Key); }, (w) => { c41.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SoraniAnalyzer c42)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SmartcnAnalyzer c42)
 				{
-					writer.WriteFluentVariantAdd("Sorani", (w) => { w.WriteString(kvp.Key); }, (w) => { c42.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Smartcn", (w) => { w.WriteString(kvp.Key); }, (w) => { c42.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SpanishAnalyzer c43)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SnowballAnalyzer c43)
 				{
-					writer.WriteFluentVariantAdd("Spanish", (w) => { w.WriteString(kvp.Key); }, (w) => { c43.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Snowball", (w) => { w.WriteString(kvp.Key); }, (w) => { c43.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.StandardAnalyzer c44)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SoraniAnalyzer c44)
 				{
-					writer.WriteFluentVariantAdd("Standard", (w) => { w.WriteString(kvp.Key); }, (w) => { c44.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Sorani", (w) => { w.WriteString(kvp.Key); }, (w) => { c44.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.StopAnalyzer c45)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SpanishAnalyzer c45)
 				{
-					writer.WriteFluentVariantAdd("Stop", (w) => { w.WriteString(kvp.Key); }, (w) => { c45.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Spanish", (w) => { w.WriteString(kvp.Key); }, (w) => { c45.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SwedishAnalyzer c46)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.StandardAnalyzer c46)
 				{
-					writer.WriteFluentVariantAdd("Swedish", (w) => { w.WriteString(kvp.Key); }, (w) => { c46.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Standard", (w) => { w.WriteString(kvp.Key); }, (w) => { c46.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.ThaiAnalyzer c47)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.StopAnalyzer c47)
 				{
-					writer.WriteFluentVariantAdd("Thai", (w) => { w.WriteString(kvp.Key); }, (w) => { c47.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Stop", (w) => { w.WriteString(kvp.Key); }, (w) => { c47.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.TurkishAnalyzer c48)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SwedishAnalyzer c48)
 				{
-					writer.WriteFluentVariantAdd("Turkish", (w) => { w.WriteString(kvp.Key); }, (w) => { c48.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Swedish", (w) => { w.WriteString(kvp.Key); }, (w) => { c48.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer c49)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.ThaiAnalyzer c49)
 				{
-					writer.WriteFluentVariantAdd("Whitespace", (w) => { w.WriteString(kvp.Key); }, (w) => { c49.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Thai", (w) => { w.WriteString(kvp.Key); }, (w) => { c49.FormatCode(w); });
+					continue;
+				}
+
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.TurkishAnalyzer c50)
+				{
+					writer.WriteFluentVariantAdd("Turkish", (w) => { w.WriteString(kvp.Key); }, (w) => { c50.FormatCode(w); });
+					continue;
+				}
+
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer c51)
+				{
+					writer.WriteFluentVariantAdd("Whitespace", (w) => { w.WriteString(kvp.Key); }, (w) => { c51.FormatCode(w); });
 					continue;
 				}
 

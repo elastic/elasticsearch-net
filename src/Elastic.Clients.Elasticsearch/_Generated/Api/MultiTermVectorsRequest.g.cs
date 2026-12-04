@@ -70,10 +70,6 @@ public sealed partial class MultiTermVectorsRequest : Elastic.Clients.Elasticsea
 	{
 	}
 
-	public MultiTermVectorsRequest(Elastic.Clients.Elasticsearch.IndexName? index, string? routeSlice) : base(r => r.Optional("index", index).Optional("_slice", routeSlice))
-	{
-	}
-
 	public MultiTermVectorsRequest()
 	{
 	}
@@ -153,11 +149,6 @@ public readonly partial struct MultiTermVectorsRequestDescriptor
 	public MultiTermVectorsRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName? index)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.MultiTermVectorsRequest(index);
-	}
-
-	public MultiTermVectorsRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName? index, string? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.MultiTermVectorsRequest(index, routeSlice);
 	}
 
 	public MultiTermVectorsRequestDescriptor()
@@ -401,11 +392,6 @@ public readonly partial struct MultiTermVectorsRequestDescriptor<TDocument>
 	public MultiTermVectorsRequestDescriptor()
 	{
 		Instance = new Elastic.Clients.Elasticsearch.MultiTermVectorsRequest(typeof(TDocument));
-	}
-
-	public MultiTermVectorsRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName? index, string? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.MultiTermVectorsRequest(index, routeSlice);
 	}
 
 	public static explicit operator Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor<TDocument>(Elastic.Clients.Elasticsearch.MultiTermVectorsRequest instance) => new Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor<TDocument>(instance);

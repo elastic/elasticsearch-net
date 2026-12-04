@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="inference._types.EndpointMetadata"><summary><para>
+Metadata about an inference endpoint, such as the model it serves, where it is available and what it supports.
+It is returned for the endpoints of the Elastic Inference Service.
+The internal fields that Elasticsearch uses to track the metadata are not part of the response.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadata#capabilities"><summary><para>
+The capabilities of the endpoint.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadata#denied_by_region_policy"><summary><para>
+If <c>true</c>, the region policy of the caller prohibits access to the endpoint.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadata#display"><summary><para>
+Information to display for the endpoint.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadata#heuristics"><summary><para>
+Properties of the endpoint that help clients to determine which model to use.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadata#model_identity"><summary><para>
+The identity of the model that the endpoint serves.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadata#regions"><summary><para>
+The regions in which the endpoint is available.
+</para></summary></member>
+</doc>

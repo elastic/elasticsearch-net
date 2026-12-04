@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="inference._types.EndpointMetadataHeuristics#end_of_life_date"><summary><para>
+The date on which the model reaches the end of its life, in <c>yyyy-MM-dd</c> format.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadataHeuristics#properties"><summary><para>
+Tags that describe the properties of the model, for example <c>multilingual</c>, <c>english</c> or <c>multimodal</c>.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadataHeuristics#release_date"><summary><para>
+The date on which the model was released, in <c>yyyy-MM-dd</c> format.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadataHeuristics#status"><summary><para>
+The release status of the model.
+</para></summary></member>
+</doc>

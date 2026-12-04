@@ -11,6 +11,10 @@ Not applicable to the <c>rerank</c>, <c>completion</c>, or <c>chat_completion</c
   <member key="inference._types.InferenceEndpointInfo#inference_id"><summary><para>
 The inference Id
 </para></summary></member>
+  <member key="inference._types.InferenceEndpointInfo#metadata"><summary><para>
+Metadata about the endpoint, such as the model it serves, where it is available and what it supports.
+It is returned for the endpoints of the Elastic Inference Service.
+</para></summary></member>
   <member key="inference._types.InferenceEndpointInfo#service"><summary><para>
 The service type
 </para></summary></member>

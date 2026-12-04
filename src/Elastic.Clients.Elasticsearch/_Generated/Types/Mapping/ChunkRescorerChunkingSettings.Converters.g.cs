@@ -35,7 +35,7 @@ public sealed partial class ChunkRescorerChunkingSettingsConverter : System.Text
 	public override Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettings Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
-		LocalJsonValue<int> propMaxChunkSize = default;
+		LocalJsonValue<int?> propMaxChunkSize = default;
 		LocalJsonValue<int?> propOverlap = default;
 		LocalJsonValue<int?> propSentenceOverlap = default;
 		LocalJsonValue<string?> propSeparatorGroup = default;
@@ -43,7 +43,7 @@ public sealed partial class ChunkRescorerChunkingSettingsConverter : System.Text
 		LocalJsonValue<string?> propStrategy = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
-			if (propMaxChunkSize.TryReadProperty(ref reader, options, PropMaxChunkSize, null))
+			if (propMaxChunkSize.TryReadProperty(ref reader, options, PropMaxChunkSize, static int? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<int>(o)))
 			{
 				continue;
 			}
@@ -97,7 +97,7 @@ public sealed partial class ChunkRescorerChunkingSettingsConverter : System.Text
 	public override void Write(System.Text.Json.Utf8JsonWriter writer, Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettings value, System.Text.Json.JsonSerializerOptions options)
 	{
 		writer.WriteStartObject();
-		writer.WriteProperty(options, PropMaxChunkSize, value.MaxChunkSize, null, null);
+		writer.WriteProperty(options, PropMaxChunkSize, value.MaxChunkSize, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, int? v) => w.WriteNullableValue<int>(o, v));
 		writer.WriteProperty(options, PropOverlap, value.Overlap, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, int? v) => w.WriteNullableValue<int>(o, v));
 		writer.WriteProperty(options, PropSentenceOverlap, value.SentenceOverlap, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, int? v) => w.WriteNullableValue<int>(o, v));
 		writer.WriteProperty(options, PropSeparatorGroup, value.SeparatorGroup, null, null);

@@ -29,6 +29,11 @@ public partial class Query : RequestConverter.ICodeFormattable
 	{
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
+			if (BitmapTerms is not null)
+			{
+				writer.WriteFluentDescriptorCall("BitmapTerms", (w) => { BitmapTerms.FormatCode(w); }, (w) => { BitmapTerms.FormatCode(w); });
+			}
+
 			if (Bool is not null)
 			{
 				writer.WriteFluentDescriptorCall("Bool", (w) => { Bool.FormatCode(w); });
@@ -349,6 +354,12 @@ public partial class Query : RequestConverter.ICodeFormattable
 		else
 		{
 			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.QueryDsl.Query", true);
+			if (BitmapTerms is not null)
+			{
+				initializer.Property("BitmapTerms");
+				BitmapTerms.FormatCode(writer);
+			}
+
 			if (Bool is not null)
 			{
 				initializer.Property("Bool");

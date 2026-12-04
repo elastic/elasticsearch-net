@@ -32,6 +32,7 @@ public sealed partial class RecoveryConverter : System.Text.Json.Serialization.J
 	private static readonly System.Text.Json.JsonEncodedText PropProgress = System.Text.Json.JsonEncodedText.Encode("progress"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropRecoveryId = System.Text.Json.JsonEncodedText.Encode("recovery_id"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropRecoveryPoint = System.Text.Json.JsonEncodedText.Encode("recovery_point"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropRenameStrategy = System.Text.Json.JsonEncodedText.Encode("rename_strategy"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropSources = System.Text.Json.JsonEncodedText.Encode("sources"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropStartedAt = System.Text.Json.JsonEncodedText.Encode("started_at"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropStatus = System.Text.Json.JsonEncodedText.Encode("status"u8);
@@ -47,6 +48,7 @@ public sealed partial class RecoveryConverter : System.Text.Json.Serialization.J
 		LocalJsonValue<Elastic.Clients.Elasticsearch.DataRecovery.RecoveryProgress> propProgress = default;
 		LocalJsonValue<string> propRecoveryId = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.DataRecovery.Point> propRecoveryPoint = default;
+		LocalJsonValue<Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategy?> propRenameStrategy = default;
 		LocalJsonValue<System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.ResolvedRecoverySource>> propSources = default;
 		LocalJsonValue<System.DateTimeOffset> propStartedAt = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.DataRecovery.RecoveryRunStatus> propStatus = default;
@@ -84,6 +86,11 @@ public sealed partial class RecoveryConverter : System.Text.Json.Serialization.J
 			}
 
 			if (propRecoveryPoint.TryReadProperty(ref reader, options, PropRecoveryPoint, null))
+			{
+				continue;
+			}
+
+			if (propRenameStrategy.TryReadProperty(ref reader, options, PropRenameStrategy, null))
 			{
 				continue;
 			}
@@ -127,6 +134,7 @@ public sealed partial class RecoveryConverter : System.Text.Json.Serialization.J
 			Progress = propProgress.Value,
 			RecoveryId = propRecoveryId.Value,
 			RecoveryPoint = propRecoveryPoint.Value,
+			RenameStrategy = propRenameStrategy.Value,
 			Sources = propSources.Value,
 			StartedAt = propStartedAt.Value,
 			Status = propStatus.Value,
@@ -144,6 +152,7 @@ public sealed partial class RecoveryConverter : System.Text.Json.Serialization.J
 		writer.WriteProperty(options, PropProgress, value.Progress, null, null);
 		writer.WriteProperty(options, PropRecoveryId, value.RecoveryId, null, null);
 		writer.WriteProperty(options, PropRecoveryPoint, value.RecoveryPoint, null, null);
+		writer.WriteProperty(options, PropRenameStrategy, value.RenameStrategy, null, null);
 		writer.WriteProperty(options, PropSources, value.Sources, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.ResolvedRecoverySource> v) => w.WriteCollectionValue<Elastic.Clients.Elasticsearch.DataRecovery.ResolvedRecoverySource>(o, v, null));
 		writer.WriteProperty(options, PropStartedAt, value.StartedAt, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.DateTimeOffset v) => w.WriteValueEx<System.DateTimeOffset>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.DateTimeMarker)));
 		writer.WriteProperty(options, PropStatus, value.Status, null, null);

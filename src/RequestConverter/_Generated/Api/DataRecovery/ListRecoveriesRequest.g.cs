@@ -51,12 +51,6 @@ public partial class ListRecoveriesRequest : RequestConverter.IClientCallFormatt
 				SearchAfterRecoveryId.FormatCode(writer);
 			}
 
-			if (SearchAfterStartedAt is not null)
-			{
-				initializer.Property("SearchAfterStartedAt");
-				writer.WriteValue(SearchAfterStartedAt.Value);
-			}
-
 			if (Size is not null)
 			{
 				initializer.Property("Size");
@@ -100,11 +94,6 @@ public partial class ListRecoveriesRequest : RequestConverter.IClientCallFormatt
 		if (SearchAfterRecoveryId is not null)
 		{
 			writer.WriteFluentCall("SearchAfterRecoveryId", (w) => { SearchAfterRecoveryId.FormatCode(w); });
-		}
-
-		if (SearchAfterStartedAt is not null)
-		{
-			writer.WriteFluentCall("SearchAfterStartedAt", (w) => { w.WriteValue(SearchAfterStartedAt.Value); });
 		}
 
 		if (Size is not null)

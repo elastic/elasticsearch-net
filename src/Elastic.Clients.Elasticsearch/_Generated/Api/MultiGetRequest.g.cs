@@ -64,10 +64,6 @@ public sealed partial class MultiGetRequest : Elastic.Clients.Elasticsearch.Requ
 	{
 	}
 
-	public MultiGetRequest(Elastic.Clients.Elasticsearch.IndexName? index, string? routeSlice) : base(r => r.Optional("index", index).Optional("_slice", routeSlice))
-	{
-	}
-
 	public MultiGetRequest()
 	{
 	}
@@ -141,11 +137,6 @@ public readonly partial struct MultiGetRequestDescriptor
 	public MultiGetRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName? index)
 	{
 		Instance = new Elastic.Clients.Elasticsearch.MultiGetRequest(index);
-	}
-
-	public MultiGetRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName? index, string? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.MultiGetRequest(index, routeSlice);
 	}
 
 	public MultiGetRequestDescriptor()
@@ -396,11 +387,6 @@ public readonly partial struct MultiGetRequestDescriptor<TDocument>
 	public MultiGetRequestDescriptor()
 	{
 		Instance = new Elastic.Clients.Elasticsearch.MultiGetRequest(typeof(TDocument));
-	}
-
-	public MultiGetRequestDescriptor(Elastic.Clients.Elasticsearch.IndexName? index, string? routeSlice)
-	{
-		Instance = new Elastic.Clients.Elasticsearch.MultiGetRequest(index, routeSlice);
 	}
 
 	public static explicit operator Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor<TDocument>(Elastic.Clients.Elasticsearch.MultiGetRequest instance) => new Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor<TDocument>(instance);
