@@ -14,6 +14,11 @@ jobs:
       release_tag: ${{ github.event.release.tag_name }}
       release_body: ${{ github.event.release.body }}
     secrets: 'inherit'
+    # The publish job of release.yml needs id-token to log in to nuget.org, and a
+    # called workflow cannot request more than its caller holds.
+    permissions:
+      contents: read
+      id-token: write
 
   docfx:
     name: 'DocFx'
