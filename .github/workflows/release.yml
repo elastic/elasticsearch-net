@@ -16,7 +16,7 @@ on:
         type: 'string'
         required: true
     secrets:
-      NUGET_API_KEY:
+      NUGET_USER:
         required: true
 
 concurrency:
@@ -39,6 +39,9 @@ jobs:
   build:
     name: 'Build'
     runs-on: 'ubuntu-latest'
+    # No id-token: a build step, a package's MSBuild targets included, could trade the token for a nuget.org key.
+    permissions:
+      contents: read
     steps:
       - name: 'Parse Version'
         id: 'version'
@@ -94,15 +97,12 @@ jobs:
           retention-days: 1
 
   publish:
-    name: Publish to ${{ matrix.feed.name }}
+    name: 'Publish to NuGet'
     needs: build
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        feed:
-          - { name: 'NuGet' , source: 'https://api.nuget.org/v3/index.json'                                   , key: 'NUGET_API_KEY' }
-          # - { name: 'GitHub', source: 'https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json', key: 'GITHUB_TOKEN'  }
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: 'Checkout'
         uses: 'actions/checkout@v4'
@@ -118,9 +118,18 @@ jobs:
           name: 'packages'
           path: '${{ github.workspace }}/${{ env.PACKAGE_PATH }}'
 
+      # Trusted publishing: nuget.org matches the token against the policy of the user in NUGET_USER, which names this
+      # repository and release.yml (the workflow that runs this job, not its caller). The key expires after an hour,
+      # so the login runs right before the push.
+      - name: 'NuGet Login'
+        id: 'nuget-login'
+        uses: 'NuGet/login@8d196754b4036150537f80ac539e15c2f1028841' # v1.2.0
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: '.NET NuGet Push'
         run: >-
           dotnet nuget push ${{ format('{0}/{1}/*.nupkg', github.workspace, env.PACKAGE_PATH) }}
-          --source ${{ matrix.feed.source }}
-          --api-key ${{ secrets[matrix.feed.key] }}
+          --source 'https://api.nuget.org/v3/index.json'
+          --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
           --skip-duplicate
