@@ -153,6 +153,10 @@ internal static class Extensions
 					return;
 				}
 
+				// Rethrow the cancellation, or the loop keeps pulling items until lazyList is exhausted.
+				if (task.IsCanceled)
+					await task.ConfigureAwait(false);
+
 				tasks.Remove(task);
 			}
 
