@@ -48,9 +48,6 @@ public sealed partial class ExplainRequestParameters : Elastic.Transport.Request
 	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#q']/*"/>
 	public string? QueryLuceneSyntax { get => Q<string?>("q"); set => Q("q", value); }
 
-	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#_slice']/*"/>
-	public string? RouteSlice { get => Q<string?>("_slice"); set => Q("_slice", value); }
-
 	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#routing']/*"/>
 	public Elastic.Clients.Elasticsearch.Routing? Routing { get => Q<Elastic.Clients.Elasticsearch.Routing?>("routing"); set => Q("routing", value); }
 
@@ -101,6 +98,9 @@ public sealed partial class ExplainRequest : Elastic.Clients.Elasticsearch.Reque
 	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#index']/*"/>
 	public required Elastic.Clients.Elasticsearch.IndexName Index { get => P<Elastic.Clients.Elasticsearch.IndexName>("index"); set => PR("index", value); }
 
+	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#_slice']/*"/>
+	public string? RouteSlice { get => P<string?>("_slice"); set => PO("_slice", value); }
+
 	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#analyzer']/*"/>
 	public string? Analyzer { get => Q<string?>("analyzer"); set => Q("analyzer", value); }
 
@@ -121,9 +121,6 @@ public sealed partial class ExplainRequest : Elastic.Clients.Elasticsearch.Reque
 
 	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#q']/*"/>
 	public string? QueryLuceneSyntax { get => Q<string?>("q"); set => Q("q", value); }
-
-	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#_slice']/*"/>
-	public string? RouteSlice { get => Q<string?>("_slice"); set => Q("_slice", value); }
 
 	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#routing']/*"/>
 	public Elastic.Clients.Elasticsearch.Routing? Routing { get => Q<Elastic.Clients.Elasticsearch.Routing?>("routing"); set => Q("routing", value); }
@@ -184,6 +181,13 @@ public readonly partial struct ExplainRequestDescriptor
 		return this;
 	}
 
+	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#_slice']/*"/>
+	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor RouteSlice(string? value)
+	{
+		Instance.RouteSlice = value;
+		return this;
+	}
+
 	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#analyzer']/*"/>
 	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor Analyzer(string? value)
 	{
@@ -230,13 +234,6 @@ public readonly partial struct ExplainRequestDescriptor
 	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor QueryLuceneSyntax(string? value)
 	{
 		Instance.QueryLuceneSyntax = value;
-		return this;
-	}
-
-	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#_slice']/*"/>
-	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor RouteSlice(string? value)
-	{
-		Instance.RouteSlice = value;
 		return this;
 	}
 
@@ -447,6 +444,13 @@ public readonly partial struct ExplainRequestDescriptor<TDocument>
 		return this;
 	}
 
+	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#_slice']/*"/>
+	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor<TDocument> RouteSlice(string? value)
+	{
+		Instance.RouteSlice = value;
+		return this;
+	}
+
 	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#analyzer']/*"/>
 	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor<TDocument> Analyzer(string? value)
 	{
@@ -493,13 +497,6 @@ public readonly partial struct ExplainRequestDescriptor<TDocument>
 	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor<TDocument> QueryLuceneSyntax(string? value)
 	{
 		Instance.QueryLuceneSyntax = value;
-		return this;
-	}
-
-	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#_slice']/*"/>
-	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor<TDocument> RouteSlice(string? value)
-	{
-		Instance.RouteSlice = value;
 		return this;
 	}
 

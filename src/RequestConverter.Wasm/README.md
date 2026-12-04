@@ -12,7 +12,8 @@ The module follows the host's `ExternalExporter` contract (plain JSON in and out
 
 - `check(input)` - input `{"requests": ParsedRequest[]}`; output `{"return": <bool>, "error"?: "..."}`.
 - `convert(input)` - input `{"requests": ParsedRequest[], "options": ConvertOptions}`; output
-  `{"return": <string>, "error"?: "..."}`.
+  `{"return": <string>, "error"?: "...", "code"?: "...", "index"?: <int>}`. [Error reporting](#error-reporting)
+  describes the three error fields.
 
 Field names are snake_case. `options.type_name_style` (`Simplified` | `Fqn` | `GlobalFqn`) selects
 how type names are spelled in the generated code; it maps to the library's
@@ -80,9 +81,23 @@ kept concise and free of stack traces. Failures are classified:
 - **Structurally invalid bodies** (e.g. an array where an object is expected) report the token
   mismatch with a location, e.g. `Expected JSON 'StartObject' token, but got 'StartArray'. (at $, line 1, column 2)`.
 - **Unsupported endpoints** report a converter coverage gap naming the request, e.g. `The .NET request
-  converter does not yet support the 'xpack.info' endpoint (GET /_xpack).`
+  converter does not yet support the 'cat.indices' endpoint (GET /_cat/indices).`
 - **Bad path/query parameters** and other failures get a clear, endpoint-named message.
-- In a **batch**, the message is prefixed with the failing request's index and API.
+- In a **batch**, the message is prefixed with the failing request's one-based number and API, e.g.
+  `Request 2 ('search'): ...`.
+
+Two more fields let a host handle a failure without matching the message:
+
+- `index` is the zero-based position of the failing request in `requests`, so the request that the message calls
+  `Request 2` has `index` 1. Conversion stops at the first request that fails, and `error`, `code` and `index` describe
+  that request only.
+- `code` names the class of the failure. A failure the converter cannot classify has no `code`.
+
+| `code`                 | Meaning                                                                                                         |
+|------------------------|-----------------------------------------------------------------------------------------------------------------|
+| `invalid_body`         | The body does not fit the endpoint: malformed JSON, a wrong-typed value, no object, or a missing required body. |
+| `invalid_parameter`    | A parameter does not fit the endpoint: its value does not parse, or the path parameter is unknown.              |
+| `unsupported_endpoint` | The client has no request type for the endpoint, so no request for it can be converted.                         |
 
 Set `options.debug` to `true` to append the full exception (type + stack trace) after a
 `--- debug ---` marker for diagnosing unexpected failures.

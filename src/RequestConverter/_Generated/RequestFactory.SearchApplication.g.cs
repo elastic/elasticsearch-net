@@ -25,112 +25,32 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchApplicationDelete(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchApplicationDelete(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchApplication.DeleteSearchApplicationRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.SearchApplication.DeleteSearchApplicationRequest>(serializer, body, "search_application.delete");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'search_application.delete'.");
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchApplicationDeleteBehavioralAnalytics(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchApplication.DeleteBehavioralAnalyticsRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'search_application.delete_behavioral_analytics'.");
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchApplicationGet(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchApplication.GetSearchApplicationRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'search_application.get'.");
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchApplicationGetBehavioralAnalytics(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchApplication.GetBehavioralAnalyticsRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.Name = list.Select(x => Elastic.Clients.Elasticsearch.Name.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToList();
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
 							}
 
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'search_application.get_behavioral_analytics'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("search_application.delete", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("search_application.delete", parameter.Key, e);
 				}
 			}
 		}
@@ -138,41 +58,156 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchApplicationList(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchApplicationDeleteBehavioralAnalytics(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchApplication.ListRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.SearchApplication.DeleteBehavioralAnalyticsRequest>(serializer, body, "search_application.delete_behavioral_analytics");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("search_application.delete_behavioral_analytics", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("search_application.delete_behavioral_analytics", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchApplicationGet(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.SearchApplication.GetSearchApplicationRequest>(serializer, body, "search_application.get");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("search_application.get", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("search_application.get", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchApplicationGetBehavioralAnalytics(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.SearchApplication.GetBehavioralAnalyticsRequest>(serializer, body, "search_application.get_behavioral_analytics");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.Name = list.Select(x => Elastic.Clients.Elasticsearch.Name.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToList();
+								}
+
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("search_application.get_behavioral_analytics", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("search_application.get_behavioral_analytics", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchApplicationList(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.SearchApplication.ListRequest>(serializer, body, "search_application.list");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "from":
-						{
-							if (parameter.Value is string value)
-								request.From = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "from":
+							{
+								if (parameter.Value is string value)
+									request.From = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "q":
-						{
-							if (parameter.Value is string value)
-								request.QueryLuceneSyntax = value;
-							continue;
-						}
+						case "q":
+							{
+								if (parameter.Value is string value)
+									request.QueryLuceneSyntax = value;
+								continue;
+							}
 
-					case "size":
-						{
-							if (parameter.Value is string value)
-								request.Size = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "size":
+							{
+								if (parameter.Value is string value)
+									request.Size = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("search_application.list", parameter.Key, e);
 				}
 			}
 		}
@@ -180,189 +215,38 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchApplicationPostBehavioralAnalyticsEvent(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchApplicationPostBehavioralAnalyticsEvent(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchApplication.PostBehavioralAnalyticsEventRequest>(serializer, body);
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.SearchApplication.PostBehavioralAnalyticsEventRequest>(serializer, body, "search_application.post_behavioral_analytics_event");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "collection_name":
-						{
-							request.CollectionName = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "collection_name":
+							{
+								request.CollectionName = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "event_type":
-						{
-							request.EventType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.SearchApplication.EventType>.Parse(parameter.Value);
-							continue;
-						}
+						case "event_type":
+							{
+								request.EventType = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.SearchApplication.EventType>.Parse(parameter.Value);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'search_application.post_behavioral_analytics_event'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("search_application.post_behavioral_analytics_event", parameter.Key);
+							}
+					}
 				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
+				catch (System.Exception e) when (IsValueParseFailure(e))
 				{
-					case "debug":
-						{
-							if (parameter.Value is string value)
-								request.Debug = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchApplicationPut(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		if (string.IsNullOrEmpty(body))
-		{
-			throw new System.InvalidOperationException("Body is required.");
-		}
-
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchApplication.PutSearchApplicationRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'search_application.put'.");
-						}
-				}
-			}
-		}
-
-		if (queryParameters is not null)
-		{
-			foreach (var parameter in queryParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "create":
-						{
-							if (parameter.Value is string value)
-								request.Create = bool.Parse(value);
-							continue;
-						}
-
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchApplicationPutBehavioralAnalytics(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchApplication.PutBehavioralAnalyticsRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'search_application.put_behavioral_analytics'.");
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchApplicationRenderQuery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchApplication.RenderQueryRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'search_application.render_query'.");
-						}
-				}
-			}
-		}
-
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateSearchApplicationSearch(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.SearchApplication.SearchApplicationSearchRequest>(serializer, body);
-		if (pathParameters is not null)
-		{
-			foreach (var parameter in pathParameters)
-			{
-				switch (parameter.Key.ToLowerInvariant())
-				{
-					case "name":
-						{
-							request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'search_application.search'.");
-						}
+					throw InvalidParameter("search_application.post_behavioral_analytics_event", parameter.Key, e);
 				}
 			}
 		}
@@ -371,20 +255,217 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "typed_keys":
-						{
-							if (parameter.Value is string value)
-								request.TypedKeys = bool.Parse(value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "debug":
+							{
+								if (parameter.Value is string value)
+									request.Debug = bool.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("search_application.post_behavioral_analytics_event", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchApplicationPut(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.SearchApplication.PutSearchApplicationRequest>(serializer, body, "search_application.put");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("search_application.put", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("search_application.put", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "create":
+							{
+								if (parameter.Value is string value)
+									request.Create = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("search_application.put", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchApplicationPutBehavioralAnalytics(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.SearchApplication.PutBehavioralAnalyticsRequest>(serializer, body, "search_application.put_behavioral_analytics");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("search_application.put_behavioral_analytics", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("search_application.put_behavioral_analytics", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchApplicationRenderQuery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.SearchApplication.RenderQueryRequest>(serializer, body, "search_application.render_query");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("search_application.render_query", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("search_application.render_query", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSearchApplicationSearch(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.SearchApplication.SearchApplicationSearchRequest>(serializer, body, "search_application.search");
+		if (pathParameters is not null)
+		{
+			foreach (var parameter in pathParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "name":
+							{
+								request.Name = Elastic.Clients.Elasticsearch.Name.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								throw UnknownPathParameter("search_application.search", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("search_application.search", parameter.Key, e);
+				}
+			}
+		}
+
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "typed_keys":
+							{
+								if (parameter.Value is string value)
+									request.TypedKeys = bool.Parse(value);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("search_application.search", parameter.Key, e);
 				}
 			}
 		}

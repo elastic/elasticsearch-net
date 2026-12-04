@@ -27,6 +27,12 @@ namespace Elastic.Clients.Elasticsearch.Rollup;
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Rollup.Json.GroupingsConverter))]
 public sealed partial class Groupings
 {
+	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
+	public Groupings(Elastic.Clients.Elasticsearch.Rollup.DateHistogramGrouping dateHistogram)
+	{
+		DateHistogram = dateHistogram;
+	}
+
 	public Groupings()
 	{
 	}
@@ -38,7 +44,7 @@ public sealed partial class Groupings
 	}
 
 	/// <include file="Groupings.g.xml" path="doc/member[@key='rollup._types.Groupings#date_histogram']/*"/>
-	public Elastic.Clients.Elasticsearch.Rollup.DateHistogramGrouping? DateHistogram { get; set; }
+	public required Elastic.Clients.Elasticsearch.Rollup.DateHistogramGrouping DateHistogram { get; set; }
 
 	/// <include file="Groupings.g.xml" path="doc/member[@key='rollup._types.Groupings#histogram']/*"/>
 	public Elastic.Clients.Elasticsearch.Rollup.HistogramGrouping? Histogram { get; set; }
@@ -68,7 +74,7 @@ public readonly partial struct GroupingsDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Rollup.Groupings(Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="Groupings.g.xml" path="doc/member[@key='rollup._types.Groupings#date_histogram']/*"/>
-	public Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<TDocument> DateHistogram(Elastic.Clients.Elasticsearch.Rollup.DateHistogramGrouping? value)
+	public Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<TDocument> DateHistogram(Elastic.Clients.Elasticsearch.Rollup.DateHistogramGrouping value)
 	{
 		Instance.DateHistogram = value;
 		return this;
@@ -110,13 +116,8 @@ public readonly partial struct GroupingsDescriptor<TDocument>
 	}
 
 	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-	internal static Elastic.Clients.Elasticsearch.Rollup.Groupings Build(System.Action<Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<TDocument>>? action)
+	internal static Elastic.Clients.Elasticsearch.Rollup.Groupings Build(System.Action<Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<TDocument>> action)
 	{
-		if (action is null)
-		{
-			return new Elastic.Clients.Elasticsearch.Rollup.Groupings(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance);
-		}
-
 		var builder = new Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<TDocument>(new Elastic.Clients.Elasticsearch.Rollup.Groupings(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance));
 		action.Invoke(builder);
 		return builder.Instance;
@@ -144,7 +145,7 @@ public readonly partial struct GroupingsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Rollup.Groupings(Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="Groupings.g.xml" path="doc/member[@key='rollup._types.Groupings#date_histogram']/*"/>
-	public Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor DateHistogram(Elastic.Clients.Elasticsearch.Rollup.DateHistogramGrouping? value)
+	public Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor DateHistogram(Elastic.Clients.Elasticsearch.Rollup.DateHistogramGrouping value)
 	{
 		Instance.DateHistogram = value;
 		return this;
@@ -207,13 +208,8 @@ public readonly partial struct GroupingsDescriptor
 	}
 
 	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-	internal static Elastic.Clients.Elasticsearch.Rollup.Groupings Build(System.Action<Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor>? action)
+	internal static Elastic.Clients.Elasticsearch.Rollup.Groupings Build(System.Action<Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor> action)
 	{
-		if (action is null)
-		{
-			return new Elastic.Clients.Elasticsearch.Rollup.Groupings(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance);
-		}
-
 		var builder = new Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor(new Elastic.Clients.Elasticsearch.Rollup.Groupings(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance));
 		action.Invoke(builder);
 		return builder.Instance;

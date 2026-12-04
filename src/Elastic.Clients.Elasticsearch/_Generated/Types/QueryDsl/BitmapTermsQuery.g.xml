@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.query_dsl.BitmapTermsQuery#boost"><summary><para>
+Floating point number used to decrease or increase the relevance scores of the query.
+Boost values are relative to the default value of 1.0.
+A boost value between 0 and 1.0 decreases the relevance score.
+A value greater than 1.0 increases the relevance score.
+</para></summary></member>
+  <member key="_types.query_dsl.BitmapTermsQuery#field"><summary><para>
+The name of the field to search against.
+It must be an <c>integer</c> or a <c>long</c> field with <c>index</c> enabled.
+</para></summary></member>
+  <member key="_types.query_dsl.BitmapTermsQuery#value"><summary><para>
+The values to match, as a base64-encoded serialized roaring bitmap in little-endian byte order.
+The type of the field determines the expected format: an <c>integer</c> field expects a 32-bit roaring bitmap, and a <c>long</c> field expects a 64-bit roaring bitmap in the portable format.
+The bitmap can only contain non-negative values: from <c>0</c> to <c>2^31 - 1</c> for an <c>integer</c> field and from <c>0</c> to <c>2^63 - 1</c> for a <c>long</c> field.
+</para></summary></member>
+</doc>

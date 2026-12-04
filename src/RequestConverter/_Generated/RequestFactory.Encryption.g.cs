@@ -25,41 +25,48 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateEncryptionReset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateEncryptionReset(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Encryption.ResetRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Encryption.ResetRequest>(serializer, body, "encryption.reset");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "accept_data_loss":
-						{
-							if (parameter.Value is string value)
-								request.AcceptDataLoss = bool.Parse(value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "accept_data_loss":
+							{
+								if (parameter.Value is string value)
+									request.AcceptDataLoss = bool.Parse(value);
+								continue;
+							}
 
-					case "master_timeout":
-						{
-							if (parameter.Value is string value)
-								request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("encryption.reset", parameter.Key, e);
 				}
 			}
 		}

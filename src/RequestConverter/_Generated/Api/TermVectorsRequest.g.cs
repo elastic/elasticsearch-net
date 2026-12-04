@@ -53,6 +53,12 @@ public partial class TermVectorsRequest<TDocument> : RequestConverter.IClientCal
 				Index.FormatCode(writer);
 			}
 
+			if (RouteSlice is not null)
+			{
+				initializer.Property("RouteSlice");
+				writer.WriteString(RouteSlice);
+			}
+
 			if (Preference is not null)
 			{
 				initializer.Property("Preference");
@@ -63,12 +69,6 @@ public partial class TermVectorsRequest<TDocument> : RequestConverter.IClientCal
 			{
 				initializer.Property("Realtime");
 				writer.WriteValue(Realtime.Value);
-			}
-
-			if (RouteSlice is not null)
-			{
-				initializer.Property("RouteSlice");
-				writer.WriteString(RouteSlice);
 			}
 
 			if (Doc is not null)
@@ -179,6 +179,11 @@ public partial class TermVectorsRequest<TDocument> : RequestConverter.IClientCal
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
+		if (RouteSlice is not null)
+		{
+			writer.WriteFluentCall("RouteSlice", (w) => { w.WriteString(RouteSlice); });
+		}
+
 		if (Preference is not null)
 		{
 			writer.WriteFluentCall("Preference", (w) => { w.WriteString(Preference); });
@@ -187,11 +192,6 @@ public partial class TermVectorsRequest<TDocument> : RequestConverter.IClientCal
 		if (Realtime is not null)
 		{
 			writer.WriteFluentCall("Realtime", (w) => { w.WriteValue(Realtime.Value); });
-		}
-
-		if (RouteSlice is not null)
-		{
-			writer.WriteFluentCall("RouteSlice", (w) => { w.WriteString(RouteSlice); });
 		}
 
 		if (Doc is not null)

@@ -29,6 +29,11 @@ public partial class TextSimilarityReranker : RequestConverter.ICodeFormattable
 	{
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
+			if (AllowRerankFailures is not null)
+			{
+				writer.WriteFluentCall("AllowRerankFailures", (w) => { w.WriteValue(AllowRerankFailures.Value); });
+			}
+
 			if (ChunkRescorer is not null)
 			{
 				writer.WriteFluentDescriptorCall("ChunkRescorer", (w) => { ChunkRescorer.FormatCode(w); });
@@ -74,6 +79,12 @@ public partial class TextSimilarityReranker : RequestConverter.ICodeFormattable
 		else
 		{
 			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.TextSimilarityReranker", false);
+			if (AllowRerankFailures is not null)
+			{
+				initializer.Property("AllowRerankFailures");
+				writer.WriteValue(AllowRerankFailures.Value);
+			}
+
 			if (ChunkRescorer is not null)
 			{
 				initializer.Property("ChunkRescorer");

@@ -29,6 +29,11 @@ public partial class Query : RequestConverter.ICodeFormattable
 	{
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
+			if (BitmapTerms is not null)
+			{
+				writer.WriteFluentDescriptorCall("BitmapTerms", (w) => { BitmapTerms.FormatCode(w); }, (w) => { BitmapTerms.FormatCode(w); });
+			}
+
 			if (Bool is not null)
 			{
 				writer.WriteFluentDescriptorCall("Bool", (w) => { Bool.FormatCode(w); });
@@ -52,6 +57,11 @@ public partial class Query : RequestConverter.ICodeFormattable
 			if (ConstantScore is not null)
 			{
 				writer.WriteFluentDescriptorCall("ConstantScore", (w) => { ConstantScore.FormatCode(w); }, (w) => { ConstantScore.FormatCode(w); });
+			}
+
+			if (DenseVector is not null)
+			{
+				writer.WriteFluentDescriptorCall("DenseVector", (w) => { DenseVector.FormatCode(w); }, (w) => { DenseVector.FormatCode(w); });
 			}
 
 			if (DisMax is not null)
@@ -344,6 +354,12 @@ public partial class Query : RequestConverter.ICodeFormattable
 		else
 		{
 			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.QueryDsl.Query", true);
+			if (BitmapTerms is not null)
+			{
+				initializer.Property("BitmapTerms");
+				BitmapTerms.FormatCode(writer);
+			}
+
 			if (Bool is not null)
 			{
 				initializer.Property("Bool");
@@ -372,6 +388,12 @@ public partial class Query : RequestConverter.ICodeFormattable
 			{
 				initializer.Property("ConstantScore");
 				ConstantScore.FormatCode(writer);
+			}
+
+			if (DenseVector is not null)
+			{
+				initializer.Property("DenseVector");
+				DenseVector.FormatCode(writer);
 			}
 
 			if (DisMax is not null)

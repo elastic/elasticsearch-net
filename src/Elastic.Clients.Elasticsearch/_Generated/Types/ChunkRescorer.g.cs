@@ -72,7 +72,14 @@ public readonly partial struct ChunkRescorerDescriptor
 	}
 
 	/// <include file="ChunkRescorer.g.xml" path="doc/member[@key='_types.ChunkRescorer#chunking_settings']/*"/>
-	public Elastic.Clients.Elasticsearch.ChunkRescorerDescriptor ChunkingSettings(System.Action<Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettingsDescriptor> action)
+	public Elastic.Clients.Elasticsearch.ChunkRescorerDescriptor ChunkingSettings()
+	{
+		Instance.ChunkingSettings = Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettingsDescriptor.Build(null);
+		return this;
+	}
+
+	/// <include file="ChunkRescorer.g.xml" path="doc/member[@key='_types.ChunkRescorer#chunking_settings']/*"/>
+	public Elastic.Clients.Elasticsearch.ChunkRescorerDescriptor ChunkingSettings(System.Action<Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettingsDescriptor>? action)
 	{
 		Instance.ChunkingSettings = Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettingsDescriptor.Build(action);
 		return this;

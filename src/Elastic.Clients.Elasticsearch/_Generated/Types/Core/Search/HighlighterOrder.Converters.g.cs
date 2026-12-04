@@ -25,16 +25,27 @@ namespace Elastic.Clients.Elasticsearch.Core.Search.Json;
 
 public sealed partial class HighlighterOrderConverter : System.Text.Json.Serialization.JsonConverter<Elastic.Clients.Elasticsearch.Core.Search.HighlighterOrder>
 {
+	private static readonly System.Text.Json.JsonEncodedText MemberNone = System.Text.Json.JsonEncodedText.Encode("none"u8);
 	private static readonly System.Text.Json.JsonEncodedText MemberScore = System.Text.Json.JsonEncodedText.Encode("score"u8);
 
 	public override Elastic.Clients.Elasticsearch.Core.Search.HighlighterOrder Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
+		if (reader.ValueTextEquals(MemberNone))
+		{
+			return Elastic.Clients.Elasticsearch.Core.Search.HighlighterOrder.None;
+		}
+
 		if (reader.ValueTextEquals(MemberScore))
 		{
 			return Elastic.Clients.Elasticsearch.Core.Search.HighlighterOrder.Score;
 		}
 
 		var value = reader.GetString()!;
+		if (string.Equals(value, MemberNone.Value, System.StringComparison.OrdinalIgnoreCase))
+		{
+			return Elastic.Clients.Elasticsearch.Core.Search.HighlighterOrder.None;
+		}
+
 		if (string.Equals(value, MemberScore.Value, System.StringComparison.OrdinalIgnoreCase))
 		{
 			return Elastic.Clients.Elasticsearch.Core.Search.HighlighterOrder.Score;
@@ -47,6 +58,9 @@ public sealed partial class HighlighterOrderConverter : System.Text.Json.Seriali
 	{
 		switch (value)
 		{
+			case Elastic.Clients.Elasticsearch.Core.Search.HighlighterOrder.None:
+				writer.WriteStringValue(MemberNone);
+				break;
 			case Elastic.Clients.Elasticsearch.Core.Search.HighlighterOrder.Score:
 				writer.WriteStringValue(MemberScore);
 				break;

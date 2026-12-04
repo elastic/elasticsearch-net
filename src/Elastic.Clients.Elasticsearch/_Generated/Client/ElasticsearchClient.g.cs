@@ -45,6 +45,7 @@ public partial class ElasticsearchClient
 	public virtual Elastic.Clients.Elasticsearch.MachineLearning.MachineLearningNamespacedClient MachineLearning { get; private set; }
 	public virtual Elastic.Clients.Elasticsearch.Nodes.NodesNamespacedClient Nodes { get; private set; }
 	public virtual Elastic.Clients.Elasticsearch.Project.ProjectNamespacedClient Project { get; private set; }
+	public virtual Elastic.Clients.Elasticsearch.Prometheus.PrometheusNamespacedClient Prometheus { get; private set; }
 	public virtual Elastic.Clients.Elasticsearch.QueryRules.QueryRulesNamespacedClient QueryRules { get; private set; }
 	public virtual Elastic.Clients.Elasticsearch.Rollup.RollupNamespacedClient Rollup { get; private set; }
 	public virtual Elastic.Clients.Elasticsearch.SearchableSnapshots.SearchableSnapshotsNamespacedClient SearchableSnapshots { get; private set; }
@@ -83,6 +84,7 @@ public partial class ElasticsearchClient
 		MachineLearning = new Elastic.Clients.Elasticsearch.MachineLearning.MachineLearningNamespacedClient(this);
 		Nodes = new Elastic.Clients.Elasticsearch.Nodes.NodesNamespacedClient(this);
 		Project = new Elastic.Clients.Elasticsearch.Project.ProjectNamespacedClient(this);
+		Prometheus = new Elastic.Clients.Elasticsearch.Prometheus.PrometheusNamespacedClient(this);
 		QueryRules = new Elastic.Clients.Elasticsearch.QueryRules.QueryRulesNamespacedClient(this);
 		Rollup = new Elastic.Clients.Elasticsearch.Rollup.RollupNamespacedClient(this);
 		SearchableSnapshots = new Elastic.Clients.Elasticsearch.SearchableSnapshots.SearchableSnapshotsNamespacedClient(this);
@@ -3514,6 +3516,128 @@ public partial class ElasticsearchClient
 		var request = builder.Instance;
 		request.BeforeRequest();
 		return DoRequestAsync<Elastic.Clients.Elasticsearch.InfoRequest, Elastic.Clients.Elasticsearch.InfoResponse, Elastic.Clients.Elasticsearch.InfoRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	public virtual Elastic.Clients.Elasticsearch.KnnEvalResponse KnnEval(Elastic.Clients.Elasticsearch.KnnEvalRequest request)
+	{
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.KnnEvalRequest, Elastic.Clients.Elasticsearch.KnnEvalResponse, Elastic.Clients.Elasticsearch.KnnEvalRequestParameters>(request);
+	}
+
+	/// <include file="../Api/KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	public virtual Elastic.Clients.Elasticsearch.KnnEvalResponse KnnEval(Elastic.Clients.Elasticsearch.Indices indices)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor(indices);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.KnnEvalRequest, Elastic.Clients.Elasticsearch.KnnEvalResponse, Elastic.Clients.Elasticsearch.KnnEvalRequestParameters>(request);
+	}
+
+	/// <include file="../Api/KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	public virtual Elastic.Clients.Elasticsearch.KnnEvalResponse KnnEval(Elastic.Clients.Elasticsearch.Indices indices, System.Action<Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor> action)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor(indices);
+		action.Invoke(builder);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.KnnEvalRequest, Elastic.Clients.Elasticsearch.KnnEvalResponse, Elastic.Clients.Elasticsearch.KnnEvalRequestParameters>(request);
+	}
+
+	/// <include file="../Api/KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	public virtual Elastic.Clients.Elasticsearch.KnnEvalResponse KnnEval<TDocument>()
+	{
+		var builder = new Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument>();
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.KnnEvalRequest, Elastic.Clients.Elasticsearch.KnnEvalResponse, Elastic.Clients.Elasticsearch.KnnEvalRequestParameters>(request);
+	}
+
+	/// <include file="../Api/KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	public virtual Elastic.Clients.Elasticsearch.KnnEvalResponse KnnEval<TDocument>(System.Action<Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument>> action)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument>();
+		action.Invoke(builder);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.KnnEvalRequest, Elastic.Clients.Elasticsearch.KnnEvalResponse, Elastic.Clients.Elasticsearch.KnnEvalRequestParameters>(request);
+	}
+
+	/// <include file="../Api/KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	public virtual Elastic.Clients.Elasticsearch.KnnEvalResponse KnnEval<TDocument>(Elastic.Clients.Elasticsearch.Indices indices, System.Action<Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument>> action)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument>(indices);
+		action.Invoke(builder);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.KnnEvalRequest, Elastic.Clients.Elasticsearch.KnnEvalResponse, Elastic.Clients.Elasticsearch.KnnEvalRequestParameters>(request);
+	}
+
+	/// <include file="../Api/KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.KnnEvalResponse> KnnEvalAsync(Elastic.Clients.Elasticsearch.KnnEvalRequest request, System.Threading.CancellationToken cancellationToken = default)
+	{
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.KnnEvalRequest, Elastic.Clients.Elasticsearch.KnnEvalResponse, Elastic.Clients.Elasticsearch.KnnEvalRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.KnnEvalResponse> KnnEvalAsync(Elastic.Clients.Elasticsearch.Indices indices, System.Threading.CancellationToken cancellationToken = default)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor(indices);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.KnnEvalRequest, Elastic.Clients.Elasticsearch.KnnEvalResponse, Elastic.Clients.Elasticsearch.KnnEvalRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.KnnEvalResponse> KnnEvalAsync(Elastic.Clients.Elasticsearch.Indices indices, System.Action<Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor> action, System.Threading.CancellationToken cancellationToken = default)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor(indices);
+		action.Invoke(builder);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.KnnEvalRequest, Elastic.Clients.Elasticsearch.KnnEvalResponse, Elastic.Clients.Elasticsearch.KnnEvalRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.KnnEvalResponse> KnnEvalAsync<TDocument>(System.Threading.CancellationToken cancellationToken = default)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument>();
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.KnnEvalRequest, Elastic.Clients.Elasticsearch.KnnEvalResponse, Elastic.Clients.Elasticsearch.KnnEvalRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.KnnEvalResponse> KnnEvalAsync<TDocument>(System.Action<Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument>> action, System.Threading.CancellationToken cancellationToken = default)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument>();
+		action.Invoke(builder);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.KnnEvalRequest, Elastic.Clients.Elasticsearch.KnnEvalResponse, Elastic.Clients.Elasticsearch.KnnEvalRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='_global.knn_eval.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.KnnEvalResponse> KnnEvalAsync<TDocument>(Elastic.Clients.Elasticsearch.Indices indices, System.Action<Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument>> action, System.Threading.CancellationToken cancellationToken = default)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument>(indices);
+		action.Invoke(builder);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.KnnEvalRequest, Elastic.Clients.Elasticsearch.KnnEvalResponse, Elastic.Clients.Elasticsearch.KnnEvalRequestParameters>(request, cancellationToken);
 	}
 
 	/// <include file="../Api/ListReindexRequest.g.xml" path="doc/member[@key='_global.list_reindex.Request']/*"/>

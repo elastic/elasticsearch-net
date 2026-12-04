@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="inference._types.EndpointMetadataCapabilities#context_window"><summary><para>
+The context window of the model.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadataCapabilities#reasoning"><summary><para>
+The reasoning support of the endpoint.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadataCapabilities#templates"><summary><para>
+The prompt template support of the endpoint.
+It is returned only for chat completion endpoints that require a template instead of caller-authored messages.
+</para></summary></member>
+</doc>

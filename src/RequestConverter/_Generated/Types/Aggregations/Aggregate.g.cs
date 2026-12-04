@@ -315,153 +315,159 @@ public partial interface IAggregate : RequestConverter.ICodeFormattable
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.SamplerAggregate c49)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregate c49)
 		{
 			c49.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregate c50)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.SamplerAggregate c50)
 		{
 			c50.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.SignificantLongTermsAggregate c51)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregate c51)
 		{
 			c51.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.SignificantStringTermsAggregate c52)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.SignificantLongTermsAggregate c52)
 		{
 			c52.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.CumulativeCardinalityAggregate c53)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.SignificantStringTermsAggregate c53)
 		{
 			c53.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.SimpleValueAggregate c54)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.CumulativeCardinalityAggregate c54)
 		{
 			c54.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.StringRareTermsAggregate c55)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.SimpleValueAggregate c55)
 		{
 			c55.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.StatsAggregate c56)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.StringRareTermsAggregate c56)
 		{
 			c56.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.StatsBucketAggregate c57)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.StatsAggregate c57)
 		{
 			c57.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.StringTermsAggregate c58)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.StatsBucketAggregate c58)
 		{
 			c58.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.StringStatsAggregate c59)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.StringTermsAggregate c59)
 		{
 			c59.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.SumAggregate c60)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.StringStatsAggregate c60)
 		{
 			c60.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.TTestAggregate c61)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.SumAggregate c61)
 		{
 			c61.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.TDigestPercentileRanksAggregate c62)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.TTestAggregate c62)
 		{
 			c62.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.TDigestPercentilesAggregate c63)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.TDigestPercentileRanksAggregate c63)
 		{
 			c63.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.TimeSeriesAggregate c64)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.TDigestPercentilesAggregate c64)
 		{
 			c64.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregate c65)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.TimeSeriesAggregate c65)
 		{
 			c65.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregate c66)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregate c66)
 		{
 			c66.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.UnmappedRareTermsAggregate c67)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregate c67)
 		{
 			c67.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.UnmappedSignificantTermsAggregate c68)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.UnmappedRareTermsAggregate c68)
 		{
 			c68.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.UnmappedTermsAggregate c69)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.UnmappedSignificantTermsAggregate c69)
 		{
 			c69.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.UnmappedSamplerAggregate c70)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.UnmappedTermsAggregate c70)
 		{
 			c70.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.ValueCountAggregate c71)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.UnmappedSamplerAggregate c71)
 		{
 			c71.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.VariableWidthHistogramAggregate c72)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.ValueCountAggregate c72)
 		{
 			c72.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Aggregations.WeightedAverageAggregate c73)
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.VariableWidthHistogramAggregate c73)
 		{
 			c73.FormatCode(writer);
+			return;
+		}
+
+		if (this is Elastic.Clients.Elasticsearch.Aggregations.WeightedAverageAggregate c74)
+		{
+			c74.FormatCode(writer);
 			return;
 		}
 

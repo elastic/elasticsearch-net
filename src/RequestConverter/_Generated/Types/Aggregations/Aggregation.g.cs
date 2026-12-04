@@ -354,6 +354,11 @@ public partial class Aggregation : RequestConverter.ICodeFormattable
 				writer.WriteFluentDescriptorCall("ReverseNested", (w) => { ReverseNested.FormatCode(w); });
 			}
 
+			if (RoaringBitmap is not null)
+			{
+				writer.WriteFluentDescriptorCall("RoaringBitmap", (w) => { RoaringBitmap.FormatCode(w); }, (w) => { RoaringBitmap.FormatCode(w); });
+			}
+
 			if (Sampler is not null)
 			{
 				writer.WriteFluentDescriptorCall("Sampler", (w) => { Sampler.FormatCode(w); });
@@ -849,6 +854,12 @@ public partial class Aggregation : RequestConverter.ICodeFormattable
 			{
 				initializer.Property("ReverseNested");
 				ReverseNested.FormatCode(writer);
+			}
+
+			if (RoaringBitmap is not null)
+			{
+				initializer.Property("RoaringBitmap");
+				RoaringBitmap.FormatCode(writer);
 			}
 
 			if (Sampler is not null)

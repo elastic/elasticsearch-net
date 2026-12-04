@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="inference.chat_completion_streaming.Request"><summary><para>
+Perform streaming chat completion inference on the service.
+</para>
+<para>
+The chat completion inference API enables real-time responses for chat completion tasks by delivering answers incrementally, reducing response times during computation.
+It only works with the <c>chat_completion</c> task type.
+</para>
+<para>
+NOTE: The <c>chat_completion</c> task type supports both streaming and non-streaming.
+For a single, non-streamed response, use the chat completion API (<c>POST _inference/chat_completion/{inference_id}</c>).
+The Chat completion inference API and the Stream inference API differ in their response structure and capabilities.
+The Chat completion inference API provides more comprehensive customization options through more fields and function calling support.
+To determine whether a given inference service supports this task type, please see the page for that service.
+</para></summary></member>
+  <member key="inference.chat_completion_streaming.Request#inference_id"><summary><para>
+The inference Id
+</para></summary></member>
+  <member key="inference.chat_completion_streaming.Request#timeout"><summary><para>
+Specifies the amount of time to wait for the inference request to complete.
+</para></summary></member>
+</doc>

@@ -105,6 +105,9 @@ public sealed partial class CreateRequest<TDocument> : Elastic.Clients.Elasticse
 	/// <include file="CreateRequest.g.xml" path="doc/member[@key='_global.create.Request#index']/*"/>
 	public required Elastic.Clients.Elasticsearch.IndexName Index { get => P<Elastic.Clients.Elasticsearch.IndexName>("index"); set => PR("index", value); }
 
+	/// <include file="CreateRequest.g.xml" path="doc/member[@key='_global.create.Request#_slice']/*"/>
+	public string? RouteSlice { get => P<string?>("_slice"); set => PO("_slice", value); }
+
 	/// <include file="CreateRequest.g.xml" path="doc/member[@key='_global.create.Request#include_source_on_error']/*"/>
 	public bool? IncludeSourceOnError { get => Q<bool?>("include_source_on_error"); set => Q("include_source_on_error", value); }
 
@@ -184,6 +187,13 @@ public readonly partial struct CreateRequestDescriptor<TDocument>
 	public Elastic.Clients.Elasticsearch.CreateRequestDescriptor<TDocument> Index(Elastic.Clients.Elasticsearch.IndexName value)
 	{
 		Instance.Index = value;
+		return this;
+	}
+
+	/// <include file="CreateRequest.g.xml" path="doc/member[@key='_global.create.Request#_slice']/*"/>
+	public Elastic.Clients.Elasticsearch.CreateRequestDescriptor<TDocument> RouteSlice(string? value)
+	{
+		Instance.RouteSlice = value;
 		return this;
 	}
 

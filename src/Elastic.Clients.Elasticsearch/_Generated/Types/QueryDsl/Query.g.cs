@@ -39,12 +39,14 @@ public partial class Query
 		_ = sentinel;
 	}
 
+	public Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQuery? BitmapTerms { get => GetVariant<Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQuery>("bitmap_terms"); set => SetVariant("bitmap_terms", value); }
 	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQuery? Bool { get => GetVariant<Elastic.Clients.Elasticsearch.QueryDsl.BoolQuery>("bool"); set => SetVariant("bool", value); }
 	public Elastic.Clients.Elasticsearch.QueryDsl.BoostingQuery? Boosting { get => GetVariant<Elastic.Clients.Elasticsearch.QueryDsl.BoostingQuery>("boosting"); set => SetVariant("boosting", value); }
 	public Elastic.Clients.Elasticsearch.QueryDsl.CombinedFieldsQuery? CombinedFields { get => GetVariant<Elastic.Clients.Elasticsearch.QueryDsl.CombinedFieldsQuery>("combined_fields"); set => SetVariant("combined_fields", value); }
 	[System.Obsolete("Deprecated in '7.3.0'.")]
 	public Elastic.Clients.Elasticsearch.QueryDsl.CommonTermsQuery? Common { get => GetVariant<Elastic.Clients.Elasticsearch.QueryDsl.CommonTermsQuery>("common"); set => SetVariant("common", value); }
 	public Elastic.Clients.Elasticsearch.QueryDsl.ConstantScoreQuery? ConstantScore { get => GetVariant<Elastic.Clients.Elasticsearch.QueryDsl.ConstantScoreQuery>("constant_score"); set => SetVariant("constant_score", value); }
+	public Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQuery? DenseVector { get => GetVariant<Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQuery>("dense_vector"); set => SetVariant("dense_vector", value); }
 	public Elastic.Clients.Elasticsearch.QueryDsl.DisMaxQuery? DisMax { get => GetVariant<Elastic.Clients.Elasticsearch.QueryDsl.DisMaxQuery>("dis_max"); set => SetVariant("dis_max", value); }
 	public Elastic.Clients.Elasticsearch.QueryDsl.IDistanceFeatureQuery? DistanceFeature { get => GetVariant<Elastic.Clients.Elasticsearch.QueryDsl.IDistanceFeatureQuery>("distance_feature"); set => SetVariant("distance_feature", value); }
 	public Elastic.Clients.Elasticsearch.QueryDsl.ExistsQuery? Exists { get => GetVariant<Elastic.Clients.Elasticsearch.QueryDsl.ExistsQuery>("exists"); set => SetVariant("exists", value); }
@@ -107,6 +109,7 @@ public partial class Query
 	public Elastic.Clients.Elasticsearch.QueryDsl.WildcardQuery? Wildcard { get => GetVariant<Elastic.Clients.Elasticsearch.QueryDsl.WildcardQuery>("wildcard"); set => SetVariant("wildcard", value); }
 	public Elastic.Clients.Elasticsearch.QueryDsl.WrapperQuery? Wrapper { get => GetVariant<Elastic.Clients.Elasticsearch.QueryDsl.WrapperQuery>("wrapper"); set => SetVariant("wrapper", value); }
 
+	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Query(Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQuery value) => new Elastic.Clients.Elasticsearch.QueryDsl.Query { BitmapTerms = value };
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Query(Elastic.Clients.Elasticsearch.QueryDsl.BoolQuery value) => new Elastic.Clients.Elasticsearch.QueryDsl.Query { Bool = value };
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Query(Elastic.Clients.Elasticsearch.QueryDsl.BoostingQuery value) => new Elastic.Clients.Elasticsearch.QueryDsl.Query { Boosting = value };
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Query(Elastic.Clients.Elasticsearch.QueryDsl.CombinedFieldsQuery value) => new Elastic.Clients.Elasticsearch.QueryDsl.Query { CombinedFields = value };
@@ -114,6 +117,7 @@ public partial class Query
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Query(Elastic.Clients.Elasticsearch.QueryDsl.CommonTermsQuery value) => new Elastic.Clients.Elasticsearch.QueryDsl.Query { Common = value };
 #pragma warning restore CS0618
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Query(Elastic.Clients.Elasticsearch.QueryDsl.ConstantScoreQuery value) => new Elastic.Clients.Elasticsearch.QueryDsl.Query { ConstantScore = value };
+	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Query(Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQuery value) => new Elastic.Clients.Elasticsearch.QueryDsl.Query { DenseVector = value };
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Query(Elastic.Clients.Elasticsearch.QueryDsl.DisMaxQuery value) => new Elastic.Clients.Elasticsearch.QueryDsl.Query { DisMax = value };
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Query(Elastic.Clients.Elasticsearch.QueryDsl.DateDistanceFeatureQuery value) => new Elastic.Clients.Elasticsearch.QueryDsl.Query { DistanceFeature = value };
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Query(Elastic.Clients.Elasticsearch.QueryDsl.GeoDistanceFeatureQuery value) => new Elastic.Clients.Elasticsearch.QueryDsl.Query { DistanceFeature = value };
@@ -249,6 +253,18 @@ public readonly partial struct QueryDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor<TDocument>(Elastic.Clients.Elasticsearch.QueryDsl.Query instance) => new Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Query(Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor<TDocument> BitmapTerms(Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQuery? value)
+	{
+		Instance.BitmapTerms = value;
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor<TDocument> BitmapTerms(System.Action<Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQueryDescriptor<TDocument>> action)
+	{
+		Instance.BitmapTerms = Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQueryDescriptor<TDocument>.Build(action);
+		return this;
+	}
+
 	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor<TDocument> Bool(Elastic.Clients.Elasticsearch.QueryDsl.BoolQuery? value)
 	{
 		Instance.Bool = value;
@@ -314,6 +330,18 @@ public readonly partial struct QueryDescriptor<TDocument>
 	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor<TDocument> ConstantScore(System.Action<Elastic.Clients.Elasticsearch.QueryDsl.ConstantScoreQueryDescriptor<TDocument>> action)
 	{
 		Instance.ConstantScore = Elastic.Clients.Elasticsearch.QueryDsl.ConstantScoreQueryDescriptor<TDocument>.Build(action);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor<TDocument> DenseVector(Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQuery? value)
+	{
+		Instance.DenseVector = value;
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor<TDocument> DenseVector(System.Action<Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQueryDescriptor<TDocument>> action)
+	{
+		Instance.DenseVector = Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQueryDescriptor<TDocument>.Build(action);
 		return this;
 	}
 
@@ -1074,6 +1102,24 @@ public readonly partial struct QueryDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor(Elastic.Clients.Elasticsearch.QueryDsl.Query instance) => new Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Query(Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor descriptor) => descriptor.Instance;
 
+	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor BitmapTerms(Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQuery? value)
+	{
+		Instance.BitmapTerms = value;
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor BitmapTerms(System.Action<Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQueryDescriptor> action)
+	{
+		Instance.BitmapTerms = Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQueryDescriptor.Build(action);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor BitmapTerms<T>(System.Action<Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQueryDescriptor<T>> action)
+	{
+		Instance.BitmapTerms = Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQueryDescriptor<T>.Build(action);
+		return this;
+	}
+
 	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor Bool(Elastic.Clients.Elasticsearch.QueryDsl.BoolQuery? value)
 	{
 		Instance.Bool = value;
@@ -1170,6 +1216,24 @@ public readonly partial struct QueryDescriptor
 	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor ConstantScore<T>(System.Action<Elastic.Clients.Elasticsearch.QueryDsl.ConstantScoreQueryDescriptor<T>> action)
 	{
 		Instance.ConstantScore = Elastic.Clients.Elasticsearch.QueryDsl.ConstantScoreQueryDescriptor<T>.Build(action);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor DenseVector(Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQuery? value)
+	{
+		Instance.DenseVector = value;
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor DenseVector(System.Action<Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQueryDescriptor> action)
+	{
+		Instance.DenseVector = Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQueryDescriptor.Build(action);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.QueryDsl.QueryDescriptor DenseVector<T>(System.Action<Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQueryDescriptor<T>> action)
+	{
+		Instance.DenseVector = Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQueryDescriptor<T>.Build(action);
 		return this;
 	}
 

@@ -51,7 +51,7 @@ public sealed partial class PassthroughObjectProperty : Elastic.Clients.Elastics
 	public Elastic.Clients.Elasticsearch.Mapping.SyntheticSourceKeepEnum? SyntheticSourceKeep { get; set; }
 	public bool? TimeSeriesDimension { get; set; }
 
-	public string? Type => "passthrough";
+	public string Type => "passthrough";
 }
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.mapping.PassthroughObjectProperty']/*"/>

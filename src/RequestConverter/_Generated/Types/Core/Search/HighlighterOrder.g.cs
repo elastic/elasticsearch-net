@@ -29,6 +29,10 @@ public static class HighlighterOrderCodeFormatter
 	{
 		switch (instance)
 		{
+			case Elastic.Clients.Elasticsearch.Core.Search.HighlighterOrder.None:
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Core.Search.HighlighterOrder");
+				writer.Write(".None");
+				break;
 			case Elastic.Clients.Elasticsearch.Core.Search.HighlighterOrder.Score:
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Core.Search.HighlighterOrder");
 				writer.Write(".Score");

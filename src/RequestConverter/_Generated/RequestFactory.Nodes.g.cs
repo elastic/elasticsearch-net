@@ -25,31 +25,38 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateNodesClearRepositoriesMeteringArchive(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateNodesClearRepositoriesMeteringArchive(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Nodes.ClearRepositoriesMeteringArchiveRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Nodes.ClearRepositoriesMeteringArchiveRequest>(serializer, body, "nodes.clear_repositories_metering_archive");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "max_archive_version":
-						{
-							request.MaxArchiveVersion = long.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "max_archive_version":
+							{
+								request.MaxArchiveVersion = long.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "node_id":
-						{
-							request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "node_id":
+							{
+								request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'nodes.clear_repositories_metering_archive'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("nodes.clear_repositories_metering_archive", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("nodes.clear_repositories_metering_archive", parameter.Key, e);
 				}
 			}
 		}
@@ -57,25 +64,32 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateNodesGetRepositoriesMeteringInfo(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateNodesGetRepositoriesMeteringInfo(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Nodes.GetRepositoriesMeteringInfoRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Nodes.GetRepositoriesMeteringInfoRequest>(serializer, body, "nodes.get_repositories_metering_info");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "node_id":
-						{
-							request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "node_id":
+							{
+								request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(parameter.Value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'nodes.get_repositories_metering_info'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("nodes.get_repositories_metering_info", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("nodes.get_repositories_metering_info", parameter.Key, e);
 				}
 			}
 		}
@@ -83,26 +97,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateNodesHotThreads(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateNodesHotThreads(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Nodes.HotThreadsRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Nodes.HotThreadsRequest>(serializer, body, "nodes.hot_threads");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "node_id":
-						{
-							if (parameter.Value is string value)
-								request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "node_id":
+							{
+								if (parameter.Value is string value)
+									request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'nodes.hot_threads'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("nodes.hot_threads", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("nodes.hot_threads", parameter.Key, e);
 				}
 			}
 		}
@@ -111,62 +132,69 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "ignore_idle_threads":
-						{
-							if (parameter.Value is string value)
-								request.IgnoreIdleThreads = bool.Parse(value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "ignore_idle_threads":
+							{
+								if (parameter.Value is string value)
+									request.IgnoreIdleThreads = bool.Parse(value);
+								continue;
+							}
 
-					case "interval":
-						{
-							if (parameter.Value is string value)
-								request.Interval = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "interval":
+							{
+								if (parameter.Value is string value)
+									request.Interval = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "snapshots":
-						{
-							if (parameter.Value is string value)
-								request.Snapshots = long.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "snapshots":
+							{
+								if (parameter.Value is string value)
+									request.Snapshots = long.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "sort":
-						{
-							if (parameter.Value is string value)
-								request.Sort = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ThreadType>.Parse(value);
-							continue;
-						}
+						case "sort":
+							{
+								if (parameter.Value is string value)
+									request.Sort = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ThreadSortOrder>.Parse(value);
+								continue;
+							}
 
-					case "threads":
-						{
-							if (parameter.Value is string value)
-								request.Threads = long.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "threads":
+							{
+								if (parameter.Value is string value)
+									request.Threads = long.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "type":
-						{
-							if (parameter.Value is string value)
-								request.Type = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ThreadType>.Parse(value);
-							continue;
-						}
+						case "type":
+							{
+								if (parameter.Value is string value)
+									request.Type = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.ThreadType>.Parse(value);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("nodes.hot_threads", parameter.Key, e);
 				}
 			}
 		}
@@ -174,41 +202,48 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateNodesInfo(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateNodesInfo(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Nodes.NodesInfoRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Nodes.NodesInfoRequest>(serializer, body, "nodes.info");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "metric":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "metric":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.Metric = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Nodes.NodesInfoMetric>.Parse(x)).ToList();
 								}
 
-								request.Metric = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Nodes.NodesInfoMetric>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "node_id":
+							{
+								if (parameter.Value is string value)
+									request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "node_id":
-						{
-							if (parameter.Value is string value)
-								request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'nodes.info'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("nodes.info", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("nodes.info", parameter.Key, e);
 				}
 			}
 		}
@@ -217,27 +252,34 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "flat_settings":
-						{
-							if (parameter.Value is string value)
-								request.FlatSettings = bool.Parse(value);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "flat_settings":
+							{
+								if (parameter.Value is string value)
+									request.FlatSettings = bool.Parse(value);
+								continue;
+							}
 
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("nodes.info", parameter.Key, e);
 				}
 			}
 		}
@@ -245,26 +287,33 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateNodesReloadSecureSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateNodesReloadSecureSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Nodes.ReloadSecureSettingsRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Nodes.ReloadSecureSettingsRequest>(serializer, body, "nodes.reload_secure_settings");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "node_id":
-						{
-							if (parameter.Value is string value)
-								request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "node_id":
+							{
+								if (parameter.Value is string value)
+									request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'nodes.reload_secure_settings'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("nodes.reload_secure_settings", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("nodes.reload_secure_settings", parameter.Key, e);
 				}
 			}
 		}
@@ -273,20 +322,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("nodes.reload_secure_settings", parameter.Key, e);
 				}
 			}
 		}
@@ -294,56 +350,63 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateNodesStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateNodesStats(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Nodes.NodesStatsRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Nodes.NodesStatsRequest>(serializer, body, "nodes.stats");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "index_metric":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "index_metric":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.IndexMetric = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.CommonStatsFlag>.Parse(x)).ToList();
 								}
 
-								request.IndexMetric = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.CommonStatsFlag>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
-
-					case "metric":
-						{
-							if (parameter.Value is string value)
+						case "metric":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.Metric = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Nodes.NodeStatsMetric>.Parse(x)).ToList();
 								}
 
-								request.Metric = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Nodes.NodeStatsMetric>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "node_id":
+							{
+								if (parameter.Value is string value)
+									request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "node_id":
-						{
-							if (parameter.Value is string value)
-								request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'nodes.stats'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("nodes.stats", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("nodes.stats", parameter.Key, e);
 				}
 			}
 		}
@@ -352,84 +415,91 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "completion_fields":
-						{
-							if (parameter.Value is string value)
-								request.CompletionFields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "fielddata_fields":
-						{
-							if (parameter.Value is string value)
-								request.FielddataFields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "fields":
-						{
-							if (parameter.Value is string value)
-								request.Fields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "groups":
-						{
-							if (parameter.Value is string value)
-								request.Groups = bool.Parse(value);
-							continue;
-						}
-
-					case "include_segment_file_sizes":
-						{
-							if (parameter.Value is string value)
-								request.IncludeSegmentFileSizes = bool.Parse(value);
-							continue;
-						}
-
-					case "include_unloaded_segments":
-						{
-							if (parameter.Value is string value)
-								request.IncludeUnloadedSegments = bool.Parse(value);
-							continue;
-						}
-
-					case "level":
-						{
-							if (parameter.Value is string value)
-								request.Level = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.NodeStatsLevel>.Parse(value);
-							continue;
-						}
-
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					case "types":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "completion_fields":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-								{
-									continue;
-								}
-
-								request.Types = list.Select(x => x).ToList();
+								if (parameter.Value is string value)
+									request.CompletionFields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
 							}
 
-							continue;
-						}
+						case "fielddata_fields":
+							{
+								if (parameter.Value is string value)
+									request.FielddataFields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						case "fields":
+							{
+								if (parameter.Value is string value)
+									request.Fields = Elastic.Clients.Elasticsearch.Fields.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "groups":
+							{
+								if (parameter.Value is string value)
+									request.Groups = bool.Parse(value);
+								continue;
+							}
+
+						case "include_segment_file_sizes":
+							{
+								if (parameter.Value is string value)
+									request.IncludeSegmentFileSizes = bool.Parse(value);
+								continue;
+							}
+
+						case "include_unloaded_segments":
+							{
+								if (parameter.Value is string value)
+									request.IncludeUnloadedSegments = bool.Parse(value);
+								continue;
+							}
+
+						case "level":
+							{
+								if (parameter.Value is string value)
+									request.Level = Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.NodeStatsLevel>.Parse(value);
+								continue;
+							}
+
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "types":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.Types = list.Select(x => x).ToList();
+								}
+
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("nodes.stats", parameter.Key, e);
 				}
 			}
 		}
@@ -437,41 +507,48 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request? CreateNodesUsage(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateNodesUsage(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = Elastic.Transport.Extensions.TransportSerializerExtensions.Deserialize<Elastic.Clients.Elasticsearch.Nodes.NodesUsageRequest>(serializer, body);
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Nodes.NodesUsageRequest>(serializer, body, "nodes.usage");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "metric":
-						{
-							if (parameter.Value is string value)
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "metric":
 							{
-								if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+								if (parameter.Value is string value)
 								{
-									continue;
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.Metric = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Nodes.NodesUsageMetric>.Parse(x)).ToList();
 								}
 
-								request.Metric = list.Select(x => Elastic.Clients.Elasticsearch.EnumValue<Elastic.Clients.Elasticsearch.Nodes.NodesUsageMetric>.Parse(x)).ToList();
+								continue;
 							}
 
-							continue;
-						}
+						case "node_id":
+							{
+								if (parameter.Value is string value)
+									request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					case "node_id":
-						{
-							if (parameter.Value is string value)
-								request.NodeId = Elastic.Clients.Elasticsearch.NodeIds.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
-
-					default:
-						{
-							throw new System.InvalidOperationException("Unknown path parameter '" + parameter.Key + "' for endpoint 'nodes.usage'.");
-						}
+						default:
+							{
+								throw UnknownPathParameter("nodes.usage", parameter.Key);
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("nodes.usage", parameter.Key, e);
 				}
 			}
 		}
@@ -480,20 +557,27 @@ internal static partial class RequestFactory
 		{
 			foreach (var parameter in queryParameters)
 			{
-				switch (parameter.Key.ToLowerInvariant())
+				try
 				{
-					case "timeout":
-						{
-							if (parameter.Value is string value)
-								request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-							continue;
-						}
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "timeout":
+							{
+								if (parameter.Value is string value)
+									request.Timeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
 
-					default:
-						{
-							unsupportedParameters.Add(parameter.Key);
-							continue;
-						}
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("nodes.usage", parameter.Key, e);
 				}
 			}
 		}

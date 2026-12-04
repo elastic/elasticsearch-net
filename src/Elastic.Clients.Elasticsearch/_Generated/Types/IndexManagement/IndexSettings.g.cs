@@ -86,6 +86,7 @@ public sealed partial class IndexSettings
 	public Elastic.Clients.Elasticsearch.IndexManagement.Queries? Queries { get; set; }
 	public Elastic.Clients.Elasticsearch.IndexManagement.SettingsQueryString? QueryString { get; set; }
 	public Elastic.Clients.Elasticsearch.Duration? RefreshInterval { get; set; }
+	public Elastic.Clients.Elasticsearch.IndexManagement.Requests? Requests { get; set; }
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexRouting? Routing { get; set; }
 	public int? RoutingPartitionSize { get; set; }
 	public System.Collections.Generic.ICollection<string>? RoutingPath { get; set; }
@@ -540,6 +541,24 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Requests(Elastic.Clients.Elasticsearch.IndexManagement.Requests? value)
+	{
+		Instance.Requests = value;
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Requests()
+	{
+		Instance.Requests = Elastic.Clients.Elasticsearch.IndexManagement.RequestsDescriptor.Build(null);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Requests(System.Action<Elastic.Clients.Elasticsearch.IndexManagement.RequestsDescriptor>? action)
+	{
+		Instance.Requests = Elastic.Clients.Elasticsearch.IndexManagement.RequestsDescriptor.Build(action);
+		return this;
+	}
+
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Routing(Elastic.Clients.Elasticsearch.IndexManagement.IndexRouting? value)
 	{
 		Instance.Routing = value;
@@ -670,7 +689,14 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 	}
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#store']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Store(System.Action<Elastic.Clients.Elasticsearch.IndexManagement.StorageDescriptor> action)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Store()
+	{
+		Instance.Store = Elastic.Clients.Elasticsearch.IndexManagement.StorageDescriptor.Build(null);
+		return this;
+	}
+
+	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#store']/*"/>
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Store(System.Action<Elastic.Clients.Elasticsearch.IndexManagement.StorageDescriptor>? action)
 	{
 		Instance.Store = Elastic.Clients.Elasticsearch.IndexManagement.StorageDescriptor.Build(action);
 		return this;
@@ -1218,6 +1244,24 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Requests(Elastic.Clients.Elasticsearch.IndexManagement.Requests? value)
+	{
+		Instance.Requests = value;
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Requests()
+	{
+		Instance.Requests = Elastic.Clients.Elasticsearch.IndexManagement.RequestsDescriptor.Build(null);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Requests(System.Action<Elastic.Clients.Elasticsearch.IndexManagement.RequestsDescriptor>? action)
+	{
+		Instance.Requests = Elastic.Clients.Elasticsearch.IndexManagement.RequestsDescriptor.Build(action);
+		return this;
+	}
+
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Routing(Elastic.Clients.Elasticsearch.IndexManagement.IndexRouting? value)
 	{
 		Instance.Routing = value;
@@ -1360,7 +1404,14 @@ public readonly partial struct IndexSettingsDescriptor
 	}
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#store']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Store(System.Action<Elastic.Clients.Elasticsearch.IndexManagement.StorageDescriptor> action)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Store()
+	{
+		Instance.Store = Elastic.Clients.Elasticsearch.IndexManagement.StorageDescriptor.Build(null);
+		return this;
+	}
+
+	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#store']/*"/>
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Store(System.Action<Elastic.Clients.Elasticsearch.IndexManagement.StorageDescriptor>? action)
 	{
 		Instance.Store = Elastic.Clients.Elasticsearch.IndexManagement.StorageDescriptor.Build(action);
 		return this;

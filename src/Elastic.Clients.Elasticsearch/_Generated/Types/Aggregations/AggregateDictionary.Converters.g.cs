@@ -112,6 +112,7 @@ public sealed partial class AggregateDictionaryConverter : System.Text.Json.Seri
 			"range" => reader.ReadValue<Elastic.Clients.Elasticsearch.Aggregations.RangeAggregate>(options, null),
 			"rate" => reader.ReadValue<Elastic.Clients.Elasticsearch.Aggregations.RateAggregate>(options, null),
 			"reverse_nested" => reader.ReadValue<Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregate>(options, null),
+			"roaring_bitmap" => reader.ReadValue<Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregate>(options, null),
 			"sampler" => reader.ReadValue<Elastic.Clients.Elasticsearch.Aggregations.SamplerAggregate>(options, null),
 			"scripted_metric" => reader.ReadValue<Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregate>(options, null),
 			"siglterms" => reader.ReadValue<Elastic.Clients.Elasticsearch.Aggregations.SignificantLongTermsAggregate>(options, null),
@@ -289,6 +290,9 @@ public sealed partial class AggregateDictionaryConverter : System.Text.Json.Seri
 				break;
 			case Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregate v:
 				writer.WriteProperty(options, key, v, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, string v) => w.WritePropertyName<string>(o, v), static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregate v) => w.WritePropertyName<Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregate>(o, v));
+				break;
+			case Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregate v:
+				writer.WriteProperty(options, key, v, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, string v) => w.WritePropertyName<string>(o, v), static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregate v) => w.WritePropertyName<Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregate>(o, v));
 				break;
 			case Elastic.Clients.Elasticsearch.Aggregations.SamplerAggregate v:
 				writer.WriteProperty(options, key, v, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, string v) => w.WritePropertyName<string>(o, v), static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, Elastic.Clients.Elasticsearch.Aggregations.SamplerAggregate v) => w.WritePropertyName<Elastic.Clients.Elasticsearch.Aggregations.SamplerAggregate>(o, v));

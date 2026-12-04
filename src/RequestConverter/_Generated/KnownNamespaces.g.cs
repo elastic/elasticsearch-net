@@ -226,6 +226,11 @@ internal static class KnownNamespaces
 				"InnerRetriever",
 				"InnerRetrieverDescriptor",
 				"InnerRetrieverDescriptorT",
+				"KnnEvalRequest",
+				"KnnEvalRequestDescriptor",
+				"KnnEvalRequestDescriptorT",
+				"KnnEvalRequestParameters",
+				"KnnEvalResponse",
 				"KnnQuery",
 				"KnnQueryDescriptor",
 				"KnnQueryDescriptorT",
@@ -437,6 +442,7 @@ internal static class KnownNamespaces
 				"TextSimilarityReranker",
 				"TextSimilarityRerankerDescriptor",
 				"TextSimilarityRerankerDescriptorT",
+				"ThreadSortOrder",
 				"ThreadType",
 				"TimeUnit",
 				"TokenPruningConfig",
@@ -808,6 +814,10 @@ internal static class KnownNamespaces
 				"ReverseNestedAggregation",
 				"ReverseNestedAggregationDescriptor",
 				"ReverseNestedAggregationDescriptorT",
+				"RoaringBitmapAggregate",
+				"RoaringBitmapAggregation",
+				"RoaringBitmapAggregationDescriptor",
+				"RoaringBitmapAggregationDescriptorT",
 				"SamplerAggregate",
 				"SamplerAggregation",
 				"SamplerAggregationDescriptor",
@@ -1396,6 +1406,8 @@ internal static class KnownNamespaces
 				"RateModeConverter",
 				"ReverseNestedAggregateConverter",
 				"ReverseNestedAggregationConverter",
+				"RoaringBitmapAggregateConverter",
+				"RoaringBitmapAggregationConverter",
 				"SamplerAggregateConverter",
 				"SamplerAggregationConverter",
 				"SamplerAggregationExecutionHintConverter",
@@ -1573,6 +1585,13 @@ internal static class KnownNamespaces
 		},
 		{
 			"Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregationDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregationDescriptorT",
 			new(System.StringComparer.Ordinal)
 			{
 				"TDocument"
@@ -1936,6 +1955,12 @@ internal static class KnownNamespaces
 				"PhoneticRuleType",
 				"PhoneticTokenFilter",
 				"PhoneticTokenFilterDescriptor",
+				"PolishAnalyzer",
+				"PolishAnalyzerDescriptor",
+				"PolishStemTokenFilter",
+				"PolishStemTokenFilterDescriptor",
+				"PolishStopTokenFilter",
+				"PolishStopTokenFilterDescriptor",
 				"PorterStemTokenFilter",
 				"PorterStemTokenFilterDescriptor",
 				"PortugueseAnalyzer",
@@ -1968,6 +1993,16 @@ internal static class KnownNamespaces
 				"SimplePatternSplitTokenizerDescriptor",
 				"SimplePatternTokenizer",
 				"SimplePatternTokenizerDescriptor",
+				"SmartcnAnalyzer",
+				"SmartcnAnalyzerDescriptor",
+				"SmartcnSentenceTokenizer",
+				"SmartcnSentenceTokenizerDescriptor",
+				"SmartcnStopTokenFilter",
+				"SmartcnStopTokenFilterDescriptor",
+				"SmartcnTokenizer",
+				"SmartcnTokenizerDescriptor",
+				"SmartcnWordTokenFilter",
+				"SmartcnWordTokenFilterDescriptor",
 				"SnowballAnalyzer",
 				"SnowballAnalyzerDescriptor",
 				"SnowballLanguage",
@@ -2172,6 +2207,9 @@ internal static class KnownNamespaces
 				"PhoneticNameTypeConverter",
 				"PhoneticRuleTypeConverter",
 				"PhoneticTokenFilterConverter",
+				"PolishAnalyzerConverter",
+				"PolishStemTokenFilterConverter",
+				"PolishStopTokenFilterConverter",
 				"PorterStemTokenFilterConverter",
 				"PortugueseAnalyzerConverter",
 				"PredicateTokenFilterConverter",
@@ -2188,6 +2226,11 @@ internal static class KnownNamespaces
 				"SimpleAnalyzerConverter",
 				"SimplePatternSplitTokenizerConverter",
 				"SimplePatternTokenizerConverter",
+				"SmartcnAnalyzerConverter",
+				"SmartcnSentenceTokenizerConverter",
+				"SmartcnStopTokenFilterConverter",
+				"SmartcnTokenizerConverter",
+				"SmartcnWordTokenFilterConverter",
 				"SnowballAnalyzerConverter",
 				"SnowballLanguageConverter",
 				"SnowballTokenFilterConverter",
@@ -2415,6 +2458,8 @@ internal static class KnownNamespaces
 				"DeleteVotingConfigExclusionsRequestDescriptor",
 				"DeleteVotingConfigExclusionsRequestParameters",
 				"DeleteVotingConfigExclusionsResponse",
+				"DenseVectorAutoCalibrations",
+				"DenseVectorFieldOffHeapStats",
 				"DenseVectorOffHeapStats",
 				"DenseVectorStats",
 				"DiskUsage",
@@ -2442,6 +2487,7 @@ internal static class KnownNamespaces
 				"HealthRequestParameters",
 				"HealthResponse",
 				"IClusterRemoteInfo",
+				"IDenseVectorAutoCalibration",
 				"IndexHealthStats",
 				"IndexingPressure",
 				"IndicesVersions",
@@ -2450,6 +2496,7 @@ internal static class KnownNamespaces
 				"NodeDiskUsage",
 				"NodePackagingType",
 				"OperatingSystemMemoryInfo",
+				"OsqDenseVectorAutoCalibration",
 				"PendingTask",
 				"PendingTasksRequest",
 				"PendingTasksRequestDescriptor",
@@ -2487,6 +2534,7 @@ internal static class KnownNamespaces
 				"SynonymsStats",
 				"UnassignedInformation",
 				"UnassignedInformationReason",
+				"UnknownDenseVectorAutoCalibration",
 				"WaitForNodes"
 			}
 		},
@@ -2565,6 +2613,8 @@ internal static class KnownNamespaces
 				"DeleteComponentTemplateResponseConverter",
 				"DeleteVotingConfigExclusionsRequestConverter",
 				"DeleteVotingConfigExclusionsResponseConverter",
+				"DenseVectorAutoCalibrationsConverter",
+				"DenseVectorFieldOffHeapStatsConverter",
 				"DenseVectorOffHeapStatsConverter",
 				"DenseVectorStatsConverter",
 				"DiskUsageConverter",
@@ -2583,6 +2633,7 @@ internal static class KnownNamespaces
 				"HealthRequestConverter",
 				"HealthResponseConverter",
 				"IClusterRemoteInfoConverter",
+				"IDenseVectorAutoCalibrationConverter",
 				"IndexHealthStatsConverter",
 				"IndexingPressureConverter",
 				"IndicesVersionsConverter",
@@ -2591,6 +2642,7 @@ internal static class KnownNamespaces
 				"NodeDiskUsageConverter",
 				"NodePackagingTypeConverter",
 				"OperatingSystemMemoryInfoConverter",
+				"OsqDenseVectorAutoCalibrationConverter",
 				"PendingTaskConverter",
 				"PendingTasksRequestConverter",
 				"PendingTasksResponseConverter",
@@ -2616,7 +2668,8 @@ internal static class KnownNamespaces
 				"SparseVectorStatsConverter",
 				"SynonymsStatsConverter",
 				"UnassignedInformationConverter",
-				"UnassignedInformationReasonConverter"
+				"UnassignedInformationReasonConverter",
+				"UnknownDenseVectorAutoCalibrationConverter"
 			}
 		},
 		{
@@ -2760,6 +2813,10 @@ internal static class KnownNamespaces
 				"DiagnosisAffectedResources",
 				"DiskIndicator",
 				"DiskIndicatorDetails",
+				"DlmFrozenTransitionOverdueIndex",
+				"DlmFrozenTransitionState",
+				"DlmFrozenTransitionsIndicator",
+				"DlmFrozenTransitionsIndicatorDetails",
 				"FileSettingsIndicator",
 				"FileSettingsIndicatorDetails",
 				"IlmIndicator",
@@ -2798,6 +2855,10 @@ internal static class KnownNamespaces
 				"DiagnosisConverter",
 				"DiskIndicatorConverter",
 				"DiskIndicatorDetailsConverter",
+				"DlmFrozenTransitionOverdueIndexConverter",
+				"DlmFrozenTransitionStateConverter",
+				"DlmFrozenTransitionsIndicatorConverter",
+				"DlmFrozenTransitionsIndicatorDetailsConverter",
 				"FileSettingsIndicatorConverter",
 				"FileSettingsIndicatorDetailsConverter",
 				"IlmIndicatorConverter",
@@ -2824,6 +2885,47 @@ internal static class KnownNamespaces
 				"SlmIndicatorDetailsConverter",
 				"SlmIndicatorUnhealthyPoliciesConverter",
 				"StagnatingBackingIndicesConverter"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Core.KnnEval",
+			new(System.StringComparer.Ordinal)
+			{
+				"IKnnEvalQuerySource",
+				"KnnEvalDocsQuerySource",
+				"KnnEvalDocsQuerySourceDescriptor",
+				"KnnEvalFailure",
+				"KnnEvalQuerySourceFactory",
+				"KnnEvalQuerySourceSummary",
+				"KnnEvalQuerySourceType",
+				"KnnEvalQuerySources",
+				"KnnEvalQueryVector",
+				"KnnEvalQueryVectorDescriptor",
+				"KnnEvalReportedSettings",
+				"KnnEvalResult",
+				"KnnEvalSettings",
+				"KnnEvalSettingsDescriptor",
+				"KnnEvalVectorOpsKind",
+				"KnnEvalVectorsQuerySource",
+				"KnnEvalVectorsQuerySourceDescriptor"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Core.KnnEval.Json",
+			new(System.StringComparer.Ordinal)
+			{
+				"IKnnEvalQuerySourceConverter",
+				"KnnEvalDocsQuerySourceConverter",
+				"KnnEvalFailureConverter",
+				"KnnEvalQuerySourceSummaryConverter",
+				"KnnEvalQuerySourceTypeConverter",
+				"KnnEvalQuerySourcesConverter",
+				"KnnEvalQueryVectorConverter",
+				"KnnEvalReportedSettingsConverter",
+				"KnnEvalResultConverter",
+				"KnnEvalSettingsConverter",
+				"KnnEvalVectorOpsKindConverter",
+				"KnnEvalVectorsQuerySourceConverter"
 			}
 		},
 		{
@@ -2996,6 +3098,8 @@ internal static class KnownNamespaces
 				"RankEvalRequestItem",
 				"RankEvalRequestItemDescriptor",
 				"RankEvalRequestItemDescriptorT",
+				"RankEvalTemplate",
+				"RankEvalTemplateDescriptor",
 				"UnratedDocument"
 			}
 		},
@@ -3015,6 +3119,7 @@ internal static class KnownNamespaces
 				"RankEvalMetricRecallConverter",
 				"RankEvalQueryConverter",
 				"RankEvalRequestItemConverter",
+				"RankEvalTemplateConverter",
 				"UnratedDocumentConverter"
 			}
 		},
@@ -3154,6 +3259,7 @@ internal static class KnownNamespaces
 				"HighlighterType",
 				"Hit",
 				"HitsMetadata",
+				"IRescoreProfile",
 				"ISuggest",
 				"InnerHits",
 				"InnerHitsDescriptor",
@@ -3166,6 +3272,8 @@ internal static class KnownNamespaces
 				"LaplaceSmoothingModelDescriptor",
 				"LearningToRank",
 				"LearningToRankDescriptor",
+				"LearningToRankRescoreProfile",
+				"LearningToRankRescoreProfileBreakdown",
 				"LinearInterpolationSmoothingModel",
 				"LinearInterpolationSmoothingModelDescriptor",
 				"NestedIdentity",
@@ -3185,17 +3293,20 @@ internal static class KnownNamespaces
 				"Profile",
 				"QueryBreakdown",
 				"QueryProfile",
+				"QueryRescoreProfile",
 				"RegexOptions",
 				"RegexOptionsDescriptor",
 				"Rescore",
 				"RescoreDescriptor",
 				"RescoreDescriptorT",
+				"RescoreProfiles",
 				"RescoreQuery",
 				"RescoreQueryDescriptor",
 				"RescoreQueryDescriptorT",
 				"ScoreMode",
 				"ScriptRescore",
 				"ScriptRescoreDescriptor",
+				"ScriptRescoreProfile",
 				"SearchProfile",
 				"SearchRequestCoordinatorMetadata",
 				"ShardProfile",
@@ -3228,7 +3339,8 @@ internal static class KnownNamespaces
 				"TotalHits",
 				"TotalHitsRelation",
 				"TrackHits",
-				"TrackHitsFactory"
+				"TrackHitsFactory",
+				"UnknownRescoreProfile"
 			}
 		},
 		{
@@ -3346,6 +3458,7 @@ internal static class KnownNamespaces
 				"HitConverterFactory",
 				"HitsMetadataConverter",
 				"HitsMetadataConverterFactory",
+				"IRescoreProfileConverter",
 				"InnerHitsConverter",
 				"InnerHitsResultConverter",
 				"KnnCollectorResultConverter",
@@ -3353,6 +3466,8 @@ internal static class KnownNamespaces
 				"KnnQueryProfileResultConverter",
 				"LaplaceSmoothingModelConverter",
 				"LearningToRankConverter",
+				"LearningToRankRescoreProfileBreakdownConverter",
+				"LearningToRankRescoreProfileConverter",
 				"LinearInterpolationSmoothingModelConverter",
 				"NestedIdentityConverter",
 				"PhraseSuggestCollateConverter",
@@ -3365,11 +3480,14 @@ internal static class KnownNamespaces
 				"ProfileConverter",
 				"QueryBreakdownConverter",
 				"QueryProfileConverter",
+				"QueryRescoreProfileConverter",
 				"RegexOptionsConverter",
 				"RescoreConverter",
+				"RescoreProfilesConverter",
 				"RescoreQueryConverter",
 				"ScoreModeConverter",
 				"ScriptRescoreConverter",
+				"ScriptRescoreProfileConverter",
 				"SearchProfileConverter",
 				"SearchRequestCoordinatorMetadataConverter",
 				"ShardProfileConverter",
@@ -3389,7 +3507,8 @@ internal static class KnownNamespaces
 				"TermSuggesterConverter",
 				"TotalHitsConverter",
 				"TotalHitsRelationConverter",
-				"TrackHitsConverter"
+				"TrackHitsConverter",
+				"UnknownRescoreProfileConverter"
 			}
 		},
 		{
@@ -3791,7 +3910,38 @@ internal static class KnownNamespaces
 				"GetRecoveryPointsRequestDescriptor",
 				"GetRecoveryPointsRequestParameters",
 				"GetRecoveryPointsResponse",
-				"RecoveryPoint"
+				"GetRecoveryRequest",
+				"GetRecoveryRequestDescriptor",
+				"GetRecoveryRequestParameters",
+				"GetRecoveryResponse",
+				"GetRecoverySourcesRequest",
+				"GetRecoverySourcesRequestDescriptor",
+				"GetRecoverySourcesRequestParameters",
+				"GetRecoverySourcesResponse",
+				"GetRpoSeriesRequest",
+				"GetRpoSeriesRequestDescriptor",
+				"GetRpoSeriesRequestParameters",
+				"GetRpoSeriesResponse",
+				"ListRecoveriesRequest",
+				"ListRecoveriesRequestDescriptor",
+				"ListRecoveriesRequestParameters",
+				"ListRecoveriesResponse",
+				"Point",
+				"Recovery",
+				"RecoveryFailure",
+				"RecoveryMode",
+				"RecoveryProgress",
+				"RecoveryRunStatus",
+				"RecoverySource",
+				"RenameStrategy",
+				"RenameStrategyDescriptor",
+				"ResolvedRecoverySource",
+				"RpoBucket",
+				"SourceType",
+				"StartRecoveryRequest",
+				"StartRecoveryRequestDescriptor",
+				"StartRecoveryRequestParameters",
+				"StartRecoveryResponse"
 			}
 		},
 		{
@@ -3800,7 +3950,27 @@ internal static class KnownNamespaces
 			{
 				"GetRecoveryPointsRequestConverter",
 				"GetRecoveryPointsResponseConverter",
-				"RecoveryPointConverter"
+				"GetRecoveryRequestConverter",
+				"GetRecoveryResponseConverter",
+				"GetRecoverySourcesRequestConverter",
+				"GetRecoverySourcesResponseConverter",
+				"GetRpoSeriesRequestConverter",
+				"GetRpoSeriesResponseConverter",
+				"ListRecoveriesRequestConverter",
+				"ListRecoveriesResponseConverter",
+				"PointConverter",
+				"RecoveryConverter",
+				"RecoveryFailureConverter",
+				"RecoveryModeConverter",
+				"RecoveryProgressConverter",
+				"RecoveryRunStatusConverter",
+				"RecoverySourceConverter",
+				"RenameStrategyConverter",
+				"ResolvedRecoverySourceConverter",
+				"RpoBucketConverter",
+				"SourceTypeConverter",
+				"StartRecoveryRequestConverter",
+				"StartRecoveryResponseConverter"
 			}
 		},
 		{
@@ -4088,6 +4258,7 @@ internal static class KnownNamespaces
 				"ESQLDataset",
 				"ESQLView",
 				"EsqlApproximationSettings",
+				"EsqlExemplarsSettings",
 				"EsqlFormat",
 				"EsqlNamespacedClient",
 				"EsqlQueryInfo",
@@ -4097,6 +4268,7 @@ internal static class KnownNamespaces
 				"EsqlQueryRequestParameters",
 				"EsqlQuerySettings",
 				"EsqlQuerySettingsDescriptor",
+				"EsqlUnmappedFields",
 				"GetDataSourceRequest",
 				"GetDataSourceRequestDescriptor",
 				"GetDataSourceRequestParameters",
@@ -4175,10 +4347,12 @@ internal static class KnownNamespaces
 				"ESQLDatasetConverter",
 				"ESQLViewConverter",
 				"EsqlApproximationSettingsConverter",
+				"EsqlExemplarsSettingsConverter",
 				"EsqlFormatConverter",
 				"EsqlQueryInfoConverter",
 				"EsqlQueryRequestConverter",
 				"EsqlQuerySettingsConverter",
+				"EsqlUnmappedFieldsConverter",
 				"GetDataSourceRequestConverter",
 				"GetDataSourceResponseConverter",
 				"GetDatasetRequestConverter",
@@ -4844,6 +5018,9 @@ internal static class KnownNamespaces
 				"AddBlockResponse",
 				"AddIndicesBlockStatus",
 				"Alias",
+				"AliasActionResult",
+				"AliasActionSummary",
+				"AliasActionType",
 				"AliasDefinition",
 				"AliasDefinitionDescriptor",
 				"AliasDefinitionDescriptorT",
@@ -4859,6 +5036,8 @@ internal static class KnownNamespaces
 				"AnalyzerDetail",
 				"CacheQueries",
 				"CacheQueriesDescriptor",
+				"CacheRequests",
+				"CacheRequestsDescriptor",
 				"CancelMigrateReindexRequest",
 				"CancelMigrateReindexRequestDescriptor",
 				"CancelMigrateReindexRequestDescriptorT",
@@ -5087,6 +5266,7 @@ internal static class KnownNamespaces
 				"GetTemplateRequestParameters",
 				"GetTemplateResponse",
 				"GlobalRetention",
+				"ISegmentAutoCalibration",
 				"ISettingsSimilarity",
 				"IndexAliases",
 				"IndexAndDataStreamAction",
@@ -5220,6 +5400,8 @@ internal static class KnownNamespaces
 				"OpenIndexRequestDescriptorT",
 				"OpenIndexRequestParameters",
 				"OpenIndexResponse",
+				"OsqSegmentAutoCalibration",
+				"OsqSegmentAutoCalibrationParameters",
 				"Overlapping",
 				"PromoteDataStreamRequest",
 				"PromoteDataStreamRequestDescriptor",
@@ -5307,6 +5489,8 @@ internal static class KnownNamespaces
 				"RemoveIndexAction",
 				"RemoveIndexActionDescriptor",
 				"RemoveIndicesBlockStatus",
+				"Requests",
+				"RequestsDescriptor",
 				"ResolveClusterInfo",
 				"ResolveClusterRequest",
 				"ResolveClusterRequestDescriptor",
@@ -5333,6 +5517,8 @@ internal static class KnownNamespaces
 				"SearchIdle",
 				"SearchIdleDescriptor",
 				"Segment",
+				"SegmentAutoCalibrations",
+				"SegmentSort",
 				"SegmentSortMissing",
 				"SegmentSortMode",
 				"SegmentSortOrder",
@@ -5439,6 +5625,7 @@ internal static class KnownNamespaces
 				"TranslogRetentionDescriptor",
 				"TranslogStatus",
 				"TypeFieldMappings",
+				"UnknownSegmentAutoCalibration",
 				"UnknownSettingsSimilarity",
 				"UpdateAliasesRequest",
 				"UpdateAliasesRequestDescriptor",
@@ -5738,6 +5925,9 @@ internal static class KnownNamespaces
 				"AddBlockRequestConverter",
 				"AddBlockResponseConverter",
 				"AddIndicesBlockStatusConverter",
+				"AliasActionResultConverter",
+				"AliasActionSummaryConverter",
+				"AliasActionTypeConverter",
 				"AliasConverter",
 				"AliasDefinitionConverter",
 				"AnalyzeDetailConverter",
@@ -5746,6 +5936,7 @@ internal static class KnownNamespaces
 				"AnalyzeTokenConverter",
 				"AnalyzerDetailConverter",
 				"CacheQueriesConverter",
+				"CacheRequestsConverter",
 				"CancelMigrateReindexRequestConverter",
 				"CancelMigrateReindexResponseConverter",
 				"CharFilterDetailConverter",
@@ -5858,6 +6049,7 @@ internal static class KnownNamespaces
 				"GetTemplateRequestConverter",
 				"GetTemplateResponseConverter",
 				"GlobalRetentionConverter",
+				"ISegmentAutoCalibrationConverter",
 				"ISettingsSimilarityConverter",
 				"IndexAliasesConverter",
 				"IndexAndDataStreamActionConverter",
@@ -5930,6 +6122,8 @@ internal static class KnownNamespaces
 				"NumericFielddataFormatConverter",
 				"OpenIndexRequestConverter",
 				"OpenIndexResponseConverter",
+				"OsqSegmentAutoCalibrationConverter",
+				"OsqSegmentAutoCalibrationParametersConverter",
 				"OverlappingConverter",
 				"PromoteDataStreamRequestConverter",
 				"PromoteDataStreamResponseConverter",
@@ -5974,6 +6168,7 @@ internal static class KnownNamespaces
 				"RemoveBlockResponseConverter",
 				"RemoveIndexActionConverter",
 				"RemoveIndicesBlockStatusConverter",
+				"RequestsConverter",
 				"ResolveClusterInfoConverter",
 				"ResolveClusterRequestConverter",
 				"ResolveClusterResponseConverter",
@@ -5989,7 +6184,9 @@ internal static class KnownNamespaces
 				"RolloverResponseConverter",
 				"SamplingMethodConverter",
 				"SearchIdleConverter",
+				"SegmentAutoCalibrationsConverter",
 				"SegmentConverter",
+				"SegmentSortConverter",
 				"SegmentSortMissingConverter",
 				"SegmentSortModeConverter",
 				"SegmentSortOrderConverter",
@@ -6057,6 +6254,7 @@ internal static class KnownNamespaces
 				"TranslogRetentionConverter",
 				"TranslogStatusConverter",
 				"TypeFieldMappingsConverter",
+				"UnknownSegmentAutoCalibrationConverter",
 				"UnknownSettingsSimilarityConverter",
 				"UpdateAliasesRequestConverter",
 				"UpdateAliasesResponseConverter",
@@ -6285,16 +6483,29 @@ internal static class KnownNamespaces
 				"AzureOpenAITaskType",
 				"AzureOpenAiServiceSettingsDescriptor",
 				"AzureOpenAiTaskSettingsDescriptor",
+				"CacheControl",
+				"CacheControlDescriptor",
 				"ChatCompletionChoice",
 				"ChatCompletionCompletionTokensDetails",
 				"ChatCompletionMessage",
 				"ChatCompletionPromptTokensDetails",
+				"ChatCompletionRequest",
+				"ChatCompletionRequestDescriptor",
+				"ChatCompletionRequestParameters",
+				"ChatCompletionResponse",
+				"ChatCompletionStreamingRequest",
+				"ChatCompletionStreamingRequestDescriptor",
+				"ChatCompletionStreamingRequestParameters",
 				"ChatCompletionToolCall",
 				"ChatCompletionToolCallFunction",
 				"ChatCompletionUnifiedRequest",
 				"ChatCompletionUnifiedRequestDescriptor",
 				"ChatCompletionUnifiedRequestParameters",
 				"ChatCompletionUsage",
+				"ChoiceDecisionAnswer",
+				"ChoiceDecisionProbability",
+				"ChoiceDecisionQuestion",
+				"ChoiceDecisionQuestionDescriptor",
 				"CohereEmbeddingType",
 				"CohereInputType",
 				"CohereServiceSettings",
@@ -6315,8 +6526,7 @@ internal static class KnownNamespaces
 				"CompletionToolDescriptor",
 				"CompletionToolFunction",
 				"CompletionToolFunctionDescriptor",
-				"ContentObject",
-				"ContentType",
+				"ContentObjects",
 				"ContextualAIServiceSettings",
 				"ContextualAITaskSettings",
 				"ContextualAiServiceSettingsDescriptor",
@@ -6333,6 +6543,17 @@ internal static class KnownNamespaces
 				"CustomTaskSettings",
 				"CustomTaskSettingsDescriptor",
 				"CustomTaskType",
+				"DecisionAnswers",
+				"DecisionQuestions",
+				"DecisionQuestionsDescriptor",
+				"DecisionRequest",
+				"DecisionRequestDescriptor",
+				"DecisionRequestParameters",
+				"DecisionResponse",
+				"DecisionResult",
+				"DecisionScoreLevelObject",
+				"DecisionTaskSettings",
+				"DecisionTaskSettingsDescriptor",
 				"DeepSeekServiceSettings",
 				"DeepSeekServiceSettingsDescriptor",
 				"DeleteInferenceRequest",
@@ -6345,6 +6566,20 @@ internal static class KnownNamespaces
 				"DeleteRegionPolicyResponse",
 				"DenseEmbeddingByteResult",
 				"DenseEmbeddingResult",
+				"DocumentExtractionContentFormat",
+				"DocumentExtractionContentObject",
+				"DocumentExtractionContentObjectDescriptor",
+				"DocumentExtractionContentObjectItem",
+				"DocumentExtractionContentObjectItemDescriptor",
+				"DocumentExtractionContentType",
+				"DocumentExtractionOutputFormat",
+				"DocumentExtractionRequest",
+				"DocumentExtractionRequestDescriptor",
+				"DocumentExtractionRequestParameters",
+				"DocumentExtractionResponse",
+				"DocumentExtractionResult",
+				"DocumentExtractionTaskSettings",
+				"DocumentExtractionTaskSettingsDescriptor",
 				"ElasticsearchServiceSettings",
 				"ElasticsearchServiceSettingsDescriptor",
 				"ElasticsearchTaskSettings",
@@ -6364,7 +6599,19 @@ internal static class KnownNamespaces
 				"EmbeddingResponse",
 				"EncryptedReasoningDetail",
 				"EncryptedReasoningDetailDescriptor",
+				"EndpointMetadata",
+				"EndpointMetadataCapabilities",
+				"EndpointMetadataContextWindow",
+				"EndpointMetadataDisplay",
+				"EndpointMetadataHeuristics",
+				"EndpointMetadataModelIdentity",
+				"EndpointMetadataReasoningCapability",
+				"EndpointMetadataRegion",
+				"EndpointMetadataStatus",
+				"EndpointMetadataTemplatePolicy",
+				"EndpointMetadataTemplatesCapability",
 				"FileContent",
+				"FileContentPart",
 				"FireworksAIServiceSettings",
 				"FireworksAISimilarityType",
 				"FireworksAITaskSettings",
@@ -6396,8 +6643,12 @@ internal static class KnownNamespaces
 				"HuggingFaceTaskSettings",
 				"HuggingFaceTaskSettingsDescriptor",
 				"HuggingFaceTaskType",
+				"IContentObject",
+				"IDecisionAnswer",
+				"IDecisionQuestion",
 				"IReasoningDetail",
 				"ImageUrl",
+				"ImageUrlContent",
 				"ImageUrlDetail",
 				"InferenceChunkingSettings",
 				"InferenceChunkingSettingsDescriptor",
@@ -6427,10 +6678,6 @@ internal static class KnownNamespaces
 				"MistralServiceSettings",
 				"MistralServiceSettingsDescriptor",
 				"MistralTaskType",
-				"NonStreamingChatCompletionRequest",
-				"NonStreamingChatCompletionRequestDescriptor",
-				"NonStreamingChatCompletionRequestParameters",
-				"NonStreamingChatCompletionResponse",
 				"NvidiaInputType",
 				"NvidiaServiceSettings",
 				"NvidiaServiceSettingsDescriptor",
@@ -6450,6 +6697,9 @@ internal static class KnownNamespaces
 				"OpenShiftAiTaskSettings",
 				"OpenShiftAiTaskSettingsDescriptor",
 				"OpenShiftAiTaskType",
+				"PredicateDecisionAnswer",
+				"PredicateDecisionQuestion",
+				"PredicateDecisionQuestionDescriptor",
 				"PutAi21Request",
 				"PutAi21RequestDescriptor",
 				"PutAi21RequestParameters",
@@ -6584,6 +6834,10 @@ internal static class KnownNamespaces
 				"RerankRequestDescriptor",
 				"RerankRequestParameters",
 				"RerankResponse",
+				"ScoreDecisionAnswer",
+				"ScoreDecisionProbability",
+				"ScoreDecisionQuestion",
+				"ScoreDecisionQuestionDescriptor",
 				"SparseEmbeddingRequest",
 				"SparseEmbeddingRequestDescriptor",
 				"SparseEmbeddingRequestParameters",
@@ -6621,6 +6875,7 @@ internal static class KnownNamespaces
 				"TaskTypeOpenShiftAi",
 				"TaskTypeVoyageAI",
 				"TaskTypeWatsonx",
+				"TextContent",
 				"TextEmbeddingInferenceResult",
 				"TextEmbeddingRequest",
 				"TextEmbeddingRequestDescriptor",
@@ -6634,6 +6889,7 @@ internal static class KnownNamespaces
 				"ToolCallDescriptor",
 				"ToolCallFunction",
 				"ToolCallFunctionDescriptor",
+				"UnknownDecisionAnswer",
 				"UpdateInferenceRequest",
 				"UpdateInferenceRequestDescriptor",
 				"UpdateInferenceRequestParameters",
@@ -6675,14 +6931,21 @@ internal static class KnownNamespaces
 				"AzureOpenAIServiceSettingsConverter",
 				"AzureOpenAITaskSettingsConverter",
 				"AzureOpenAITaskTypeConverter",
+				"CacheControlConverter",
 				"ChatCompletionChoiceConverter",
 				"ChatCompletionCompletionTokensDetailsConverter",
 				"ChatCompletionMessageConverter",
 				"ChatCompletionPromptTokensDetailsConverter",
+				"ChatCompletionRequestConverter",
+				"ChatCompletionResponseConverter",
+				"ChatCompletionStreamingRequestConverter",
 				"ChatCompletionToolCallConverter",
 				"ChatCompletionToolCallFunctionConverter",
 				"ChatCompletionUnifiedRequestConverter",
 				"ChatCompletionUsageConverter",
+				"ChoiceDecisionAnswerConverter",
+				"ChoiceDecisionProbabilityConverter",
+				"ChoiceDecisionQuestionConverter",
 				"CohereEmbeddingTypeConverter",
 				"CohereInputTypeConverter",
 				"CohereServiceSettingsConverter",
@@ -6697,8 +6960,7 @@ internal static class KnownNamespaces
 				"CompletionToolChoiceFunctionConverter",
 				"CompletionToolConverter",
 				"CompletionToolFunctionConverter",
-				"ContentObjectConverter",
-				"ContentTypeConverter",
+				"ContentObjectsConverter",
 				"ContextualAIServiceSettingsConverter",
 				"ContextualAITaskSettingsConverter",
 				"CspRegionConverter",
@@ -6708,6 +6970,13 @@ internal static class KnownNamespaces
 				"CustomServiceSettingsConverter",
 				"CustomTaskSettingsConverter",
 				"CustomTaskTypeConverter",
+				"DecisionAnswersConverter",
+				"DecisionQuestionsConverter",
+				"DecisionRequestConverter",
+				"DecisionResponseConverter",
+				"DecisionResultConverter",
+				"DecisionScoreLevelObjectConverter",
+				"DecisionTaskSettingsConverter",
 				"DeepSeekServiceSettingsConverter",
 				"DeleteInferenceRequestConverter",
 				"DeleteInferenceResponseConverter",
@@ -6715,6 +6984,15 @@ internal static class KnownNamespaces
 				"DeleteRegionPolicyResponseConverter",
 				"DenseEmbeddingByteResultConverter",
 				"DenseEmbeddingResultConverter",
+				"DocumentExtractionContentFormatConverter",
+				"DocumentExtractionContentObjectConverter",
+				"DocumentExtractionContentObjectItemConverter",
+				"DocumentExtractionContentTypeConverter",
+				"DocumentExtractionOutputFormatConverter",
+				"DocumentExtractionRequestConverter",
+				"DocumentExtractionResponseConverter",
+				"DocumentExtractionResultConverter",
+				"DocumentExtractionTaskSettingsConverter",
 				"ElasticsearchServiceSettingsConverter",
 				"ElasticsearchTaskSettingsConverter",
 				"ElasticsearchTaskTypeConverter",
@@ -6728,7 +7006,19 @@ internal static class KnownNamespaces
 				"EmbeddingRequestConverter",
 				"EmbeddingResponseConverter",
 				"EncryptedReasoningDetailConverter",
+				"EndpointMetadataCapabilitiesConverter",
+				"EndpointMetadataContextWindowConverter",
+				"EndpointMetadataConverter",
+				"EndpointMetadataDisplayConverter",
+				"EndpointMetadataHeuristicsConverter",
+				"EndpointMetadataModelIdentityConverter",
+				"EndpointMetadataReasoningCapabilityConverter",
+				"EndpointMetadataRegionConverter",
+				"EndpointMetadataStatusConverter",
+				"EndpointMetadataTemplatePolicyConverter",
+				"EndpointMetadataTemplatesCapabilityConverter",
 				"FileContentConverter",
+				"FileContentPartConverter",
 				"FireworksAIServiceSettingsConverter",
 				"FireworksAISimilarityTypeConverter",
 				"FireworksAITaskSettingsConverter",
@@ -6748,7 +7038,11 @@ internal static class KnownNamespaces
 				"HuggingFaceServiceSettingsConverter",
 				"HuggingFaceTaskSettingsConverter",
 				"HuggingFaceTaskTypeConverter",
+				"IContentObjectConverter",
+				"IDecisionAnswerConverter",
+				"IDecisionQuestionConverter",
 				"IReasoningDetailConverter",
+				"ImageUrlContentConverter",
 				"ImageUrlConverter",
 				"ImageUrlDetailConverter",
 				"InferenceChunkingSettingsConverter",
@@ -6769,8 +7063,6 @@ internal static class KnownNamespaces
 				"MessageConverter",
 				"MistralServiceSettingsConverter",
 				"MistralTaskTypeConverter",
-				"NonStreamingChatCompletionRequestConverter",
-				"NonStreamingChatCompletionResponseConverter",
 				"NvidiaInputTypeConverter",
 				"NvidiaServiceSettingsConverter",
 				"NvidiaSimilarityTypeConverter",
@@ -6784,6 +7076,8 @@ internal static class KnownNamespaces
 				"OpenShiftAiSimilarityTypeConverter",
 				"OpenShiftAiTaskSettingsConverter",
 				"OpenShiftAiTaskTypeConverter",
+				"PredicateDecisionAnswerConverter",
+				"PredicateDecisionQuestionConverter",
 				"PutAi21RequestConverter",
 				"PutAi21ResponseConverter",
 				"PutAlibabacloudRequestConverter",
@@ -6854,6 +7148,9 @@ internal static class KnownNamespaces
 				"RerankInputTypeConverter",
 				"RerankRequestConverter",
 				"RerankResponseConverter",
+				"ScoreDecisionAnswerConverter",
+				"ScoreDecisionProbabilityConverter",
+				"ScoreDecisionQuestionConverter",
 				"SparseEmbeddingRequestConverter",
 				"SparseEmbeddingResponseConverter",
 				"SparseEmbeddingResultConverter",
@@ -6886,6 +7183,7 @@ internal static class KnownNamespaces
 				"TaskTypeOpenShiftAiConverter",
 				"TaskTypeVoyageAIConverter",
 				"TaskTypeWatsonxConverter",
+				"TextContentConverter",
 				"TextEmbeddingInferenceResultConverter",
 				"TextEmbeddingRequestConverter",
 				"TextEmbeddingResponseConverter",
@@ -6893,6 +7191,7 @@ internal static class KnownNamespaces
 				"ThinkingConfigConverter",
 				"ToolCallConverter",
 				"ToolCallFunctionConverter",
+				"UnknownDecisionAnswerConverter",
 				"UpdateInferenceRequestConverter",
 				"UpdateInferenceResponseConverter",
 				"VoyageAIServiceSettingsConverter",
@@ -7056,6 +7355,9 @@ internal static class KnownNamespaces
 				"NetworkDirectionProcessor",
 				"NetworkDirectionProcessorDescriptor",
 				"NetworkDirectionProcessorDescriptorT",
+				"NormalizeForStreamProcessor",
+				"NormalizeForStreamProcessorDescriptor",
+				"NormalizeForStreamProcessorDescriptorT",
 				"Pipeline",
 				"PipelineConfig",
 				"PipelineDescriptor",
@@ -7085,6 +7387,9 @@ internal static class KnownNamespaces
 				"PutPipelineRequestDescriptorT",
 				"PutPipelineRequestParameters",
 				"PutPipelineResponse",
+				"RecoverFailureDocumentProcessor",
+				"RecoverFailureDocumentProcessorDescriptor",
+				"RecoverFailureDocumentProcessorDescriptorT",
 				"Redact",
 				"RedactProcessor",
 				"RedactProcessorDescriptor",
@@ -7411,6 +7716,7 @@ internal static class KnownNamespaces
 				"LowercaseProcessorConverter",
 				"MaxmindConverter",
 				"NetworkDirectionProcessorConverter",
+				"NormalizeForStreamProcessorConverter",
 				"PipelineConfigConverter",
 				"PipelineConverter",
 				"PipelineProcessorConverter",
@@ -7425,6 +7731,7 @@ internal static class KnownNamespaces
 				"PutIpLocationDatabaseResponseConverter",
 				"PutPipelineRequestConverter",
 				"PutPipelineResponseConverter",
+				"RecoverFailureDocumentProcessorConverter",
 				"RedactConverter",
 				"RedactProcessorConverter",
 				"RegisteredDomainProcessorConverter",
@@ -7479,6 +7786,13 @@ internal static class KnownNamespaces
 			}
 		},
 		{
+			"Elastic.Clients.Elasticsearch.Ingest.NormalizeForStreamProcessorDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
 			"Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptorT",
 			new(System.StringComparer.Ordinal)
 			{
@@ -7501,6 +7815,13 @@ internal static class KnownNamespaces
 		},
 		{
 			"Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Ingest.RecoverFailureDocumentProcessorDescriptorT",
 			new(System.StringComparer.Ordinal)
 			{
 				"TDocument"
@@ -7747,6 +8068,8 @@ internal static class KnownNamespaces
 				"InlineGetConverter",
 				"InlineGetConverterFactory",
 				"InnerRetrieverConverter",
+				"KnnEvalRequestConverter",
+				"KnnEvalResponseConverter",
 				"KnnQueryConverter",
 				"KnnRetrieverConverter",
 				"KnnSearchConverter",
@@ -7858,6 +8181,7 @@ internal static class KnownNamespaces
 				"TermsEnumResponseConverter",
 				"TextEmbeddingConverter",
 				"TextSimilarityRerankerConverter",
+				"ThreadSortOrderConverter",
 				"ThreadTypeConverter",
 				"TimeUnitConverter",
 				"TokenPruningConfigConverter",
@@ -7987,6 +8311,13 @@ internal static class KnownNamespaces
 		},
 		{
 			"Elastic.Clients.Elasticsearch.Json.UpdateResponseConverter",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptorT",
 			new(System.StringComparer.Ordinal)
 			{
 				"TDocument"
@@ -10589,9 +10920,147 @@ internal static class KnownNamespaces
 			}
 		},
 		{
+			"Elastic.Clients.Elasticsearch.Prometheus",
+			new(System.StringComparer.Ordinal)
+			{
+				"BuildInfo",
+				"Exemplar",
+				"ExemplarSeries",
+				"LabelValuesRequest",
+				"LabelValuesRequestDescriptor",
+				"LabelValuesRequestDescriptorT",
+				"LabelValuesRequestParameters",
+				"LabelValuesResponse",
+				"LabelsRequest",
+				"LabelsRequestDescriptor",
+				"LabelsRequestDescriptorT",
+				"LabelsRequestParameters",
+				"LabelsResponse",
+				"MetadataRequest",
+				"MetadataRequestDescriptor",
+				"MetadataRequestDescriptorT",
+				"MetadataRequestParameters",
+				"MetadataResponse",
+				"MetricMetadata",
+				"PrometheusNamespacedClient",
+				"QueryExemplarsRequest",
+				"QueryExemplarsRequestDescriptor",
+				"QueryExemplarsRequestDescriptorT",
+				"QueryExemplarsRequestParameters",
+				"QueryExemplarsResponse",
+				"QueryRangeRequest",
+				"QueryRangeRequestDescriptor",
+				"QueryRangeRequestDescriptorT",
+				"QueryRangeRequestParameters",
+				"QueryRangeResponse",
+				"QueryRequest",
+				"QueryRequestDescriptor",
+				"QueryRequestDescriptorT",
+				"QueryRequestParameters",
+				"QueryResponse",
+				"QueryResult",
+				"SeriesRequest",
+				"SeriesRequestDescriptor",
+				"SeriesRequestDescriptorT",
+				"SeriesRequestParameters",
+				"SeriesResponse",
+				"StatusBuildinfoRequest",
+				"StatusBuildinfoRequestDescriptor",
+				"StatusBuildinfoRequestDescriptorT",
+				"StatusBuildinfoRequestParameters",
+				"StatusBuildinfoResponse"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.Json",
+			new(System.StringComparer.Ordinal)
+			{
+				"BuildInfoConverter",
+				"ExemplarConverter",
+				"ExemplarSeriesConverter",
+				"LabelValuesRequestConverter",
+				"LabelValuesResponseConverter",
+				"LabelsRequestConverter",
+				"LabelsResponseConverter",
+				"MetadataRequestConverter",
+				"MetadataResponseConverter",
+				"MetricMetadataConverter",
+				"QueryExemplarsRequestConverter",
+				"QueryExemplarsResponseConverter",
+				"QueryRangeRequestConverter",
+				"QueryRangeResponseConverter",
+				"QueryRequestConverter",
+				"QueryResponseConverter",
+				"QueryResultConverter",
+				"SeriesRequestConverter",
+				"SeriesResponseConverter",
+				"StatusBuildinfoRequestConverter",
+				"StatusBuildinfoResponseConverter"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.LabelValuesRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.LabelsRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.MetadataRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.QueryExemplarsRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.QueryRangeRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.QueryRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.SeriesRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Prometheus.StatusBuildinfoRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
 			"Elastic.Clients.Elasticsearch.QueryDsl",
 			new(System.StringComparer.Ordinal)
 			{
+				"BitmapTermsQuery",
+				"BitmapTermsQueryDescriptor",
+				"BitmapTermsQueryDescriptorT",
 				"BoolQuery",
 				"BoolQueryDescriptor",
 				"BoolQueryDescriptorT",
@@ -10624,6 +11093,9 @@ internal static class KnownNamespaces
 				"DecayPlacementOfDoubleDoubleDescriptor",
 				"DecayPlacementOfGeoLocationStringDescriptor",
 				"DecayPlacementOfObjectObjectDescriptor",
+				"DenseVectorQuery",
+				"DenseVectorQueryDescriptor",
+				"DenseVectorQueryDescriptorT",
 				"DisMaxQuery",
 				"DisMaxQueryDescriptor",
 				"DisMaxQueryDescriptorT",
@@ -10911,6 +11383,13 @@ internal static class KnownNamespaces
 			}
 		},
 		{
+			"Elastic.Clients.Elasticsearch.QueryDsl.BitmapTermsQueryDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
 			"Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptorT",
 			new(System.StringComparer.Ordinal)
 			{
@@ -10972,6 +11451,13 @@ internal static class KnownNamespaces
 			{
 				"TOrigin",
 				"TScale"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQueryDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
 			}
 		},
 		{
@@ -11202,6 +11688,7 @@ internal static class KnownNamespaces
 			"Elastic.Clients.Elasticsearch.QueryDsl.Json",
 			new(System.StringComparer.Ordinal)
 			{
+				"BitmapTermsQueryConverter",
 				"BoolQueryConverter",
 				"BoostingQueryConverter",
 				"ChildScoreModeConverter",
@@ -11215,6 +11702,7 @@ internal static class KnownNamespaces
 				"DateRangeQueryConverter",
 				"DecayPlacementConverter",
 				"DecayPlacementConverterFactory",
+				"DenseVectorQueryConverter",
 				"DisMaxQueryConverter",
 				"ExistsQueryConverter",
 				"FieldAndFormatConverter",
@@ -12425,6 +12913,9 @@ internal static class KnownNamespaces
 				"GlobalPrivilege",
 				"GlobalPrivilegeDescriptor",
 				"GrantApiKey",
+				"GrantApiKeyClientAuthentication",
+				"GrantApiKeyClientAuthenticationDescriptor",
+				"GrantApiKeyClientAuthenticationScheme",
 				"GrantApiKeyDescriptor",
 				"GrantApiKeyDescriptorT",
 				"GrantApiKeyRequest",
@@ -12462,6 +12953,12 @@ internal static class KnownNamespaces
 				"InvalidateTokenRequestParameters",
 				"InvalidateTokenResponse",
 				"KibanaToken",
+				"ManageRolesGlobalUserPrivileges",
+				"ManageRolesGlobalUserPrivilegesDescriptor",
+				"ManageRolesIndexPermissions",
+				"ManageRolesIndexPermissionsDescriptor",
+				"ManageRolesPrivileges",
+				"ManageRolesPrivilegesDescriptor",
 				"ManageUserPrivileges",
 				"ManageUserPrivilegesDescriptor",
 				"NodeSecurityStats",
@@ -12516,6 +13013,12 @@ internal static class KnownNamespaces
 				"QueryRoleRequestDescriptorT",
 				"QueryRoleRequestParameters",
 				"QueryRoleResponse",
+				"QueryServiceAccount",
+				"QueryServiceAccountsRequest",
+				"QueryServiceAccountsRequestDescriptor",
+				"QueryServiceAccountsRequestDescriptorT",
+				"QueryServiceAccountsRequestParameters",
+				"QueryServiceAccountsResponse",
 				"QueryUser",
 				"QueryUserRequest",
 				"QueryUserRequestDescriptor",
@@ -12583,7 +13086,12 @@ internal static class KnownNamespaces
 				"SecuritySettings",
 				"SecuritySettingsDescriptor",
 				"SecuritySettingsDescriptorT",
+				"ServiceAccountAuthor",
+				"ServiceAccountAuthorApiKey",
 				"ServiceAccountInfos",
+				"ServiceAccountQuery",
+				"ServiceAccountQueryDescriptor",
+				"ServiceAccountQueryDescriptorT",
 				"ServiceAccountType",
 				"ServiceToken",
 				"SuggestUserProfilesRequest",
@@ -12622,7 +13130,9 @@ internal static class KnownNamespaces
 				"UserQuery",
 				"UserQueryDescriptor",
 				"UserQueryDescriptorT",
-				"UserRealm"
+				"UserRealm",
+				"WriteProfileGlobalUserPrivileges",
+				"WriteProfileGlobalUserPrivilegesDescriptor"
 			}
 		},
 		{
@@ -12824,6 +13334,8 @@ internal static class KnownNamespaces
 				"GetUserRequestConverter",
 				"GetUserResponseConverter",
 				"GlobalPrivilegeConverter",
+				"GrantApiKeyClientAuthenticationConverter",
+				"GrantApiKeyClientAuthenticationSchemeConverter",
 				"GrantApiKeyConverter",
 				"GrantApiKeyRequestConverter",
 				"GrantApiKeyResponseConverter",
@@ -12845,6 +13357,9 @@ internal static class KnownNamespaces
 				"InvalidateTokenRequestConverter",
 				"InvalidateTokenResponseConverter",
 				"KibanaTokenConverter",
+				"ManageRolesGlobalUserPrivilegesConverter",
+				"ManageRolesIndexPermissionsConverter",
+				"ManageRolesPrivilegesConverter",
 				"ManageUserPrivilegesConverter",
 				"NodeSecurityStatsConverter",
 				"NodesCredentialsConverter",
@@ -12872,6 +13387,9 @@ internal static class KnownNamespaces
 				"QueryRoleConverter",
 				"QueryRoleRequestConverter",
 				"QueryRoleResponseConverter",
+				"QueryServiceAccountConverter",
+				"QueryServiceAccountsRequestConverter",
+				"QueryServiceAccountsResponseConverter",
 				"QueryUserConverter",
 				"QueryUserRequestConverter",
 				"QueryUserResponseConverter",
@@ -12907,7 +13425,10 @@ internal static class KnownNamespaces
 				"SamlServiceProviderMetadataResponseConverter",
 				"SearchAccessConverter",
 				"SecuritySettingsConverter",
+				"ServiceAccountAuthorApiKeyConverter",
+				"ServiceAccountAuthorConverter",
 				"ServiceAccountInfosConverter",
+				"ServiceAccountQueryConverter",
 				"ServiceAccountTypeConverter",
 				"ServiceTokenConverter",
 				"SuggestUserProfilesRequestConverter",
@@ -12931,7 +13452,8 @@ internal static class KnownNamespaces
 				"UserProfileUserConverter",
 				"UserProfileWithMetadataConverter",
 				"UserQueryConverter",
-				"UserRealmConverter"
+				"UserRealmConverter",
+				"WriteProfileGlobalUserPrivilegesConverter"
 			}
 		},
 		{
@@ -12957,6 +13479,13 @@ internal static class KnownNamespaces
 		},
 		{
 			"Elastic.Clients.Elasticsearch.Security.QueryRoleRequestDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptorT",
 			new(System.StringComparer.Ordinal)
 			{
 				"TDocument"
@@ -13006,6 +13535,13 @@ internal static class KnownNamespaces
 		},
 		{
 			"Elastic.Clients.Elasticsearch.Security.SecuritySettingsDescriptorT",
+			new(System.StringComparer.Ordinal)
+			{
+				"TDocument"
+			}
+		},
+		{
+			"Elastic.Clients.Elasticsearch.Security.ServiceAccountQueryDescriptorT",
 			new(System.StringComparer.Ordinal)
 			{
 				"TDocument"
@@ -13988,7 +14524,10 @@ internal static class KnownNamespaces
 				"EqlFeaturesKeys",
 				"EqlFeaturesPipes",
 				"EqlFeaturesSequences",
+				"Esql",
 				"EsqlLoggingConfig",
+				"EsqlQueries",
+				"EsqlTook",
 				"Feature",
 				"FeatureToggle",
 				"Features",
@@ -13998,6 +14537,7 @@ internal static class KnownNamespaces
 				"HealthStatistics",
 				"Ilm",
 				"IlmPolicyStatistics",
+				"IndexModeUsage",
 				"Invocations",
 				"IpFilter",
 				"JobUsage",
@@ -14038,6 +14578,7 @@ internal static class KnownNamespaces
 				"Sql",
 				"Ssl",
 				"Vector",
+				"VectorDbColumnar",
 				"VectorDbDocument",
 				"Watcher",
 				"WatcherActionTotals",
@@ -14085,7 +14626,10 @@ internal static class KnownNamespaces
 				"EqlFeaturesKeysConverter",
 				"EqlFeaturesPipesConverter",
 				"EqlFeaturesSequencesConverter",
+				"EsqlConverter",
 				"EsqlLoggingConfigConverter",
+				"EsqlQueriesConverter",
+				"EsqlTookConverter",
 				"FeatureConverter",
 				"FeatureToggleConverter",
 				"FeaturesConverter",
@@ -14095,6 +14639,7 @@ internal static class KnownNamespaces
 				"HealthStatisticsConverter",
 				"IlmConverter",
 				"IlmPolicyStatisticsConverter",
+				"IndexModeUsageConverter",
 				"InvocationsConverter",
 				"IpFilterConverter",
 				"JobUsageConverter",
@@ -14135,6 +14680,7 @@ internal static class KnownNamespaces
 				"SqlConverter",
 				"SslConverter",
 				"VectorConverter",
+				"VectorDbColumnarConverter",
 				"VectorDbDocumentConverter",
 				"WatcherActionTotalsConverter",
 				"WatcherActionsConverter",

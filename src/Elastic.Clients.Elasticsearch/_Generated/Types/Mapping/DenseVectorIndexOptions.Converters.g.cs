@@ -33,6 +33,7 @@ public sealed partial class DenseVectorIndexOptionsConverter : System.Text.Json.
 	private static readonly System.Text.Json.JsonEncodedText PropEfConstruction = System.Text.Json.JsonEncodedText.Encode("ef_construction"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropFlatIndexThreshold = System.Text.Json.JsonEncodedText.Encode("flat_index_threshold"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropM = System.Text.Json.JsonEncodedText.Encode("m"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropOnDiskMerge = System.Text.Json.JsonEncodedText.Encode("on_disk_merge"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropOnDiskRescore = System.Text.Json.JsonEncodedText.Encode("on_disk_rescore"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropPrecondition = System.Text.Json.JsonEncodedText.Encode("precondition"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropRescoreVector = System.Text.Json.JsonEncodedText.Encode("rescore_vector"u8);
@@ -49,6 +50,7 @@ public sealed partial class DenseVectorIndexOptionsConverter : System.Text.Json.
 		LocalJsonValue<int?> propEfConstruction = default;
 		LocalJsonValue<int?> propFlatIndexThreshold = default;
 		LocalJsonValue<int?> propM = default;
+		LocalJsonValue<bool?> propOnDiskMerge = default;
 		LocalJsonValue<bool?> propOnDiskRescore = default;
 		LocalJsonValue<bool?> propPrecondition = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptionsRescoreVector?> propRescoreVector = default;
@@ -91,6 +93,11 @@ public sealed partial class DenseVectorIndexOptionsConverter : System.Text.Json.
 			}
 
 			if (propM.TryReadProperty(ref reader, options, PropM, static int? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<int>(o)))
+			{
+				continue;
+			}
+
+			if (propOnDiskMerge.TryReadProperty(ref reader, options, PropOnDiskMerge, static bool? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<bool>(o)))
 			{
 				continue;
 			}
@@ -138,6 +145,7 @@ public sealed partial class DenseVectorIndexOptionsConverter : System.Text.Json.
 			EfConstruction = propEfConstruction.Value,
 			FlatIndexThreshold = propFlatIndexThreshold.Value,
 			M = propM.Value,
+			OnDiskMerge = propOnDiskMerge.Value,
 			OnDiskRescore = propOnDiskRescore.Value,
 			Precondition = propPrecondition.Value,
 			RescoreVector = propRescoreVector.Value,
@@ -159,6 +167,7 @@ public sealed partial class DenseVectorIndexOptionsConverter : System.Text.Json.
 		writer.WriteProperty(options, PropEfConstruction, value.EfConstruction, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, int? v) => w.WriteNullableValue<int>(o, v));
 		writer.WriteProperty(options, PropFlatIndexThreshold, value.FlatIndexThreshold, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, int? v) => w.WriteNullableValue<int>(o, v));
 		writer.WriteProperty(options, PropM, value.M, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, int? v) => w.WriteNullableValue<int>(o, v));
+		writer.WriteProperty(options, PropOnDiskMerge, value.OnDiskMerge, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropOnDiskRescore, value.OnDiskRescore, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropPrecondition, value.Precondition, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropRescoreVector, value.RescoreVector, null, null);

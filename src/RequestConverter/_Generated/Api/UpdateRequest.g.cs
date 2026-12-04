@@ -54,6 +54,12 @@ public partial class UpdateRequest<TDocument, TPartialDocument> : RequestConvert
 				Index.FormatCode(writer);
 			}
 
+			if (RouteSlice is not null)
+			{
+				initializer.Property("RouteSlice");
+				writer.WriteString(RouteSlice);
+			}
+
 			if (IfPrimaryTerm is not null)
 			{
 				initializer.Property("IfPrimaryTerm");
@@ -96,12 +102,6 @@ public partial class UpdateRequest<TDocument, TPartialDocument> : RequestConvert
 			{
 				initializer.Property("RetryOnConflict");
 				writer.WriteValue(RetryOnConflict.Value);
-			}
-
-			if (RouteSlice is not null)
-			{
-				initializer.Property("RouteSlice");
-				writer.WriteString(RouteSlice);
 			}
 
 			if (Routing is not null)
@@ -199,6 +199,11 @@ public partial class UpdateRequest<TDocument, TPartialDocument> : RequestConvert
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
+		if (RouteSlice is not null)
+		{
+			writer.WriteFluentCall("RouteSlice", (w) => { w.WriteString(RouteSlice); });
+		}
+
 		if (IfPrimaryTerm is not null)
 		{
 			writer.WriteFluentCall("IfPrimaryTerm", (w) => { w.WriteValue(IfPrimaryTerm.Value); w.Write("L"); });
@@ -232,11 +237,6 @@ public partial class UpdateRequest<TDocument, TPartialDocument> : RequestConvert
 		if (RetryOnConflict is not null)
 		{
 			writer.WriteFluentCall("RetryOnConflict", (w) => { w.WriteValue(RetryOnConflict.Value); });
-		}
-
-		if (RouteSlice is not null)
-		{
-			writer.WriteFluentCall("RouteSlice", (w) => { w.WriteString(RouteSlice); });
 		}
 
 		if (Routing is not null)

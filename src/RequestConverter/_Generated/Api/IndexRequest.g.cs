@@ -53,6 +53,12 @@ public partial class IndexRequest<TDocument> : RequestConverter.IClientCallForma
 				Index.FormatCode(writer);
 			}
 
+			if (RouteSlice is not null)
+			{
+				initializer.Property("RouteSlice");
+				writer.WriteString(RouteSlice);
+			}
+
 			if (IfPrimaryTerm is not null)
 			{
 				initializer.Property("IfPrimaryTerm");
@@ -101,12 +107,6 @@ public partial class IndexRequest<TDocument> : RequestConverter.IClientCallForma
 			{
 				initializer.Property("RequireDataStream");
 				writer.WriteValue(RequireDataStream.Value);
-			}
-
-			if (RouteSlice is not null)
-			{
-				initializer.Property("RouteSlice");
-				writer.WriteString(RouteSlice);
 			}
 
 			if (Routing is not null)
@@ -180,6 +180,11 @@ public partial class IndexRequest<TDocument> : RequestConverter.IClientCallForma
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
+		if (RouteSlice is not null)
+		{
+			writer.WriteFluentCall("RouteSlice", (w) => { w.WriteString(RouteSlice); });
+		}
+
 		if (IfPrimaryTerm is not null)
 		{
 			writer.WriteFluentCall("IfPrimaryTerm", (w) => { w.WriteValue(IfPrimaryTerm.Value); w.Write("L"); });
@@ -218,11 +223,6 @@ public partial class IndexRequest<TDocument> : RequestConverter.IClientCallForma
 		if (RequireDataStream is not null)
 		{
 			writer.WriteFluentCall("RequireDataStream", (w) => { w.WriteValue(RequireDataStream.Value); });
-		}
-
-		if (RouteSlice is not null)
-		{
-			writer.WriteFluentCall("RouteSlice", (w) => { w.WriteString(RouteSlice); });
 		}
 
 		if (Routing is not null)

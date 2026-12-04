@@ -92,6 +92,7 @@ public sealed partial class AggregationConverter : System.Text.Json.Serializatio
 	private static readonly System.Text.Json.JsonEncodedText VariantRareTerms = System.Text.Json.JsonEncodedText.Encode("rare_terms");
 	private static readonly System.Text.Json.JsonEncodedText VariantRate = System.Text.Json.JsonEncodedText.Encode("rate");
 	private static readonly System.Text.Json.JsonEncodedText VariantReverseNested = System.Text.Json.JsonEncodedText.Encode("reverse_nested");
+	private static readonly System.Text.Json.JsonEncodedText VariantRoaringBitmap = System.Text.Json.JsonEncodedText.Encode("roaring_bitmap");
 	private static readonly System.Text.Json.JsonEncodedText VariantSampler = System.Text.Json.JsonEncodedText.Encode("sampler");
 	private static readonly System.Text.Json.JsonEncodedText VariantScriptedMetric = System.Text.Json.JsonEncodedText.Encode("scripted_metric");
 	private static readonly System.Text.Json.JsonEncodedText VariantSerialDiff = System.Text.Json.JsonEncodedText.Encode("serial_diff");
@@ -634,6 +635,14 @@ public sealed partial class AggregationConverter : System.Text.Json.Serializatio
 				continue;
 			}
 
+			if (reader.ValueTextEquals(VariantRoaringBitmap))
+			{
+				variantType = VariantRoaringBitmap.Value;
+				reader.Read();
+				variant = reader.ReadValue<Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregation>(options, null);
+				continue;
+			}
+
 			if (reader.ValueTextEquals(VariantSampler))
 			{
 				variantType = VariantSampler.Value;
@@ -997,6 +1006,9 @@ public sealed partial class AggregationConverter : System.Text.Json.Serializatio
 				break;
 			case "reverse_nested":
 				writer.WriteProperty(options, value.VariantType, (Elastic.Clients.Elasticsearch.Aggregations.ReverseNestedAggregation)value.Variant, null, null);
+				break;
+			case "roaring_bitmap":
+				writer.WriteProperty(options, value.VariantType, (Elastic.Clients.Elasticsearch.Aggregations.RoaringBitmapAggregation)value.Variant, null, null);
 				break;
 			case "sampler":
 				writer.WriteProperty(options, value.VariantType, (Elastic.Clients.Elasticsearch.Aggregations.SamplerAggregation)value.Variant, null, null);

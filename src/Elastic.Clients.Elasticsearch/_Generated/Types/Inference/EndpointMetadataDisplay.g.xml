@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="inference._types.EndpointMetadataDisplay#model_creator"><summary><para>
+The creator of the model, for display purposes.
+</para></summary></member>
+  <member key="inference._types.EndpointMetadataDisplay#name"><summary><para>
+The name to display for the endpoint.
+</para></summary></member>
+</doc>

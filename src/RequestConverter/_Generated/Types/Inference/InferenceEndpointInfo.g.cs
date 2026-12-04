@@ -39,6 +39,12 @@ public partial class InferenceEndpointInfo : RequestConverter.ICodeFormattable
 			writer.WriteString(InferenceId);
 		}
 
+		if (Metadata is not null)
+		{
+			initializer.Property("Metadata");
+			Metadata.FormatCode(writer);
+		}
+
 		{
 			initializer.Property("Service");
 			writer.WriteString(Service);

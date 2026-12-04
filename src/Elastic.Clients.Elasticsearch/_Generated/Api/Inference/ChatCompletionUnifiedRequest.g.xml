@@ -9,6 +9,7 @@ It only works with the <c>chat_completion</c> task type.
 </para>
 <para>
 NOTE: The <c>chat_completion</c> task type supports both streaming and non-streaming.
+For a single, non-streamed response, use the chat completion API (<c>POST _inference/chat_completion/{inference_id}</c>).
 The Chat completion inference API and the Stream inference API differ in their response structure and capabilities.
 The Chat completion inference API provides more comprehensive customization options through more fields and function calling support.
 To determine whether a given inference service supports this task type, please see the page for that service.

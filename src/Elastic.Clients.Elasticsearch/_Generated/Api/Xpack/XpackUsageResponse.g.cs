@@ -41,6 +41,9 @@ public sealed partial class XpackUsageResponse : Elastic.Transport.Products.Elas
 	public required Elastic.Clients.Elasticsearch.Xpack.Analytics Analytics { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.Archive Archive { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.Ccr Ccr { get; set; }
+
+	/// <include file="XpackUsageResponse.g.xml" path="doc/member[@key='xpack.usage.Response#columnar']/*"/>
+	public Elastic.Clients.Elasticsearch.Xpack.IndexModeUsage? Columnar { get; set; }
 	public Elastic.Clients.Elasticsearch.Xpack.Base? DataFrame { get; set; }
 	public Elastic.Clients.Elasticsearch.Xpack.DataStreamLifecycleUsage? DataLifecycle { get; set; }
 	public Elastic.Clients.Elasticsearch.Xpack.Base? DataScience { get; set; }
@@ -48,12 +51,16 @@ public sealed partial class XpackUsageResponse : Elastic.Transport.Products.Elas
 	public required Elastic.Clients.Elasticsearch.Xpack.DataTiers DataTiers { get; set; }
 	public Elastic.Clients.Elasticsearch.Xpack.Base? Enrich { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.Eql Eql { get; set; }
+	public required Elastic.Clients.Elasticsearch.Xpack.Esql Esql { get; set; }
 	public Elastic.Clients.Elasticsearch.Xpack.Flattened? Flattened { get; set; }
 	public Elastic.Clients.Elasticsearch.Xpack.GpuVectorIndexing? GpuVectorIndexing { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.Base Graph { get; set; }
 	public Elastic.Clients.Elasticsearch.Xpack.HealthStatistics? HealthApi { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.Ilm Ilm { get; set; }
 	public Elastic.Clients.Elasticsearch.Xpack.Logging? Logging { get; set; }
+
+	/// <include file="XpackUsageResponse.g.xml" path="doc/member[@key='xpack.usage.Response#logsdb_columnar']/*"/>
+	public Elastic.Clients.Elasticsearch.Xpack.IndexModeUsage? LogsdbColumnar { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.Base Logstash { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.MachineLearning Ml { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.Monitoring Monitoring { get; set; }
@@ -65,6 +72,9 @@ public sealed partial class XpackUsageResponse : Elastic.Transport.Products.Elas
 	public required Elastic.Clients.Elasticsearch.Xpack.Base Spatial { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.Sql Sql { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.Base Transform { get; set; }
+
+	/// <include file="XpackUsageResponse.g.xml" path="doc/member[@key='xpack.usage.Response#vectordb_columnar']/*"/>
+	public Elastic.Clients.Elasticsearch.Xpack.VectorDbColumnar? VectordbColumnar { get; set; }
 	public Elastic.Clients.Elasticsearch.Xpack.VectorDbDocument? VectordbDocument { get; set; }
 	public Elastic.Clients.Elasticsearch.Xpack.Vector? Vectors { get; set; }
 	public required Elastic.Clients.Elasticsearch.Xpack.Base VotingOnly { get; set; }

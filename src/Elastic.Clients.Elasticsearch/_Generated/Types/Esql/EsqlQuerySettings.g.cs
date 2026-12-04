@@ -44,11 +44,23 @@ public sealed partial class EsqlQuerySettings
 	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#column_metadata']/*"/>
 	public bool? ColumnMetadata { get; set; }
 
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#exemplars']/*"/>
+	public Elastic.Clients.Elasticsearch.Union<bool, Elastic.Clients.Elasticsearch.Esql.EsqlExemplarsSettings>? Exemplars { get; set; }
+
 	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#project_routing']/*"/>
 	public string? ProjectRouting { get; set; }
 
 	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#time_zone']/*"/>
 	public string? TimeZone { get; set; }
+
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#unmapped_fields']/*"/>
+	public Elastic.Clients.Elasticsearch.Esql.EsqlUnmappedFields? UnmappedFields { get; set; }
+
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#wildcards_match_datasets']/*"/>
+	public bool? WildcardsMatchDatasets { get; set; }
+
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#wildcards_match_views']/*"/>
+	public bool? WildcardsMatchViews { get; set; }
 }
 
 /// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings']/*"/>
@@ -86,6 +98,13 @@ public readonly partial struct EsqlQuerySettingsDescriptor
 		return this;
 	}
 
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#exemplars']/*"/>
+	public Elastic.Clients.Elasticsearch.Esql.EsqlQuerySettingsDescriptor Exemplars(Elastic.Clients.Elasticsearch.Union<bool, Elastic.Clients.Elasticsearch.Esql.EsqlExemplarsSettings>? value)
+	{
+		Instance.Exemplars = value;
+		return this;
+	}
+
 	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#project_routing']/*"/>
 	public Elastic.Clients.Elasticsearch.Esql.EsqlQuerySettingsDescriptor ProjectRouting(string? value)
 	{
@@ -97,6 +116,27 @@ public readonly partial struct EsqlQuerySettingsDescriptor
 	public Elastic.Clients.Elasticsearch.Esql.EsqlQuerySettingsDescriptor TimeZone(string? value)
 	{
 		Instance.TimeZone = value;
+		return this;
+	}
+
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#unmapped_fields']/*"/>
+	public Elastic.Clients.Elasticsearch.Esql.EsqlQuerySettingsDescriptor UnmappedFields(Elastic.Clients.Elasticsearch.Esql.EsqlUnmappedFields? value)
+	{
+		Instance.UnmappedFields = value;
+		return this;
+	}
+
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#wildcards_match_datasets']/*"/>
+	public Elastic.Clients.Elasticsearch.Esql.EsqlQuerySettingsDescriptor WildcardsMatchDatasets(bool? value = true)
+	{
+		Instance.WildcardsMatchDatasets = value;
+		return this;
+	}
+
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#wildcards_match_views']/*"/>
+	public Elastic.Clients.Elasticsearch.Esql.EsqlQuerySettingsDescriptor WildcardsMatchViews(bool? value = true)
+	{
+		Instance.WildcardsMatchViews = value;
 		return this;
 	}
 

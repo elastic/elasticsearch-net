@@ -52,6 +52,12 @@ public partial class CreateRequest<TDocument> : RequestConverter.IClientCallForm
 				Index.FormatCode(writer);
 			}
 
+			if (RouteSlice is not null)
+			{
+				initializer.Property("RouteSlice");
+				writer.WriteString(RouteSlice);
+			}
+
 			if (IncludeSourceOnError is not null)
 			{
 				initializer.Property("IncludeSourceOnError");
@@ -148,6 +154,11 @@ public partial class CreateRequest<TDocument> : RequestConverter.IClientCallForm
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
+		if (RouteSlice is not null)
+		{
+			writer.WriteFluentCall("RouteSlice", (w) => { w.WriteString(RouteSlice); });
+		}
+
 		if (IncludeSourceOnError is not null)
 		{
 			writer.WriteFluentCall("IncludeSourceOnError", (w) => { w.WriteValue(IncludeSourceOnError.Value); });

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="prometheus.query_exemplars.ExemplarSeries#seriesLabels"><summary><para>
+The labels of the series that the exemplars belong to.
+</para></summary></member>
+</doc>
