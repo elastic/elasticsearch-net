@@ -38,6 +38,7 @@
     <!-- TODO ADD THESE BACK -->
     <Compile Remove="**" />
     <Compile Include="ClientConcepts\OpenTelemetry\OpenTelemetryTests.cs" />
+    <Compile Include="Document\Multiple\BulkAll\BulkAllDisposeTests.cs" />
     <Compile Include="XunitBootstrap.cs" />
   </ItemGroup>
 </Project>
