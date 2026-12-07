@@ -95,6 +95,7 @@ public sealed partial class IAnalyzerConverter : System.Text.Json.Serialization.
 			"swedish" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SwedishAnalyzer>(options, null),
 			"thai" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.ThaiAnalyzer>(options, null),
 			"turkish" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.TurkishAnalyzer>(options, null),
+			"ukrainian" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzer>(options, null),
 			"whitespace" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer>(options, null),
 			_ => ReadCustomVariant(ref reader, options, discriminator!)
 		};
@@ -253,6 +254,9 @@ public sealed partial class IAnalyzerConverter : System.Text.Json.Serialization.
 				break;
 			case "turkish":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.TurkishAnalyzer)value, null);
+				break;
+			case "ukrainian":
+				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzer)value, null);
 				break;
 			case "whitespace":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer)value, null);

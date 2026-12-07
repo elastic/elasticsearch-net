@@ -327,9 +327,15 @@ public partial interface IAnalyzer : RequestConverter.ICodeFormattable
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer c51)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzer c51)
 		{
 			c51.FormatCode(writer);
+			return;
+		}
+
+		if (this is Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer c52)
+		{
+			c52.FormatCode(writer);
 			return;
 		}
 

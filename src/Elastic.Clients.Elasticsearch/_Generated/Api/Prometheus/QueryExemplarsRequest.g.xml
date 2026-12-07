@@ -17,10 +17,13 @@ If you send the same parameter in both the query string and the form body, the A
 The end of the range, as an RFC 3339 timestamp or Unix time in seconds.
 </para></summary></member>
   <member key="prometheus.query_exemplars.Request#index"><summary><para>
-An index expression that restricts which indices are considered, for example <c>metrics-generic.prometheus-*</c>.
+An index expression that restricts which metrics indices are considered, for example <c>metrics-generic.prometheus-*</c>.
 If you omit it, the default expression <c>metrics-*</c> is used.
 Only indices with <c>index.mode: time_series</c> are considered.
 An alias is accepted and index privileges are checked against that alias name.
+The call also reads <c>exemplars-*</c> data streams derived from metrics data streams in that scope: for each <c>metrics-&lt;name></c> data stream, it reads <c>exemplars-&lt;name></c>.
+A standalone time-series index, such as <c>metrics-prod</c>, has no matching exemplars data stream.
+Privileges must cover those exemplars streams as well.
 </para></summary></member>
   <member key="prometheus.query_exemplars.Request#query"><summary><para>
 The PromQL expression that selects the series.
