@@ -48,6 +48,9 @@ public sealed partial class PatternAnalyzer : Elastic.Clients.Elasticsearch.Anal
 	public required string Pattern { get; set; }
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
 
+	/// <include file="PatternAnalyzer.g.xml" path="doc/member[@key='_types.analysis.PatternAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
+
 	public string Type => "pattern";
 
 	public string? Version { get; set; }
@@ -94,6 +97,13 @@ public readonly partial struct PatternAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.PatternAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="PatternAnalyzer.g.xml" path="doc/member[@key='_types.analysis.PatternAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.PatternAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

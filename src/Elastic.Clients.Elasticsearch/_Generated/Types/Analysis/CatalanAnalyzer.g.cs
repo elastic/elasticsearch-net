@@ -39,6 +39,9 @@ public sealed partial class CatalanAnalyzer : Elastic.Clients.Elasticsearch.Anal
 
 	public System.Collections.Generic.ICollection<string>? StemExclusion { get; set; }
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="CatalanAnalyzer.g.xml" path="doc/member[@key='_types.analysis.CatalanAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "catalan";
@@ -79,6 +82,13 @@ public readonly partial struct CatalanAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.CatalanAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="CatalanAnalyzer.g.xml" path="doc/member[@key='_types.analysis.CatalanAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.CatalanAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

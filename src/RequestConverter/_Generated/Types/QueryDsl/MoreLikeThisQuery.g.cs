@@ -105,7 +105,7 @@ public partial class MoreLikeThisQuery : RequestConverter.ICodeFormattable
 
 			if (StopWords is not null)
 			{
-				writer.WriteFluentCall("StopWords", (w) => { if (StopWords.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1) { Elastic.Clients.Elasticsearch.Analysis.StopWordLanguageCodeFormatter.FormatCode(StopWords.Value1, w); } else { w.Write("new "); w.WriteTypeRef("string"); w.Write("[] "); w.WriteInlineList(StopWords.Value2, (w, item) => { w.WriteString(item); }, "{ ", " }", ", "); } });
+				writer.WriteFluentParams("StopWords", StopWords, (w, item) => { w.WriteString(item); });
 			}
 
 			if (Unlike is not null)
@@ -210,17 +210,7 @@ public partial class MoreLikeThisQuery : RequestConverter.ICodeFormattable
 			if (StopWords is not null)
 			{
 				initializer.Property("StopWords");
-				if (StopWords.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1)
-				{
-					Elastic.Clients.Elasticsearch.Analysis.StopWordLanguageCodeFormatter.FormatCode(StopWords.Value1, writer);
-				}
-				else
-				{
-					writer.Write("new ");
-					writer.WriteTypeRef("string");
-					writer.Write("[] ");
-					writer.WriteInlineList(StopWords.Value2, (w, item) => { w.WriteString(item); }, "{ ", " }", ", ");
-				}
+				writer.WriteInlineList(StopWords, (w, item) => { w.WriteString(item); });
 			}
 
 			if (Unlike is not null)

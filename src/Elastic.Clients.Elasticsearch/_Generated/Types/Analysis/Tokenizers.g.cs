@@ -294,6 +294,42 @@ public readonly partial struct TokenizersDescriptor
 		return this;
 	}
 
+	public Elastic.Clients.Elasticsearch.Analysis.TokenizersDescriptor SmartcnSentence(string key, Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizer value)
+	{
+		_items.Add(key, value);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenizersDescriptor SmartcnSentence(string key)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizerDescriptor.Build(null));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenizersDescriptor SmartcnSentence(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizerDescriptor>? action)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizerDescriptor.Build(action));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenizersDescriptor Smartcn(string key, Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizer value)
+	{
+		_items.Add(key, value);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenizersDescriptor Smartcn(string key)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizerDescriptor.Build(null));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenizersDescriptor Smartcn(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizerDescriptor>? action)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizerDescriptor.Build(action));
+		return this;
+	}
+
 	public Elastic.Clients.Elasticsearch.Analysis.TokenizersDescriptor Standard(string key, Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer value)
 	{
 		_items.Add(key, value);

@@ -237,87 +237,105 @@ public partial interface IAnalyzer : RequestConverter.ICodeFormattable
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.PortugueseAnalyzer c36)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.PolishAnalyzer c36)
 		{
 			c36.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.RomanianAnalyzer c37)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.PortugueseAnalyzer c37)
 		{
 			c37.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.RussianAnalyzer c38)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.RomanianAnalyzer c38)
 		{
 			c38.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SerbianAnalyzer c39)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.RussianAnalyzer c39)
 		{
 			c39.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SimpleAnalyzer c40)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SerbianAnalyzer c40)
 		{
 			c40.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SnowballAnalyzer c41)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SimpleAnalyzer c41)
 		{
 			c41.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SoraniAnalyzer c42)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SmartcnAnalyzer c42)
 		{
 			c42.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SpanishAnalyzer c43)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SnowballAnalyzer c43)
 		{
 			c43.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.StandardAnalyzer c44)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SoraniAnalyzer c44)
 		{
 			c44.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.StopAnalyzer c45)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SpanishAnalyzer c45)
 		{
 			c45.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SwedishAnalyzer c46)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.StandardAnalyzer c46)
 		{
 			c46.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.ThaiAnalyzer c47)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.StopAnalyzer c47)
 		{
 			c47.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.TurkishAnalyzer c48)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SwedishAnalyzer c48)
 		{
 			c48.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer c49)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.ThaiAnalyzer c49)
 		{
 			c49.FormatCode(writer);
+			return;
+		}
+
+		if (this is Elastic.Clients.Elasticsearch.Analysis.TurkishAnalyzer c50)
+		{
+			c50.FormatCode(writer);
+			return;
+		}
+
+		if (this is Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzer c51)
+		{
+			c51.FormatCode(writer);
+			return;
+		}
+
+		if (this is Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer c52)
+		{
+			c52.FormatCode(writer);
 			return;
 		}
 

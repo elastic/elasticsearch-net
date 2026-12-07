@@ -45,6 +45,9 @@ public sealed partial class KuromojiTokenizer : Elastic.Clients.Elasticsearch.An
 
 	public bool? DiscardCompoundToken { get; set; }
 	public bool? DiscardPunctuation { get; set; }
+
+	/// <include file="KuromojiTokenizer.g.xml" path="doc/member[@key='_types.analysis.KuromojiTokenizer#lenient']/*"/>
+	public bool? Lenient { get; set; }
 	public required Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizationMode Mode { get; set; }
 	public int? NbestCost { get; set; }
 	public string? NbestExamples { get; set; }
@@ -85,6 +88,13 @@ public readonly partial struct KuromojiTokenizerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizerDescriptor DiscardPunctuation(bool? value = true)
 	{
 		Instance.DiscardPunctuation = value;
+		return this;
+	}
+
+	/// <include file="KuromojiTokenizer.g.xml" path="doc/member[@key='_types.analysis.KuromojiTokenizer#lenient']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizerDescriptor Lenient(bool? value = true)
+	{
+		Instance.Lenient = value;
 		return this;
 	}
 

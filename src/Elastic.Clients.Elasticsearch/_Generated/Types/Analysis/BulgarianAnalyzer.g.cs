@@ -39,6 +39,9 @@ public sealed partial class BulgarianAnalyzer : Elastic.Clients.Elasticsearch.An
 
 	public System.Collections.Generic.ICollection<string>? StemExclusion { get; set; }
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="BulgarianAnalyzer.g.xml" path="doc/member[@key='_types.analysis.BulgarianAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "bulgarian";
@@ -79,6 +82,13 @@ public readonly partial struct BulgarianAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.BulgarianAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="BulgarianAnalyzer.g.xml" path="doc/member[@key='_types.analysis.BulgarianAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.BulgarianAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

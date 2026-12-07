@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.analysis.PolishStopTokenFilter"><summary><para>
+Removes Polish stop words, along with any custom stop words, provided by the <c>analysis-stempel</c> plugin.
+</para></summary></member>
+  <member key="_types.analysis.PolishStopTokenFilter#ignore_case"><summary><para>
+If <c>true</c>, stop word matching is case insensitive.
+</para></summary></member>
+  <member key="_types.analysis.PolishStopTokenFilter#remove_trailing"><summary><para>
+If <c>true</c>, the last token of a stream is removed if it's a stop word.
+</para></summary></member>
+  <member key="_types.analysis.PolishStopTokenFilter#stopwords"><summary><para>
+The stop words to remove.
+This filter supports only the <c>_polish_</c> predefined list. Use <c>_none_</c> for no stop words, or an array of stop words
+that can include <c>_polish_</c> to add the predefined list to custom stop words.
+Defaults to <c>_polish_</c>.
+</para></summary></member>
+  <member key="_types.analysis.PolishStopTokenFilter#stopwords_path"><summary><para>
+The path to a file that contains a list of stop words to remove.
+This path must be absolute or relative to the <c>config</c> location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.
+</para></summary></member>
+</doc>

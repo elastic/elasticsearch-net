@@ -38,6 +38,9 @@ public sealed partial class CjkAnalyzer : Elastic.Clients.Elasticsearch.Analysis
 	}
 
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="CjkAnalyzer.g.xml" path="doc/member[@key='_types.analysis.CjkAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "cjk";
@@ -66,6 +69,13 @@ public readonly partial struct CjkAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.CjkAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="CjkAnalyzer.g.xml" path="doc/member[@key='_types.analysis.CjkAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.CjkAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

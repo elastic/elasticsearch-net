@@ -343,135 +343,159 @@ public partial class TokenFilters : RequestConverter.ICodeFormattable
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.PorterStemTokenFilter c53)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilter c53)
 				{
-					writer.WriteFluentVariantAdd("PorterStem", (w) => { w.WriteString(kvp.Key); }, (w) => { c53.FormatCode(w); });
+					writer.WriteFluentVariantAdd("PolishStem", (w) => { w.WriteString(kvp.Key); }, (w) => { c53.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.PredicateTokenFilter c54)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilter c54)
 				{
-					writer.WriteFluentVariantAdd("Predicate", (w) => { w.WriteString(kvp.Key); }, (w) => { c54.FormatCode(w); });
+					writer.WriteFluentVariantAdd("PolishStop", (w) => { w.WriteString(kvp.Key); }, (w) => { c54.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.RemoveDuplicatesTokenFilter c55)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.PorterStemTokenFilter c55)
 				{
-					writer.WriteFluentVariantAdd("RemoveDuplicates", (w) => { w.WriteString(kvp.Key); }, (w) => { c55.FormatCode(w); });
+					writer.WriteFluentVariantAdd("PorterStem", (w) => { w.WriteString(kvp.Key); }, (w) => { c55.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.ReverseTokenFilter c56)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.PredicateTokenFilter c56)
 				{
-					writer.WriteFluentVariantAdd("Reverse", (w) => { w.WriteString(kvp.Key); }, (w) => { c56.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Predicate", (w) => { w.WriteString(kvp.Key); }, (w) => { c56.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.RussianStemTokenFilter c57)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.RemoveDuplicatesTokenFilter c57)
 				{
-					writer.WriteFluentVariantAdd("RussianStem", (w) => { w.WriteString(kvp.Key); }, (w) => { c57.FormatCode(w); });
+					writer.WriteFluentVariantAdd("RemoveDuplicates", (w) => { w.WriteString(kvp.Key); }, (w) => { c57.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.ScandinavianFoldingTokenFilter c58)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.ReverseTokenFilter c58)
 				{
-					writer.WriteFluentVariantAdd("ScandinavianFolding", (w) => { w.WriteString(kvp.Key); }, (w) => { c58.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Reverse", (w) => { w.WriteString(kvp.Key); }, (w) => { c58.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.ScandinavianNormalizationTokenFilter c59)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.RussianStemTokenFilter c59)
 				{
-					writer.WriteFluentVariantAdd("ScandinavianNormalization", (w) => { w.WriteString(kvp.Key); }, (w) => { c59.FormatCode(w); });
+					writer.WriteFluentVariantAdd("RussianStem", (w) => { w.WriteString(kvp.Key); }, (w) => { c59.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SerbianNormalizationTokenFilter c60)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.ScandinavianFoldingTokenFilter c60)
 				{
-					writer.WriteFluentVariantAdd("SerbianNormalization", (w) => { w.WriteString(kvp.Key); }, (w) => { c60.FormatCode(w); });
+					writer.WriteFluentVariantAdd("ScandinavianFolding", (w) => { w.WriteString(kvp.Key); }, (w) => { c60.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.ShingleTokenFilter c61)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.ScandinavianNormalizationTokenFilter c61)
 				{
-					writer.WriteFluentVariantAdd("Shingle", (w) => { w.WriteString(kvp.Key); }, (w) => { c61.FormatCode(w); });
+					writer.WriteFluentVariantAdd("ScandinavianNormalization", (w) => { w.WriteString(kvp.Key); }, (w) => { c61.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SnowballTokenFilter c62)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SerbianNormalizationTokenFilter c62)
 				{
-					writer.WriteFluentVariantAdd("Snowball", (w) => { w.WriteString(kvp.Key); }, (w) => { c62.FormatCode(w); });
+					writer.WriteFluentVariantAdd("SerbianNormalization", (w) => { w.WriteString(kvp.Key); }, (w) => { c62.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SoraniNormalizationTokenFilter c63)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.ShingleTokenFilter c63)
 				{
-					writer.WriteFluentVariantAdd("SoraniNormalization", (w) => { w.WriteString(kvp.Key); }, (w) => { c63.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Shingle", (w) => { w.WriteString(kvp.Key); }, (w) => { c63.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.StemmerTokenFilter c64)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilter c64)
 				{
-					writer.WriteFluentVariantAdd("Stemmer", (w) => { w.WriteString(kvp.Key); }, (w) => { c64.FormatCode(w); });
+					writer.WriteFluentVariantAdd("SmartcnStop", (w) => { w.WriteString(kvp.Key); }, (w) => { c64.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.StemmerOverrideTokenFilter c65)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilter c65)
 				{
-					writer.WriteFluentVariantAdd("StemmerOverride", (w) => { w.WriteString(kvp.Key); }, (w) => { c65.FormatCode(w); });
+					writer.WriteFluentVariantAdd("SmartcnWord", (w) => { w.WriteString(kvp.Key); }, (w) => { c65.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.StopTokenFilter c66)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SnowballTokenFilter c66)
 				{
-					writer.WriteFluentVariantAdd("Stop", (w) => { w.WriteString(kvp.Key); }, (w) => { c66.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Snowball", (w) => { w.WriteString(kvp.Key); }, (w) => { c66.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SynonymTokenFilter c67)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SoraniNormalizationTokenFilter c67)
 				{
-					writer.WriteFluentVariantAdd("Synonym", (w) => { w.WriteString(kvp.Key); }, (w) => { c67.FormatCode(w); });
+					writer.WriteFluentVariantAdd("SoraniNormalization", (w) => { w.WriteString(kvp.Key); }, (w) => { c67.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SynonymGraphTokenFilter c68)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.StemmerTokenFilter c68)
 				{
-					writer.WriteFluentVariantAdd("SynonymGraph", (w) => { w.WriteString(kvp.Key); }, (w) => { c68.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Stemmer", (w) => { w.WriteString(kvp.Key); }, (w) => { c68.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.TrimTokenFilter c69)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.StemmerOverrideTokenFilter c69)
 				{
-					writer.WriteFluentVariantAdd("Trim", (w) => { w.WriteString(kvp.Key); }, (w) => { c69.FormatCode(w); });
+					writer.WriteFluentVariantAdd("StemmerOverride", (w) => { w.WriteString(kvp.Key); }, (w) => { c69.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.TruncateTokenFilter c70)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.StopTokenFilter c70)
 				{
-					writer.WriteFluentVariantAdd("Truncate", (w) => { w.WriteString(kvp.Key); }, (w) => { c70.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Stop", (w) => { w.WriteString(kvp.Key); }, (w) => { c70.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.UniqueTokenFilter c71)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SynonymTokenFilter c71)
 				{
-					writer.WriteFluentVariantAdd("Unique", (w) => { w.WriteString(kvp.Key); }, (w) => { c71.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Synonym", (w) => { w.WriteString(kvp.Key); }, (w) => { c71.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.UppercaseTokenFilter c72)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SynonymGraphTokenFilter c72)
 				{
-					writer.WriteFluentVariantAdd("Uppercase", (w) => { w.WriteString(kvp.Key); }, (w) => { c72.FormatCode(w); });
+					writer.WriteFluentVariantAdd("SynonymGraph", (w) => { w.WriteString(kvp.Key); }, (w) => { c72.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.WordDelimiterTokenFilter c73)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.TrimTokenFilter c73)
 				{
-					writer.WriteFluentVariantAdd("WordDelimiter", (w) => { w.WriteString(kvp.Key); }, (w) => { c73.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Trim", (w) => { w.WriteString(kvp.Key); }, (w) => { c73.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.WordDelimiterGraphTokenFilter c74)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.TruncateTokenFilter c74)
 				{
-					writer.WriteFluentVariantAdd("WordDelimiterGraph", (w) => { w.WriteString(kvp.Key); }, (w) => { c74.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Truncate", (w) => { w.WriteString(kvp.Key); }, (w) => { c74.FormatCode(w); });
+					continue;
+				}
+
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.UniqueTokenFilter c75)
+				{
+					writer.WriteFluentVariantAdd("Unique", (w) => { w.WriteString(kvp.Key); }, (w) => { c75.FormatCode(w); });
+					continue;
+				}
+
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.UppercaseTokenFilter c76)
+				{
+					writer.WriteFluentVariantAdd("Uppercase", (w) => { w.WriteString(kvp.Key); }, (w) => { c76.FormatCode(w); });
+					continue;
+				}
+
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.WordDelimiterTokenFilter c77)
+				{
+					writer.WriteFluentVariantAdd("WordDelimiter", (w) => { w.WriteString(kvp.Key); }, (w) => { c77.FormatCode(w); });
+					continue;
+				}
+
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.WordDelimiterGraphTokenFilter c78)
+				{
+					writer.WriteFluentVariantAdd("WordDelimiterGraph", (w) => { w.WriteString(kvp.Key); }, (w) => { c78.FormatCode(w); });
 					continue;
 				}
 
