@@ -27,6 +27,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 - [4. `BulkAll` stops reading documents after a cancellation](#4-bulkall-stops-after-cancellation)
 - [5. `WaitForActiveShards` in `BulkAll`](#5-bulkall-wait-for-active-shards)
 - [6. Index exclusions together with a wildcard](#6-index-exclusions-with-wildcard)
+- [7. Property lookup in `GetFieldMappingResponse`](#7-get-field-mapping-lookup)
 
 ### Features and enhancements
 
@@ -86,6 +87,12 @@ requests. The helper now sends the value.
 exclusion patterns. `*,-excluded` went out as `_all`, so a search also returned the documents of the excluded index. An
 input with an entry that starts with `-` is now sent unchanged. An input with `*` or `_all` and no exclusion still
 collapses to `_all`.
+
+#### 7. Property lookup in `GetFieldMappingResponse` [7-get-field-mapping-lookup]
+
+`GetFieldMappingResponse.GetProperty` and `TryGetProperty` found no property for an index in the response, and they
+threw a `NullReferenceException` for an index that the response did not hold. The lookup now returns the property of the
+field, and an unknown index gives no property.
 
 ## 9.5.3 [elasticsearch-net-client-953-release-notes]
 
