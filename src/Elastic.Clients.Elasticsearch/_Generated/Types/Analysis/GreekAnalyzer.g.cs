@@ -38,6 +38,9 @@ public sealed partial class GreekAnalyzer : Elastic.Clients.Elasticsearch.Analys
 	}
 
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="GreekAnalyzer.g.xml" path="doc/member[@key='_types.analysis.GreekAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "greek";
@@ -66,6 +69,13 @@ public readonly partial struct GreekAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.GreekAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="GreekAnalyzer.g.xml" path="doc/member[@key='_types.analysis.GreekAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.GreekAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

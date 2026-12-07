@@ -2,6 +2,7 @@
 <doc>
   <member key="_types.analysis.CommonGramsTokenFilter#common_words"><summary><para>
 A list of tokens. The filter generates bigrams for these tokens.
+Also accepts a single token, or a predefined stop words list like <c>_english_</c>.
 Either this or the <c>common_words_path</c> parameter is required.
 </para></summary></member>
   <member key="_types.analysis.CommonGramsTokenFilter#common_words_path"><summary><para>

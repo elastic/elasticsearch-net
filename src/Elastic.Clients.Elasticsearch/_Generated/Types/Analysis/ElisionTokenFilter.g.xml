@@ -3,6 +3,7 @@
   <member key="_types.analysis.ElisionTokenFilter#articles"><summary><para>
 List of elisions to remove.
 To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.
+Also accepts a single elision.
 For custom <c>elision</c> filters, either this parameter or <c>articles_path</c> must be specified.
 </para></summary></member>
   <member key="_types.analysis.ElisionTokenFilter#articles_case"><summary><para>

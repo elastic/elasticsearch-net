@@ -37,11 +37,25 @@ public sealed partial class KuromojiAnalyzer : Elastic.Clients.Elasticsearch.Ana
 		_ = sentinel;
 	}
 
+	/// <include file="KuromojiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer#lenient']/*"/>
+	public bool? Lenient { get; set; }
 	public Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizationMode? Mode { get; set; }
+
+	/// <include file="KuromojiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer#stopwords']/*"/>
+	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="KuromojiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
+
+	/// <include file="KuromojiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer#stopwords_path']/*"/>
+	public string? StopwordsPath { get; set; }
 
 	public string Type => "kuromoji";
 
 	public string? UserDictionary { get; set; }
+
+	/// <include file="KuromojiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer#user_dictionary_rules']/*"/>
+	public System.Collections.Generic.ICollection<string>? UserDictionaryRules { get; set; }
 }
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer']/*"/>
@@ -64,15 +78,57 @@ public readonly partial struct KuromojiAnalyzerDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor(Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzer instance) => new Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzer(Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor descriptor) => descriptor.Instance;
 
+	/// <include file="KuromojiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer#lenient']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor Lenient(bool? value = true)
+	{
+		Instance.Lenient = value;
+		return this;
+	}
+
 	public Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor Mode(Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizationMode? value)
 	{
 		Instance.Mode = value;
 		return this;
 	}
 
+	/// <include file="KuromojiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer#stopwords']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
+	{
+		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="KuromojiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
+		return this;
+	}
+
+	/// <include file="KuromojiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer#stopwords_path']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor StopwordsPath(string? value)
+	{
+		Instance.StopwordsPath = value;
+		return this;
+	}
+
 	public Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor UserDictionary(string? value)
 	{
 		Instance.UserDictionary = value;
+		return this;
+	}
+
+	/// <include file="KuromojiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer#user_dictionary_rules']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor UserDictionaryRules(System.Collections.Generic.ICollection<string>? value)
+	{
+		Instance.UserDictionaryRules = value;
+		return this;
+	}
+
+	/// <include file="KuromojiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer#user_dictionary_rules']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor UserDictionaryRules(params string[] values)
+	{
+		Instance.UserDictionaryRules = [.. values];
 		return this;
 	}
 

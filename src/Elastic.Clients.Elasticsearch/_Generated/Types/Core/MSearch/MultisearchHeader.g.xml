@@ -22,7 +22,7 @@ index, alias, or data stream that is missing, closed, or otherwise unavailable.
 If <c>true</c>, unavailable concrete targets are silently ignored.
 </para></summary></member>
   <member key="_global.msearch.MultisearchHeader#routing"><summary><para>
-A custom value used to route operations to a specific shard.
+A custom value used to route operations to a specific shard, or multiple comma separated values.
 Not allowed when <c>index.slice.enabled</c> is <c>true</c> for the target index; use <c>_slice</c> instead.
 </para></summary></member>
 </doc>

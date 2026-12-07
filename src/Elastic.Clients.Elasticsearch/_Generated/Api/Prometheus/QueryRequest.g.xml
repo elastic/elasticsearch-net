@@ -6,15 +6,23 @@ Run a PromQL instant query.
 <para>
 Evaluate a PromQL expression at a single instant and return vector data.
 The endpoint mirrors the Prometheus <c>/api/v1/query</c> endpoint.
-POST requests carry the parameters as an <c>application/x-www-form-urlencoded</c> body and are accepted only on authenticated TLS connections.
+</para>
+<para>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <c>application/x-www-form-urlencoded</c> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <c>400</c> with the standard Elasticsearch error body.
 </para></summary></member>
   <member key="prometheus.query.Request#index"><summary><para>
 An index expression that restricts which indices are considered, for example <c>metrics-generic.prometheus-*</c>.
 If you omit it, the default expression <c>metrics-*</c> is used.
 Only indices with <c>index.mode: time_series</c> are considered.
+An alias is accepted and index privileges are checked against that alias name.
 </para></summary></member>
   <member key="prometheus.query.Request#limit"><summary><para>
-The maximum number of series to return. <c>0</c> means no limit from the request.
+The maximum number of series to return.
+<c>0</c> means no limit from the request.
+The cluster can still truncate the response at <c>esql.query.timeseries_result_truncation_max_size</c>.
 </para></summary></member>
   <member key="prometheus.query.Request#query"><summary><para>
 The PromQL expression to evaluate.
@@ -25,6 +33,10 @@ Defaults to the current time.
 </para></summary></member>
   <member key="prometheus.query.Request#timeout"><summary><para>
 The evaluation timeout, as a number of seconds or a duration such as <c>30s</c>.
-It must be positive and is capped by the <c>xpack.prometheus.query.timeout</c> cluster setting.
+It must be positive: <c>0</c> is rejected with status code <c>400</c>.
+The default and the maximum are the <c>xpack.prometheus.query.timeout</c> cluster setting.
+A request can only lower that cap.
+Set the cluster setting to <c>-1</c> to remove the default and the maximum; a positive <c>timeout</c> is then uncapped.
+When the timeout elapses, the response is <c>503</c> with <c>errorType</c> <c>timeout</c>.
 </para></summary></member>
 </doc>

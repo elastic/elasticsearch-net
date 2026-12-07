@@ -115,27 +115,39 @@ public partial class Tokenizers : RequestConverter.ICodeFormattable
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer c15)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizer c15)
 				{
-					writer.WriteFluentVariantAdd("Standard", (w) => { w.WriteString(kvp.Key); }, (w) => { c15.FormatCode(w); });
+					writer.WriteFluentVariantAdd("SmartcnSentence", (w) => { w.WriteString(kvp.Key); }, (w) => { c15.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.ThaiTokenizer c16)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizer c16)
 				{
-					writer.WriteFluentVariantAdd("Thai", (w) => { w.WriteString(kvp.Key); }, (w) => { c16.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Smartcn", (w) => { w.WriteString(kvp.Key); }, (w) => { c16.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.UaxEmailUrlTokenizer c17)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer c17)
 				{
-					writer.WriteFluentVariantAdd("UaxEmailUrl", (w) => { w.WriteString(kvp.Key); }, (w) => { c17.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Standard", (w) => { w.WriteString(kvp.Key); }, (w) => { c17.FormatCode(w); });
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.WhitespaceTokenizer c18)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.ThaiTokenizer c18)
 				{
-					writer.WriteFluentVariantAdd("Whitespace", (w) => { w.WriteString(kvp.Key); }, (w) => { c18.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Thai", (w) => { w.WriteString(kvp.Key); }, (w) => { c18.FormatCode(w); });
+					continue;
+				}
+
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.UaxEmailUrlTokenizer c19)
+				{
+					writer.WriteFluentVariantAdd("UaxEmailUrl", (w) => { w.WriteString(kvp.Key); }, (w) => { c19.FormatCode(w); });
+					continue;
+				}
+
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.WhitespaceTokenizer c20)
+				{
+					writer.WriteFluentVariantAdd("Whitespace", (w) => { w.WriteString(kvp.Key); }, (w) => { c20.FormatCode(w); });
 					continue;
 				}
 

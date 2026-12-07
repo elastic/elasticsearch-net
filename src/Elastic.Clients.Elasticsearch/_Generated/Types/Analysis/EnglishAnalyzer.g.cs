@@ -39,6 +39,9 @@ public sealed partial class EnglishAnalyzer : Elastic.Clients.Elasticsearch.Anal
 
 	public System.Collections.Generic.ICollection<string>? StemExclusion { get; set; }
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="EnglishAnalyzer.g.xml" path="doc/member[@key='_types.analysis.EnglishAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "english";
@@ -79,6 +82,13 @@ public readonly partial struct EnglishAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.EnglishAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="EnglishAnalyzer.g.xml" path="doc/member[@key='_types.analysis.EnglishAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.EnglishAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

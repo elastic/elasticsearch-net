@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.analysis.KuromojiAnalyzer#lenient"><summary><para>
+If <c>true</c>, duplicate entries in the user dictionary are removed. If <c>false</c>, duplicates cause an error.
+</para></summary></member>
+  <member key="_types.analysis.KuromojiAnalyzer#stopwords"><summary><para>
+A predefined stop words list like <c>_english_</c>, or an array of stop words.
+Defaults to the Japanese stop words from the Lucene <c>JapaneseAnalyzer</c>.
+The <c>_japanese_</c> list is only available on the <c>ja_stop</c> token filter.
+</para></summary></member>
+  <member key="_types.analysis.KuromojiAnalyzer#stopwords_case"><summary><para>
+If <c>true</c>, stop word matching is case insensitive.
+</para></summary></member>
+  <member key="_types.analysis.KuromojiAnalyzer#stopwords_path"><summary><para>
+The path to a file that contains a list of stop words to remove.
+This path must be absolute or relative to the <c>config</c> location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.
+</para></summary></member>
+  <member key="_types.analysis.KuromojiAnalyzer#user_dictionary_rules"><summary><para>
+User dictionary rules, as an inline alternative to <c>user_dictionary</c>. The two can't be used together.
+</para></summary></member>
+</doc>

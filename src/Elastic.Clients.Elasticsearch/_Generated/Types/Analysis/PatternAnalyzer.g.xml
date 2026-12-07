@@ -15,6 +15,9 @@ Defaults to <c>\W+</c>.
 A pre-defined stop words list like <c>_english_</c> or an array containing a list of stop words.
 Defaults to <c>_none_</c>.
 </para></summary></member>
+  <member key="_types.analysis.PatternAnalyzer#stopwords_case"><summary><para>
+If <c>true</c>, stop word matching is case insensitive.
+</para></summary></member>
   <member key="_types.analysis.PatternAnalyzer#stopwords_path"><summary><para>
 The path to a file containing stop words.
 </para></summary></member>
