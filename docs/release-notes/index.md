@@ -23,11 +23,6 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 - [1. Elastic.Transport 2.0](#1-elastic-transport-2-0)
 - [2. `MaxRequestBytes` for `BulkAll`](#2-bulkall-max-request-bytes)
-- [3. `ToString` for bulk response items](#3-response-item-tostring)
-- [4. `BulkAll` stops reading documents after a cancellation](#4-bulkall-stops-after-cancellation)
-- [5. `WaitForActiveShards` in `BulkAll`](#5-bulkall-wait-for-active-shards)
-- [6. Index exclusions together with a wildcard](#6-index-exclusions-with-wildcard)
-- [7. Property lookup in `GetFieldMappingResponse`](#7-get-field-mapping-lookup)
 
 ### Features and enhancements
 
@@ -60,39 +55,6 @@ var observable = client.BulkAll(documents, b => b
 ```
 
 When `MaxRequestBytes` is set, `BufferToBulk` must add exactly one operation for each document.
-
-#### 3. `ToString` for bulk response items [3-response-item-tostring]
-
-`ResponseItem.ToString()` returns a summary of a bulk response item with the index, the operation, the document ID, the
-status and the result, for example `Index: my-index, Operation: create, Id: 1, Status: 201 (created)`. For a failed item
-the summary ends with the error type and the reason.
-
-### Fixes
-
-#### 4. `BulkAll` stops reading documents after a cancellation [4-bulkall-stops-after-cancellation]
-
-When the caller disposes a `BulkAllObservable` or cancels the token passed to `BulkAll`, the helper stops reading
-documents from the source, and `OnError` receives the `TaskCanceledException` at once. Earlier versions read the source
-to its end first, which is costly for a lazy source such as a database cursor.
-
-#### 5. `WaitForActiveShards` in `BulkAll` [5-bulkall-wait-for-active-shards]
-
-When `WaitForActiveShards` was set, `BulkAll` wrote the type name into the query string
-(`wait_for_active_shards=Elastic.Clients.Elasticsearch.WaitForActiveShards`), and Elasticsearch rejected the bulk
-requests. The helper now sends the value.
-
-#### 6. Index exclusions together with a wildcard [6-index-exclusions-with-wildcard]
-
-`Indices.Parse` and the `Indices` constructors turned an input that contains `*` or `_all` into `_all`, which dropped
-exclusion patterns. `*,-excluded` went out as `_all`, so a search also returned the documents of the excluded index. An
-input with an entry that starts with `-` is now sent unchanged. An input with `*` or `_all` and no exclusion still
-collapses to `_all`.
-
-#### 7. Property lookup in `GetFieldMappingResponse` [7-get-field-mapping-lookup]
-
-`GetFieldMappingResponse.GetProperty` and `TryGetProperty` found no property for an index in the response, and they
-threw a `NullReferenceException` for an index that the response did not hold. The lookup now returns the property of the
-field, and an unknown index gives no property.
 
 ## 9.5.3 [elasticsearch-net-client-953-release-notes]
 
