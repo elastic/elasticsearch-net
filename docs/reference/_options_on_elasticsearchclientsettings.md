@@ -27,7 +27,7 @@ The following is a list of available connection configuration options on `Elasti
 :   Use the following certificates to authenticate all HTTP requests. You can also set them on individual request using `ClientCertificates`.
 
 `ConnectionLimit`
-:   Limits the number of concurrent connections that can be opened to an endpoint. Defaults to 80 (see `DefaultConnectionLimit`).
+:   Limits the number of concurrent connections that can be opened to an endpoint. Defaults to no limit (`int.MaxValue`, see `DefaultConnectionLimit`): the number of connections follows the number of requests in flight. Set `ConnectionLimit(80)` to restore the cap of earlier versions.
 
     For Desktop CLR, this setting applies to the `DefaultConnectionLimit` property on the `ServicePointManager` object when creating `ServicePoint` objects, affecting the default `IConnection` implementation.
 

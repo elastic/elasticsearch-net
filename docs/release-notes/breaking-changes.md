@@ -8,7 +8,56 @@ mapped_pages:
 
 Breaking changes can impact your Elastic applications, potentially disrupting normal operations. Before you upgrade, carefully review the Elasticsearch .NET Client breaking changes and take the necessary steps to mitigate any issues. To learn how to upgrade, check [Upgrade](docs-content://deploy-manage/upgrade.md).
 
-% ## Next version [elasticsearch-net-client-nextversion-breaking-changes]
+## Next version [elasticsearch-net-client-nextversion-breaking-changes]
+
+### Overview
+
+- [1. Connection limit no longer defaults to 80](#1-connection-limit)
+- [2. Cancelled requests are `PipelineFailure.Cancelled`](#2-cancelled-requests)
+- [3. Client settings are locked once a client uses them](#3-locked-settings)
+- [4. Retry and timeout settings are enforced](#4-retry-settings)
+- [5. Stream responses throw on an unexpected `Content-Type`](#5-stream-content-type)
+- [6. Removed and internal transport types](#6-removed-types)
+
+### Breaking changes
+
+These come with `Elastic.Transport` 2.0.0. See the transport's [migration guide](https://github.com/elastic/elastic-transport-net/blob/main/docs/migration-2.0.md) for the full list.
+
+#### 1. Connection limit no longer defaults to 80 [1-connection-limit]
+
+**Impact**: Medium.
+
+`ConnectionLimit` defaults to no limit instead of 80, so a client opens as many connections to a node as it has requests in flight. If you relied on the cap to protect a server, set `ConnectionLimit(80)` on the client settings.
+
+#### 2. Cancelled requests are `PipelineFailure.Cancelled` [2-cancelled-requests]
+
+**Impact**: Low.
+
+A request cancelled through its `CancellationToken` used to be reported as `PipelineFailure.BadRequest`. `TransportException.FailureReason` is now `Cancelled` and `ApiCallDetails.IsCancelled` is `true`. Code that switches over every `PipelineFailure` needs a `Cancelled` case, and code that treated a cancel as `BadRequest` should check `IsCancelled` first.
+
+#### 3. Client settings are locked once a client uses them [3-locked-settings]
+
+**Impact**: Medium.
+
+Changing an `ElasticsearchClientSettings` after creating a client from it throws an `InvalidOperationException`. Finish configuring first, or copy the settings and change the copy.
+
+#### 4. Retry and timeout settings are enforced [4-retry-settings]
+
+**Impact**: Medium.
+
+`MaxRetries` now bounds the attempts of a request (it used to try every node), `MaxRetryTimeout` bounds the whole request including retries (it was ignored), and `UserAgent`, `ForceNode`, `DisableSniff`, `EnableHttpCompression`, `MaxRetries` and `DisablePings` set on a single request override the client settings. Set these to the values you mean.
+
+#### 5. Stream responses throw on an unexpected `Content-Type` [5-stream-content-type]
+
+**Impact**: Low.
+
+`ElasticsearchStreamResponse` (for example ES|QL and `search_mvt`) used to return an empty body with status `200` when the server answered with another `Content-Type` than the request's `Accept`. It now throws a `TransportException` (`PipelineFailure.BadResponse`). Set the request's `Accept` header to `*/*` to accept any type.
+
+#### 6. Removed and internal transport types [6-removed-types]
+
+**Impact**: Low.
+
+`DynamicResponse`, `ElasticsearchDynamicResponse`, `DynamicDictionary` and `DynamicValue` are removed; use `JsonResponse` or `ElasticsearchJsonResponse`. `ApiCallDetails.ResponseMimeType` is removed; use `ResponseContentType`. `RequestPipeline`, `RequestPipelineFactory`, `ITransportConfiguration.PipelineProvider`, `SemVersion` and `VersionInfo` are internal. `ITransportConfiguration` has a new `OnNodeStateChanged` member, and `ResponseFactory` and response builders return a `ValueTask`. These only affect code that implements those types.
 
 % ::::{dropdown} Title of breaking change
 %
