@@ -24,80 +24,61 @@ using Elastic.Clients.Elasticsearch.Serialization;
 namespace Elastic.Clients.Elasticsearch.Analysis;
 
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.StopWordLanguageConverter))]
-public enum StopWordLanguage
+public readonly partial struct StopWordLanguage : Elastic.Clients.Elasticsearch.Serialization.IEnumStruct<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage>
 {
-	[System.Runtime.Serialization.EnumMember(Value = "_arabic_")]
-	Arabic,
-	[System.Runtime.Serialization.EnumMember(Value = "_armenian_")]
-	Armenian,
-	[System.Runtime.Serialization.EnumMember(Value = "_basque_")]
-	Basque,
-	[System.Runtime.Serialization.EnumMember(Value = "_bengali_")]
-	Bengali,
-	[System.Runtime.Serialization.EnumMember(Value = "_brazilian_")]
-	Brazilian,
-	[System.Runtime.Serialization.EnumMember(Value = "_bulgarian_")]
-	Bulgarian,
-	[System.Runtime.Serialization.EnumMember(Value = "_catalan_")]
-	Catalan,
-	[System.Runtime.Serialization.EnumMember(Value = "_cjk_")]
-	Cjk,
-	[System.Runtime.Serialization.EnumMember(Value = "_czech_")]
-	Czech,
-	[System.Runtime.Serialization.EnumMember(Value = "_danish_")]
-	Danish,
-	[System.Runtime.Serialization.EnumMember(Value = "_dutch_")]
-	Dutch,
-	[System.Runtime.Serialization.EnumMember(Value = "_english_")]
-	English,
-	[System.Runtime.Serialization.EnumMember(Value = "_estonian_")]
-	Estonian,
-	[System.Runtime.Serialization.EnumMember(Value = "_finnish_")]
-	Finnish,
-	[System.Runtime.Serialization.EnumMember(Value = "_french_")]
-	French,
-	[System.Runtime.Serialization.EnumMember(Value = "_galician_")]
-	Galician,
-	[System.Runtime.Serialization.EnumMember(Value = "_german_")]
-	German,
-	[System.Runtime.Serialization.EnumMember(Value = "_greek_")]
-	Greek,
-	[System.Runtime.Serialization.EnumMember(Value = "_hindi_")]
-	Hindi,
-	[System.Runtime.Serialization.EnumMember(Value = "_hungarian_")]
-	Hungarian,
-	[System.Runtime.Serialization.EnumMember(Value = "_indonesian_")]
-	Indonesian,
-	[System.Runtime.Serialization.EnumMember(Value = "_irish_")]
-	Irish,
-	[System.Runtime.Serialization.EnumMember(Value = "_italian_")]
-	Italian,
-	[System.Runtime.Serialization.EnumMember(Value = "_latvian_")]
-	Latvian,
-	[System.Runtime.Serialization.EnumMember(Value = "_lithuanian_")]
-	Lithuanian,
-	[System.Runtime.Serialization.EnumMember(Value = "_none_")]
-	None,
-	[System.Runtime.Serialization.EnumMember(Value = "_norwegian_")]
-	Norwegian,
-	[System.Runtime.Serialization.EnumMember(Value = "_persian_")]
-	Persian,
-	[System.Runtime.Serialization.EnumMember(Value = "_portuguese_")]
-	Portuguese,
-	[System.Runtime.Serialization.EnumMember(Value = "_romanian_")]
-	Romanian,
-	[System.Runtime.Serialization.EnumMember(Value = "_russian_")]
-	Russian,
-	[System.Runtime.Serialization.EnumMember(Value = "_serbian_")]
-	Serbian,
-	[System.Runtime.Serialization.EnumMember(Value = "_sorani_")]
-	Sorani,
-	[System.Runtime.Serialization.EnumMember(Value = "_spanish_")]
-	Spanish,
-	[System.Runtime.Serialization.EnumMember(Value = "_swedish_")]
-	Swedish,
-	[System.Runtime.Serialization.EnumMember(Value = "_thai_")]
-	Thai,
-	[System.Runtime.Serialization.EnumMember(Value = "_turkish_")]
-	Turkish
+	public StopWordLanguage(string value) => Value = value;
+#if NET7_0_OR_GREATER
+	static StopWordLanguage IEnumStruct<StopWordLanguage>.Create(string value) => value;
+#else
+	StopWordLanguage IEnumStruct<StopWordLanguage>.Create(string value) => value;
+#endif
+	public readonly string Value { get; }
+	public static StopWordLanguage Arabic { get; } = new StopWordLanguage("_arabic_");
+	public static StopWordLanguage Armenian { get; } = new StopWordLanguage("_armenian_");
+	public static StopWordLanguage Basque { get; } = new StopWordLanguage("_basque_");
+	public static StopWordLanguage Bengali { get; } = new StopWordLanguage("_bengali_");
+	public static StopWordLanguage Brazilian { get; } = new StopWordLanguage("_brazilian_");
+	public static StopWordLanguage Bulgarian { get; } = new StopWordLanguage("_bulgarian_");
+	public static StopWordLanguage Catalan { get; } = new StopWordLanguage("_catalan_");
+	public static StopWordLanguage Czech { get; } = new StopWordLanguage("_czech_");
+	public static StopWordLanguage Danish { get; } = new StopWordLanguage("_danish_");
+	public static StopWordLanguage Dutch { get; } = new StopWordLanguage("_dutch_");
+	public static StopWordLanguage English { get; } = new StopWordLanguage("_english_");
+	public static StopWordLanguage Estonian { get; } = new StopWordLanguage("_estonian_");
+	public static StopWordLanguage Finnish { get; } = new StopWordLanguage("_finnish_");
+	public static StopWordLanguage French { get; } = new StopWordLanguage("_french_");
+	public static StopWordLanguage Galician { get; } = new StopWordLanguage("_galician_");
+	public static StopWordLanguage German { get; } = new StopWordLanguage("_german_");
+	public static StopWordLanguage Greek { get; } = new StopWordLanguage("_greek_");
+	public static StopWordLanguage Hindi { get; } = new StopWordLanguage("_hindi_");
+	public static StopWordLanguage Hungarian { get; } = new StopWordLanguage("_hungarian_");
+	public static StopWordLanguage Indonesian { get; } = new StopWordLanguage("_indonesian_");
+	public static StopWordLanguage Irish { get; } = new StopWordLanguage("_irish_");
+	public static StopWordLanguage Italian { get; } = new StopWordLanguage("_italian_");
+	public static StopWordLanguage Latvian { get; } = new StopWordLanguage("_latvian_");
+	public static StopWordLanguage Lithuanian { get; } = new StopWordLanguage("_lithuanian_");
+	public static StopWordLanguage None { get; } = new StopWordLanguage("_none_");
+	public static StopWordLanguage Norwegian { get; } = new StopWordLanguage("_norwegian_");
+	public static StopWordLanguage Persian { get; } = new StopWordLanguage("_persian_");
+	public static StopWordLanguage Portuguese { get; } = new StopWordLanguage("_portuguese_");
+	public static StopWordLanguage Romanian { get; } = new StopWordLanguage("_romanian_");
+	public static StopWordLanguage Russian { get; } = new StopWordLanguage("_russian_");
+	public static StopWordLanguage Serbian { get; } = new StopWordLanguage("_serbian_");
+	public static StopWordLanguage Sorani { get; } = new StopWordLanguage("_sorani_");
+	public static StopWordLanguage Spanish { get; } = new StopWordLanguage("_spanish_");
+	public static StopWordLanguage Swedish { get; } = new StopWordLanguage("_swedish_");
+	public static StopWordLanguage Thai { get; } = new StopWordLanguage("_thai_");
+	public static StopWordLanguage Turkish { get; } = new StopWordLanguage("_turkish_");
+
+	public override string ToString() => Value ?? string.Empty;
+
+	public static implicit operator string(StopWordLanguage @enum) => @enum.Value;
+	public static implicit operator StopWordLanguage(string value) => new(value);
+
+	public override int GetHashCode() => Value.GetHashCode();
+	public override bool Equals(object obj) => obj is StopWordLanguage other && this.Equals(other);
+	public bool Equals(StopWordLanguage other) => Value == other.Value;
+
+	public static bool operator ==(StopWordLanguage a, StopWordLanguage b) => a.Equals(b);
+	public static bool operator !=(StopWordLanguage a, StopWordLanguage b) => !(a == b);
 }

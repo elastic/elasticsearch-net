@@ -39,6 +39,9 @@ public sealed partial class CzechAnalyzer : Elastic.Clients.Elasticsearch.Analys
 
 	public System.Collections.Generic.ICollection<string>? StemExclusion { get; set; }
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="CzechAnalyzer.g.xml" path="doc/member[@key='_types.analysis.CzechAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "czech";
@@ -79,6 +82,13 @@ public readonly partial struct CzechAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.CzechAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="CzechAnalyzer.g.xml" path="doc/member[@key='_types.analysis.CzechAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.CzechAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

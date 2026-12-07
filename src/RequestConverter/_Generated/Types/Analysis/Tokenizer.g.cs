@@ -111,27 +111,39 @@ public partial interface ITokenizer : RequestConverter.ICodeFormattable
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer c15)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizer c15)
 		{
 			c15.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.ThaiTokenizer c16)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizer c16)
 		{
 			c16.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.UaxEmailUrlTokenizer c17)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer c17)
 		{
 			c17.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.WhitespaceTokenizer c18)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.ThaiTokenizer c18)
 		{
 			c18.FormatCode(writer);
+			return;
+		}
+
+		if (this is Elastic.Clients.Elasticsearch.Analysis.UaxEmailUrlTokenizer c19)
+		{
+			c19.FormatCode(writer);
+			return;
+		}
+
+		if (this is Elastic.Clients.Elasticsearch.Analysis.WhitespaceTokenizer c20)
+		{
+			c20.FormatCode(writer);
 			return;
 		}
 

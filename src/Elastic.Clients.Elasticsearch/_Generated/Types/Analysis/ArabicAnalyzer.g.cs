@@ -39,6 +39,9 @@ public sealed partial class ArabicAnalyzer : Elastic.Clients.Elasticsearch.Analy
 
 	public System.Collections.Generic.ICollection<string>? StemExclusion { get; set; }
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="ArabicAnalyzer.g.xml" path="doc/member[@key='_types.analysis.ArabicAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "arabic";
@@ -79,6 +82,13 @@ public readonly partial struct ArabicAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.ArabicAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="ArabicAnalyzer.g.xml" path="doc/member[@key='_types.analysis.ArabicAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.ArabicAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.analysis.SmartcnTokenizer"><summary><para>
+Splits Simplified Chinese text into sentences and then into words, provided by the <c>analysis-smartcn</c> plugin.
+The tokenizer is not configurable.
+</para></summary></member>
+</doc>

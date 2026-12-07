@@ -39,6 +39,9 @@ public sealed partial class HindiAnalyzer : Elastic.Clients.Elasticsearch.Analys
 
 	public System.Collections.Generic.ICollection<string>? StemExclusion { get; set; }
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="HindiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.HindiAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "hindi";
@@ -79,6 +82,13 @@ public readonly partial struct HindiAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.HindiAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="HindiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.HindiAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.HindiAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

@@ -12,12 +12,17 @@ The endpoint mirrors the Prometheus <c>/api/v1/metadata</c> endpoint, without <c
 An index expression that restricts which indices are considered, for example <c>metrics-generic.prometheus-*</c>.
 If you omit it, the default expression <c>metrics-*</c> is used.
 Only indices with <c>index.mode: time_series</c> are considered.
+An alias is accepted and index privileges are checked against that alias name.
 </para></summary></member>
   <member key="prometheus.metadata.Request#limit"><summary><para>
-The maximum number of distinct metrics to return. <c>0</c> means no limit from the request.
+The maximum number of distinct metrics to return.
+<c>0</c> means no limit from the request.
+The cluster can still truncate the response with the <c>esql.query.result_truncation_max_size</c> setting.
 </para></summary></member>
   <member key="prometheus.metadata.Request#limit_per_metric"><summary><para>
-The maximum number of metadata entries to return for each metric. <c>0</c> means no limit from the request.
+The maximum number of metadata entries to return for each metric.
+<c>0</c> means no limit from the request.
+The cluster can still truncate the response with the <c>esql.query.result_truncation_max_size</c> setting.
 </para></summary></member>
   <member key="prometheus.metadata.Request#metric"><summary><para>
 Restricts the response to one metric name.

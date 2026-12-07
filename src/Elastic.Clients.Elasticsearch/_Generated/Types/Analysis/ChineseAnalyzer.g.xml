@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.analysis.ChineseAnalyzer"><summary><para>
+A legacy analyzer that Elasticsearch keeps for backward compatibility.
+It behaves like the <c>standard</c> analyzer with English stop words and ignores its settings.
+</para></summary></member>
+  <member key="_types.analysis.ChineseAnalyzer#stopwords"><summary><para>
+Ignored by Elasticsearch. The analyzer always uses the English stop words.
+</para></summary></member>
+  <member key="_types.analysis.ChineseAnalyzer#stopwords_path"><summary><para>
+Ignored by Elasticsearch. The analyzer always uses the English stop words.
+</para></summary></member>
+</doc>

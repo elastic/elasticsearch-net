@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.analysis.UkrainianAnalyzer"><summary><para>
+An analyzer for Ukrainian text that uses the Morfologik stemmer, provided by the <c>analysis-ukrainian</c> plugin.
+</para></summary></member>
+  <member key="_types.analysis.UkrainianAnalyzer#stem_exclusion"><summary><para>
+Words that aren't stemmed.
+</para></summary></member>
+  <member key="_types.analysis.UkrainianAnalyzer#stopwords"><summary><para>
+A predefined stop words list like <c>_english_</c>, or an array of stop words.
+Defaults to the Ukrainian stop words from the Lucene <c>UkrainianMorfologikAnalyzer</c>.
+</para></summary></member>
+  <member key="_types.analysis.UkrainianAnalyzer#stopwords_case"><summary><para>
+If <c>true</c>, stop word matching is case insensitive.
+</para></summary></member>
+  <member key="_types.analysis.UkrainianAnalyzer#stopwords_path"><summary><para>
+The path to a file that contains a list of stop words to remove.
+This path must be absolute or relative to the <c>config</c> location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.
+</para></summary></member>
+</doc>

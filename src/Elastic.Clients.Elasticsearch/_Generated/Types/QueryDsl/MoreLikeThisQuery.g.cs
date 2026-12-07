@@ -87,7 +87,7 @@ public sealed partial class MoreLikeThisQuery
 	public string? QueryName { get; set; }
 
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#stop_words']/*"/>
-	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? StopWords { get; set; }
+	public System.Collections.Generic.ICollection<string>? StopWords { get; set; }
 
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#unlike']/*"/>
 	public System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Like>? Unlike { get; set; }
@@ -245,9 +245,16 @@ public readonly partial struct MoreLikeThisQueryDescriptor<TDocument>
 	}
 
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#stop_words']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor<TDocument> StopWords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
+	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor<TDocument> StopWords(System.Collections.Generic.ICollection<string>? value)
 	{
 		Instance.StopWords = value;
+		return this;
+	}
+
+	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#stop_words']/*"/>
+	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor<TDocument> StopWords(params string[] values)
+	{
+		Instance.StopWords = [.. values];
 		return this;
 	}
 
@@ -452,9 +459,16 @@ public readonly partial struct MoreLikeThisQueryDescriptor
 	}
 
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#stop_words']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor StopWords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
+	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor StopWords(System.Collections.Generic.ICollection<string>? value)
 	{
 		Instance.StopWords = value;
+		return this;
+	}
+
+	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#stop_words']/*"/>
+	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor StopWords(params string[] values)
+	{
+		Instance.StopWords = [.. values];
 		return this;
 	}
 

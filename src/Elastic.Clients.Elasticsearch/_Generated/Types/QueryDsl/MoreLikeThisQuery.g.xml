@@ -53,6 +53,7 @@ After the disjunctive query has been formed, this parameter controls the number 
   <member key="_types.query_dsl.MoreLikeThisQuery#stop_words"><summary><para>
 An array of stop words.
 Any word in this set is ignored.
+Predefined stop word lists such as <c>_english_</c> aren't expanded.
 </para></summary></member>
   <member key="_types.query_dsl.MoreLikeThisQuery#unlike"><summary><para>
 Used in combination with <c>like</c> to exclude documents that match a set of terms.
