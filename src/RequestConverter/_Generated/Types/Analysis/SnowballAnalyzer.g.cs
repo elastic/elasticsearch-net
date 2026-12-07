@@ -35,7 +35,12 @@ public partial class SnowballAnalyzer : RequestConverter.ICodeFormattable
 
 			if (Stopwords is not null)
 			{
-				writer.WriteFluentCall("Stopwords", (w) => { if (Stopwords.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1) { Elastic.Clients.Elasticsearch.Analysis.StopWordLanguageCodeFormatter.FormatCode(Stopwords.Value1, w); } else { w.Write("new "); w.WriteTypeRef("string"); w.Write("[] "); w.WriteInlineList(Stopwords.Value2, (w, item) => { w.WriteString(item); }, "{ ", " }", ", "); } });
+				writer.WriteFluentCall("Stopwords", (w) => { if (Stopwords.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1) { Stopwords.Value1.FormatCode(w); } else { w.Write("new "); w.WriteTypeRef("string"); w.Write("[] "); w.WriteInlineList(Stopwords.Value2, (w, item) => { w.WriteString(item); }, "{ ", " }", ", "); } });
+			}
+
+			if (StopwordsCase is not null)
+			{
+				writer.WriteFluentCall("StopwordsCase", (w) => { w.WriteValue(StopwordsCase.Value); });
 			}
 
 			if (Version is not null)
@@ -56,7 +61,7 @@ public partial class SnowballAnalyzer : RequestConverter.ICodeFormattable
 				initializer.Property("Stopwords");
 				if (Stopwords.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1)
 				{
-					Elastic.Clients.Elasticsearch.Analysis.StopWordLanguageCodeFormatter.FormatCode(Stopwords.Value1, writer);
+					Stopwords.Value1.FormatCode(writer);
 				}
 				else
 				{
@@ -65,6 +70,12 @@ public partial class SnowballAnalyzer : RequestConverter.ICodeFormattable
 					writer.Write("[] ");
 					writer.WriteInlineList(Stopwords.Value2, (w, item) => { w.WriteString(item); }, "{ ", " }", ", ");
 				}
+			}
+
+			if (StopwordsCase is not null)
+			{
+				initializer.Property("StopwordsCase");
+				writer.WriteValue(StopwordsCase.Value);
 			}
 
 			if (Version is not null)

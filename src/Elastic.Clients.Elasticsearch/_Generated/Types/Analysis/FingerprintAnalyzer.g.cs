@@ -49,6 +49,9 @@ public sealed partial class FingerprintAnalyzer : Elastic.Clients.Elasticsearch.
 	public required bool PreserveOriginal { get; set; }
 	public required string Separator { get; set; }
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="FingerprintAnalyzer.g.xml" path="doc/member[@key='_types.analysis.FingerprintAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "fingerprint";
@@ -97,6 +100,13 @@ public readonly partial struct FingerprintAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.FingerprintAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="FingerprintAnalyzer.g.xml" path="doc/member[@key='_types.analysis.FingerprintAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.FingerprintAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

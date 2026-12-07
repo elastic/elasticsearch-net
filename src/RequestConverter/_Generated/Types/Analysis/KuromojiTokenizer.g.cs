@@ -39,6 +39,11 @@ public partial class KuromojiTokenizer : RequestConverter.ICodeFormattable
 				writer.WriteFluentCall("DiscardPunctuation", (w) => { w.WriteValue(DiscardPunctuation.Value); });
 			}
 
+			if (Lenient is not null)
+			{
+				writer.WriteFluentCall("Lenient", (w) => { w.WriteValue(Lenient.Value); });
+			}
+
 			{
 				writer.WriteFluentCall("Mode", (w) => { Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizationModeCodeFormatter.FormatCode(Mode, w); });
 			}
@@ -81,6 +86,12 @@ public partial class KuromojiTokenizer : RequestConverter.ICodeFormattable
 			{
 				initializer.Property("DiscardPunctuation");
 				writer.WriteValue(DiscardPunctuation.Value);
+			}
+
+			if (Lenient is not null)
+			{
+				initializer.Property("Lenient");
+				writer.WriteValue(Lenient.Value);
 			}
 
 			{

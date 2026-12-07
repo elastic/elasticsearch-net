@@ -27,6 +27,7 @@ public sealed partial class KuromojiTokenizerConverter : System.Text.Json.Serial
 {
 	private static readonly System.Text.Json.JsonEncodedText PropDiscardCompoundToken = System.Text.Json.JsonEncodedText.Encode("discard_compound_token"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropDiscardPunctuation = System.Text.Json.JsonEncodedText.Encode("discard_punctuation"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropLenient = System.Text.Json.JsonEncodedText.Encode("lenient"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropMode = System.Text.Json.JsonEncodedText.Encode("mode"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropNbestCost = System.Text.Json.JsonEncodedText.Encode("nbest_cost"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropNbestExamples = System.Text.Json.JsonEncodedText.Encode("nbest_examples"u8);
@@ -40,6 +41,7 @@ public sealed partial class KuromojiTokenizerConverter : System.Text.Json.Serial
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
 		LocalJsonValue<bool?> propDiscardCompoundToken = default;
 		LocalJsonValue<bool?> propDiscardPunctuation = default;
+		LocalJsonValue<bool?> propLenient = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizationMode> propMode = default;
 		LocalJsonValue<int?> propNbestCost = default;
 		LocalJsonValue<string?> propNbestExamples = default;
@@ -54,6 +56,11 @@ public sealed partial class KuromojiTokenizerConverter : System.Text.Json.Serial
 			}
 
 			if (propDiscardPunctuation.TryReadProperty(ref reader, options, PropDiscardPunctuation, static bool? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<bool>(o)))
+			{
+				continue;
+			}
+
+			if (propLenient.TryReadProperty(ref reader, options, PropLenient, static bool? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<bool>(o)))
 			{
 				continue;
 			}
@@ -108,6 +115,7 @@ public sealed partial class KuromojiTokenizerConverter : System.Text.Json.Serial
 		{
 			DiscardCompoundToken = propDiscardCompoundToken.Value,
 			DiscardPunctuation = propDiscardPunctuation.Value,
+			Lenient = propLenient.Value,
 			Mode = propMode.Value,
 			NbestCost = propNbestCost.Value,
 			NbestExamples = propNbestExamples.Value,
@@ -122,6 +130,7 @@ public sealed partial class KuromojiTokenizerConverter : System.Text.Json.Serial
 		writer.WriteStartObject();
 		writer.WriteProperty(options, PropDiscardCompoundToken, value.DiscardCompoundToken, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropDiscardPunctuation, value.DiscardPunctuation, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
+		writer.WriteProperty(options, PropLenient, value.Lenient, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropMode, value.Mode, null, null);
 		writer.WriteProperty(options, PropNbestCost, value.NbestCost, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, int? v) => w.WriteNullableValue<int>(o, v));
 		writer.WriteProperty(options, PropNbestExamples, value.NbestExamples, null, null);

@@ -29,29 +29,94 @@ public partial class KuromojiAnalyzer : RequestConverter.ICodeFormattable
 	{
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
+			if (Lenient is not null)
+			{
+				writer.WriteFluentCall("Lenient", (w) => { w.WriteValue(Lenient.Value); });
+			}
+
 			if (Mode is not null)
 			{
 				writer.WriteFluentCall("Mode", (w) => { Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizationModeCodeFormatter.FormatCode(Mode.Value, w); });
+			}
+
+			if (Stopwords is not null)
+			{
+				writer.WriteFluentCall("Stopwords", (w) => { if (Stopwords.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1) { Stopwords.Value1.FormatCode(w); } else { w.Write("new "); w.WriteTypeRef("string"); w.Write("[] "); w.WriteInlineList(Stopwords.Value2, (w, item) => { w.WriteString(item); }, "{ ", " }", ", "); } });
+			}
+
+			if (StopwordsCase is not null)
+			{
+				writer.WriteFluentCall("StopwordsCase", (w) => { w.WriteValue(StopwordsCase.Value); });
+			}
+
+			if (StopwordsPath is not null)
+			{
+				writer.WriteFluentCall("StopwordsPath", (w) => { w.WriteString(StopwordsPath); });
 			}
 
 			if (UserDictionary is not null)
 			{
 				writer.WriteFluentCall("UserDictionary", (w) => { w.WriteString(UserDictionary); });
 			}
+
+			if (UserDictionaryRules is not null)
+			{
+				writer.WriteFluentParams("UserDictionaryRules", UserDictionaryRules, (w, item) => { w.WriteString(item); });
+			}
 		}
 		else
 		{
 			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzer", true);
+			if (Lenient is not null)
+			{
+				initializer.Property("Lenient");
+				writer.WriteValue(Lenient.Value);
+			}
+
 			if (Mode is not null)
 			{
 				initializer.Property("Mode");
 				Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizationModeCodeFormatter.FormatCode(Mode.Value, writer);
 			}
 
+			if (Stopwords is not null)
+			{
+				initializer.Property("Stopwords");
+				if (Stopwords.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1)
+				{
+					Stopwords.Value1.FormatCode(writer);
+				}
+				else
+				{
+					writer.Write("new ");
+					writer.WriteTypeRef("string");
+					writer.Write("[] ");
+					writer.WriteInlineList(Stopwords.Value2, (w, item) => { w.WriteString(item); }, "{ ", " }", ", ");
+				}
+			}
+
+			if (StopwordsCase is not null)
+			{
+				initializer.Property("StopwordsCase");
+				writer.WriteValue(StopwordsCase.Value);
+			}
+
+			if (StopwordsPath is not null)
+			{
+				initializer.Property("StopwordsPath");
+				writer.WriteString(StopwordsPath);
+			}
+
 			if (UserDictionary is not null)
 			{
 				initializer.Property("UserDictionary");
 				writer.WriteString(UserDictionary);
+			}
+
+			if (UserDictionaryRules is not null)
+			{
+				initializer.Property("UserDictionaryRules");
+				writer.WriteInlineList(UserDictionaryRules, (w, item) => { w.WriteString(item); });
 			}
 
 			initializer.Dispose();

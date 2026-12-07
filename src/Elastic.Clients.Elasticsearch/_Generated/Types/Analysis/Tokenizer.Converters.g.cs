@@ -59,6 +59,8 @@ public sealed partial class ITokenizerConverter : System.Text.Json.Serialization
 			"pattern" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PatternTokenizer>(options, null),
 			"simple_pattern" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SimplePatternTokenizer>(options, null),
 			"simple_pattern_split" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SimplePatternSplitTokenizer>(options, null),
+			"smartcn_sentence" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizer>(options, null),
+			"smartcn_tokenizer" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizer>(options, null),
 			"standard" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer>(options, null),
 			"thai" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.ThaiTokenizer>(options, null),
 			"uax_url_email" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.UaxEmailUrlTokenizer>(options, null),
@@ -112,6 +114,12 @@ public sealed partial class ITokenizerConverter : System.Text.Json.Serialization
 				break;
 			case "simple_pattern_split":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SimplePatternSplitTokenizer)value, null);
+				break;
+			case "smartcn_sentence":
+				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizer)value, null);
+				break;
+			case "smartcn_tokenizer":
+				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizer)value, null);
 				break;
 			case "standard":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer)value, null);

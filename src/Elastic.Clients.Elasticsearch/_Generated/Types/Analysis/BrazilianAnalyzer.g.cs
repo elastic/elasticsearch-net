@@ -38,6 +38,9 @@ public sealed partial class BrazilianAnalyzer : Elastic.Clients.Elasticsearch.An
 	}
 
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="BrazilianAnalyzer.g.xml" path="doc/member[@key='_types.analysis.BrazilianAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "brazilian";
@@ -66,6 +69,13 @@ public readonly partial struct BrazilianAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.BrazilianAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="BrazilianAnalyzer.g.xml" path="doc/member[@key='_types.analysis.BrazilianAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.BrazilianAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

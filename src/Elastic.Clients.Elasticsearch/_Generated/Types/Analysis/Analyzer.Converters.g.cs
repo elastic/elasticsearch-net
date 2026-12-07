@@ -80,11 +80,13 @@ public sealed partial class IAnalyzerConverter : System.Text.Json.Serialization.
 			"norwegian" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.NorwegianAnalyzer>(options, null),
 			"pattern" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PatternAnalyzer>(options, null),
 			"persian" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PersianAnalyzer>(options, null),
+			"polish" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PolishAnalyzer>(options, null),
 			"portuguese" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PortugueseAnalyzer>(options, null),
 			"romanian" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.RomanianAnalyzer>(options, null),
 			"russian" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.RussianAnalyzer>(options, null),
 			"serbian" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SerbianAnalyzer>(options, null),
 			"simple" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SimpleAnalyzer>(options, null),
+			"smartcn" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SmartcnAnalyzer>(options, null),
 			"snowball" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SnowballAnalyzer>(options, null),
 			"sorani" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SoraniAnalyzer>(options, null),
 			"spanish" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SpanishAnalyzer>(options, null),
@@ -93,6 +95,7 @@ public sealed partial class IAnalyzerConverter : System.Text.Json.Serialization.
 			"swedish" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SwedishAnalyzer>(options, null),
 			"thai" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.ThaiAnalyzer>(options, null),
 			"turkish" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.TurkishAnalyzer>(options, null),
+			"ukrainian" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzer>(options, null),
 			"whitespace" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer>(options, null),
 			_ => ReadCustomVariant(ref reader, options, discriminator!)
 		};
@@ -207,6 +210,9 @@ public sealed partial class IAnalyzerConverter : System.Text.Json.Serialization.
 			case "persian":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.PersianAnalyzer)value, null);
 				break;
+			case "polish":
+				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.PolishAnalyzer)value, null);
+				break;
 			case "portuguese":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.PortugueseAnalyzer)value, null);
 				break;
@@ -221,6 +227,9 @@ public sealed partial class IAnalyzerConverter : System.Text.Json.Serialization.
 				break;
 			case "simple":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SimpleAnalyzer)value, null);
+				break;
+			case "smartcn":
+				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SmartcnAnalyzer)value, null);
 				break;
 			case "snowball":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SnowballAnalyzer)value, null);
@@ -245,6 +254,9 @@ public sealed partial class IAnalyzerConverter : System.Text.Json.Serialization.
 				break;
 			case "turkish":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.TurkishAnalyzer)value, null);
+				break;
+			case "ukrainian":
+				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzer)value, null);
 				break;
 			case "whitespace":
 				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer)value, null);
