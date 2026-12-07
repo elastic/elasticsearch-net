@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Struct StartRecoveryRequestDescriptor | Elasticsearch.NET </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Struct StartRecoveryRequestDescriptor | Elasticsearch.NET ">
+      
+      <meta name="description" content="Start a recovery.   Start recovering indices and data streams from a recovery point. This API is intended for internal operator use. Depending on the mode, the sources are either replaced with their state at the recovery point, over the data that currently exists, or recovered under new names. The recovery runs in the background, so the API returns with a 202 Accepted status once it has started.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/elastic/elasticsearch-net/new/9.6.0/apiSpec/new?filename=Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor.md&amp;value=---%0Auid%3A%20Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Elasticsearch.NET">
+            Elasticsearch.NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor">
+
+
+
+  <h1 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor" class="text-break">
+    <span dir="auto">Struct StartRecoveryRequestDescriptor</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L86"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Elastic</span>.<span class="xref">Clients</span>.<a class="xref" href="Elastic.Clients.Elasticsearch.html">Elasticsearch</a>.<a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.html">DataRecovery</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Elastic.Clients.Elasticsearch.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>
+Start a recovery.
+</p>
+<p>
+Start recovering indices and data streams from a recovery point.
+This API is intended for internal operator use.
+Depending on the mode, the sources are either replaced with their state at the recovery point, over the data that currently exists,
+or recovered under new names.
+The recovery runs in the background, so the API returns with a <code>202 Accepted</code> status once it has started.
+</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly struct StartRecoveryRequestDescriptor</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.equals">ValueType.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode">ValueType.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.tostring">ValueType.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="Elastic.Clients.Elasticsearch.SuffixExtensions.html#Elastic_Clients_Elasticsearch_SuffixExtensions_Suffix_System_Object_System_String_">SuffixExtensions.Suffix(object, string)</a>
+  </div>
+  </dd></dl>
+
+
+
+  <h2 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+  <a href="https://github.com/elastic/elasticsearch-specification/blob/0ff0bdf21e3c1697e8a99d6fb430bf03ab7b94c5/specification/data_recovery/start_recovery/DataRecoveryStartRecoveryRequest.ts#L25-L76">View specification</a>
+</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor__ctor_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.#ctor*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor__ctor" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.#ctor">
+    <span dir="auto">StartRecoveryRequestDescriptor()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L96"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor__ctor_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.#ctor*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor__ctor_Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequest_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.#ctor(Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequest)">
+    <span dir="auto">StartRecoveryRequestDescriptor(StartRecoveryRequest)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L90"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor(StartRecoveryRequest instance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>instance</code> <a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequest.html">StartRecoveryRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_AddMetadatum_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.AddMetadatum*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_AddMetadatum_System_String_System_Object_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.AddMetadatum(System.String,System.Object)">
+    <span dir="auto">AddMetadatum(string, object)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L132"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor AddMetadatum(string key, object value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_ErrorTrace_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.ErrorTrace*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_ErrorTrace_System_Nullable_System_Boolean__" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.ErrorTrace(System.Nullable{System.Boolean})">
+    <span dir="auto">ErrorTrace(bool?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L196"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor ErrorTrace(bool? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_FilterPath_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.FilterPath*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_FilterPath_System_String___" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.FilterPath(System.String[])">
+    <span dir="auto">FilterPath(params string[]?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L202"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor FilterPath(params string[]? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Human_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Human*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Human_System_Nullable_System_Boolean__" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Human(System.Nullable{System.Boolean})">
+    <span dir="auto">Human(bool?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L213"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor Human(bool? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_MasterTimeout_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.MasterTimeout*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_MasterTimeout_Elastic_Clients_Elasticsearch_Duration_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.MasterTimeout(Elastic.Clients.Elasticsearch.Duration)">
+    <span dir="auto">MasterTimeout(Duration?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L105"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+The period to wait for the master node.
+If the master node is not available before the timeout expires, the request fails and returns an error.
+To indicate that the request should never timeout, set it to <code>-1</code>.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor MasterTimeout(Duration? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Duration.html">Duration</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Metadata_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Metadata*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Metadata" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Metadata">
+    <span dir="auto">Metadata()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L119"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Custom metadata for the recovery.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor Metadata()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Metadata_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Metadata*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Metadata_System_Action_Elastic_Clients_Elasticsearch_Fluent_FluentDictionaryOfStringObject__" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Metadata(System.Action{Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringObject})">
+    <span dir="auto">Metadata(Action&lt;FluentDictionaryOfStringObject&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L126"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Custom metadata for the recovery.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor Metadata(Action&lt;FluentDictionaryOfStringObject&gt;? action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>action</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringObject.html">FluentDictionaryOfStringObject</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Metadata_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Metadata*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Metadata_System_Collections_Generic_IDictionary_System_String_System_Object__" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Metadata(System.Collections.Generic.IDictionary{System.String,System.Object})">
+    <span dir="auto">Metadata(IDictionary&lt;string, object&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L112"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Custom metadata for the recovery.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor Metadata(IDictionary&lt;string, object&gt;? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Mode_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Mode*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Mode_Elastic_Clients_Elasticsearch_DataRecovery_RecoveryMode_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Mode(Elastic.Clients.Elasticsearch.DataRecovery.RecoveryMode)">
+    <span dir="auto">Mode(RecoveryMode)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L140"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+How to recover the sources: <code>replace</code> recovers them in place, over the data that currently exists, and <code>rename</code> recovers them under new names.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor Mode(RecoveryMode value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.RecoveryMode.html">RecoveryMode</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Pretty_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Pretty*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Pretty_System_Nullable_System_Boolean__" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Pretty(System.Nullable{System.Boolean})">
+    <span dir="auto">Pretty(bool?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L219"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor Pretty(bool? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_RecoveryPointEndTime_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.RecoveryPointEndTime*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_RecoveryPointEndTime_System_DateTimeOffset_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.RecoveryPointEndTime(System.DateTimeOffset)">
+    <span dir="auto">RecoveryPointEndTime(DateTimeOffset)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L147"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+The exact end time of the recovery point to recover from, as a date or epoch milliseconds.
+An <code>end_time</code> returned when listing recovery points can be passed back as it is.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor RecoveryPointEndTime(DateTimeOffset value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_RenameStrategy_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.RenameStrategy*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_RenameStrategy" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.RenameStrategy">
+    <span dir="auto">RenameStrategy()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L161"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+How to derive the new name of each recovered source from its name.
+Required when <code>mode</code> is <code>rename</code>, and not allowed when <code>mode</code> is <code>replace</code>.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor RenameStrategy()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_RenameStrategy_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.RenameStrategy*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_RenameStrategy_Elastic_Clients_Elasticsearch_DataRecovery_RenameStrategy_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.RenameStrategy(Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategy)">
+    <span dir="auto">RenameStrategy(RenameStrategy?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L154"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+How to derive the new name of each recovered source from its name.
+Required when <code>mode</code> is <code>rename</code>, and not allowed when <code>mode</code> is <code>replace</code>.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor RenameStrategy(RenameStrategy? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategy.html">RenameStrategy</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_RenameStrategy_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.RenameStrategy*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_RenameStrategy_System_Action_Elastic_Clients_Elasticsearch_DataRecovery_RenameStrategyDescriptor__" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.RenameStrategy(System.Action{Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategyDescriptor})">
+    <span dir="auto">RenameStrategy(Action&lt;RenameStrategyDescriptor&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L168"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+How to derive the new name of each recovered source from its name.
+Required when <code>mode</code> is <code>rename</code>, and not allowed when <code>mode</code> is <code>replace</code>.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor RenameStrategy(Action&lt;RenameStrategyDescriptor&gt;? action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>action</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategyDescriptor.html">RenameStrategyDescriptor</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_RequestConfiguration_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.RequestConfiguration*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_RequestConfiguration_Elastic_Transport_IRequestConfiguration_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.RequestConfiguration(Elastic.Transport.IRequestConfiguration)">
+    <span dir="auto">RequestConfiguration(IRequestConfiguration?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L231"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor RequestConfiguration(IRequestConfiguration? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://github.com/elastic/elastic-transport-net/blob/9.6.0/src/Elastic.Transport/Configuration/IRequestConfiguration.cs">IRequestConfiguration</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_RequestConfiguration_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.RequestConfiguration*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_RequestConfiguration_System_Func_Elastic_Transport_RequestConfigurationDescriptor_Elastic_Transport_IRequestConfiguration__" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.RequestConfiguration(System.Func{Elastic.Transport.RequestConfigurationDescriptor,Elastic.Transport.IRequestConfiguration})">
+    <span dir="auto">RequestConfiguration(Func&lt;RequestConfigurationDescriptor, IRequestConfiguration&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L237"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor RequestConfiguration(Func&lt;RequestConfigurationDescriptor, IRequestConfiguration&gt;? configurationSelector)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configurationSelector</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="https://github.com/elastic/elastic-transport-net/blob/9.6.0/src/Elastic.Transport/Configuration/RequestConfigurationDescriptor.cs">RequestConfigurationDescriptor</a>, <a class="xref" href="https://github.com/elastic/elastic-transport-net/blob/9.6.0/src/Elastic.Transport/Configuration/IRequestConfiguration.cs">IRequestConfiguration</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_SourceQueryString_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.SourceQueryString*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_SourceQueryString_System_String_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.SourceQueryString(System.String)">
+    <span dir="auto">SourceQueryString(string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L225"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor SourceQueryString(string? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Sources_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Sources*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Sources_System_Collections_Generic_ICollection_System_String__" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Sources(System.Collections.Generic.ICollection{System.String})">
+    <span dir="auto">Sources(ICollection&lt;string&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L175"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+The sources to recover. Each value is an index or data stream expression. Wildcards and exclusions prefixed with <code>-</code> are supported.
+The list must not be empty and must not contain blank values.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor Sources(ICollection&lt;string&gt; value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Sources_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Sources*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_Sources_System_String___" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.Sources(System.String[])">
+    <span dir="auto">Sources(params string[])</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L182"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+The sources to recover. Each value is an index or data stream expression. Wildcards and exclusions prefixed with <code>-</code> are supported.
+The list must not be empty and must not contain blank values.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StartRecoveryRequestDescriptor Sources(params string[] values)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_op_Explicit_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.op_Explicit*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_op_Explicit_Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequest__Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.op_Explicit(Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequest)~Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor">
+    <span dir="auto">explicit operator StartRecoveryRequestDescriptor(StartRecoveryRequest)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static explicit operator StartRecoveryRequestDescriptor(StartRecoveryRequest instance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>instance</code> <a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequest.html">StartRecoveryRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_op_Implicit_" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.op_Implicit*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor_op_Implicit_Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequestDescriptor__Elastic_Clients_Elasticsearch_DataRecovery_StartRecoveryRequest" data-uid="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.op_Implicit(Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor)~Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequest">
+    <span dir="auto">implicit operator StartRecoveryRequest(StartRecoveryRequestDescriptor)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/DataRecovery/StartRecoveryRequest.g.cs/#L102"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator StartRecoveryRequest(StartRecoveryRequestDescriptor descriptor)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>descriptor</code> <a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor.html">StartRecoveryRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequest.html">StartRecoveryRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

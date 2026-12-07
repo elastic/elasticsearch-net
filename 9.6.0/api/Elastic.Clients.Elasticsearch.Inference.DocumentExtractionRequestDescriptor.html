@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Struct DocumentExtractionRequestDescriptor | Elasticsearch.NET </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Struct DocumentExtractionRequestDescriptor | Elasticsearch.NET ">
+      
+      <meta name="description" content="Perform document extraction inference on the service.   Extract the content of documents, such as PDFs or images of documents, into a textual format.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/elastic/elasticsearch-net/new/9.6.0/apiSpec/new?filename=Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor.md&amp;value=---%0Auid%3A%20Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Elasticsearch.NET">
+            Elasticsearch.NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor">
+
+
+
+  <h1 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor" class="text-break">
+    <span dir="auto">Struct DocumentExtractionRequestDescriptor</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Elastic</span>.<span class="xref">Clients</span>.<a class="xref" href="Elastic.Clients.Elasticsearch.html">Elasticsearch</a>.<a class="xref" href="Elastic.Clients.Elasticsearch.Inference.html">Inference</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Elastic.Clients.Elasticsearch.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>
+Perform document extraction inference on the service.
+</p>
+<p>
+Extract the content of documents, such as PDFs or images of documents, into a textual format.
+</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly struct DocumentExtractionRequestDescriptor</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.equals">ValueType.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode">ValueType.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.tostring">ValueType.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="Elastic.Clients.Elasticsearch.SuffixExtensions.html#Elastic_Clients_Elasticsearch_SuffixExtensions_Suffix_System_Object_System_String_">SuffixExtensions.Suffix(object, string)</a>
+  </div>
+  </dd></dl>
+
+
+
+  <h2 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+  <a href="https://github.com/elastic/elasticsearch-specification/blob/0ff0bdf21e3c1697e8a99d6fb430bf03ab7b94c5/specification/inference/document_extraction/DocumentExtractionRequest.ts#L26-L101">View specification</a>
+</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor__ctor_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.#ctor*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor__ctor" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.#ctor">
+    <span dir="auto">DocumentExtractionRequestDescriptor()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Obsolete(&quot;The use of the parameterless constructor is not permitted for this type.&quot;)]
+public DocumentExtractionRequestDescriptor()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor__ctor_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.#ctor*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor__ctor_Elastic_Clients_Elasticsearch_Id_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.#ctor(Elastic.Clients.Elasticsearch.Id)">
+    <span dir="auto">DocumentExtractionRequestDescriptor(Id)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L94"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor(Id inferenceId)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>inferenceId</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Id.html">Id</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor__ctor_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.#ctor*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor__ctor_Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequest_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.#ctor(Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequest)">
+    <span dir="auto">DocumentExtractionRequestDescriptor(DocumentExtractionRequest)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L88"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor(DocumentExtractionRequest instance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>instance</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequest.html">DocumentExtractionRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_ErrorTrace_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.ErrorTrace*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_ErrorTrace_System_Nullable_System_Boolean__" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.ErrorTrace(System.Nullable{System.Boolean})">
+    <span dir="auto">ErrorTrace(bool?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L180"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor ErrorTrace(bool? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_FilterPath_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.FilterPath*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_FilterPath_System_String___" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.FilterPath(System.String[])">
+    <span dir="auto">FilterPath(params string[]?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L186"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor FilterPath(params string[]? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_Human_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.Human*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_Human_System_Nullable_System_Boolean__" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.Human(System.Nullable{System.Boolean})">
+    <span dir="auto">Human(bool?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L197"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor Human(bool? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_InferenceId_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.InferenceId*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_InferenceId_Elastic_Clients_Elasticsearch_Id_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.InferenceId(Elastic.Clients.Elasticsearch.Id)">
+    <span dir="auto">InferenceId(Id)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L111"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+The unique identifier for the inference endpoint.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor InferenceId(Id value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Id.html">Id</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_Input_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.Input*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_Input_Elastic_Clients_Elasticsearch_Inference_DocumentExtractionContentObject___" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.Input(Elastic.Clients.Elasticsearch.Inference.DocumentExtractionContentObject[])">
+    <span dir="auto">Input(params DocumentExtractionContentObject[])</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L132"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+The documents to extract the content from.
+Either a <code>content</code> object or an array of <code>content</code> objects.
+</p>
+<p>
+<code>content</code> object example:
+</p>
+<pre><code class="lang-csharp">"input": {
+  "content": {
+    "type": "pdf",
+    "format": "base64",
+    "value": "data:application/pdf;base64,..."
+  }
+}</code></pre>
+<p>
+<code>content</code> object array example:
+</p>
+<pre><code class="lang-csharp">"input": [
+  {
+    "content": {
+      "type": "pdf",
+      "format": "base64",
+      "value": "data:application/pdf;base64,..."
+    }
+  },
+  {
+    "content": {
+      "type": "image",
+      "format": "url",
+      "value": "https://example.com/scanned-page.png"
+    }
+  }
+]</code></pre>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor Input(params DocumentExtractionContentObject[] values)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>values</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionContentObject.html">DocumentExtractionContentObject</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_Input_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.Input*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_Input_System_Action_Elastic_Clients_Elasticsearch_Inference_DocumentExtractionContentObjectDescriptor____" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.Input(System.Action{Elastic.Clients.Elasticsearch.Inference.DocumentExtractionContentObjectDescriptor}[])">
+    <span dir="auto">Input(params Action&lt;DocumentExtractionContentObjectDescriptor&gt;[])</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L139"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+The documents to extract the content from.
+Either a <code>content</code> object or an array of <code>content</code> objects.
+</p>
+<p>
+<code>content</code> object example:
+</p>
+<pre><code class="lang-csharp">"input": {
+  "content": {
+    "type": "pdf",
+    "format": "base64",
+    "value": "data:application/pdf;base64,..."
+  }
+}</code></pre>
+<p>
+<code>content</code> object array example:
+</p>
+<pre><code class="lang-csharp">"input": [
+  {
+    "content": {
+      "type": "pdf",
+      "format": "base64",
+      "value": "data:application/pdf;base64,..."
+    }
+  },
+  {
+    "content": {
+      "type": "image",
+      "format": "url",
+      "value": "https://example.com/scanned-page.png"
+    }
+  }
+]</code></pre>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor Input(params Action&lt;DocumentExtractionContentObjectDescriptor&gt;[] actions)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>actions</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionContentObjectDescriptor.html">DocumentExtractionContentObjectDescriptor</a>&gt;[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_Input_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.Input*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_Input_System_Collections_Generic_ICollection_Elastic_Clients_Elasticsearch_Inference_DocumentExtractionContentObject__" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.Input(System.Collections.Generic.ICollection{Elastic.Clients.Elasticsearch.Inference.DocumentExtractionContentObject})">
+    <span dir="auto">Input(ICollection&lt;DocumentExtractionContentObject&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L125"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+The documents to extract the content from.
+Either a <code>content</code> object or an array of <code>content</code> objects.
+</p>
+<p>
+<code>content</code> object example:
+</p>
+<pre><code class="lang-csharp">"input": {
+  "content": {
+    "type": "pdf",
+    "format": "base64",
+    "value": "data:application/pdf;base64,..."
+  }
+}</code></pre>
+<p>
+<code>content</code> object array example:
+</p>
+<pre><code class="lang-csharp">"input": [
+  {
+    "content": {
+      "type": "pdf",
+      "format": "base64",
+      "value": "data:application/pdf;base64,..."
+    }
+  },
+  {
+    "content": {
+      "type": "image",
+      "format": "url",
+      "value": "https://example.com/scanned-page.png"
+    }
+  }
+]</code></pre>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor Input(ICollection&lt;DocumentExtractionContentObject&gt; value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionContentObject.html">DocumentExtractionContentObject</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_Pretty_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.Pretty*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_Pretty_System_Nullable_System_Boolean__" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.Pretty(System.Nullable{System.Boolean})">
+    <span dir="auto">Pretty(bool?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L203"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor Pretty(bool? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_RequestConfiguration_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.RequestConfiguration*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_RequestConfiguration_Elastic_Transport_IRequestConfiguration_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.RequestConfiguration(Elastic.Transport.IRequestConfiguration)">
+    <span dir="auto">RequestConfiguration(IRequestConfiguration?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L215"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor RequestConfiguration(IRequestConfiguration? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://github.com/elastic/elastic-transport-net/blob/9.6.0/src/Elastic.Transport/Configuration/IRequestConfiguration.cs">IRequestConfiguration</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_RequestConfiguration_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.RequestConfiguration*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_RequestConfiguration_System_Func_Elastic_Transport_RequestConfigurationDescriptor_Elastic_Transport_IRequestConfiguration__" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.RequestConfiguration(System.Func{Elastic.Transport.RequestConfigurationDescriptor,Elastic.Transport.IRequestConfiguration})">
+    <span dir="auto">RequestConfiguration(Func&lt;RequestConfigurationDescriptor, IRequestConfiguration&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L221"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor RequestConfiguration(Func&lt;RequestConfigurationDescriptor, IRequestConfiguration&gt;? configurationSelector)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configurationSelector</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="https://github.com/elastic/elastic-transport-net/blob/9.6.0/src/Elastic.Transport/Configuration/RequestConfigurationDescriptor.cs">RequestConfigurationDescriptor</a>, <a class="xref" href="https://github.com/elastic/elastic-transport-net/blob/9.6.0/src/Elastic.Transport/Configuration/IRequestConfiguration.cs">IRequestConfiguration</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_SourceQueryString_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.SourceQueryString*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_SourceQueryString_System_String_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.SourceQueryString(System.String)">
+    <span dir="auto">SourceQueryString(string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L209"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor SourceQueryString(string? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_TaskSettings_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.TaskSettings*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_TaskSettings" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.TaskSettings">
+    <span dir="auto">TaskSettings()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L159"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Task settings for the individual inference request.
+These settings are specific to the task type you specified and override the task settings specified when initializing the service.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor TaskSettings()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_TaskSettings_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.TaskSettings*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_TaskSettings_Elastic_Clients_Elasticsearch_Inference_DocumentExtractionTaskSettings_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.TaskSettings(Elastic.Clients.Elasticsearch.Inference.DocumentExtractionTaskSettings)">
+    <span dir="auto">TaskSettings(DocumentExtractionTaskSettings?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L152"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Task settings for the individual inference request.
+These settings are specific to the task type you specified and override the task settings specified when initializing the service.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor TaskSettings(DocumentExtractionTaskSettings? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionTaskSettings.html">DocumentExtractionTaskSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_TaskSettings_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.TaskSettings*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_TaskSettings_System_Action_Elastic_Clients_Elasticsearch_Inference_DocumentExtractionTaskSettingsDescriptor__" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.TaskSettings(System.Action{Elastic.Clients.Elasticsearch.Inference.DocumentExtractionTaskSettingsDescriptor})">
+    <span dir="auto">TaskSettings(Action&lt;DocumentExtractionTaskSettingsDescriptor&gt;?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L166"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+Task settings for the individual inference request.
+These settings are specific to the task type you specified and override the task settings specified when initializing the service.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor TaskSettings(Action&lt;DocumentExtractionTaskSettingsDescriptor&gt;? action)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>action</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionTaskSettingsDescriptor.html">DocumentExtractionTaskSettingsDescriptor</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_Timeout_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.Timeout*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_Timeout_Elastic_Clients_Elasticsearch_Duration_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.Timeout(Elastic.Clients.Elasticsearch.Duration)">
+    <span dir="auto">Timeout(Duration?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L118"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>
+The amount of time to wait for the inference request to complete.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentExtractionRequestDescriptor Timeout(Duration? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Duration.html">Duration</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_op_Explicit_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.op_Explicit*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_op_Explicit_Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequest__Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.op_Explicit(Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequest)~Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor">
+    <span dir="auto">explicit operator DocumentExtractionRequestDescriptor(DocumentExtractionRequest)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static explicit operator DocumentExtractionRequestDescriptor(DocumentExtractionRequest instance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>instance</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequest.html">DocumentExtractionRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_op_Implicit_" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.op_Implicit*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor_op_Implicit_Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequestDescriptor__Elastic_Clients_Elasticsearch_Inference_DocumentExtractionRequest" data-uid="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.op_Implicit(Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor)~Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequest">
+    <span dir="auto">implicit operator DocumentExtractionRequest(DocumentExtractionRequestDescriptor)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.0/src/Elastic.Clients.Elasticsearch/_Generated/Api/Inference/DocumentExtractionRequest.g.cs/#L108"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator DocumentExtractionRequest(DocumentExtractionRequestDescriptor descriptor)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>descriptor</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor.html">DocumentExtractionRequestDescriptor</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequest.html">DocumentExtractionRequest</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Elastic.Clients.Elasticsearch.Prometheus | Elasticsearch.NET </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Elastic.Clients.Elasticsearch.Prometheus | Elasticsearch.NET ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Elasticsearch.NET">
+            Elasticsearch.NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Elastic.Clients.Elasticsearch.Prometheus">
+
+  <h1 id="Elastic_Clients_Elasticsearch_Prometheus" data-uid="Elastic.Clients.Elasticsearch.Prometheus" class="text-break">Namespace Elastic.Clients.Elasticsearch.Prometheus</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.BuildInfo.html">BuildInfo</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.LabelsRequest.html">LabelsRequest</a></dt>
+      <dd><p>
+Get Prometheus label names.
+</p>
+<p>
+Get the sorted names of the labels present on the matching time series.
+The endpoint mirrors the Prometheus <code>/api/v1/labels</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.LabelsRequestParameters.html">LabelsRequestParameters</a></dt>
+      <dd><p>
+Get Prometheus label names.
+</p>
+<p>
+Get the sorted names of the labels present on the matching time series.
+The endpoint mirrors the Prometheus <code>/api/v1/labels</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.LabelsResponse.html">LabelsResponse</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.LabelValuesRequest.html">LabelValuesRequest</a></dt>
+      <dd><p>
+Get Prometheus label values.
+</p>
+<p>
+Get the sorted deduplicated values of one label on the matching time series.
+Label names can use the OpenMetrics <code>U__</code> encoding for characters that are not valid in Prometheus label names.
+An unknown label returns an empty list.
+The endpoint mirrors the Prometheus <code>/api/v1/label/{name}/values</code> endpoint.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.LabelValuesRequestParameters.html">LabelValuesRequestParameters</a></dt>
+      <dd><p>
+Get Prometheus label values.
+</p>
+<p>
+Get the sorted deduplicated values of one label on the matching time series.
+Label names can use the OpenMetrics <code>U__</code> encoding for characters that are not valid in Prometheus label names.
+An unknown label returns an empty list.
+The endpoint mirrors the Prometheus <code>/api/v1/label/{name}/values</code> endpoint.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.LabelValuesResponse.html">LabelValuesResponse</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.MetadataRequest.html">MetadataRequest</a></dt>
+      <dd><p>
+Get Prometheus metric metadata.
+</p>
+<p>
+Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.
+The <code>help</code> field is always an empty string.
+The endpoint mirrors the Prometheus <code>/api/v1/metadata</code> endpoint, without <code>match[]</code>, <code>start</code> and <code>end</code>.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.MetadataRequestParameters.html">MetadataRequestParameters</a></dt>
+      <dd><p>
+Get Prometheus metric metadata.
+</p>
+<p>
+Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.
+The <code>help</code> field is always an empty string.
+The endpoint mirrors the Prometheus <code>/api/v1/metadata</code> endpoint, without <code>match[]</code>, <code>start</code> and <code>end</code>.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.MetadataResponse.html">MetadataResponse</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.MetricMetadata.html">MetricMetadata</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.PrometheusNamespacedClient.html">PrometheusNamespacedClient</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.QueryRangeRequest.html">QueryRangeRequest</a></dt>
+      <dd><p>
+Run a PromQL range query.
+</p>
+<p>
+Evaluate a PromQL expression over a time range and return matrix data.
+The endpoint mirrors the Prometheus <code>/api/v1/query_range</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.QueryRangeRequestParameters.html">QueryRangeRequestParameters</a></dt>
+      <dd><p>
+Run a PromQL range query.
+</p>
+<p>
+Evaluate a PromQL expression over a time range and return matrix data.
+The endpoint mirrors the Prometheus <code>/api/v1/query_range</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.QueryRangeResponse.html">QueryRangeResponse</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.QueryRequest.html">QueryRequest</a></dt>
+      <dd><p>
+Run a PromQL instant query.
+</p>
+<p>
+Evaluate a PromQL expression at a single instant and return vector data.
+The endpoint mirrors the Prometheus <code>/api/v1/query</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.QueryRequestParameters.html">QueryRequestParameters</a></dt>
+      <dd><p>
+Run a PromQL instant query.
+</p>
+<p>
+Evaluate a PromQL expression at a single instant and return vector data.
+The endpoint mirrors the Prometheus <code>/api/v1/query</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.QueryResponse.html">QueryResponse</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.QueryResult.html">QueryResult</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.SeriesRequest.html">SeriesRequest</a></dt>
+      <dd><p>
+Find Prometheus series.
+</p>
+<p>
+Get the time series that match the given selectors.
+The endpoint mirrors the Prometheus <code>/api/v1/series</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.SeriesRequestParameters.html">SeriesRequestParameters</a></dt>
+      <dd><p>
+Find Prometheus series.
+</p>
+<p>
+Get the time series that match the given selectors.
+The endpoint mirrors the Prometheus <code>/api/v1/series</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.SeriesResponse.html">SeriesResponse</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.StatusBuildinfoRequest.html">StatusBuildinfoRequest</a></dt>
+      <dd><p>
+Get Prometheus build information.
+</p>
+<p>
+Get Elasticsearch build information in the format of the Prometheus <code>/api/v1/status/buildinfo</code> endpoint.
+Prometheus-compatible clients, such as Grafana, call this endpoint to identify the backend and the features it supports.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.StatusBuildinfoRequestParameters.html">StatusBuildinfoRequestParameters</a></dt>
+      <dd><p>
+Get Prometheus build information.
+</p>
+<p>
+Get Elasticsearch build information in the format of the Prometheus <code>/api/v1/status/buildinfo</code> endpoint.
+Prometheus-compatible clients, such as Grafana, call this endpoint to identify the backend and the features it supports.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.StatusBuildinfoResponse.html">StatusBuildinfoResponse</a></dt>
+      <dd></dd>
+    </dl>
+    <h3 id="structs">
+Structs
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.LabelsRequestDescriptor.html">LabelsRequestDescriptor</a></dt>
+      <dd><p>
+Get Prometheus label names.
+</p>
+<p>
+Get the sorted names of the labels present on the matching time series.
+The endpoint mirrors the Prometheus <code>/api/v1/labels</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.LabelsRequestDescriptor-1.html">LabelsRequestDescriptor&lt;TDocument&gt;</a></dt>
+      <dd><p>
+Get Prometheus label names.
+</p>
+<p>
+Get the sorted names of the labels present on the matching time series.
+The endpoint mirrors the Prometheus <code>/api/v1/labels</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.LabelValuesRequestDescriptor.html">LabelValuesRequestDescriptor</a></dt>
+      <dd><p>
+Get Prometheus label values.
+</p>
+<p>
+Get the sorted deduplicated values of one label on the matching time series.
+Label names can use the OpenMetrics <code>U__</code> encoding for characters that are not valid in Prometheus label names.
+An unknown label returns an empty list.
+The endpoint mirrors the Prometheus <code>/api/v1/label/{name}/values</code> endpoint.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.LabelValuesRequestDescriptor-1.html">LabelValuesRequestDescriptor&lt;TDocument&gt;</a></dt>
+      <dd><p>
+Get Prometheus label values.
+</p>
+<p>
+Get the sorted deduplicated values of one label on the matching time series.
+Label names can use the OpenMetrics <code>U__</code> encoding for characters that are not valid in Prometheus label names.
+An unknown label returns an empty list.
+The endpoint mirrors the Prometheus <code>/api/v1/label/{name}/values</code> endpoint.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.MetadataRequestDescriptor.html">MetadataRequestDescriptor</a></dt>
+      <dd><p>
+Get Prometheus metric metadata.
+</p>
+<p>
+Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.
+The <code>help</code> field is always an empty string.
+The endpoint mirrors the Prometheus <code>/api/v1/metadata</code> endpoint, without <code>match[]</code>, <code>start</code> and <code>end</code>.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.MetadataRequestDescriptor-1.html">MetadataRequestDescriptor&lt;TDocument&gt;</a></dt>
+      <dd><p>
+Get Prometheus metric metadata.
+</p>
+<p>
+Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.
+The <code>help</code> field is always an empty string.
+The endpoint mirrors the Prometheus <code>/api/v1/metadata</code> endpoint, without <code>match[]</code>, <code>start</code> and <code>end</code>.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.QueryRangeRequestDescriptor.html">QueryRangeRequestDescriptor</a></dt>
+      <dd><p>
+Run a PromQL range query.
+</p>
+<p>
+Evaluate a PromQL expression over a time range and return matrix data.
+The endpoint mirrors the Prometheus <code>/api/v1/query_range</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.QueryRangeRequestDescriptor-1.html">QueryRangeRequestDescriptor&lt;TDocument&gt;</a></dt>
+      <dd><p>
+Run a PromQL range query.
+</p>
+<p>
+Evaluate a PromQL expression over a time range and return matrix data.
+The endpoint mirrors the Prometheus <code>/api/v1/query_range</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.QueryRequestDescriptor.html">QueryRequestDescriptor</a></dt>
+      <dd><p>
+Run a PromQL instant query.
+</p>
+<p>
+Evaluate a PromQL expression at a single instant and return vector data.
+The endpoint mirrors the Prometheus <code>/api/v1/query</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.QueryRequestDescriptor-1.html">QueryRequestDescriptor&lt;TDocument&gt;</a></dt>
+      <dd><p>
+Run a PromQL instant query.
+</p>
+<p>
+Evaluate a PromQL expression at a single instant and return vector data.
+The endpoint mirrors the Prometheus <code>/api/v1/query</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.SeriesRequestDescriptor.html">SeriesRequestDescriptor</a></dt>
+      <dd><p>
+Find Prometheus series.
+</p>
+<p>
+Get the time series that match the given selectors.
+The endpoint mirrors the Prometheus <code>/api/v1/series</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.SeriesRequestDescriptor-1.html">SeriesRequestDescriptor&lt;TDocument&gt;</a></dt>
+      <dd><p>
+Find Prometheus series.
+</p>
+<p>
+Get the time series that match the given selectors.
+The endpoint mirrors the Prometheus <code>/api/v1/series</code> endpoint.
+</p>
+<p>
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.StatusBuildinfoRequestDescriptor.html">StatusBuildinfoRequestDescriptor</a></dt>
+      <dd><p>
+Get Prometheus build information.
+</p>
+<p>
+Get Elasticsearch build information in the format of the Prometheus <code>/api/v1/status/buildinfo</code> endpoint.
+Prometheus-compatible clients, such as Grafana, call this endpoint to identify the backend and the features it supports.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Prometheus.StatusBuildinfoRequestDescriptor-1.html">StatusBuildinfoRequestDescriptor&lt;TDocument&gt;</a></dt>
+      <dd><p>
+Get Prometheus build information.
+</p>
+<p>
+Get Elasticsearch build information in the format of the Prometheus <code>/api/v1/status/buildinfo</code> endpoint.
+Prometheus-compatible clients, such as Grafana, call this endpoint to identify the backend and the features it supports.
+</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
