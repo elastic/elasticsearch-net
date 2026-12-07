@@ -46,6 +46,9 @@ public sealed partial class SnowballAnalyzer : Elastic.Clients.Elasticsearch.Ana
 	public required Elastic.Clients.Elasticsearch.Analysis.SnowballLanguage Language { get; set; }
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
 
+	/// <include file="SnowballAnalyzer.g.xml" path="doc/member[@key='_types.analysis.SnowballAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
+
 	public string Type => "snowball";
 
 	[System.Obsolete("Deprecated in '7.14.0'.")]
@@ -81,6 +84,13 @@ public readonly partial struct SnowballAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.SnowballAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="SnowballAnalyzer.g.xml" path="doc/member[@key='_types.analysis.SnowballAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.SnowballAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

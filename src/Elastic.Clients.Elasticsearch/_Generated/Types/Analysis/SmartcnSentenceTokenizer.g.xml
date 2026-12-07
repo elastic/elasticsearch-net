@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.analysis.SmartcnSentenceTokenizer"><summary><para>
+Legacy alias of the <c>smartcn_tokenizer</c> tokenizer, kept for backward compatibility.
+Use <c>smartcn_tokenizer</c> instead.
+</para></summary></member>
+</doc>

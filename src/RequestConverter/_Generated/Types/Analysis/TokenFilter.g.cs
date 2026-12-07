@@ -339,135 +339,159 @@ public partial interface ITokenFilter : RequestConverter.ICodeFormattable
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.PorterStemTokenFilter c53)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilter c53)
 		{
 			c53.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.PredicateTokenFilter c54)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilter c54)
 		{
 			c54.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.RemoveDuplicatesTokenFilter c55)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.PorterStemTokenFilter c55)
 		{
 			c55.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.ReverseTokenFilter c56)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.PredicateTokenFilter c56)
 		{
 			c56.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.RussianStemTokenFilter c57)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.RemoveDuplicatesTokenFilter c57)
 		{
 			c57.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.ScandinavianFoldingTokenFilter c58)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.ReverseTokenFilter c58)
 		{
 			c58.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.ScandinavianNormalizationTokenFilter c59)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.RussianStemTokenFilter c59)
 		{
 			c59.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SerbianNormalizationTokenFilter c60)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.ScandinavianFoldingTokenFilter c60)
 		{
 			c60.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.ShingleTokenFilter c61)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.ScandinavianNormalizationTokenFilter c61)
 		{
 			c61.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SnowballTokenFilter c62)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SerbianNormalizationTokenFilter c62)
 		{
 			c62.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SoraniNormalizationTokenFilter c63)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.ShingleTokenFilter c63)
 		{
 			c63.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.StemmerTokenFilter c64)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilter c64)
 		{
 			c64.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.StemmerOverrideTokenFilter c65)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilter c65)
 		{
 			c65.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.StopTokenFilter c66)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SnowballTokenFilter c66)
 		{
 			c66.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SynonymTokenFilter c67)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SoraniNormalizationTokenFilter c67)
 		{
 			c67.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SynonymGraphTokenFilter c68)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.StemmerTokenFilter c68)
 		{
 			c68.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.TrimTokenFilter c69)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.StemmerOverrideTokenFilter c69)
 		{
 			c69.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.TruncateTokenFilter c70)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.StopTokenFilter c70)
 		{
 			c70.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.UniqueTokenFilter c71)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SynonymTokenFilter c71)
 		{
 			c71.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.UppercaseTokenFilter c72)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.SynonymGraphTokenFilter c72)
 		{
 			c72.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.WordDelimiterTokenFilter c73)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.TrimTokenFilter c73)
 		{
 			c73.FormatCode(writer);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.WordDelimiterGraphTokenFilter c74)
+		if (this is Elastic.Clients.Elasticsearch.Analysis.TruncateTokenFilter c74)
 		{
 			c74.FormatCode(writer);
+			return;
+		}
+
+		if (this is Elastic.Clients.Elasticsearch.Analysis.UniqueTokenFilter c75)
+		{
+			c75.FormatCode(writer);
+			return;
+		}
+
+		if (this is Elastic.Clients.Elasticsearch.Analysis.UppercaseTokenFilter c76)
+		{
+			c76.FormatCode(writer);
+			return;
+		}
+
+		if (this is Elastic.Clients.Elasticsearch.Analysis.WordDelimiterTokenFilter c77)
+		{
+			c77.FormatCode(writer);
+			return;
+		}
+
+		if (this is Elastic.Clients.Elasticsearch.Analysis.WordDelimiterGraphTokenFilter c78)
+		{
+			c78.FormatCode(writer);
 			return;
 		}
 

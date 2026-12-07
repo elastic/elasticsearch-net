@@ -23,162 +23,266 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Analysis;
 
-public static class StopWordLanguageCodeFormatter
+public readonly partial struct StopWordLanguage : RequestConverter.ICodeFormattable
 {
-	public static void FormatCode(Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage instance, RequestConverter.CodeWriter writer)
+	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		switch (instance)
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Arabic)
 		{
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Arabic:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Arabic");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Armenian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Armenian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Basque:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Basque");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Bengali:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Bengali");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Brazilian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Brazilian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Bulgarian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Bulgarian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Catalan:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Catalan");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Cjk:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Cjk");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Czech:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Czech");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Danish:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Danish");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Dutch:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Dutch");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.English:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".English");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Estonian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Estonian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Finnish:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Finnish");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.French:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".French");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Galician:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Galician");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.German:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".German");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Greek:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Greek");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Hindi:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Hindi");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Hungarian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Hungarian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Indonesian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Indonesian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Irish:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Irish");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Italian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Italian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Latvian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Latvian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Lithuanian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Lithuanian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.None:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".None");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Norwegian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Norwegian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Persian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Persian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Portuguese:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Portuguese");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Romanian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Romanian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Russian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Russian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Serbian:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Serbian");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Sorani:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Sorani");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Spanish:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Spanish");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Swedish:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Swedish");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Thai:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Thai");
-				break;
-			case Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Turkish:
-				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
-				writer.Write(".Turkish");
-				break;
-			default:
-				throw new System.ArgumentOutOfRangeException(nameof(instance), instance, "Unexpected StopWordLanguage value.");
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Arabic");
+			return;
 		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Armenian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Armenian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Basque)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Basque");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Bengali)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Bengali");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Brazilian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Brazilian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Bulgarian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Bulgarian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Catalan)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Catalan");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Czech)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Czech");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Danish)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Danish");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Dutch)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Dutch");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.English)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".English");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Estonian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Estonian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Finnish)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Finnish");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.French)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".French");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Galician)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Galician");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.German)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".German");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Greek)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Greek");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Hindi)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Hindi");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Hungarian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Hungarian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Indonesian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Indonesian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Irish)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Irish");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Italian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Italian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Latvian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Latvian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Lithuanian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Lithuanian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.None)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".None");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Norwegian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Norwegian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Persian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Persian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Portuguese)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Portuguese");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Romanian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Romanian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Russian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Russian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Serbian)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Serbian");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Sorani)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Sorani");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Spanish)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Spanish");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Swedish)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Swedish");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Thai)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Thai");
+			return;
+		}
+
+		if (this == Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Turkish)
+		{
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+			writer.Write(".Turkish");
+			return;
+		}
+
+		writer.Write("new ");
+		writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage");
+		writer.Write("(\"");
+		writer.Write(Value);
+		writer.Write("\")");
 	}
 }

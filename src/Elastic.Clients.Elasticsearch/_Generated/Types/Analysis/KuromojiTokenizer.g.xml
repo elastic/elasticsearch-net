@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.analysis.KuromojiTokenizer#lenient"><summary><para>
+If <c>true</c>, duplicate entries in the user dictionary are removed. If <c>false</c>, duplicates cause an error.
+</para></summary></member>
+</doc>

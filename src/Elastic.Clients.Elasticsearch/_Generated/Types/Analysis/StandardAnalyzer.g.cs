@@ -43,6 +43,9 @@ public sealed partial class StandardAnalyzer : Elastic.Clients.Elasticsearch.Ana
 	/// <include file="StandardAnalyzer.g.xml" path="doc/member[@key='_types.analysis.StandardAnalyzer#stopwords']/*"/>
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
 
+	/// <include file="StandardAnalyzer.g.xml" path="doc/member[@key='_types.analysis.StandardAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
+
 	/// <include file="StandardAnalyzer.g.xml" path="doc/member[@key='_types.analysis.StandardAnalyzer#stopwords_path']/*"/>
 	public string? StopwordsPath { get; set; }
 
@@ -80,6 +83,13 @@ public readonly partial struct StandardAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.StandardAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="StandardAnalyzer.g.xml" path="doc/member[@key='_types.analysis.StandardAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.StandardAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

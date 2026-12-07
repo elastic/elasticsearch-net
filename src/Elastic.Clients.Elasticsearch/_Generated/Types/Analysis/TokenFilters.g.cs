@@ -912,6 +912,42 @@ public readonly partial struct TokenFiltersDescriptor
 		return this;
 	}
 
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor PolishStem(string key, Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilter value)
+	{
+		_items.Add(key, value);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor PolishStem(string key)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilterDescriptor.Build(null));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor PolishStem(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilterDescriptor>? action)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilterDescriptor.Build(action));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor PolishStop(string key, Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilter value)
+	{
+		_items.Add(key, value);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor PolishStop(string key)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilterDescriptor.Build(null));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor PolishStop(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilterDescriptor>? action)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilterDescriptor.Build(action));
+		return this;
+	}
+
 	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor PorterStem(string key, Elastic.Clients.Elasticsearch.Analysis.PorterStemTokenFilter value)
 	{
 		_items.Add(key, value);
@@ -1065,6 +1101,42 @@ public readonly partial struct TokenFiltersDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor Shingle(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.ShingleTokenFilterDescriptor>? action)
 	{
 		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.ShingleTokenFilterDescriptor.Build(action));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor SmartcnStop(string key, Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilter value)
+	{
+		_items.Add(key, value);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor SmartcnStop(string key)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilterDescriptor.Build(null));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor SmartcnStop(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilterDescriptor>? action)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilterDescriptor.Build(action));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor SmartcnWord(string key, Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilter value)
+	{
+		_items.Add(key, value);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor SmartcnWord(string key)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilterDescriptor.Build(null));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor SmartcnWord(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilterDescriptor>? action)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilterDescriptor.Build(action));
 		return this;
 	}
 
