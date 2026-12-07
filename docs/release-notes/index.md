@@ -12,10 +12,27 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 % Release notes include only features, enhancements, and fixes. Add breaking changes, deprecations, and known issues to the applicable release notes sections.
 
-% ## version.next [felasticsearch-net-client-next-release-notes]
+## version.next [elasticsearch-net-client-next-release-notes]
 
-% ### Features and enhancements [elasticsearch-net-client-next-features-enhancements]
-% *
+### Overview
+
+- [1. Elastic.Transport 2.0](#1-elastic-transport-2-0)
+
+### Features and enhancements [elasticsearch-net-client-next-features-enhancements]
+
+#### 1. Elastic.Transport 2.0 [1-elastic-transport-2-0]
+
+The client now uses `Elastic.Transport` 2.0.0. Its request pipeline is modelled as explicit states and was checked against a
+reference model, which fixed about twenty defects in retries, sniffing, ping, node health and cancellation. Highlights:
+
+- `MaxRetries` and `MaxRetryTimeout` are enforced, and request-level settings override the client settings.
+- A failed sniff or ping no longer fails the request. Failures that hit a node together count as one failed attempt, and a caller's
+  cancellation or bad credentials no longer take a node out of rotation.
+- A connection that breaks while the response body is read fails over to the next node, and `RequestTimeout` covers reading the body.
+- A `Meter` named `Elastic.Transport` reports request durations and outcomes, attempts, pings, sniffs and node health.
+- TCP keep-alive probes are on by default, connections per server are no longer limited by default, and per-request allocations are lower.
+
+Breaking changes that come with the update are listed in [breaking changes](breaking-changes.md).
 
 ## 9.5.3 [elasticsearch-net-client-953-release-notes]
 
