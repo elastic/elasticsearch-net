@@ -942,6 +942,24 @@ public readonly partial struct AnalyzersDescriptor
 		return this;
 	}
 
+	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Ukrainian(string key, Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzer value)
+	{
+		_items.Add(key, value);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Ukrainian(string key)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzerDescriptor.Build(null));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Ukrainian(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzerDescriptor>? action)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzerDescriptor.Build(action));
+		return this;
+	}
+
 	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Whitespace(string key, Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer value)
 	{
 		_items.Add(key, value);

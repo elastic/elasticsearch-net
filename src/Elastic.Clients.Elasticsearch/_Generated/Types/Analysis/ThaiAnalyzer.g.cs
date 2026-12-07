@@ -38,6 +38,9 @@ public sealed partial class ThaiAnalyzer : Elastic.Clients.Elasticsearch.Analysi
 	}
 
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="ThaiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.ThaiAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "thai";
@@ -66,6 +69,13 @@ public readonly partial struct ThaiAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.ThaiAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="ThaiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.ThaiAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.ThaiAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

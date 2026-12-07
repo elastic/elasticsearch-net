@@ -44,6 +44,11 @@ public partial class FingerprintAnalyzer : RequestConverter.ICodeFormattable
 				writer.WriteFluentCall("Stopwords", (w) => { if (Stopwords.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1) { Stopwords.Value1.FormatCode(w); } else { w.Write("new "); w.WriteTypeRef("string"); w.Write("[] "); w.WriteInlineList(Stopwords.Value2, (w, item) => { w.WriteString(item); }, "{ ", " }", ", "); } });
 			}
 
+			if (StopwordsCase is not null)
+			{
+				writer.WriteFluentCall("StopwordsCase", (w) => { w.WriteValue(StopwordsCase.Value); });
+			}
+
 			if (StopwordsPath is not null)
 			{
 				writer.WriteFluentCall("StopwordsPath", (w) => { w.WriteString(StopwordsPath); });
@@ -84,6 +89,12 @@ public partial class FingerprintAnalyzer : RequestConverter.ICodeFormattable
 					writer.Write("[] ");
 					writer.WriteInlineList(Stopwords.Value2, (w, item) => { w.WriteString(item); }, "{ ", " }", ", ");
 				}
+			}
+
+			if (StopwordsCase is not null)
+			{
+				initializer.Property("StopwordsCase");
+				writer.WriteValue(StopwordsCase.Value);
 			}
 
 			if (StopwordsPath is not null)

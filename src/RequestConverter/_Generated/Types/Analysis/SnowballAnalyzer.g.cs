@@ -37,6 +37,11 @@ public partial class SnowballAnalyzer : RequestConverter.ICodeFormattable
 			{
 				writer.WriteFluentCall("Stopwords", (w) => { if (Stopwords.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1) { Stopwords.Value1.FormatCode(w); } else { w.Write("new "); w.WriteTypeRef("string"); w.Write("[] "); w.WriteInlineList(Stopwords.Value2, (w, item) => { w.WriteString(item); }, "{ ", " }", ", "); } });
 			}
+
+			if (StopwordsCase is not null)
+			{
+				writer.WriteFluentCall("StopwordsCase", (w) => { w.WriteValue(StopwordsCase.Value); });
+			}
 #pragma warning disable CS0618
 			if (Version is not null)
 			{
@@ -66,6 +71,12 @@ public partial class SnowballAnalyzer : RequestConverter.ICodeFormattable
 					writer.Write("[] ");
 					writer.WriteInlineList(Stopwords.Value2, (w, item) => { w.WriteString(item); }, "{ ", " }", ", ");
 				}
+			}
+
+			if (StopwordsCase is not null)
+			{
+				initializer.Property("StopwordsCase");
+				writer.WriteValue(StopwordsCase.Value);
 			}
 #pragma warning disable CS0618
 			if (Version is not null)

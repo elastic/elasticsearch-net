@@ -39,6 +39,9 @@ public sealed partial class GalicianAnalyzer : Elastic.Clients.Elasticsearch.Ana
 
 	public System.Collections.Generic.ICollection<string>? StemExclusion { get; set; }
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="GalicianAnalyzer.g.xml" path="doc/member[@key='_types.analysis.GalicianAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "galician";
@@ -79,6 +82,13 @@ public readonly partial struct GalicianAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.GalicianAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="GalicianAnalyzer.g.xml" path="doc/member[@key='_types.analysis.GalicianAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.GalicianAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

@@ -331,9 +331,15 @@ public partial class Analyzers : RequestConverter.ICodeFormattable
 					continue;
 				}
 
-				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer c51)
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzer c51)
 				{
-					writer.WriteFluentVariantAdd("Whitespace", (w) => { w.WriteString(kvp.Key); }, (w) => { c51.FormatCode(w); });
+					writer.WriteFluentVariantAdd("Ukrainian", (w) => { w.WriteString(kvp.Key); }, (w) => { c51.FormatCode(w); });
+					continue;
+				}
+
+				if (kvp.Value is Elastic.Clients.Elasticsearch.Analysis.WhitespaceAnalyzer c52)
+				{
+					writer.WriteFluentVariantAdd("Whitespace", (w) => { w.WriteString(kvp.Key); }, (w) => { c52.FormatCode(w); });
 					continue;
 				}
 
