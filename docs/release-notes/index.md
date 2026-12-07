@@ -12,13 +12,23 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 % Release notes include only features, enhancements, and fixes. Add breaking changes, deprecations, and known issues to the applicable release notes sections.
 
-## version.next [elasticsearch-net-client-next-release-notes]
+% ## version.next [elasticsearch-net-client-next-release-notes]
+
+% ### Features and enhancements [elasticsearch-net-client-next-features-enhancements]
+% *
+
+## 9.6.0 [elasticsearch-net-client-960-release-notes]
 
 ### Overview
 
 - [1. Elastic.Transport 2.0](#1-elastic-transport-2-0)
+- [2. `MaxRequestBytes` for `BulkAll`](#2-bulkall-max-request-bytes)
+- [3. `ToString` for bulk response items](#3-response-item-tostring)
+- [4. `BulkAll` stops reading documents after a cancellation](#4-bulkall-stops-after-cancellation)
+- [5. `WaitForActiveShards` in `BulkAll`](#5-bulkall-wait-for-active-shards)
+- [6. Index exclusions together with a wildcard](#6-index-exclusions-with-wildcard)
 
-### Features and enhancements [elasticsearch-net-client-next-features-enhancements]
+### Features and enhancements
 
 #### 1. Elastic.Transport 2.0 [1-elastic-transport-2-0]
 
@@ -33,6 +43,49 @@ reference model, which fixed about twenty defects in retries, sniffing, ping, no
 - TCP keep-alive probes are on by default, connections per server are no longer limited by default, and per-request allocations are lower.
 
 Breaking changes that come with the update are listed in [breaking changes](breaking-changes.md).
+
+#### 2. `MaxRequestBytes` for `BulkAll` [2-bulkall-max-request-bytes]
+
+`BulkAll` has a new option, `MaxRequestBytes`, which limits the size of the body of each bulk request. The helper splits
+a `Size` partition before a request would go over the limit. The limit counts the uncompressed body, as the
+Elasticsearch setting `http.max_content_length` does, and the helper sends an operation that is larger than the limit in
+a request of its own. The default is `null`, which applies no limit.
+
+```csharp
+var observable = client.BulkAll(documents, b => b
+    .Index("my-index")
+    .Size(2000)
+    .MaxRequestBytes(50_000_000));
+```
+
+When `MaxRequestBytes` is set, `BufferToBulk` must add exactly one operation for each document.
+
+#### 3. `ToString` for bulk response items [3-response-item-tostring]
+
+`ResponseItem.ToString()` returns a summary of a bulk response item with the index, the operation, the document ID, the
+status and the result, for example `Index: my-index, Operation: create, Id: 1, Status: 201 (created)`. For a failed item
+the summary ends with the error type and the reason.
+
+### Fixes
+
+#### 4. `BulkAll` stops reading documents after a cancellation [4-bulkall-stops-after-cancellation]
+
+When the caller disposes a `BulkAllObservable` or cancels the token passed to `BulkAll`, the helper stops reading
+documents from the source, and `OnError` receives the `TaskCanceledException` at once. Earlier versions read the source
+to its end first, which is costly for a lazy source such as a database cursor.
+
+#### 5. `WaitForActiveShards` in `BulkAll` [5-bulkall-wait-for-active-shards]
+
+When `WaitForActiveShards` was set, `BulkAll` wrote the type name into the query string
+(`wait_for_active_shards=Elastic.Clients.Elasticsearch.WaitForActiveShards`), and Elasticsearch rejected the bulk
+requests. The helper now sends the value.
+
+#### 6. Index exclusions together with a wildcard [6-index-exclusions-with-wildcard]
+
+`Indices.Parse` and the `Indices` constructors turned an input that contains `*` or `_all` into `_all`, which dropped
+exclusion patterns. `*,-excluded` went out as `_all`, so a search also returned the documents of the excluded index. An
+input with an entry that starts with `-` is now sent unchanged. An input with `*` or `_all` and no exclusion still
+collapses to `_all`.
 
 ## 9.5.3 [elasticsearch-net-client-953-release-notes]
 

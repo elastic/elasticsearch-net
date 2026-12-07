@@ -8,7 +8,18 @@ mapped_pages:
 
 Breaking changes can impact your Elastic applications, potentially disrupting normal operations. Before you upgrade, carefully review the Elasticsearch .NET Client breaking changes and take the necessary steps to mitigate any issues. To learn how to upgrade, check [Upgrade](docs-content://deploy-manage/upgrade.md).
 
-## Next version [elasticsearch-net-client-nextversion-breaking-changes]
+% ## Next version [elasticsearch-net-client-nextversion-breaking-changes]
+
+% ::::{dropdown} Title of breaking change
+%
+% **Impact**: High/Low.
+%
+% Description of the breaking change.
+% For more information, check [PR #](PR link).
+%
+% ::::
+
+## 9.6.0 [elasticsearch-net-client-960-breaking-changes]
 
 ### Overview
 
@@ -18,10 +29,11 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 - [4. Retry and timeout settings are enforced](#4-retry-settings)
 - [5. Stream responses throw on an unexpected `Content-Type`](#5-stream-content-type)
 - [6. Removed and internal transport types](#6-removed-types)
+- [7. New member on `IBulkAllRequest<T>`](#7-bulkall-request-member)
 
 ### Breaking changes
 
-These come with `Elastic.Transport` 2.0.0. See the transport's [migration guide](https://github.com/elastic/elastic-transport-net/blob/main/docs/migration-2.0.md) for the full list.
+Changes 1 to 6 come with `Elastic.Transport` 2.0.0. See the transport's [migration guide](https://github.com/elastic/elastic-transport-net/blob/main/docs/migration-2.0.md) for the full list.
 
 #### 1. Connection limit no longer defaults to 80 [1-connection-limit]
 
@@ -51,7 +63,21 @@ Changing an `ElasticsearchClientSettings` after creating a client from it throws
 
 **Impact**: Low.
 
-`ElasticsearchStreamResponse` (for example ES|QL and `search_mvt`) used to return an empty body with status `200` when the server answered with another `Content-Type` than the request's `Accept`. It now throws a `TransportException` (`PipelineFailure.BadResponse`). Set the request's `Accept` header to `*/*` to accept any type.
+`ElasticsearchStreamResponse` (for example ES|QL and `search_mvt`) used to return an empty body with status `200` when
+the server answered with another `Content-Type` than the request's `Accept`. The call now throws an
+`UnexpectedTransportException`, and its message names both content types. The `InnerException` is a `TransportException`
+with the failure reason `PipelineFailure.BadResponse`.
+
+The ES|QL requests send the JSON `Accept` header by default. A request that sets `Format` to another format, for example
+`EsqlFormat.Csv`, gets a response with the content type of that format. Set the matching `Accept` header on such a
+request, or `*/*` to accept any type:
+
+```csharp
+using var response = await client.Esql.QueryAsync(r => r
+    .Query("FROM my-index | LIMIT 10")
+    .Format(EsqlFormat.Csv)
+    .RequestConfiguration(c => c.Accept("text/csv")));
+```
 
 #### 6. Removed and internal transport types [6-removed-types]
 
@@ -59,14 +85,13 @@ Changing an `ElasticsearchClientSettings` after creating a client from it throws
 
 `DynamicResponse`, `ElasticsearchDynamicResponse`, `DynamicDictionary` and `DynamicValue` are removed; use `JsonResponse` or `ElasticsearchJsonResponse`. `ApiCallDetails.ResponseMimeType` is removed; use `ResponseContentType`. `RequestPipeline`, `RequestPipelineFactory`, `ITransportConfiguration.PipelineProvider`, `SemVersion` and `VersionInfo` are internal. `ITransportConfiguration` has a new `OnNodeStateChanged` member, and `ResponseFactory` and response builders return a `ValueTask`. These only affect code that implements those types.
 
-% ::::{dropdown} Title of breaking change
-%
-% **Impact**: High/Low.
-%
-% Description of the breaking change.
-% For more information, check [PR #](PR link).
-%
-% ::::
+#### 7. New member on `IBulkAllRequest<T>` [7-bulkall-request-member]
+
+**Impact**: Low.
+
+`IBulkAllRequest<T>` has the new property `MaxRequestBytes`, which holds the size limit of a bulk request body. A class
+of your own that implements the interface must add the property. Return `null` to keep the requests without a limit.
+`BulkAllRequest<T>` and `BulkAllRequestDescriptor<T>` have the member already.
 
 ## 9.3.5 [elasticsearch-net-client-935-breaking-changes]
 
