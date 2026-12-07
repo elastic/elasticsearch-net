@@ -12,13 +12,19 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 % Release notes include only features, enhancements, and fixes. Add breaking changes, deprecations, and known issues to the applicable release notes sections.
 
-## version.next [elasticsearch-net-client-next-release-notes]
+% ## version.next [elasticsearch-net-client-next-release-notes]
+
+% ### Features and enhancements [elasticsearch-net-client-next-features-enhancements]
+% *
+
+## 9.6.0 [elasticsearch-net-client-960-release-notes]
 
 ### Overview
 
 - [1. Elastic.Transport 2.0](#1-elastic-transport-2-0)
+- [2. `MaxRequestBytes` for `BulkAll`](#2-bulkall-max-request-bytes)
 
-### Features and enhancements [elasticsearch-net-client-next-features-enhancements]
+### Features and enhancements
 
 #### 1. Elastic.Transport 2.0 [1-elastic-transport-2-0]
 
@@ -33,6 +39,22 @@ reference model, which fixed about twenty defects in retries, sniffing, ping, no
 - TCP keep-alive probes are on by default, connections per server are no longer limited by default, and per-request allocations are lower.
 
 Breaking changes that come with the update are listed in [breaking changes](breaking-changes.md).
+
+#### 2. `MaxRequestBytes` for `BulkAll` [2-bulkall-max-request-bytes]
+
+`BulkAll` has a new option, `MaxRequestBytes`, which limits the size of the body of each bulk request. The helper splits
+a `Size` partition before a request would go over the limit. The limit counts the uncompressed body, as the
+Elasticsearch setting `http.max_content_length` does, and the helper sends an operation that is larger than the limit in
+a request of its own. The default is `null`, which applies no limit.
+
+```csharp
+var observable = client.BulkAll(documents, b => b
+    .Index("my-index")
+    .Size(2000)
+    .MaxRequestBytes(50_000_000));
+```
+
+When `MaxRequestBytes` is set, `BufferToBulk` must add exactly one operation for each document.
 
 ## 9.5.3 [elasticsearch-net-client-953-release-notes]
 
