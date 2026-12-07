@@ -678,6 +678,24 @@ public readonly partial struct AnalyzersDescriptor
 		return this;
 	}
 
+	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Polish(string key, Elastic.Clients.Elasticsearch.Analysis.PolishAnalyzer value)
+	{
+		_items.Add(key, value);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Polish(string key)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.PolishAnalyzerDescriptor.Build(null));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Polish(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.PolishAnalyzerDescriptor>? action)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.PolishAnalyzerDescriptor.Build(action));
+		return this;
+	}
+
 	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Portuguese(string key, Elastic.Clients.Elasticsearch.Analysis.PortugueseAnalyzer value)
 	{
 		_items.Add(key, value);
@@ -765,6 +783,24 @@ public readonly partial struct AnalyzersDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Simple(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.SimpleAnalyzerDescriptor>? action)
 	{
 		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.SimpleAnalyzerDescriptor.Build(action));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Smartcn(string key, Elastic.Clients.Elasticsearch.Analysis.SmartcnAnalyzer value)
+	{
+		_items.Add(key, value);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Smartcn(string key)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.SmartcnAnalyzerDescriptor.Build(null));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Smartcn(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.SmartcnAnalyzerDescriptor>? action)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.SmartcnAnalyzerDescriptor.Build(action));
 		return this;
 	}
 
@@ -903,6 +939,24 @@ public readonly partial struct AnalyzersDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Turkish(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.TurkishAnalyzerDescriptor>? action)
 	{
 		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.TurkishAnalyzerDescriptor.Build(action));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Ukrainian(string key, Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzer value)
+	{
+		_items.Add(key, value);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Ukrainian(string key)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzerDescriptor.Build(null));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Analysis.AnalyzersDescriptor Ukrainian(string key, System.Action<Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzerDescriptor>? action)
+	{
+		_items.Add(key, Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzerDescriptor.Build(action));
 		return this;
 	}
 

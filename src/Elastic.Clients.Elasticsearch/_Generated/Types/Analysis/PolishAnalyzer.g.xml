@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.analysis.PolishAnalyzer"><summary><para>
+An analyzer for Polish text, provided by the <c>analysis-stempel</c> plugin.
+The analyzer is not configurable.
+</para></summary></member>
+</doc>

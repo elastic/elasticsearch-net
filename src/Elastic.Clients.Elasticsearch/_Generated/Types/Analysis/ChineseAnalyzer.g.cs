@@ -23,6 +23,7 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Analysis;
 
+/// <include file="ChineseAnalyzer.g.xml" path="doc/member[@key='_types.analysis.ChineseAnalyzer']/*"/>
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.ChineseAnalyzer']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.ChineseAnalyzerConverter))]
 public sealed partial class ChineseAnalyzer : Elastic.Clients.Elasticsearch.Analysis.IAnalyzer
@@ -37,12 +38,16 @@ public sealed partial class ChineseAnalyzer : Elastic.Clients.Elasticsearch.Anal
 		_ = sentinel;
 	}
 
+	/// <include file="ChineseAnalyzer.g.xml" path="doc/member[@key='_types.analysis.ChineseAnalyzer#stopwords']/*"/>
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="ChineseAnalyzer.g.xml" path="doc/member[@key='_types.analysis.ChineseAnalyzer#stopwords_path']/*"/>
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "chinese";
 }
 
+/// <include file="ChineseAnalyzer.g.xml" path="doc/member[@key='_types.analysis.ChineseAnalyzer']/*"/>
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.ChineseAnalyzer']/*"/>
 public readonly partial struct ChineseAnalyzerDescriptor
 {
@@ -63,12 +68,14 @@ public readonly partial struct ChineseAnalyzerDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Analysis.ChineseAnalyzerDescriptor(Elastic.Clients.Elasticsearch.Analysis.ChineseAnalyzer instance) => new Elastic.Clients.Elasticsearch.Analysis.ChineseAnalyzerDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.ChineseAnalyzer(Elastic.Clients.Elasticsearch.Analysis.ChineseAnalyzerDescriptor descriptor) => descriptor.Instance;
 
+	/// <include file="ChineseAnalyzer.g.xml" path="doc/member[@key='_types.analysis.ChineseAnalyzer#stopwords']/*"/>
 	public Elastic.Clients.Elasticsearch.Analysis.ChineseAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
 		return this;
 	}
 
+	/// <include file="ChineseAnalyzer.g.xml" path="doc/member[@key='_types.analysis.ChineseAnalyzer#stopwords_path']/*"/>
 	public Elastic.Clients.Elasticsearch.Analysis.ChineseAnalyzerDescriptor StopwordsPath(string? value)
 	{
 		Instance.StopwordsPath = value;

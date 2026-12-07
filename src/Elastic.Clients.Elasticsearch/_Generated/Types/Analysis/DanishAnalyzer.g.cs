@@ -38,6 +38,9 @@ public sealed partial class DanishAnalyzer : Elastic.Clients.Elasticsearch.Analy
 	}
 
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="DanishAnalyzer.g.xml" path="doc/member[@key='_types.analysis.DanishAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "danish";
@@ -66,6 +69,13 @@ public readonly partial struct DanishAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.DanishAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="DanishAnalyzer.g.xml" path="doc/member[@key='_types.analysis.DanishAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.DanishAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

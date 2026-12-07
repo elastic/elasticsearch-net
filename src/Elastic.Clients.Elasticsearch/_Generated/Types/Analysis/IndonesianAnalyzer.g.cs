@@ -39,6 +39,9 @@ public sealed partial class IndonesianAnalyzer : Elastic.Clients.Elasticsearch.A
 
 	public System.Collections.Generic.ICollection<string>? StemExclusion { get; set; }
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="IndonesianAnalyzer.g.xml" path="doc/member[@key='_types.analysis.IndonesianAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "indonesian";
@@ -79,6 +82,13 @@ public readonly partial struct IndonesianAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.IndonesianAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="IndonesianAnalyzer.g.xml" path="doc/member[@key='_types.analysis.IndonesianAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.IndonesianAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 

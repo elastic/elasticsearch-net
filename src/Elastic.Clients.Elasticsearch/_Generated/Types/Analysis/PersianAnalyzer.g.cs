@@ -38,6 +38,9 @@ public sealed partial class PersianAnalyzer : Elastic.Clients.Elasticsearch.Anal
 	}
 
 	public Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? Stopwords { get; set; }
+
+	/// <include file="PersianAnalyzer.g.xml" path="doc/member[@key='_types.analysis.PersianAnalyzer#stopwords_case']/*"/>
+	public bool? StopwordsCase { get; set; }
 	public string? StopwordsPath { get; set; }
 
 	public string Type => "persian";
@@ -66,6 +69,13 @@ public readonly partial struct PersianAnalyzerDescriptor
 	public Elastic.Clients.Elasticsearch.Analysis.PersianAnalyzerDescriptor Stopwords(Elastic.Clients.Elasticsearch.Union<Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Stopwords = value;
+		return this;
+	}
+
+	/// <include file="PersianAnalyzer.g.xml" path="doc/member[@key='_types.analysis.PersianAnalyzer#stopwords_case']/*"/>
+	public Elastic.Clients.Elasticsearch.Analysis.PersianAnalyzerDescriptor StopwordsCase(bool? value = true)
+	{
+		Instance.StopwordsCase = value;
 		return this;
 	}
 
