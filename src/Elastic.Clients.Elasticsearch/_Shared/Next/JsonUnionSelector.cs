@@ -161,6 +161,37 @@ internal static class JsonUnionSelector
 	}
 
 	/// <summary>
+	/// A selector function that selects a union variant based on the first element of the current JSON array.
+	/// </summary>
+	/// <param name="reader">A reference to the <see cref="Utf8JsonReader"/> instance.</param>
+	/// <param name="options">The <see cref="JsonSerializerOptions"/> to use.</param>
+	/// <param name="next">The next selector function to call with a reader that points to the first element.</param>
+	/// <returns>
+	/// The result of <paramref name="next"/>, if the <paramref name="reader"/> points to an array that has an
+	/// element or <c>0</c>, if not.
+	/// </returns>
+	public static int MatchArrayElement(ref Utf8JsonReader reader, JsonSerializerOptions options,
+		JsonUnionSelectorFunc next)
+	{
+		if (reader.TokenType is not JsonTokenType.StartArray)
+		{
+			return 0;
+		}
+
+		var internalReader = reader;
+
+		// System.Text.Json hands a converter the complete JSON value, so the token after 'StartArray' is there to read.
+		internalReader.Read();
+
+		if (internalReader.TokenType is JsonTokenType.EndArray)
+		{
+			return 0;
+		}
+
+		return next(ref internalReader, options);
+	}
+
+	/// <summary>
 	/// A selector function that selects a union variant based on the current JSON token type.
 	/// </summary>
 	/// <param name="reader">A reference to the <see cref="Utf8JsonReader"/> instance.</param>
