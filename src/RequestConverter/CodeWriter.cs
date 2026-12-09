@@ -853,13 +853,15 @@ public sealed class CodeWriter
 	/// shadow). When an entry's value body is empty (a no-field value), the identity lambda <c>dN =&gt; dN</c> would be
 	/// invalid, so that entry instead emits its value form via <paramref name="writeValueFallback"/> (the scalar
 	/// <c>.<paramref name="method"/>(key, value)</c> overload also exists, so a value arg is assignment-compatible).
+	/// For an entry whose value is <c>null</c> the call is <c>.<paramref name="method"/>(key, (TValue?)null)</c>, and
+	/// neither value writer runs.
 	/// </summary>
-	public CodeWriter WriteFluentDictionaryAdds<T>(
+	public CodeWriter WriteFluentDictionaryAdds<TKey, TValue>(
 		string method,
-		IEnumerable<T> entries,
-		Action<CodeWriter, T> writeKey,
-		Action<CodeWriter, T> writeValue,
-		Action<CodeWriter, T> writeValueFallback)
+		IEnumerable<KeyValuePair<TKey, TValue>> entries,
+		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeKey,
+		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeValue,
+		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeValueFallback)
 	{
 		foreach (var entry in entries)
 		{
@@ -873,7 +875,15 @@ public sealed class CodeWriter
 
 			Write(", ");
 
-			if (!TryWriteDescriptorLambda(_builder.Length, w => writeValue(w, entry), out var multiline))
+			var multiline = false;
+
+			if (entry.Value is null)
+			{
+				// The cast selects the scalar overload. A bare null also converts to the Action<Descriptor> parameter
+				// of the other overload (CS0121).
+				Write("(").WriteTypeName(typeof(TValue)).Write("?)null");
+			}
+			else if (!TryWriteDescriptorLambda(_builder.Length, w => writeValue(w, entry), out multiline))
 			{
 				// Empty configuration: replace the invalid identity lambda with the entry's value form, inline. The
 				// value is a setter argument that also has an Action<Descriptor> overload, so it renders as an
@@ -881,13 +891,10 @@ public sealed class CodeWriter
 				using var _oi = ForceObjectInitializer();
 				using var _ec = ForceExplicitConstructor();
 				writeValueFallback(this, entry);
-				Write(")");
 			}
-			else
-			{
-				// The value lambda spanned multiple lines: close ")" on its own line at the entry call's indent.
-				_ = multiline ? WriteLine().Write(")") : Write(")");
-			}
+
+			// When the value lambda spanned multiple lines, close ")" on its own line at the entry call's indent.
+			_ = multiline ? WriteLine().Write(")") : Write(")");
 		}
 
 		return this;
