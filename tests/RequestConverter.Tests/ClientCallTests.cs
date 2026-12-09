@@ -246,6 +246,18 @@ public sealed class ClientCallTests
 		Assert.Equal("var response = await client.SearchAsync<JsonElement>();", result.Code);
 	}
 
+	// The body of this request is one optional value, the index template. An empty object read as the body would be
+	// a template that the input does not have.
+	[Fact]
+	public void Absent_value_body_stays_absent()
+	{
+		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("indices.simulate_index_template", null, options,
+			new Dictionary<string, string> { ["name"] = "my-index-000001" });
+
+		Assert.Equal("var response = await client.Indices.SimulateIndexTemplateAsync(name: \"my-index-000001\");", result.Code);
+	}
+
 	[Fact]
 	public void Inline_descriptor_falls_back_to_the_request_form_for_bulk()
 	{
