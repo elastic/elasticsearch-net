@@ -39,6 +39,7 @@
     <Compile Remove="**" />
     <Compile Include="Bulk\CreateResponseItemTests.cs" />
     <Compile Include="ClientConcepts\OpenTelemetry\OpenTelemetryTests.cs" />
+    <Compile Include="Common\UrlParameters\WaitForActiveShards\WaitForActiveShardsTests.cs" />
     <Compile Include="Document\Multiple\BulkAll\BulkAllDisposeTests.cs" />
     <Compile Include="XunitBootstrap.cs" />
   </ItemGroup>
