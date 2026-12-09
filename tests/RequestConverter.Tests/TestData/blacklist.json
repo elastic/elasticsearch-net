@@ -30,71 +30,6 @@
 		"failsConversion": true
 	},
 	{
-		"digest": "f8833488041f3d318435b60917fa877c",
-		"reason": "The spec does not capture the object representation for Script.source.",
-		"failsConversion": true
-	},
-	{
-		"digest": "634ecacf14b83c5f0bb8b6273cf6418e",
-		"reason": "The spec does not capture the object representation for Script.source.",
-		"failsConversion": true
-	},
-	{
-		"digest": "41fd33a293a575bd71a1fac7bcc8b47c",
-		"reason": "The spec does not capture the object representation for Script.source.",
-		"failsConversion": true
-	},
-	{
-		"digest": "52bc577a0d0cd42b46f33e0ef5124df8",
-		"reason": "The spec does not capture the object representation for StoredScript.source.",
-		"failsConversion": true
-	},
-	{
-		"digest": "bd2a387e8c21bf01a1039e81d7602921",
-		"reason": "The spec does not capture the object representation for StoredScript.source.",
-		"failsConversion": true
-	},
-	{
-		"digest": "98b403c356a9b14544e9b9f646845e9f",
-		"reason": "The spec does not capture the object representation for StoredScript.source.",
-		"failsConversion": true
-	},
-	{
-		"digest": "30bd3c0785f3df4795684754adeb5ecb",
-		"reason": "The spec does not capture the object representation for RenderSearchTemplate.source.",
-		"failsConversion": true
-	},
-	{
-		"digest": "9e962baf1fb407c21d6c47dcd37cec29",
-		"reason": "The spec does not capture the object representation for RenderSearchTemplate.source.",
-		"failsConversion": true
-	},
-	{
-		"digest": "1eb9c6ecb827ca69f7b17f7d2a26eae9",
-		"reason": "The spec does not capture the object representation for RenderSearchTemplate.source.",
-		"failsConversion": true
-	},
-	{
-		"digest": "ff05842419968a2141bde0371ac2f6f4",
-		"reason": "The spec does not capture the object representation for RenderSearchTemplate.source.",
-		"failsConversion": true
-	},
-	{
-		"digest": "e2b4867a9f72bda87ebaa3608d3fba4c",
-		"reason": "The spec does not capture the object representation for RenderSearchTemplate.source.",
-		"failsConversion": true
-	},
-	{
-		"digest": "0c7c40cd17985c3dd32aeaadbafc4fce",
-		"reason": "The spec does not capture the object representation for RenderSearchTemplate.source.",
-		"failsConversion": true
-	},
-	{
-		"digest": "13917f7cfb6a382c293275ff71134ec4",
-		"reason": "The spec does not capture the object representation for RenderSearchTemplate.source.",
-		"failsConversion": true
-	},
-	{
 		"digest": "856c10ad554c26b70f1121454caff40a",
 		"reason": "QueryVector must be handcrafted because it accepts a HEX-string representation.",
 		"failsConversion": true
@@ -107,11 +42,6 @@
 	{
 		"digest": "c4272ad0309ffbcbe9ce96bf9fb4352a",
 		"reason": "No simplified single-or-many as a dictionary value.",
-		"failsConversion": true
-	},
-	{
-		"digest": "89a6b24618cafd60de1702a5b9f28a8d",
-		"reason": "PhraseSuggestCollateQuery.source can be a string or an object.",
 		"failsConversion": true
 	},
 	{
@@ -535,22 +465,7 @@
 		"failsConversion": true
 	},
 	{
-		"digest": "585b19369cb9b9763a7e8d405f009a47",
-		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
-		"failsConversion": true
-	},
-	{
 		"digest": "7f2d511cb64743c006225e5933a14bb4",
-		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
-		"failsConversion": true
-	},
-	{
-		"digest": "0d94d76b7f00d0459d1f8c962c144dcd",
-		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
-		"failsConversion": true
-	},
-	{
-		"digest": "1f8a6d2cc57ed8997a52354aca371aac",
 		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
 		"failsConversion": true
 	},

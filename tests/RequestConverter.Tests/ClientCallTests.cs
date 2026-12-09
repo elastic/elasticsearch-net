@@ -313,14 +313,24 @@ public sealed class ClientCallTests
 	}
 
 	[Fact]
-	public void Inline_descriptor_falls_back_without_a_matching_descriptor_overload()
+	public void Inline_descriptor_hoists_only_the_required_path_arguments()
 	{
 		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
-		var result = Convert("put_script", """{"script":{"lang":"painless","source":"ctx._source.counter += 1"}}""", options,
-			new Dictionary<string, string> { ["id"] = "my-script" });
+		var result = Convert("delete", "{}", options,
+			new Dictionary<string, string> { ["index"] = "books", ["id"] = "1" });
 
-		Assert.StartsWith("var response = await client\n    .PutScriptAsync(new PutScriptRequest", result.Code, StringComparison.Ordinal);
-		Assert.DoesNotContain(" => ", result.Code, StringComparison.Ordinal);
+		Assert.Equal("var response = await client.DeleteAsync(index: \"books\", id: \"1\");", result.Code);
+	}
+
+	[Fact]
+	public void Inline_descriptor_writes_an_optional_path_parameter_in_the_chain()
+	{
+		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("delete", "{}", options,
+			new Dictionary<string, string> { ["index"] = "books", ["id"] = "1", ["_slice"] = "s1" });
+
+		Assert.StartsWith("var response = await client\n    .DeleteAsync(index: \"books\", id: \"1\", ", result.Code, StringComparison.Ordinal);
+		Assert.Contains(".RouteSlice(\"s1\")", result.Code, StringComparison.Ordinal);
 	}
 
 	[Fact]
@@ -346,5 +356,43 @@ public sealed class ClientCallTests
 		var result = Convert("search", """{"query":{"match_all":{}}}""", options);
 
 		Assert.StartsWith("var response = await client\n    .SearchAsync<MyDocument>(", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Rerank_input_of_objects_takes_the_object_arm()
+	{
+		var result = Convert("inference.rerank",
+			"""{"query":"q","input":[{"type":"image","format":"url","value":"https://example.com/1.jpg"}]}""",
+			new FormattingOptions(), new Dictionary<string, string> { ["inference_id"] = "r" });
+
+		Assert.Contains("RerankInputObject", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Rerank_input_of_one_object_takes_the_object_arm()
+	{
+		var result = Convert("inference.rerank",
+			"""{"query":"q","input":{"type":"image","format":"url","value":"https://example.com/1.jpg"}}""",
+			new FormattingOptions(), new Dictionary<string, string> { ["inference_id"] = "r" });
+
+		Assert.Contains("RerankInputObject", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Rerank_input_of_texts_takes_the_text_arm()
+	{
+		var result = Convert("inference.rerank", """{"query":"q","input":["a","b"]}""",
+			new FormattingOptions(), new Dictionary<string, string> { ["inference_id"] = "r" });
+
+		Assert.Contains("new string[] { \"a\", \"b\" }", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Rerank_input_of_one_text_takes_the_text_arm()
+	{
+		var result = Convert("inference.rerank", """{"query":"q","input":"a"}""",
+			new FormattingOptions(), new Dictionary<string, string> { ["inference_id"] = "r" });
+
+		Assert.Contains("Input = new string[] { \"a\" }", result.Code, StringComparison.Ordinal);
 	}
 }
