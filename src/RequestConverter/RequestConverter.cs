@@ -73,7 +73,7 @@ public sealed class RequestConverter
 		FormattingOptions? options = null)
 	{
 		var unsupportedParameters = new List<string>();
-		var request = RequestFactory.Materialize(requestResponseSerializer, id, queryParameters, pathParameters, body ?? "{}", unsupportedParameters);
+		var request = RequestFactory.Materialize(requestResponseSerializer, id, queryParameters, pathParameters, body, unsupportedParameters);
 
 		if (request is not ICodeFormattable formattable)
 		{

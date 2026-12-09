@@ -42,13 +42,15 @@ internal static partial class RequestFactory
 	// The members below are called by the generated factories (_Generated/RequestFactory.*.g.cs). The factories report
 	// a failure through them, so each failure gets its class at the point where it happens.
 
-	private static T DeserializeBody<T>(Serializer serializer, string body, string id)
+	private static T DeserializeBody<T>(Serializer serializer, string? body, string id)
 		where T : Request
 	{
 		T? request;
 		try
 		{
-			request = serializer.Deserialize<T>(body);
+			// A host passes null for a request that has no body, and the factory still needs a request to apply the
+			// parameters to.
+			request = serializer.Deserialize<T>(body ?? "{}");
 		}
 		catch (JsonException e)
 		{
@@ -63,9 +65,11 @@ internal static partial class RequestFactory
 		return request ?? throw new InvalidBodyException($"The body of the '{id}' request must be a JSON object.");
 	}
 
-	private static T DeserializeRequiredBody<T>(Serializer serializer, string body, string id)
+	// An empty text alone is rejected here. A null body is a request that has no body, and DeserializeBody reads it
+	// as an empty object for these requests too.
+	private static T DeserializeRequiredBody<T>(Serializer serializer, string? body, string id)
 		where T : Request =>
-		string.IsNullOrEmpty(body)
+		body is { Length: 0 }
 			? throw new InvalidBodyException($"The '{id}' request requires a body.")
 			: DeserializeBody<T>(serializer, body, id);
 
