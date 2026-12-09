@@ -535,11 +535,6 @@
 		"failsConversion": true
 	},
 	{
-		"digest": "585b19369cb9b9763a7e8d405f009a47",
-		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
-		"failsConversion": true
-	},
-	{
 		"digest": "7f2d511cb64743c006225e5933a14bb4",
 		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
 		"failsConversion": true
