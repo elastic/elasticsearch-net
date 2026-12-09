@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Struct StopWordLanguage | Elasticsearch.NET </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Struct StopWordLanguage | Elasticsearch.NET ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/elastic/elasticsearch-net/new/9.6.1/apiSpec/new?filename=Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage.md&amp;value=---%0Auid%3A%20Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Elasticsearch.NET">
+            Elasticsearch.NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage">
+
+
+
+  <h1 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage" class="text-break">
+    <span dir="auto">Struct StopWordLanguage</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Elastic</span>.<span class="xref">Clients</span>.<a class="xref" href="Elastic.Clients.Elasticsearch.html">Elasticsearch</a>.<a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.html">Analysis</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Elastic.Clients.Elasticsearch.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonConverter(typeof(StopWordLanguageConverter))]
+public readonly struct StopWordLanguage</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="Elastic.Clients.Elasticsearch.SuffixExtensions.html#Elastic_Clients_Elasticsearch_SuffixExtensions_Suffix_System_Object_System_String_">SuffixExtensions.Suffix(object, string)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage__ctor_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.#ctor*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage__ctor_System_String_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.#ctor(System.String)">
+    <span dir="auto">StopWordLanguage(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public StopWordLanguage(string value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Arabic_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Arabic*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Arabic" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Arabic">
+    <span dir="auto">Arabic</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Arabic { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Armenian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Armenian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Armenian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Armenian">
+    <span dir="auto">Armenian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Armenian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Basque_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Basque*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Basque" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Basque">
+    <span dir="auto">Basque</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Basque { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Bengali_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Bengali*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Bengali" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Bengali">
+    <span dir="auto">Bengali</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Bengali { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Brazilian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Brazilian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Brazilian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Brazilian">
+    <span dir="auto">Brazilian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Brazilian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Bulgarian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Bulgarian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Bulgarian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Bulgarian">
+    <span dir="auto">Bulgarian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Bulgarian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Catalan_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Catalan*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Catalan" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Catalan">
+    <span dir="auto">Catalan</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Catalan { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Czech_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Czech*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Czech" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Czech">
+    <span dir="auto">Czech</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Czech { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Danish_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Danish*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Danish" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Danish">
+    <span dir="auto">Danish</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Danish { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Dutch_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Dutch*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Dutch" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Dutch">
+    <span dir="auto">Dutch</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L45"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Dutch { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_English_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.English*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_English" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.English">
+    <span dir="auto">English</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage English { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Estonian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Estonian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Estonian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Estonian">
+    <span dir="auto">Estonian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Estonian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Finnish_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Finnish*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Finnish" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Finnish">
+    <span dir="auto">Finnish</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Finnish { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_French_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.French*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_French" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.French">
+    <span dir="auto">French</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage French { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Galician_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Galician*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Galician" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Galician">
+    <span dir="auto">Galician</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L50"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Galician { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_German_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.German*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_German" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.German">
+    <span dir="auto">German</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage German { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Greek_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Greek*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Greek" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Greek">
+    <span dir="auto">Greek</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L52"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Greek { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Hindi_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Hindi*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Hindi" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Hindi">
+    <span dir="auto">Hindi</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L53"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Hindi { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Hungarian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Hungarian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Hungarian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Hungarian">
+    <span dir="auto">Hungarian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Hungarian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Indonesian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Indonesian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Indonesian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Indonesian">
+    <span dir="auto">Indonesian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L55"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Indonesian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Irish_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Irish*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Irish" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Irish">
+    <span dir="auto">Irish</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L56"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Irish { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Italian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Italian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Italian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Italian">
+    <span dir="auto">Italian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L57"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Italian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Latvian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Latvian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Latvian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Latvian">
+    <span dir="auto">Latvian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L58"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Latvian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Lithuanian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Lithuanian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Lithuanian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Lithuanian">
+    <span dir="auto">Lithuanian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Lithuanian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_None_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.None*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_None" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.None">
+    <span dir="auto">None</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage None { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Norwegian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Norwegian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Norwegian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Norwegian">
+    <span dir="auto">Norwegian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L61"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Norwegian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Persian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Persian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Persian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Persian">
+    <span dir="auto">Persian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L62"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Persian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Portuguese_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Portuguese*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Portuguese" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Portuguese">
+    <span dir="auto">Portuguese</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L63"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Portuguese { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Romanian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Romanian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Romanian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Romanian">
+    <span dir="auto">Romanian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L64"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Romanian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Russian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Russian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Russian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Russian">
+    <span dir="auto">Russian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L65"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Russian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Serbian_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Serbian*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Serbian" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Serbian">
+    <span dir="auto">Serbian</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Serbian { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Sorani_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Sorani*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Sorani" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Sorani">
+    <span dir="auto">Sorani</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Sorani { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Spanish_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Spanish*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Spanish" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Spanish">
+    <span dir="auto">Spanish</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Spanish { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Swedish_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Swedish*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Swedish" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Swedish">
+    <span dir="auto">Swedish</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L69"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Swedish { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Thai_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Thai*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Thai" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Thai">
+    <span dir="auto">Thai</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L70"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Thai { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Turkish_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Turkish*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Turkish" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Turkish">
+    <span dir="auto">Turkish</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L71"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static StopWordLanguage Turkish { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Value_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Value*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Value" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Value">
+    <span dir="auto">Value</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Value { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Equals_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Equals*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Equals_Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Equals(Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage)">
+    <span dir="auto">Equals(StopWordLanguage)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L80"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Equals(StopWordLanguage other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Equals_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Equals*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Equals_System_Object_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.Equals(System.Object)">
+    <span dir="auto">Equals(object)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool Equals(object obj)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>obj</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_GetHashCode_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.GetHashCode*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_GetHashCode" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.GetHashCode">
+    <span dir="auto">GetHashCode()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L78"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override int GetHashCode()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_ToString_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.ToString*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_ToString" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.ToString">
+    <span dir="auto">ToString()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L73"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_op_Equality_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.op_Equality*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_op_Equality_Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.op_Equality(Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage,Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage)">
+    <span dir="auto">operator ==(StopWordLanguage, StopWordLanguage)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator ==(StopWordLanguage a, StopWordLanguage b)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>a</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+    <dt><code>b</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_op_Implicit_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.op_Implicit*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_op_Implicit_Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage__System_String" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.op_Implicit(Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage)~System.String">
+    <span dir="auto">implicit operator string(StopWordLanguage)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L75"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator string(StopWordLanguage @enum)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enum</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_op_Implicit_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.op_Implicit*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_op_Implicit_System_String__Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.op_Implicit(System.String)~Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage">
+    <span dir="auto">implicit operator StopWordLanguage(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator StopWordLanguage(string value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_op_Inequality_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.op_Inequality*" data-overload></a>
+
+  <h3 id="Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_op_Inequality_Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_Elastic_Clients_Elasticsearch_Analysis_StopWordLanguage_" data-uid="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.op_Inequality(Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage,Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage)">
+    <span dir="auto">operator !=(StopWordLanguage, StopWordLanguage)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/elastic/elasticsearch-net/blob/9.6.1/src/Elastic.Clients.Elasticsearch/_Generated/Types/Analysis/StopWordLanguage.g.cs/#L83"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool operator !=(StopWordLanguage a, StopWordLanguage b)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>a</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+    <dt><code>b</code> <a class="xref" href="Elastic.Clients.Elasticsearch.Analysis.StopWordLanguage.html">StopWordLanguage</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
