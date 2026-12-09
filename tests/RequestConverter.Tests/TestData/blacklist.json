@@ -535,41 +535,6 @@
 		"failsConversion": true
 	},
 	{
-		"digest": "1445ca2e813ed1c25504107b4b11760e",
-		"reason": "WaitForActiveShards is IStringable, so the transport stores the query parameter as a string; the strongly-typed getter the converter reads throws InvalidCastException during conversion.",
-		"failsConversion": true
-	},
-	{
-		"digest": "1b3762712c14a19e8c2956b4f530d327",
-		"reason": "WaitForActiveShards is IStringable, so the transport stores the query parameter as a string; the strongly-typed getter the converter reads throws InvalidCastException during conversion.",
-		"failsConversion": true
-	},
-	{
-		"digest": "691fe20d467324ed43a36fd15852c492",
-		"reason": "WaitForActiveShards is IStringable, so the transport stores the query parameter as a string; the strongly-typed getter the converter reads throws InvalidCastException during conversion.",
-		"failsConversion": true
-	},
-	{
-		"digest": "73646c12ad33a813ab2280f1dc83500e",
-		"reason": "WaitForActiveShards is IStringable, so the transport stores the query parameter as a string; the strongly-typed getter the converter reads throws InvalidCastException during conversion.",
-		"failsConversion": true
-	},
-	{
-		"digest": "7c5e41a7c0075d87b8f8348a6efa990c",
-		"reason": "WaitForActiveShards is IStringable, so the transport stores the query parameter as a string; the strongly-typed getter the converter reads throws InvalidCastException during conversion.",
-		"failsConversion": true
-	},
-	{
-		"digest": "a3464bd6f0a61623562162859566b078",
-		"reason": "WaitForActiveShards is IStringable, so the transport stores the query parameter as a string; the strongly-typed getter the converter reads throws InvalidCastException during conversion.",
-		"failsConversion": true
-	},
-	{
-		"digest": "fabe14480624a99e8ee42c7338672058",
-		"reason": "WaitForActiveShards is IStringable, so the transport stores the query parameter as a string; the strongly-typed getter the converter reads throws InvalidCastException during conversion.",
-		"failsConversion": true
-	},
-	{
 		"digest": "585b19369cb9b9763a7e8d405f009a47",
 		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
 		"failsConversion": true
