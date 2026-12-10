@@ -20,27 +20,8 @@ public sealed class SourceMarker<T>
 	}
 }
 
-internal sealed class SourceMarkerConverter<T> :
-	JsonConverter<SourceMarker<T>>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public SourceMarkerConverter(IElasticsearchClientSettings settings)
-	{
-		WrappedConverter = new SourceConverter<T>(settings);
-	}
-
-	public override SourceMarker<T> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, SourceMarker<T> value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class SourceMarkerConverter<T>(IElasticsearchClientSettings settings) :
+	MarkerTypeConverter<SourceMarker<T>>(new SourceConverter<T>(settings));
 
 internal sealed class SourceMarkerConverterFactory(IElasticsearchClientSettings settings) :
 	JsonConverterFactory
