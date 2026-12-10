@@ -26,24 +26,3 @@ internal sealed class FieldValuesConverter :
 		writer.WriteCollectionValue(options, value.Values, null);
 	}
 }
-
-internal sealed class SingleOrManyFieldValuesMarker;
-
-internal sealed class SingleOrManyFieldValuesMarkerConverter() :
-	MarkerTypeConverter<SingleOrManyFieldValuesMarker>(new SingleOrManyFieldValuesConverter());
-
-internal sealed class SingleOrManyFieldValuesConverter :
-	JsonConverter<FieldValues>
-{
-	public override FieldValues Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		var values = reader.ReadSingleOrManyCollectionValue<FieldValue>(options, null)!;
-
-		return new(values);
-	}
-
-	public override void Write(Utf8JsonWriter writer, FieldValues value, JsonSerializerOptions options)
-	{
-		writer.WriteSingleOrManyCollectionValue(options, value.Values, null);
-	}
-}
