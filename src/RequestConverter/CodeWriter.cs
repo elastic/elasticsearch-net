@@ -620,6 +620,15 @@ public sealed class CodeWriter
 	public string CurrentDescriptorParameter => "d" + _descriptorDepth;
 
 	/// <summary>
+	/// Whether the request descriptor chain being written extends a descriptor with a document type parameter. The
+	/// parameterless constructor of some of these descriptors takes the index from the document type, for example that of
+	/// <c>AnalyzeIndexRequestDescriptor&lt;TDocument&gt;</c>, so the generated chain of such a request writes
+	/// <c>.Index(null)</c> when the request has no index. The descriptor-mode <c>FormatCode</c> of such a request sets
+	/// this when it writes that descriptor, and the inline client call sets it for the overload that it names.
+	/// </summary>
+	internal bool ChainDescriptorHasDocumentType { get; set; }
+
+	/// <summary>
 	/// Writes one fluent call <c>.<paramref name="method"/>(args)</c> on its own line at the current indent, so a chain
 	/// reads one call per line. <paramref name="writeArgs"/> emits the argument list (omit for a no-arg call). Arguments
 	/// are value-position, so they render in object-initializer mode by default; pass
