@@ -62,7 +62,23 @@ public sealed class CodeWriter
 	// WriteInlineArgumentLabel.
 	private bool _inlineArgumentLabels;
 
-	public CodeWriter(FormattingOptions? options = null) => Options = options ?? FormattingOptions.Default;
+	// Whether WriteFluentDescriptorParams writes a list as values, keyed by the list object and shared with each probe
+	// writer created from this writer. A probe of a list writes the lists nested in its items, so a list decided again in
+	// each enclosing probe would double the work per level of nesting. Each decision is made by fresh probe writers in
+	// descriptor mode, so it depends on the list alone and holds wherever the same list is written.
+	private readonly Dictionary<object, bool> _paramsListsAsValues;
+
+	public CodeWriter(FormattingOptions? options = null)
+	{
+		Options = options ?? FormattingOptions.Default;
+		_paramsListsAsValues = new(ReferenceEqualityComparer.Instance);
+	}
+
+	private CodeWriter(CodeWriter owner)
+	{
+		Options = owner.Options;
+		_paramsListsAsValues = owner._paramsListsAsValues;
+	}
 
 	public FormattingOptions Options { get; }
 
@@ -749,13 +765,13 @@ public sealed class CodeWriter
 
 	/// <summary>
 	/// Whether <paramref name="writeBody"/> emits no text, probed against a scratch writer with the same options
-	/// (type refs and state recorded during the probe are discarded with it). The inline client call asks this
-	/// about the descriptor chain before writing anything: a non-empty chain wraps the method call onto its own
-	/// line, and that break precedes text the chain itself only produces later.
+	/// (type refs and state recorded during the probe are discarded with it). The probe runs
+	/// <paramref name="writeBody"/> once more over the whole body. It shares the params-list decisions of this writer,
+	/// so a params list in the body is decided once, whether the probe or this writer reaches it first.
 	/// </summary>
 	public bool WritesNothing(Action<CodeWriter> writeBody)
 	{
-		var probe = new CodeWriter(Options);
+		var probe = new CodeWriter(this);
 		writeBody(probe);
 		return probe._builder.Length == 0;
 	}
@@ -764,11 +780,12 @@ public sealed class CodeWriter
 	/// Whether <paramref name="writeBody"/> emits at least one line break, probed against a scratch writer with the
 	/// same options (type refs and state recorded during the probe are discarded with it). The inline client call
 	/// asks this about the request argument before writing anything: a multi-line argument wraps the method call
-	/// onto its own line, and that break precedes text the argument itself only produces later.
+	/// onto its own line, and that break precedes text the argument itself only produces later. The probe shares the
+	/// params-list decisions of this writer, as the one of <see cref="WritesNothing"/> does.
 	/// </summary>
 	public bool WritesMultipleLines(Action<CodeWriter> writeBody)
 	{
-		var probe = new CodeWriter(Options);
+		var probe = new CodeWriter(this);
 		writeBody(probe);
 		return probe._lineCount > 0;
 	}
@@ -825,9 +842,10 @@ public sealed class CodeWriter
 	/// Writes a fluent call whose arguments are a <c>params</c> array of descriptor-configuration lambdas, one per item:
 	/// <c>.<paramref name="method"/>(dN =&gt; dN…, dN =&gt; dN…)</c>. Used for collection-of-complex members, whose fluent
 	/// setter takes <c>params Action&lt;ItemDescriptor&gt;[]</c>. Each lambda body is written by
-	/// <paramref name="writeItem"/>. An item whose body is empty collapses to a bare <c>dN =&gt; dN</c> identity, which is
-	/// invalid, so such an item instead calls <paramref name="writeItem"/> again in object-initializer mode, where it emits
-	/// the item's value form (the <c>params ItemValue[]</c> overload also exists, so a value arg is assignment-compatible).
+	/// <paramref name="writeItem"/>. An item whose body is empty has no lambda form, because a bare <c>dN =&gt; dN</c>
+	/// identity is invalid. When one item has none, each item instead calls <paramref name="writeItem"/> in
+	/// object-initializer mode with an explicit constructor, where it emits the item's value form for the
+	/// <c>params ItemValue[]</c> overload.
 	/// </summary>
 	public CodeWriter WriteFluentDescriptorParams<T>(
 		string method,
@@ -851,6 +869,14 @@ public sealed class CodeWriter
 			}
 		}
 
+		// No overload of the setter takes a lambda beside a value, so one empty item puts each item into its value form.
+		// A target-typed new() matches both params overloads (CS0121), so each value names its type.
+		if (!_paramsListsAsValues.TryGetValue(items, out var asValues))
+		{
+			asValues = items.Any(item => WritesNothing(w => writeItem(w, item)));
+			_paramsListsAsValues[items] = asValues;
+		}
+
 		var first = true;
 		var linesBefore = _lineCount;
 		foreach (var item in items)
@@ -860,17 +886,20 @@ public sealed class CodeWriter
 
 			first = false;
 
-			if (!TryWriteDescriptorLambda(_builder.Length, w => writeItem(w, item), out _))
+			if (asValues)
 			{
-				// Empty configuration: replace the invalid identity lambda with the item's value form, which is
-				// value-position and so must render in object-initializer mode.
 				using var _oi = ForceObjectInitializer();
+				using var _ec = ForceExplicitConstructor();
 				writeItem(this, item);
+			}
+			else
+			{
+				TryWriteDescriptorLambda(_builder.Length, w => writeItem(w, item), out _);
 			}
 		}
 
-		// Close on its own line when any item lambda spanned multiple lines (each starts its first call on a new line);
-		// otherwise stay inline. The line-count delta cascades upward, so an ancestor whose only call is this one also wraps.
+		// Close on its own line when any item spanned multiple lines, otherwise stay inline. The line-count delta cascades
+		// upward, so an ancestor whose only call is this one also wraps.
 		return _lineCount > linesBefore ? WriteLine().Write(")") : Write(")");
 	}
 
