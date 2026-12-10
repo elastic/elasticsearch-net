@@ -17,8 +17,7 @@ namespace RequestConverter;
 /// <param name="DescriptorGenericArity">The full generic-parameter count of the descriptor-action overload whose
 /// value parameters match the request's chain-head constructor - the count an inline descriptor call must spell
 /// explicitly, since a lambda argument lets the compiler infer nothing on its own (e.g. <c>2</c> for
-/// <c>UpdateAsync&lt;TDocument, TPartialDocument&gt;(IndexName, Id, Action&lt;…&gt;)</c>). <c>-1</c> means no such
-/// overload exists, so the inline descriptor call falls back to the inline request form; <c>0</c> means a
+/// <c>UpdateAsync&lt;TDocument, TPartialDocument&gt;(IndexName, Id, Action&lt;…&gt;)</c>). <c>0</c> means a
 /// non-generic overload, so nothing is spelled.</param>
 /// <param name="TypedDescriptorGenericArity">The full generic-parameter count of the matching descriptor-action
 /// overload whose descriptor has more type parameters than the descriptor of the overload that
@@ -28,4 +27,4 @@ namespace RequestConverter;
 /// count, so <c>SearchAsync&lt;TDocument, TDocumentResponse&gt;</c> leaves <c>search</c> at <c>0</c>. A chain in
 /// strongly-typed-document mode writes each field as a bare <c>x =&gt; x.Path</c> lambda, which only the descriptor with
 /// the document type parameter accepts.</param>
-public readonly record struct ClientCallInfo(string SubClient, string Method, int ResponseGenericArity, int DescriptorGenericArity, int TypedDescriptorGenericArity = 0);
+public readonly record struct ClientCallInfo(string SubClient, string Method, int ResponseGenericArity, int DescriptorGenericArity, int TypedDescriptorGenericArity);

@@ -216,10 +216,7 @@ public sealed class RequestConverter
 	/// </summary>
 	private static void WriteInlineClientCall(CodeWriter writer, ClientCallInfo clientMethod, ICodeFormattable formattable)
 	{
-		// A negative descriptor arity means no client overload accepts the hoisted arguments plus a configuration
-		// lambda, so even a split-capable request has to take the request form here.
 		if (writer.Options.SyntaxMode == SyntaxMode.Descriptor
-			&& clientMethod.DescriptorGenericArity >= 0
 			&& formattable is IClientCallFormattable descriptorFormattable)
 		{
 			// The wrap decision must precede the prefix, but whether the chain is empty only shows once it is
@@ -264,13 +261,10 @@ public sealed class RequestConverter
 			return;
 		}
 
-		// The argument is a request, so it must render as one even in descriptor mode - a split-capable
-		// request's FormatCode would otherwise emit a descriptor the request overload does not accept. The root
-		// argument must also name its type: a target-typed new() is ambiguous against the client method's
+		// The root argument must name its type: a target-typed new() is ambiguous against the client method's
 		// overload set (request vs. descriptor-action overloads).
 		void WriteRequestArgument(CodeWriter w)
 		{
-			using var _objectInitializer = w.ForceObjectInitializer();
 			w.ForceNextExplicitConstructor();
 			formattable.FormatCode(w);
 		}
