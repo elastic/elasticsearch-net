@@ -16,7 +16,7 @@ public readonly partial struct WaitForActiveShards :
 	, IParsable<WaitForActiveShards>
 #endif
 {
-	public static WaitForActiveShards All = new("all");
+	public static readonly WaitForActiveShards All = new("all");
 
 	public WaitForActiveShards(string value) => Value = value;
 
