@@ -62,7 +62,7 @@ internal sealed class TimeSpanSecondsConverter :
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
 	{
-		writer.WriteNumberValue(value.Seconds);
+		writer.WriteNumberValue((long)value.TotalSeconds);
 	}
 }
 
@@ -115,7 +115,7 @@ internal sealed class TimeSpanMillisConverter :
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
 	{
-		writer.WriteNumberValue(value.Milliseconds);
+		writer.WriteNumberValue((long)value.TotalMilliseconds);
 	}
 }
 
