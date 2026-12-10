@@ -707,25 +707,26 @@ public sealed class CodeWriter
 	/// <c>.<paramref name="method"/>(dN =&gt; dN.A(..).B(..))</c>. <paramref name="writeBody"/> emits the nested chain
 	/// (typically a nested value's <c>FormatCode</c>), which appends onto the fresh parameter <c>dN</c> allocated by
 	/// nesting depth so lambdas never shadow. When the body emits nothing (an empty nested object, e.g. a no-field
-	/// variant), the identity lambda <c>dN =&gt; dN</c> would be invalid C#: if <paramref name="writeEmpty"/> is supplied it
-	/// emits that argument instead (the value form, for a setter with no no-arg overload), otherwise this collapses to the
-	/// no-arg overload <c>.<paramref name="method"/>()</c> (which exists for a configurable-optional member).
+	/// variant), the identity lambda <c>dN =&gt; dN</c> would be invalid C#: if <paramref name="writeValueWhenEmpty"/> is
+	/// set, this calls <paramref name="writeBody"/> again in object-initializer mode, where it emits the value form (for a
+	/// setter with no no-arg overload), otherwise this collapses to the no-arg overload <c>.<paramref name="method"/>()</c>
+	/// (which exists for a configurable-optional member).
 	/// </summary>
-	public CodeWriter WriteFluentDescriptorCall(string method, Action<CodeWriter> writeBody, Action<CodeWriter>? writeEmpty = null)
+	public CodeWriter WriteFluentDescriptorCall(string method, Action<CodeWriter> writeBody, bool writeValueWhenEmpty = false)
 	{
 		WriteLine();
 		Write(".").Write(method).Write("(");
 
 		if (!TryWriteDescriptorLambda(_builder.Length, writeBody, out var multiline))
 		{
-			if (writeEmpty is not null)
+			if (writeValueWhenEmpty)
 			{
 				// The empty fallback is a value argument to a setter that also has an Action<Descriptor>
 				// overload, so it must render as an object-initializer value with an explicit constructor
 				// (a target-typed new() would be ambiguous, CS0121).
 				using var _oi = ForceObjectInitializer();
 				using var _ec = ForceExplicitConstructor();
-				writeEmpty(this);
+				writeBody(this);
 			}
 
 			return Write(")");
@@ -815,15 +816,14 @@ public sealed class CodeWriter
 	/// Writes a fluent call whose arguments are a <c>params</c> array of descriptor-configuration lambdas, one per item:
 	/// <c>.<paramref name="method"/>(dN =&gt; dN…, dN =&gt; dN…)</c>. Used for collection-of-complex members, whose fluent
 	/// setter takes <c>params Action&lt;ItemDescriptor&gt;[]</c>. Each lambda body is written by
-	/// <paramref name="writeItem"/>; an item whose body is empty collapses to a bare <c>dN =&gt; dN</c> identity, which is
-	/// invalid, so such an item instead emits the item's object-initializer value via <paramref name="writeFallback"/>
-	/// (the <c>params ItemValue[]</c> overload also exists, so a value arg is assignment-compatible).
+	/// <paramref name="writeItem"/>. An item whose body is empty collapses to a bare <c>dN =&gt; dN</c> identity, which is
+	/// invalid, so such an item instead calls <paramref name="writeItem"/> again in object-initializer mode, where it emits
+	/// the item's value form (the <c>params ItemValue[]</c> overload also exists, so a value arg is assignment-compatible).
 	/// </summary>
 	public CodeWriter WriteFluentDescriptorParams<T>(
 		string method,
 		IEnumerable<T> items,
 		Action<CodeWriter, T> writeItem,
-		Action<CodeWriter, T> writeFallback,
 		Action<CodeWriter>? writeEmpty = null)
 	{
 		WriteLine();
@@ -856,7 +856,7 @@ public sealed class CodeWriter
 				// Empty configuration: replace the invalid identity lambda with the item's value form, which is
 				// value-position and so must render in object-initializer mode.
 				using var _oi = ForceObjectInitializer();
-				writeFallback(this, item);
+				writeItem(this, item);
 			}
 		}
 
