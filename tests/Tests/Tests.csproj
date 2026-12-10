@@ -43,6 +43,7 @@
     <Compile Include="Document\Multiple\BulkAll\BulkAllDisposeTests.cs" />
     <Compile Include="IndexManagement\GetFieldMappingResponseTests.cs" />
     <Compile Include="IndexManagement\OptionalValueBodyTests.cs" />
+    <Compile Include="Serialization\DatafeedTimingStatsTests.cs" />
     <Compile Include="XunitBootstrap.cs" />
   </ItemGroup>
 </Project>
