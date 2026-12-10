@@ -854,10 +854,10 @@ public sealed class CodeWriter
 	/// onto the lambda's helper receiver. <paramref name="writeKey"/> emits the key argument; <paramref name="writeValue"/>
 	/// emits the value's descriptor chain onto the fresh parameter <c>dN</c> (allocated by nesting depth so lambdas never
 	/// shadow). When an entry's value body is empty (a no-field value), the identity lambda <c>dN =&gt; dN</c> would be
-	/// invalid, so that entry instead emits its value form via <paramref name="writeValueFallback"/> (the scalar
-	/// <c>.<paramref name="method"/>(key, value)</c> overload also exists, so a value arg is assignment-compatible).
-	/// For an entry whose value is <c>null</c>, neither value writer runs and the call is
-	/// <c>.<paramref name="method"/>(key, null)</c> when <paramref name="nullableValue"/> is true, or
+	/// invalid, so that entry instead calls <paramref name="writeValue"/> again in object-initializer mode, where it
+	/// emits the value form (the scalar <c>.<paramref name="method"/>(key, value)</c> overload also exists, so a value
+	/// arg is assignment-compatible). For an entry whose value is <c>null</c>, <paramref name="writeValue"/> does not
+	/// run and the call is <c>.<paramref name="method"/>(key, null)</c> when <paramref name="nullableValue"/> is true, or
 	/// <c>.<paramref name="method"/>(key, (TValue)null!)</c> when it is false. The caller passes
 	/// <paramref name="nullableValue"/> because <typeparamref name="TValue"/> says neither whether the value parameter
 	/// of the client method is nullable nor whether its overload has the higher priority.
@@ -867,7 +867,6 @@ public sealed class CodeWriter
 		IEnumerable<KeyValuePair<TKey, TValue>> entries,
 		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeKey,
 		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeValue,
-		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeValueFallback,
 		bool nullableValue = false)
 	{
 		foreach (var entry in entries)
@@ -905,7 +904,7 @@ public sealed class CodeWriter
 				// object-initializer value with an explicit constructor (a target-typed new() would be ambiguous, CS0121).
 				using var _oi = ForceObjectInitializer();
 				using var _ec = ForceExplicitConstructor();
-				writeValueFallback(this, entry);
+				writeValue(this, entry);
 			}
 
 			// When the value lambda spanned multiple lines, close ")" on its own line at the entry call's indent.
