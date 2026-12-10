@@ -29,27 +29,8 @@ internal sealed class FieldValuesConverter :
 
 internal sealed class SingleOrManyFieldValuesMarker;
 
-internal sealed class SingleOrManyFieldValuesMarkerConverter :
-	JsonConverter<SingleOrManyFieldValuesMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public SingleOrManyFieldValuesMarkerConverter()
-	{
-		WrappedConverter = new SingleOrManyFieldValuesConverter();
-	}
-
-	public override SingleOrManyFieldValuesMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, SingleOrManyFieldValuesMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class SingleOrManyFieldValuesMarkerConverter() :
+	MarkerTypeConverter<SingleOrManyFieldValuesMarker>(new SingleOrManyFieldValuesConverter());
 
 internal sealed class SingleOrManyFieldValuesConverter :
 	JsonConverter<FieldValues>

@@ -12,27 +12,8 @@ namespace Elastic.Clients.Elasticsearch.Serialization;
 
 internal sealed class ScriptSourceMarker;
 
-internal sealed class ScriptSourceMarkerConverter :
-	JsonConverter<ScriptSourceMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public ScriptSourceMarkerConverter()
-	{
-		WrappedConverter = new ScriptSourceConverter();
-	}
-
-	public override ScriptSourceMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, ScriptSourceMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class ScriptSourceMarkerConverter() :
+	MarkerTypeConverter<ScriptSourceMarker>(new ScriptSourceConverter());
 
 /// <summary>
 /// Reads a script source, which the client exposes as text. A search template can also give its source as a JSON
