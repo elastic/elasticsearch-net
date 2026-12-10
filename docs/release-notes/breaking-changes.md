@@ -19,6 +19,31 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 %
 % ::::
 
+## Next version [elasticsearch-net-client-nextversion-breaking-changes]
+
+### Overview
+
+- [1. `WaitForActiveShards` is a URL parameter](#1-wait-for-active-shards)
+- [2. Removed `Q(string, IStringable)` overload of request types](#2-query-string-overload)
+
+### Breaking changes
+
+#### 1. `WaitForActiveShards` is a URL parameter [1-wait-for-active-shards]
+
+**Impact**: Low.
+
+`WaitForActiveShards` implements `IUrlParameter` and no longer implements `IStringable`. The change corrects two defects of the request properties of this type, for example `DeleteRequest.WaitForActiveShards`: reading the property after setting it threw an `InvalidCastException`, and setting it to `null` threw a `NullReferenceException`. The property now returns the value that was set, and setting it to `null` removes the query parameter.
+
+The parameterless `GetString()` is removed. Use `Value`, which holds the same text. For a `default` value, `GetString()` returned an empty string and `Value` is `null`. Code that passes a `WaitForActiveShards` where an `IStringable` is expected no longer compiles.
+
+`WaitForActiveShards.All` is `readonly`, so code that assigns it no longer compiles. Keep the value you need in a field or variable of your own.
+
+#### 2. Removed `Q(string, IStringable)` overload of request types [2-query-string-overload]
+
+**Impact**: Low.
+
+The protected method `Q(string, IStringable)` of the request base class `Request<TParameters>` is removed. A class that derives from a request type and calls it binds to `Q(string, object?)` after a recompile. A `WaitForActiveShards` argument needs no change, because the transport formats it through `IUrlParameter` and the query value stays the same. For an argument of a type of your own that implements `IStringable`, the transport formats the value without a call to `IStringable.GetString()`, so pass `value.GetString()` to keep the query value. A derived class compiled against an earlier version of the client fails with a `MissingMethodException` until it is recompiled.
+
 ## 9.6.0 [elasticsearch-net-client-960-breaking-changes]
 
 ### Overview
