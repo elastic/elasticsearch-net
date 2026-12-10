@@ -53,6 +53,15 @@ public sealed class ConversionFailureTests
 	public void Missing_body_of_bulk_throws_invalid_body() =>
 		Assert.Throws<InvalidBodyException>(() => Convert("bulk", null));
 
+	// Each body property of update is optional, so the body flag of the endpoint alone requires the body.
+	[Fact]
+	public void Missing_body_with_optional_properties_alone_throws_invalid_body()
+	{
+		var pathParameters = new Dictionary<string, string> { ["id"] = "1", ["index"] = "my-index" };
+
+		Assert.Throws<InvalidBodyException>(() => Convert("update", null, pathParameters: pathParameters));
+	}
+
 	[Fact]
 	public void Unparsable_query_parameter_throws_invalid_parameter_that_names_it()
 	{
