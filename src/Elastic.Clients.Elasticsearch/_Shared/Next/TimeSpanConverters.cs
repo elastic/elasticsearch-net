@@ -62,7 +62,8 @@ internal sealed class TimeSpanSecondsConverter :
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
 	{
-		writer.WriteNumberValue((long)value.TotalSeconds);
+		// Integer division, because TotalSeconds is a double and can round a long duration up to the next second.
+		writer.WriteNumberValue(value.Ticks / TimeSpan.TicksPerSecond);
 	}
 }
 
@@ -115,7 +116,8 @@ internal sealed class TimeSpanMillisConverter :
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
 	{
-		writer.WriteNumberValue((long)value.TotalMilliseconds);
+		// Integer division, because TotalMilliseconds is a double and can round a long duration up by a millisecond.
+		writer.WriteNumberValue(value.Ticks / TimeSpan.TicksPerMillisecond);
 	}
 }
 
