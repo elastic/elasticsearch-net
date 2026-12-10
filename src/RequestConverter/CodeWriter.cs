@@ -246,6 +246,24 @@ public sealed class CodeWriter
 	public CodeWriter WriteValue<T>(T value) => WriteValue((object?)value);
 
 	/// <summary>
+	/// Writes <c>null</c> when <paramref name="value"/> is <c>null</c>, and calls <paramref name="write"/> with the value
+	/// otherwise. A request can give a JSON <c>null</c> as the value of a pair or of a dictionary entry, for example to
+	/// remove a runtime field from a mapping, and the generated writers of most types read a member of the value. A
+	/// request can also leave an optional path value unset, for example the id of <c>POST /idx/_doc</c>, and the head
+	/// argument that carries it is positional, so it cannot be left out and is written as <c>null</c>.
+	/// <typeparamref name="T"/> has no constraint, so the generated code passes a class, a struct and a nullable value
+	/// type through the same call.
+	/// </summary>
+	public CodeWriter WriteNullOr<T>(T value, Action<CodeWriter, T> write)
+	{
+		if (value is null)
+			return Write("null");
+
+		write(this, value);
+		return this;
+	}
+
+	/// <summary>
 	/// Whether <paramref name="value"/> should be rendered as a property assignment. Filters out
 	/// <c>null</c> and the "Undefined" <see cref="JsonElement"/> (<c>default(JsonElement)</c>), which
 	/// arises for an unset open-generic value-type property, e.g. a generic request's
