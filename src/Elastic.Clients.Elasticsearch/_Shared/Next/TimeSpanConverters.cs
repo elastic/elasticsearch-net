@@ -211,18 +211,23 @@ internal sealed class TimeSpanSecondsFloatConverter :
 			Span<byte> tmp = stackalloc byte[64];
 			var bytes = tmp[..reader.GetValueBytes(tmp)];
 			if (Utf8Parser.TryParse(bytes, out double value, out var consumed) && consumed == bytes.Length)
-				return TimeSpan.FromSeconds(value);
+				return SecondsToTimeSpan(value);
 		}
 
 		reader.ValidateToken(JsonTokenType.Number);
 
-		return TimeSpan.FromSeconds(reader.GetDouble());
+		return SecondsToTimeSpan(reader.GetDouble());
 	}
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
 	{
 		writer.WriteNumberValue(value.TotalSeconds);
 	}
+
+	// TimeSpan.FromSeconds(double) rounds to a whole millisecond on .NET Framework. This is its arithmetic on .NET,
+	// which truncates to whole ticks, so that each target keeps the fraction.
+	private static TimeSpan SecondsToTimeSpan(double seconds) =>
+		TimeSpan.FromTicks((long)(seconds * TimeSpan.TicksPerSecond));
 }
 
 #endregion TimeSpanSecondsFloat
@@ -264,18 +269,23 @@ internal sealed class TimeSpanMillisFloatConverter :
 			Span<byte> tmp = stackalloc byte[64];
 			var bytes = tmp[..reader.GetValueBytes(tmp)];
 			if (Utf8Parser.TryParse(bytes, out double value, out var consumed) && consumed == bytes.Length)
-				return TimeSpan.FromMilliseconds(value);
+				return MillisecondsToTimeSpan(value);
 		}
 
 		reader.ValidateToken(JsonTokenType.Number);
 
-		return TimeSpan.FromMilliseconds(reader.GetDouble());
+		return MillisecondsToTimeSpan(reader.GetDouble());
 	}
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
 	{
 		writer.WriteNumberValue(value.TotalMilliseconds);
 	}
+
+	// TimeSpan.FromMilliseconds(double) rounds to a whole millisecond on .NET Framework. This is its arithmetic on .NET,
+	// which truncates to whole ticks, so that each target keeps the fraction.
+	private static TimeSpan MillisecondsToTimeSpan(double milliseconds) =>
+		TimeSpan.FromTicks((long)(milliseconds * TimeSpan.TicksPerMillisecond));
 }
 
 #endregion TimeSpanMillisFloat
