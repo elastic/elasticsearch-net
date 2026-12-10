@@ -50,6 +50,10 @@ public sealed class ConversionFailureTests
 		Assert.Throws<InvalidBodyException>(() => Convert("eql.search", null));
 
 	[Fact]
+	public void Missing_body_of_bulk_throws_invalid_body() =>
+		Assert.Throws<InvalidBodyException>(() => Convert("bulk", null));
+
+	[Fact]
 	public void Unparsable_query_parameter_throws_invalid_parameter_that_names_it()
 	{
 		var queryParameters = new Dictionary<string, string> { ["typed_keys"] = "not a boolean" };
