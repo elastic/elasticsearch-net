@@ -35,11 +35,6 @@
 		"failsConversion": true
 	},
 	{
-		"digest": "7fde3ff91c4a2e7080444af37d5cd287",
-		"reason": "ESQL named query parameters are not captured in the spec.",
-		"failsConversion": true
-	},
-	{
 		"digest": "c4272ad0309ffbcbe9ce96bf9fb4352a",
 		"reason": "No simplified single-or-many as a dictionary value.",
 		"failsConversion": true
