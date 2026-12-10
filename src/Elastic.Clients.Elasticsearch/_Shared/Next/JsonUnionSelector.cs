@@ -32,7 +32,8 @@ internal enum JsonTokenTypes
 	String = 1 << JsonTokenType.String | 1 << JsonTokenType.PropertyName,
 	Number = 1 << JsonTokenType.Number,
 	True = 1 << JsonTokenType.True,
-	False = 1 << JsonTokenType.False
+	False = 1 << JsonTokenType.False,
+	Null = 1 << JsonTokenType.Null
 }
 
 internal static class JsonUnionSelector
