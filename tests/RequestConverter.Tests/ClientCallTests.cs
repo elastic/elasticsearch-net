@@ -94,7 +94,7 @@ public sealed class ClientCallTests
 	{
 		var result = Convert("esql.query", """{"query":"FROM library"}""", new FormattingOptions());
 
-		Assert.Equal(new ClientCallInfo("Esql", "Query", 0, 0), result.ClientCall);
+		Assert.Equal(new ClientCallInfo("Esql", "Query", 0, 0, 1), result.ClientCall);
 	}
 
 	[Fact]
@@ -357,5 +357,37 @@ public sealed class ClientCallTests
 		var result = Convert("search", """{"query":{"match_all":{}}}""", options);
 
 		Assert.StartsWith("var response = await client\n    .SearchAsync<MyDocument>(", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Inline_descriptor_typed_document_mode_names_the_typed_descriptor_overload()
+	{
+		var options = new FormattingOptions
+		{
+			ClientCallFormat = ClientCallFormat.Inline,
+			SyntaxMode = SyntaxMode.Descriptor,
+			UseStronglyTypedDocument = true
+		};
+		var result = Convert("delete_by_query", """{"query":{"term":{"user.id":"kimchy"}}}""", options,
+			new Dictionary<string, string> { ["index"] = "my-index-000001" });
+
+		Assert.StartsWith("var response = await client\n    .DeleteByQueryAsync<MyDocument>(indices: ", result.Code,
+			StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Inline_descriptor_typed_document_mode_keeps_the_plain_overload_without_a_lambda()
+	{
+		var options = new FormattingOptions
+		{
+			ClientCallFormat = ClientCallFormat.Inline,
+			SyntaxMode = SyntaxMode.Descriptor,
+			UseStronglyTypedDocument = true
+		};
+		var result = Convert("delete_by_query", "{}", options,
+			new Dictionary<string, string> { ["index"] = "my-index-000001" });
+
+		Assert.StartsWith("var response = await client.DeleteByQueryAsync(indices: ", result.Code,
+			StringComparison.Ordinal);
 	}
 }
