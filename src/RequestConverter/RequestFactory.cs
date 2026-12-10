@@ -65,11 +65,10 @@ internal static partial class RequestFactory
 		return request ?? throw new InvalidBodyException($"The body of the '{id}' request must be a JSON object.");
 	}
 
-	// An empty text alone is rejected here. A null body is a request that has no body, and DeserializeBody reads it
-	// as an empty object for these requests too.
+	// A host passes null for a request that has no body, so null and the empty text both mean that the body is missing.
 	private static T DeserializeRequiredBody<T>(Serializer serializer, string? body, string id)
 		where T : Request =>
-		body is { Length: 0 }
+		string.IsNullOrEmpty(body)
 			? throw new InvalidBodyException($"The '{id}' request requires a body.")
 			: DeserializeBody<T>(serializer, body, id);
 
