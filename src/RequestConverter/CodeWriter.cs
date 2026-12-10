@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 
 namespace RequestConverter;
@@ -266,7 +267,9 @@ public sealed class CodeWriter
 
 	// Re-indented from scratch (2-space, rooted at column 0) rather than emitting the source document's own
 	// whitespace, so the raw-string literal reads as cleanly nested JSON regardless of how the example was formatted.
-	private static readonly JsonSerializerOptions IndentedJsonOptions = new() { WriteIndented = true };
+	// The relaxed encoder is safe here because the text lands in a C# string literal of a sample and in no HTML page or
+	// script, which is the case its name warns of.
+	private static readonly JsonSerializerOptions IndentedJsonOptions = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, WriteIndented = true };
 
 	/// <summary>
 	/// Emits a <see cref="JsonElement"/> as a <c>Deserialize&lt;JsonElement&gt;("…")</c> call. Objects and arrays are
