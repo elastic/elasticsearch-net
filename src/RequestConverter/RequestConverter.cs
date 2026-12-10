@@ -234,9 +234,11 @@ public sealed class RequestConverter
 			// A strongly-typed chain writes its fields as lambdas over the document type, and only the descriptor with a
 			// document type parameter accepts them. The empty chain above keeps the plain overload, because the client
 			// has no typed overload for the head arguments alone (no DeleteByQueryAsync<TDocument>(Indices)).
-			var descriptorGenericArity = writer.Options.UseStronglyTypedDocument && clientMethod.TypedDescriptorGenericArity != 0
+			var typedOverload = writer.Options.UseStronglyTypedDocument && clientMethod.TypedDescriptorGenericArity != 0;
+			var descriptorGenericArity = typedOverload
 				? clientMethod.TypedDescriptorGenericArity
 				: clientMethod.DescriptorGenericArity;
+			writer.ChainDescriptorHasDocumentType = typedOverload || clientMethod.DescriptorHasDocumentType;
 
 			WriteClientCallReceiver(writer, clientMethod);
 			writer.WriteLine();

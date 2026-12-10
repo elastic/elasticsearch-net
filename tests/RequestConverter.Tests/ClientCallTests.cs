@@ -94,7 +94,7 @@ public sealed class ClientCallTests
 	{
 		var result = Convert("esql.query", """{"query":"FROM library"}""", new FormattingOptions());
 
-		Assert.Equal(new ClientCallInfo("Esql", "Query", 0, 0, 1), result.ClientCall);
+		Assert.Equal(new ClientCallInfo("Esql", "Query", 0, 0, 1, false), result.ClientCall);
 	}
 
 	[Fact]
