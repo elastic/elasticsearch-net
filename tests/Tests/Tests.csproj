@@ -41,6 +41,7 @@
     <Compile Include="ClientConcepts\OpenTelemetry\OpenTelemetryTests.cs" />
     <Compile Include="Common\UrlParameters\WaitForActiveShards\WaitForActiveShardsTests.cs" />
     <Compile Include="Document\Multiple\BulkAll\BulkAllDisposeTests.cs" />
+    <Compile Include="IndexManagement\AnalyzeIndexRequestTests.cs" />
     <Compile Include="IndexManagement\OptionalValueBodyTests.cs" />
     <Compile Include="Serialization\DatafeedTimingStatsTests.cs" />
     <Compile Include="XunitBootstrap.cs" />
