@@ -27,4 +27,9 @@ namespace RequestConverter;
 /// count, so <c>SearchAsync&lt;TDocument, TDocumentResponse&gt;</c> leaves <c>search</c> at <c>0</c>. A chain in
 /// strongly-typed-document mode writes each field as a bare <c>x =&gt; x.Path</c> lambda, which only the descriptor with
 /// the document type parameter accepts.</param>
-public readonly record struct ClientCallInfo(string SubClient, string Method, int ResponseGenericArity, int DescriptorGenericArity, int TypedDescriptorGenericArity);
+/// <param name="DescriptorHasDocumentType">Whether the descriptor of the overload that
+/// <paramref name="DescriptorGenericArity"/> counts has a document type parameter, as for
+/// <c>MultiGetAsync&lt;TDocument&gt;(Action&lt;MultiGetRequestDescriptor&lt;TDocument&gt;&gt;)</c>, which has no overload on a
+/// plain descriptor. The parameterless constructor of such a descriptor can take the index from the document type, so
+/// the inline call passes this on to the chain through <see cref="CodeWriter.ChainDescriptorHasDocumentType"/>.</param>
+public readonly record struct ClientCallInfo(string SubClient, string Method, int ResponseGenericArity, int DescriptorGenericArity, int TypedDescriptorGenericArity, bool DescriptorHasDocumentType);
