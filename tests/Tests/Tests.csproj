@@ -40,6 +40,7 @@
     <Compile Include="Bulk\CreateResponseItemTests.cs" />
     <Compile Include="ClientConcepts\OpenTelemetry\OpenTelemetryTests.cs" />
     <Compile Include="Document\Multiple\BulkAll\BulkAllDisposeTests.cs" />
+    <Compile Include="Serialization\TimeSpanConverterTests.cs" />
     <Compile Include="XunitBootstrap.cs" />
   </ItemGroup>
 </Project>
