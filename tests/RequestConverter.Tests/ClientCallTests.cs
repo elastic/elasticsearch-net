@@ -402,6 +402,80 @@ public sealed class ClientCallTests
 			StringComparison.Ordinal);
 	}
 
+	// The parameterless constructor of the typed analyze descriptor takes the index from the document type, so the
+	// client would send this request to the default index of its settings, or throw when the settings have none.
+	[Fact]
+	public void Typed_descriptor_without_an_index_sets_the_index_to_null()
+	{
+		var options = new FormattingOptions
+		{
+			ClientCallFormat = ClientCallFormat.Inline,
+			SyntaxMode = SyntaxMode.Descriptor,
+			UseStronglyTypedDocument = true
+		};
+		var result = Convert("indices.analyze", """{"analyzer":"standard","text":"x"}""", options);
+
+		Assert.StartsWith(
+			"var response = await client.Indices\n"
+			+ "    .AnalyzeAsync<MyDocument>(d1 => d1\n"
+			+ "        .Index(null)\n"
+			+ "        .Analyzer(\"standard\")",
+			result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Typed_descriptor_with_an_index_keeps_the_index()
+	{
+		var options = new FormattingOptions
+		{
+			ClientCallFormat = ClientCallFormat.Inline,
+			SyntaxMode = SyntaxMode.Descriptor,
+			UseStronglyTypedDocument = true
+		};
+		var result = Convert("indices.analyze", """{"analyzer":"standard","text":"x"}""", options,
+			new Dictionary<string, string> { ["index"] = "my-index" });
+
+		Assert.Contains(".Index(\"my-index\")", result.Code, StringComparison.Ordinal);
+		Assert.DoesNotContain(".Index(null)", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Descriptor_without_the_document_type_writes_no_index()
+	{
+		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("indices.analyze", """{"analyzer":"standard","text":"x"}""", options);
+
+		Assert.DoesNotContain(".Index(", result.Code, StringComparison.Ordinal);
+	}
+
+	// The client has no mget overload on a plain descriptor, so the string mode builds the typed descriptor too.
+	[Fact]
+	public void Descriptor_overload_with_the_document_type_sets_the_index_to_null_in_string_mode()
+	{
+		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("mget", """{"docs":[{"_index":"my-index","_id":"1"}]}""", options);
+
+		Assert.StartsWith(
+			"var response = await client\n"
+			+ "    .MultiGetAsync<JsonElement>(d1 => d1\n"
+			+ "        .Index(null)\n"
+			+ "        .Docs(",
+			result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Standalone_typed_descriptor_without_an_index_sets_the_index_to_null()
+	{
+		var options = new FormattingOptions { SyntaxMode = SyntaxMode.Descriptor, UseStronglyTypedDocument = true };
+		var result = Convert("indices.analyze", """{"analyzer":"standard","text":"x"}""", options);
+
+		Assert.StartsWith(
+			"new AnalyzeIndexRequestDescriptor<MyDocument>()\n"
+			+ "    .Index(null)\n"
+			+ "    .Analyzer(\"standard\")",
+			result.Code, StringComparison.Ordinal);
+	}
+
 	[Fact]
 	public void Rerank_input_of_objects_takes_the_object_arm()
 	{
