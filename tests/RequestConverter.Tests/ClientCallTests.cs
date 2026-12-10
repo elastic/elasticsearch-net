@@ -4,6 +4,10 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 
 using Xunit;
 
@@ -463,5 +467,47 @@ public sealed class ClientCallTests
 			+ "    .Index(null)\n"
 			+ "    .Analyzer(\"standard\")",
 			result.Code, StringComparison.Ordinal);
+	}
+
+	// The setter has a params overload of lambdas and one of values. A lambda beside a value matches neither (CS1729),
+	// and a target-typed new() matches both (CS0121). A list that fits on one line also closes on that line.
+	[Theory]
+	[InlineData(
+		"""{"aggs":{"r":{"range":{"field":"price","ranges":[{"to":100},{}]}}}}""",
+		".Ranges(new AggregationRange()\n"
+		+ "                {\n"
+		+ "                    To = 100d\n"
+		+ "                }, new AggregationRange()\n"
+		+ "                )")]
+	[InlineData(
+		"""{"aggs":{"r":{"range":{"field":"price","ranges":[{}]}}}}""",
+		".Ranges(new AggregationRange())")]
+	public void Descriptor_params_list_with_an_empty_item_writes_each_item_as_a_value(string body, string expected)
+	{
+		var options = new FormattingOptions { SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("search", body, options);
+
+		Assert.Contains(expected, result.Code, StringComparison.Ordinal);
+	}
+
+	// A params list probes its items before it writes them, and the probe writes the lists nested in those items. When a
+	// probe decides a nested list again, the time doubles per level, and 60 levels take years. Decided once per list, they
+	// take milliseconds, so only the doubling reaches the bound of 30 s. The conversion runs on a thread of its own, so
+	// the test fails at the bound instead of hanging the run.
+	[Fact]
+	public async Task Descriptor_mode_converts_params_lists_nested_60_deep_within_the_bound()
+	{
+		var body = """{"query":"""
+			+ string.Concat(Enumerable.Repeat("""{"bool":{"must":[""", 60))
+			+ """{"term":{"user":"kimchy"}}"""
+			+ string.Concat(Enumerable.Repeat("]}}", 60))
+			+ "}";
+		var options = new FormattingOptions { SyntaxMode = SyntaxMode.Descriptor };
+
+		var conversion = Task.Factory.StartNew(() => Convert("search", body, options),
+			CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+		var result = await conversion.WaitAsync(TimeSpan.FromSeconds(30));
+
+		Assert.Equal(60, Regex.Matches(result.Code, @"\.Must\(").Count);
 	}
 }
