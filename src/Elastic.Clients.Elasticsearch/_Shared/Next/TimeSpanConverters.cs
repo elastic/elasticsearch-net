@@ -226,10 +226,17 @@ internal sealed class TimeSpanSecondsFloatConverter :
 		writer.WriteNumberValue(value.TotalSeconds);
 	}
 
+#if NETFRAMEWORK
 	// TimeSpan.FromSeconds(double) rounds to a whole millisecond on .NET Framework. This is its arithmetic on .NET,
-	// which truncates to whole ticks, so that each target keeps the fraction.
-	private static TimeSpan SecondsToTimeSpan(double seconds) =>
-		TimeSpan.FromTicks((long)(seconds * TimeSpan.TicksPerSecond));
+	// which truncates to whole ticks and gives TimeSpan.MaxValue for the double nearest to the largest tick count.
+	private static TimeSpan SecondsToTimeSpan(double seconds)
+	{
+		var ticks = seconds * TimeSpan.TicksPerSecond;
+		return ticks == long.MaxValue ? TimeSpan.MaxValue : TimeSpan.FromTicks((long)ticks);
+	}
+#else
+	private static TimeSpan SecondsToTimeSpan(double seconds) => TimeSpan.FromSeconds(seconds);
+#endif
 }
 
 #endregion TimeSpanSecondsFloat
@@ -284,10 +291,17 @@ internal sealed class TimeSpanMillisFloatConverter :
 		writer.WriteNumberValue(value.TotalMilliseconds);
 	}
 
+#if NETFRAMEWORK
 	// TimeSpan.FromMilliseconds(double) rounds to a whole millisecond on .NET Framework. This is its arithmetic on .NET,
-	// which truncates to whole ticks, so that each target keeps the fraction.
-	private static TimeSpan MillisecondsToTimeSpan(double milliseconds) =>
-		TimeSpan.FromTicks((long)(milliseconds * TimeSpan.TicksPerMillisecond));
+	// which truncates to whole ticks and gives TimeSpan.MaxValue for the double nearest to the largest tick count.
+	private static TimeSpan MillisecondsToTimeSpan(double milliseconds)
+	{
+		var ticks = milliseconds * TimeSpan.TicksPerMillisecond;
+		return ticks == long.MaxValue ? TimeSpan.MaxValue : TimeSpan.FromTicks((long)ticks);
+	}
+#else
+	private static TimeSpan MillisecondsToTimeSpan(double milliseconds) => TimeSpan.FromMilliseconds(milliseconds);
+#endif
 }
 
 #endregion TimeSpanMillisFloat
