@@ -44,6 +44,7 @@
     <Compile Include="IndexManagement\AnalyzeIndexRequestTests.cs" />
     <Compile Include="IndexManagement\GetFieldMappingResponseTests.cs" />
     <Compile Include="IndexManagement\OptionalValueBodyTests.cs" />
+    <Compile Include="IndexManagement\PutMappingRuntimeNullTests.cs" />
     <Compile Include="Serialization\DatafeedTimingStatsTests.cs" />
     <Compile Include="XunitBootstrap.cs" />
   </ItemGroup>
