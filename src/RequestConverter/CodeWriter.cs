@@ -118,6 +118,10 @@ public sealed class CodeWriter
 		if (value is null)
 			return Write("null");
 
+		// A multi-line string, such as an ES|QL query, reads as written in a raw string literal.
+		if (IsRawStringCandidate(value))
+			return WriteRawString(value);
+
 		WriteIndentIfNeeded();
 		_builder.Append('"');
 		AppendEscaped(value);
@@ -284,15 +288,29 @@ public sealed class CodeWriter
 		if (json.IndexOf('\n') < 0)
 			return WriteString(json).Write(")");
 
+		return WriteRawString(json).Write(")");
+	}
+
+	/// <summary>
+	/// Writes <paramref name="text"/> as a raw string literal whose content lines and closing fence sit at the current
+	/// indent, so C# strips exactly that indent and the value stays the same however the snippet is later indented.
+	/// </summary>
+	private CodeWriter WriteRawString(string text)
+	{
 		// The fence must be longer than any run of quotes in the content so it can never be mistaken for a delimiter.
-		var fence = new string('"', Math.Max(3, LongestQuoteRun(json) + 1));
+		var fence = new string('"', Math.Max(3, LongestQuoteRun(text) + 1));
 
 		WriteLine(fence);
-		foreach (var line in json.Split('\n'))
+		foreach (var line in text.Split('\n'))
 			WriteLine(line);
 
-		return Write(fence).Write(")");
+		return Write(fence);
 	}
+
+	// Line feeds are the only characters needing an escape that a raw string literal can hold as written. A raw
+	// literal takes its line breaks from the source, so with another line ending its value would change.
+	private bool IsRawStringCandidate(string value) =>
+		Options.NewLine == "\n" && value.Contains('\n') && !value.Any(c => c != '\n' && RequiresUnicodeEscape(c));
 
 	private static int LongestQuoteRun(string text)
 	{
