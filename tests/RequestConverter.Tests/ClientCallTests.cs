@@ -490,6 +490,25 @@ public sealed class ClientCallTests
 		Assert.Contains(expected, result.Code, StringComparison.Ordinal);
 	}
 
+	[Fact]
+	public void Descriptor_writes_a_bare_null_for_a_nullable_dictionary_value()
+	{
+		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("indices.put_mapping", """{"runtime":{"day_of_week":null}}""", options,
+			new Dictionary<string, string> { ["index"] = "my-index-000001" });
+
+		Assert.Contains(".Add(\"day_of_week\", null)", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Descriptor_keeps_the_cast_for_a_null_where_the_dictionary_value_is_not_nullable()
+	{
+		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("search", """{"runtime_mappings":{"day_of_week":null}}""", options);
+
+		Assert.Contains(".Add(\"day_of_week\", (RuntimeField)null!)", result.Code, StringComparison.Ordinal);
+	}
+
 	// A params list probes its items before it writes them, and the probe writes the lists nested in those items. When a
 	// probe decides a nested list again, the time doubles per level, and 60 levels take years. Decided once per list, they
 	// take milliseconds, so only the doubling reaches the bound of 30 s. The conversion runs on a thread of its own, so
