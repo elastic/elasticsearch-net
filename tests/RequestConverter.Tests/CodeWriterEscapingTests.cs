@@ -46,6 +46,14 @@ public class CodeWriterEscapingTests
 	}
 
 	[Fact]
+	public void WriteString_keeps_the_escaped_literal_when_lines_end_in_crlf()
+	{
+		var writer = new global::RequestConverter.CodeWriter(new global::RequestConverter.FormattingOptions { NewLine = "\r\n" });
+		writer.WriteString("a\nb");
+		Assert.Equal("\"a\\nb\"", writer.ToString());
+	}
+
+	[Fact]
 	public void Private_use_sentinel_in_user_string_does_not_corrupt_type_ref_resolution()
 	{
 		var writer = new global::RequestConverter.CodeWriter(

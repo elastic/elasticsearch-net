@@ -307,9 +307,10 @@ public sealed class CodeWriter
 		return Write(fence);
 	}
 
-	// Line feeds are the only characters needing an escape that a raw string literal can hold as written.
-	private static bool IsRawStringCandidate(string value) =>
-		value.Contains('\n') && !value.Any(c => c != '\n' && RequiresUnicodeEscape(c));
+	// Line feeds are the only characters needing an escape that a raw string literal can hold as written. A raw
+	// literal takes its line breaks from the source, so with another line ending its value would change.
+	private bool IsRawStringCandidate(string value) =>
+		Options.NewLine == "\n" && value.Contains('\n') && !value.Any(c => c != '\n' && RequiresUnicodeEscape(c));
 
 	private static int LongestQuoteRun(string text)
 	{
