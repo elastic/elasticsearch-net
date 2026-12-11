@@ -51,4 +51,21 @@ public static class TimeSpanHelper
 	{
 		return timeSpan.Ticks * NanosecondsPerTick;
 	}
+
+#if NETFRAMEWORK
+	// TimeSpan.FromSeconds(double) and TimeSpan.FromMilliseconds(double) round to a whole millisecond on .NET Framework.
+	// This is their arithmetic on .NET, which truncates to whole ticks and gives TimeSpan.MaxValue for the double
+	// nearest to the largest tick count.
+	internal static TimeSpan FromSeconds(double seconds) => FromDoubleTicks(seconds * TimeSpan.TicksPerSecond);
+
+	internal static TimeSpan FromMilliseconds(double milliseconds) =>
+		FromDoubleTicks(milliseconds * TimeSpan.TicksPerMillisecond);
+
+	private static TimeSpan FromDoubleTicks(double ticks) =>
+		ticks == long.MaxValue ? TimeSpan.MaxValue : TimeSpan.FromTicks((long)ticks);
+#else
+	internal static TimeSpan FromSeconds(double seconds) => TimeSpan.FromSeconds(seconds);
+
+	internal static TimeSpan FromMilliseconds(double milliseconds) => TimeSpan.FromMilliseconds(milliseconds);
+#endif
 }
