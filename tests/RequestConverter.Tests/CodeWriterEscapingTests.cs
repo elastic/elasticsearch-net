@@ -30,6 +30,21 @@ public class CodeWriterEscapingTests
 		Assert.Equal(expected, writer.ToString());
 	}
 
+	[Theory]
+	// A multi-line string is written as a raw string literal holding the value as is.
+	[InlineData("\n    FROM library\n    | LIMIT 5\n  ", "\"\"\"\n\n    FROM library\n    | LIMIT 5\n  \n\"\"\"")]
+	// The fence is longer than any run of quotes; backslashes need no escape.
+	[InlineData("a \"\"\"b\"\"\"\nc\\d", "\"\"\"\"\na \"\"\"b\"\"\"\nc\\d\n\"\"\"\"")]
+	// Any other character that needs an escape keeps the regular literal.
+	[InlineData("a\nb\tc", "\"a\\nb\\tc\"")]
+	[InlineData("a\r\nb", "\"a\\r\\nb\"")]
+	public void WriteString_writes_multi_line_strings_as_raw_string_literals(string input, string expected)
+	{
+		var writer = new global::RequestConverter.CodeWriter();
+		writer.WriteString(input);
+		Assert.Equal(expected, writer.ToString());
+	}
+
 	[Fact]
 	public void Private_use_sentinel_in_user_string_does_not_corrupt_type_ref_resolution()
 	{
