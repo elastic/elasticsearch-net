@@ -213,30 +213,18 @@ internal sealed class TimeSpanSecondsFloatConverter :
 			Span<byte> tmp = stackalloc byte[64];
 			var bytes = tmp[..reader.GetValueBytes(tmp)];
 			if (Utf8Parser.TryParse(bytes, out double value, out var consumed) && consumed == bytes.Length)
-				return SecondsToTimeSpan(value);
+				return TimeSpanHelper.FromSeconds(value);
 		}
 
 		reader.ValidateToken(JsonTokenType.Number);
 
-		return SecondsToTimeSpan(reader.GetDouble());
+		return TimeSpanHelper.FromSeconds(reader.GetDouble());
 	}
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
 	{
 		writer.WriteNumberValue(value.TotalSeconds);
 	}
-
-#if NETFRAMEWORK
-	// TimeSpan.FromSeconds(double) rounds to a whole millisecond on .NET Framework. This is its arithmetic on .NET,
-	// which truncates to whole ticks and gives TimeSpan.MaxValue for the double nearest to the largest tick count.
-	private static TimeSpan SecondsToTimeSpan(double seconds)
-	{
-		var ticks = seconds * TimeSpan.TicksPerSecond;
-		return ticks == long.MaxValue ? TimeSpan.MaxValue : TimeSpan.FromTicks((long)ticks);
-	}
-#else
-	private static TimeSpan SecondsToTimeSpan(double seconds) => TimeSpan.FromSeconds(seconds);
-#endif
 }
 
 #endregion TimeSpanSecondsFloat
@@ -278,30 +266,18 @@ internal sealed class TimeSpanMillisFloatConverter :
 			Span<byte> tmp = stackalloc byte[64];
 			var bytes = tmp[..reader.GetValueBytes(tmp)];
 			if (Utf8Parser.TryParse(bytes, out double value, out var consumed) && consumed == bytes.Length)
-				return MillisecondsToTimeSpan(value);
+				return TimeSpanHelper.FromMilliseconds(value);
 		}
 
 		reader.ValidateToken(JsonTokenType.Number);
 
-		return MillisecondsToTimeSpan(reader.GetDouble());
+		return TimeSpanHelper.FromMilliseconds(reader.GetDouble());
 	}
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
 	{
 		writer.WriteNumberValue(value.TotalMilliseconds);
 	}
-
-#if NETFRAMEWORK
-	// TimeSpan.FromMilliseconds(double) rounds to a whole millisecond on .NET Framework. This is its arithmetic on .NET,
-	// which truncates to whole ticks and gives TimeSpan.MaxValue for the double nearest to the largest tick count.
-	private static TimeSpan MillisecondsToTimeSpan(double milliseconds)
-	{
-		var ticks = milliseconds * TimeSpan.TicksPerMillisecond;
-		return ticks == long.MaxValue ? TimeSpan.MaxValue : TimeSpan.FromTicks((long)ticks);
-	}
-#else
-	private static TimeSpan MillisecondsToTimeSpan(double milliseconds) => TimeSpan.FromMilliseconds(milliseconds);
-#endif
 }
 
 #endregion TimeSpanMillisFloat
