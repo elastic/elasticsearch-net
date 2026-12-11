@@ -25,6 +25,9 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 
 - [1. `WaitForActiveShards` is a URL parameter](#1-wait-for-active-shards)
 - [2. Removed `Q(string, IStringable)` overload of request types](#2-query-string-overload)
+- [3. `PutMappingRequest.Runtime` accepts `null` values](#3-put-mapping-runtime-null)
+- [4. `ChoiceDecisionQuestionDescriptor.Choices` takes a builder of nullable strings](#4-choices-builder)
+- [5. Removed `RetentionPolicy()` and `ChunkingSettings()` setters](#5-removed-parameterless-setters)
 
 ### Breaking changes
 
@@ -43,6 +46,48 @@ The parameterless `GetString()` is removed. Use `Value`, which holds the same te
 **Impact**: Low.
 
 The protected method `Q(string, IStringable)` of the request base class `Request<TParameters>` is removed. A class that derives from a request type and calls it binds to `Q(string, object?)` after a recompile. A `WaitForActiveShards` argument needs no change, because the transport formats it through `IUrlParameter` and the query value stays the same. For an argument of a type of your own that implements `IStringable`, the transport formats the value without a call to `IStringable.GetString()`, so pass `value.GetString()` to keep the query value. A derived class compiled against an earlier version of the client fails with a `MissingMethodException` until it is recompiled.
+
+#### 3. `PutMappingRequest.Runtime` accepts `null` values [3-put-mapping-runtime-null]
+
+**Impact**: Low.
+
+A mapping update removes a runtime field whose value is `null`, so the values of `PutMappingRequest.Runtime` can be
+`null`. The property is an `IDictionary<Field, RuntimeField?>`, and so is the parameter of the setters
+`Runtime(IDictionary<...>)` of the put mapping descriptors. In a project with nullable annotations, code that assigns or
+passes a `Dictionary<Field, RuntimeField>` gets the warning CS8619 or CS8620. Code that reads a value gets a warning
+where it uses the value as non-nullable: CS8600 or CS8601 for an assignment, CS8602 for a dereference, CS8603 for a
+return and CS8604 for an argument.
+
+The setters `Runtime(Action<...>)` of the put mapping descriptors take a `FluentDictionaryOfFieldNullableRuntimeField`
+or its generic form. Code that names `FluentDictionaryOfFieldRuntimeField` there no longer compiles, and code compiled
+against an earlier version of the client fails with a `MissingMethodException` at that call until it is recompiled. A
+call with a lambda compiles without a change.
+
+#### 4. `ChoiceDecisionQuestionDescriptor.Choices` takes a builder of nullable strings [4-choices-builder]
+
+**Impact**: Low.
+
+The setter `ChoiceDecisionQuestionDescriptor.Choices(Action<...>)` takes a `FluentDictionaryOfStringNullableString`,
+which builds the `IDictionary<string, string?>` of `ChoiceDecisionQuestion.Choices`. Code that names
+`FluentDictionaryOfStringString` there no longer compiles, and code compiled against an earlier version of the client
+fails with a `MissingMethodException` at that call until it is recompiled. A call with a lambda compiles without a
+change.
+
+#### 5. Removed `RetentionPolicy()` and `ChunkingSettings()` setters [5-removed-parameterless-setters]
+
+**Impact**: Low.
+
+`UpdateTransformRequestDescriptor` and `UpdateTransformRequestDescriptor<TDocument>` lose the setter with no parameter
+`RetentionPolicy()`, and `SemanticTextPropertyDescriptor` and `SemanticTextPropertyDescriptor<TDocument>` lose
+`ChunkingSettings()`. Each call of `RetentionPolicy()` threw a `NullReferenceException`. `ChunkingSettings()` built
+chunking settings with the required members `MaxChunkSize` and `Strategy` unset, a mapping that Elasticsearch rejects
+with status 400.
+
+The action parameter of `RetentionPolicy(Action<...>)` and of `ChunkingSettings(Action<...>)` no longer accepts `null`.
+In a project with nullable annotations a nullable action gets the warning CS8604, and a `null` action throws a
+`NullReferenceException`. Pass an action that sets the members of the retention policy or of the chunking settings. Code
+compiled against an earlier version of the client fails with a `MissingMethodException` at a call of a removed setter
+until it is recompiled.
 
 ## 9.6.0 [elasticsearch-net-client-960-breaking-changes]
 
