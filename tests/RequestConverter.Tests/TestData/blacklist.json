@@ -536,13 +536,13 @@
 	},
 	{
 		"digest": "0d94d76b7f00d0459d1f8c962c144dcd",
-		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
-		"failsConversion": true
+		"reason": "8.19 only: FieldRule keys other than dn/groups/username (e.g. realm.name, metadata.*) are custom variants on 8.19 and the generated formatter cannot emit them, so they are dropped on round-trip. 9.x models the field rule as an open KeyValuePair.",
+		"failsConversion": false
 	},
 	{
 		"digest": "1f8a6d2cc57ed8997a52354aca371aac",
-		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
-		"failsConversion": true
+		"reason": "8.19 only: FieldRule keys other than dn/groups/username (e.g. realm.name, metadata.*) are custom variants on 8.19 and the generated formatter cannot emit them, so they are dropped on round-trip. 9.x models the field rule as an open KeyValuePair.",
+		"failsConversion": false
 	},
 	{
 		"digest": "c9c21191ae15a49955bffde0ac749a49",
