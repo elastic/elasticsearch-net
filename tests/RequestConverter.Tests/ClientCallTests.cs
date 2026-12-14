@@ -347,4 +347,44 @@ public sealed class ClientCallTests
 
 		Assert.StartsWith("var response = await client\n    .SearchAsync<MyDocument>(", result.Code, StringComparison.Ordinal);
 	}
+
+	[Fact]
+	public void Object_initializer_writes_the_null_of_a_property()
+	{
+		var result = Convert("transform.update_transform", """{"retention_policy":null}""", new FormattingOptions(),
+			new Dictionary<string, string> { ["transform_id"] = "my-transform" });
+
+		Assert.Contains("RetentionPolicy = ValueOrNull.Null", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Descriptor_writes_the_null_of_a_property()
+	{
+		var options = new FormattingOptions { SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("transform.update_transform", """{"retention_policy":null}""", options,
+			new Dictionary<string, string> { ["transform_id"] = "my-transform" });
+
+		Assert.Contains(".RetentionPolicy(ValueOrNull.Null)", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Object_initializer_names_the_type_of_a_value_at_a_value_or_null_property()
+	{
+		var result = Convert("transform.update_transform",
+			"""{"retention_policy":{"time":{"field":"timestamp","max_age":"30d"}}}""", new FormattingOptions(),
+			new Dictionary<string, string> { ["transform_id"] = "my-transform" });
+
+		Assert.Contains("RetentionPolicy = new RetentionPolicy()", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Descriptor_builds_the_value_of_a_value_or_null_property_with_its_descriptor()
+	{
+		var options = new FormattingOptions { SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("transform.update_transform",
+			"""{"retention_policy":{"time":{"field":"timestamp","max_age":"30d"}}}""", options,
+			new Dictionary<string, string> { ["transform_id"] = "my-transform" });
+
+		Assert.Contains(".RetentionPolicy(d1 => d1", result.Code, StringComparison.Ordinal);
+	}
 }
