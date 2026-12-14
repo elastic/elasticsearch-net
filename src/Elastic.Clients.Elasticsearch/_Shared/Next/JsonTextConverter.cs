@@ -10,35 +10,36 @@ using System.Text.Json.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Serialization;
 
-internal sealed class ScriptSourceMarker;
+internal sealed class JsonTextMarker;
 
-internal sealed class ScriptSourceMarkerConverter :
-	JsonConverter<ScriptSourceMarker>,
+internal sealed class JsonTextMarkerConverter :
+	JsonConverter<JsonTextMarker>,
 	IMarkerTypeConverter
 {
 	public JsonConverter WrappedConverter { get; }
 
-	public ScriptSourceMarkerConverter()
+	public JsonTextMarkerConverter()
 	{
-		WrappedConverter = new ScriptSourceConverter();
+		WrappedConverter = new JsonTextConverter();
 	}
 
-	public override ScriptSourceMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+	public override JsonTextMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
 	{
 		throw new InvalidOperationException();
 	}
 
-	public override void Write(Utf8JsonWriter writer, ScriptSourceMarker value, JsonSerializerOptions options)
+	public override void Write(Utf8JsonWriter writer, JsonTextMarker value, JsonSerializerOptions options)
 	{
 		throw new InvalidOperationException();
 	}
 }
 
 /// <summary>
-/// Reads a script source, which the client exposes as text. A search template can also give its source as a JSON
-/// object, and that form is read as the compact JSON text of the object, which is how Elasticsearch stores it.
+/// Reads a value that Elasticsearch accepts as text or as a JSON object, and that the client exposes as text. Text is
+/// read as it is, and an object as its compact JSON text, which is how Elasticsearch stores it. A script source is such
+/// a value: a search template can give its source as an object.
 /// </summary>
-internal sealed class ScriptSourceConverter :
+internal sealed class JsonTextConverter :
 	JsonConverter<string>
 {
 	// Elasticsearch keeps `<`, `>`, `&`, `'` and most characters outside ASCII unescaped in the text that it stores,
