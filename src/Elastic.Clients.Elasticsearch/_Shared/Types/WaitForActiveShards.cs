@@ -11,12 +11,12 @@ namespace Elastic.Clients.Elasticsearch;
 
 [Codegen(ShouldGenerate = false)]
 public readonly partial struct WaitForActiveShards :
-	IStringable
+	IUrlParameter
 #if NET7_0_OR_GREATER
 	, IParsable<WaitForActiveShards>
 #endif
 {
-	public static WaitForActiveShards All = new("all");
+	public static readonly WaitForActiveShards All = new("all");
 
 	public WaitForActiveShards(string value) => Value = value;
 
@@ -26,7 +26,11 @@ public readonly partial struct WaitForActiveShards :
 
 	public static implicit operator WaitForActiveShards(string v) => new(v);
 
-	public string GetString() => Value ?? string.Empty;
+	#region IUrlParameter
+
+	public string GetString(ITransportConfiguration settings) => Value ?? string.Empty;
+
+	#endregion IUrlParameter
 
 	#region IParsable
 
