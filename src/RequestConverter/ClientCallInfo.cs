@@ -20,4 +20,12 @@ namespace RequestConverter;
 /// <c>UpdateAsync&lt;TDocument, TPartialDocument&gt;(IndexName, Id, Action&lt;…&gt;)</c>). <c>-1</c> means no such
 /// overload exists, so the inline descriptor call falls back to the inline request form; <c>0</c> means a
 /// non-generic overload, so nothing is spelled.</param>
-public readonly record struct ClientCallInfo(string SubClient, string Method, int ResponseGenericArity, int DescriptorGenericArity);
+/// <param name="TypedDescriptorGenericArity">The full generic-parameter count of the matching descriptor-action
+/// overload whose descriptor has more type parameters than the descriptor of the overload that
+/// <paramref name="DescriptorGenericArity"/> counts, which is the descriptor with a document type parameter beside a
+/// plain one (e.g. <c>1</c> for <c>DeleteByQueryAsync&lt;TDocument&gt;(Indices, Action&lt;…&gt;)</c>). <c>0</c> means no
+/// such overload exists. An overload that only renames a response type parameter on the same descriptor does not
+/// count, so <c>SearchAsync&lt;TDocument, TDocumentResponse&gt;</c> leaves <c>search</c> at <c>0</c>. A chain in
+/// strongly-typed-document mode writes each field as a bare <c>x =&gt; x.Path</c> lambda, which only the descriptor with
+/// the document type parameter accepts.</param>
+public readonly record struct ClientCallInfo(string SubClient, string Method, int ResponseGenericArity, int DescriptorGenericArity, int TypedDescriptorGenericArity = 0);
