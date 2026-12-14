@@ -88,6 +88,4 @@ public abstract class Request<TParameters> : Request
 	protected TOut? Q<TOut>(string name) => RequestParameters.GetQueryStringValue<TOut>(name);
 
 	protected void Q(string name, object? value) => RequestParameters.SetQueryString(name, value);
-
-	protected void Q(string name, IStringable value) => RequestParameters.SetQueryString(name, value.GetString());
 }
