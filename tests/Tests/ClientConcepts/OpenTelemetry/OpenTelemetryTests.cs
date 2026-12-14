@@ -18,11 +18,19 @@ public class ActivityTest
 	[U]
 	public async Task BasicOpenTelemetryTest()
 	{
+		// A listener sees the activities of each client in the process, and the test framework runs the test classes side
+		// by side, so the test keeps the activities of its own trace alone.
+		using var parent = new Activity(nameof(BasicOpenTelemetryTest)).Start();
+
 		Activity oTelActivity = null;
-		var listener = new ActivityListener
+		using var listener = new ActivityListener
 		{
 			ActivityStarted = _ => { },
-			ActivityStopped = activity => oTelActivity = activity,
+			ActivityStopped = activity =>
+			{
+				if (activity.TraceId == parent.TraceId)
+					oTelActivity = activity;
+			},
 			ShouldListenTo = activitySource => activitySource.Name == Elastic.Transport.Diagnostics.OpenTelemetry.ElasticTransportActivitySourceName,
 			Sample = (ref ActivityCreationOptions<ActivityContext> _) => ActivitySamplingResult.AllData
 		};
