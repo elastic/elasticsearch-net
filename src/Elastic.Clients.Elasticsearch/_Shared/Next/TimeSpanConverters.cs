@@ -62,7 +62,8 @@ internal sealed class TimeSpanSecondsConverter :
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
 	{
-		writer.WriteNumberValue(value.Seconds);
+		// Integer division, because TotalSeconds is a double and can round a long duration up to the next second.
+		writer.WriteNumberValue(value.Ticks / TimeSpan.TicksPerSecond);
 	}
 }
 
@@ -115,7 +116,8 @@ internal sealed class TimeSpanMillisConverter :
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
 	{
-		writer.WriteNumberValue(value.Milliseconds);
+		// Integer division, because TotalMilliseconds is a double and can round a long duration up by a millisecond.
+		writer.WriteNumberValue(value.Ticks / TimeSpan.TicksPerMillisecond);
 	}
 }
 
@@ -211,12 +213,12 @@ internal sealed class TimeSpanSecondsFloatConverter :
 			Span<byte> tmp = stackalloc byte[64];
 			var bytes = tmp[..reader.GetValueBytes(tmp)];
 			if (Utf8Parser.TryParse(bytes, out double value, out var consumed) && consumed == bytes.Length)
-				return TimeSpan.FromSeconds(value);
+				return TimeSpanHelper.FromSeconds(value);
 		}
 
 		reader.ValidateToken(JsonTokenType.Number);
 
-		return TimeSpan.FromSeconds(reader.GetDouble());
+		return TimeSpanHelper.FromSeconds(reader.GetDouble());
 	}
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
@@ -264,12 +266,12 @@ internal sealed class TimeSpanMillisFloatConverter :
 			Span<byte> tmp = stackalloc byte[64];
 			var bytes = tmp[..reader.GetValueBytes(tmp)];
 			if (Utf8Parser.TryParse(bytes, out double value, out var consumed) && consumed == bytes.Length)
-				return TimeSpan.FromMilliseconds(value);
+				return TimeSpanHelper.FromMilliseconds(value);
 		}
 
 		reader.ValidateToken(JsonTokenType.Number);
 
-		return TimeSpan.FromMilliseconds(reader.GetDouble());
+		return TimeSpanHelper.FromMilliseconds(reader.GetDouble());
 	}
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
