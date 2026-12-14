@@ -12,7 +12,7 @@ using Xunit;
 
 namespace RequestConverter.Tests;
 
-public sealed class ScriptSourceConverterTests
+public sealed class JsonTextConverterTests
 {
 	private static string? Read(string json)
 	{
@@ -21,11 +21,11 @@ public sealed class ScriptSourceConverterTests
 		var reader = new Utf8JsonReader(Encoding.UTF8.GetBytes(json));
 		reader.Read();
 
-		return reader.ReadValueEx<string>(options, typeof(ScriptSourceMarker));
+		return reader.ReadValueEx<string>(options, typeof(JsonTextMarker));
 	}
 
 	[Fact]
-	public void Object_source_is_read_as_compact_json_text()
+	public void Object_is_read_as_compact_json_text()
 	{
 		var source = Read("""{ "query": { "match": { "message": "{{query_string}}" } }, "note": "a < b & 'c'" }""");
 
@@ -33,7 +33,7 @@ public sealed class ScriptSourceConverterTests
 	}
 
 	[Fact]
-	public void Text_source_is_read_unchanged()
+	public void Text_is_read_unchanged()
 	{
 		var source = Read(
 			"""
