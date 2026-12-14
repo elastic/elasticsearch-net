@@ -660,6 +660,28 @@ internal static class JsonReaderExtensions
 		};
 	}
 
+	/// <summary>
+	/// Reads a <see cref="ValueOrNull{T}"/> value from a given <see cref="Utf8JsonReader"/> instance.
+	/// </summary>
+	/// <typeparam name="T">The type of the wrapped value.</typeparam>
+	/// <param name="reader">A reference to the <see cref="Utf8JsonReader"/> instance.</param>
+	/// <param name="options">The <see cref="JsonSerializerOptions"/> to use.</param>
+	/// <param name="readValue">
+	/// The <see cref="JsonReadFunc{T}"/> delegate that should be called to read the wrapped value, or <see langword="null"/>
+	/// to use the default converter for the type <typeparamref name="T"/>.
+	/// </param>
+	/// <returns><see cref="ValueOrNull.Null"/> for a JSON <c>null</c>, or the wrapped value.</returns>
+	public static ValueOrNull<T> ReadValueOrNull<T>(this ref Utf8JsonReader reader, JsonSerializerOptions options,
+		JsonReadFunc<T>? readValue)
+	{
+		if (reader.TokenType is JsonTokenType.Null)
+		{
+			return ValueOrNull.Null;
+		}
+
+		return reader.ReadValue(options, readValue);
+	}
+
 	#region Specialized Read Methods
 
 	/// <summary>
