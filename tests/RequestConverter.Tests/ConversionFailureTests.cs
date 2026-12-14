@@ -12,7 +12,7 @@ public sealed class ConversionFailureTests
 {
 	private static ConversionResult Convert(
 		string api,
-		string body,
+		string? body,
 		IReadOnlyDictionary<string, string>? queryParameters = null,
 		IReadOnlyDictionary<string, string>? pathParameters = null) =>
 		global::RequestConverter.RequestConverter.Convert(
@@ -47,7 +47,7 @@ public sealed class ConversionFailureTests
 
 	[Fact]
 	public void Missing_required_body_throws_invalid_body() =>
-		Assert.Throws<InvalidBodyException>(() => Convert("eql.search", ""));
+		Assert.Throws<InvalidBodyException>(() => Convert("eql.search", null));
 
 	[Fact]
 	public void Unparsable_query_parameter_throws_invalid_parameter_that_names_it()
