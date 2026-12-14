@@ -10,16 +10,17 @@ using System.Text.Json.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Serialization;
 
-internal sealed class ScriptSourceMarker;
+internal sealed class JsonTextMarker;
 
-internal sealed class ScriptSourceMarkerConverter() :
-	MarkerTypeConverter<ScriptSourceMarker>(new ScriptSourceConverter());
+internal sealed class JsonTextMarkerConverter() :
+	MarkerTypeConverter<JsonTextMarker>(new JsonTextConverter());
 
 /// <summary>
-/// Reads a script source, which the client exposes as text. A search template can also give its source as a JSON
-/// object, and that form is read as the compact JSON text of the object, which is how Elasticsearch stores it.
+/// Reads a value that Elasticsearch accepts as text or as a JSON object, and that the client exposes as text. Text is
+/// read as it is, and an object as its compact JSON text, which is how Elasticsearch stores it. A script source is such
+/// a value: a search template can give its source as an object.
 /// </summary>
-internal sealed class ScriptSourceConverter :
+internal sealed class JsonTextConverter :
 	JsonConverter<string>
 {
 	// Elasticsearch keeps `<`, `>`, `&`, `'` and most characters outside ASCII unescaped in the text that it stores,

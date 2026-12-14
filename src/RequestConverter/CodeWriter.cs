@@ -856,7 +856,7 @@ public sealed class CodeWriter
 	/// shadow). When an entry's value body is empty (a no-field value), the identity lambda <c>dN =&gt; dN</c> would be
 	/// invalid, so that entry instead emits its value form via <paramref name="writeValueFallback"/> (the scalar
 	/// <c>.<paramref name="method"/>(key, value)</c> overload also exists, so a value arg is assignment-compatible).
-	/// For an entry whose value is <c>null</c> the call is <c>.<paramref name="method"/>(key, (TValue?)null)</c>, and
+	/// For an entry whose value is <c>null</c> the call is <c>.<paramref name="method"/>(key, (TValue)null!)</c>, and
 	/// neither value writer runs.
 	/// </summary>
 	public CodeWriter WriteFluentDictionaryAdds<TKey, TValue>(
@@ -883,8 +883,10 @@ public sealed class CodeWriter
 			if (entry.Value is null)
 			{
 				// The cast selects the scalar overload. A bare null also converts to the Action<Descriptor> parameter
-				// of the other overload (CS0121).
-				Write("(").WriteTypeName(typeof(TValue)).Write("?)null");
+				// of the other overload (CS0121). The value parameter is not nullable, so the cast is to TValue with
+				// "null!": "(TValue?)null" gives the sample a nullable warning (CS8625, or CS8632 in a project
+				// without nullable annotations).
+				Write("(").WriteTypeName(typeof(TValue)).Write(")null!");
 			}
 			else if (!TryWriteDescriptorLambda(_builder.Length, w => writeValue(w, entry), out multiline))
 			{
