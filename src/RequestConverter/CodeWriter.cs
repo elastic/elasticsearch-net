@@ -856,15 +856,19 @@ public sealed class CodeWriter
 	/// shadow). When an entry's value body is empty (a no-field value), the identity lambda <c>dN =&gt; dN</c> would be
 	/// invalid, so that entry instead emits its value form via <paramref name="writeValueFallback"/> (the scalar
 	/// <c>.<paramref name="method"/>(key, value)</c> overload also exists, so a value arg is assignment-compatible).
-	/// For an entry whose value is <c>null</c> the call is <c>.<paramref name="method"/>(key, (TValue)null!)</c>, and
-	/// neither value writer runs.
+	/// For an entry whose value is <c>null</c>, neither value writer runs and the call is
+	/// <c>.<paramref name="method"/>(key, null)</c> when <paramref name="nullableValue"/> is true, or
+	/// <c>.<paramref name="method"/>(key, (TValue)null!)</c> when it is false. The caller passes
+	/// <paramref name="nullableValue"/> because <typeparamref name="TValue"/> says neither whether the value parameter
+	/// of the client method is nullable nor whether its overload has the higher priority.
 	/// </summary>
 	public CodeWriter WriteFluentDictionaryAdds<TKey, TValue>(
 		string method,
 		IEnumerable<KeyValuePair<TKey, TValue>> entries,
 		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeKey,
 		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeValue,
-		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeValueFallback)
+		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeValueFallback,
+		bool nullableValue = false)
 	{
 		foreach (var entry in entries)
 		{
@@ -882,11 +886,17 @@ public sealed class CodeWriter
 
 			if (entry.Value is null)
 			{
-				// The cast selects the scalar overload. A bare null also converts to the Action<Descriptor> parameter
-				// of the other overload (CS0121). The value parameter is not nullable, so the cast is to TValue with
-				// "null!": "(TValue?)null" gives the sample a nullable warning (CS8625, or CS8632 in a project
-				// without nullable annotations).
-				Write("(").WriteTypeName(typeof(TValue)).Write(")null!");
+				// A bare null converts both to the value parameter of the scalar overload and to the Action<Descriptor>
+				// parameter of the other overload, so it is ambiguous (CS0121) unless the scalar overload has the higher
+				// OverloadResolutionPriority. Where it has the priority and its value parameter is nullable, the bare
+				// null compiles with no warning, and the caller states that case with nullableValue. Elsewhere the cast
+				// selects the scalar overload. Its value parameter is not nullable there, so the cast is to TValue with
+				// "null!": "(TValue?)null" gives the sample a nullable warning (CS8625, or CS8632 in a project without
+				// nullable annotations).
+				if (nullableValue)
+					Write("null");
+				else
+					Write("(").WriteTypeName(typeof(TValue)).Write(")null!");
 			}
 			else if (!TryWriteDescriptorLambda(_builder.Length, w => writeValue(w, entry), out multiline))
 			{
