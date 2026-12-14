@@ -180,6 +180,7 @@ internal sealed class DefaultRequestResponseSerializerOptionsProvider :
 		new TimeSpanSecondsFloatMarkerConverter(),
 		new TimeSpanMillisFloatMarkerConverter(),
 
+		new JsonTextMarkerConverter(),
 		new SingleOrManyFieldsMarkerConverter(),
 
 		new FieldValuesConverter(),
