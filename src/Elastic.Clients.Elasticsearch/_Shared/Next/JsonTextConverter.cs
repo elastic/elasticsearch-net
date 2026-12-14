@@ -12,27 +12,8 @@ namespace Elastic.Clients.Elasticsearch.Serialization;
 
 internal sealed class JsonTextMarker;
 
-internal sealed class JsonTextMarkerConverter :
-	JsonConverter<JsonTextMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public JsonTextMarkerConverter()
-	{
-		WrappedConverter = new JsonTextConverter();
-	}
-
-	public override JsonTextMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, JsonTextMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class JsonTextMarkerConverter() :
+	MarkerTypeConverter<JsonTextMarker>(new JsonTextConverter());
 
 /// <summary>
 /// Reads a value that Elasticsearch accepts as text or as a JSON object, and that the client exposes as text. Text is

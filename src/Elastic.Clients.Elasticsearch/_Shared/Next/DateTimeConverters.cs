@@ -15,27 +15,8 @@ namespace Elastic.Clients.Elasticsearch.Serialization;
 
 internal sealed class DateTimeMarker;
 
-internal sealed class DateTimeMarkerConverter :
-	JsonConverter<DateTimeMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public DateTimeMarkerConverter()
-	{
-		WrappedConverter = new DateTimeConverter();
-	}
-
-	public override DateTimeMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, DateTimeMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class DateTimeMarkerConverter() :
+	MarkerTypeConverter<DateTimeMarker>(new DateTimeConverter());
 
 internal sealed class DateTimeConverter :
 	JsonConverter<DateTimeOffset>
@@ -87,27 +68,8 @@ internal sealed class DateTimeConverter :
 
 internal sealed class DateTimeSecondsMarker;
 
-internal sealed class DateTimeSecondsMarkerConverter :
-	JsonConverter<DateTimeSecondsMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public DateTimeSecondsMarkerConverter()
-	{
-		WrappedConverter = new DateTimeSecondsConverter();
-	}
-
-	public override DateTimeSecondsMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, DateTimeSecondsMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class DateTimeSecondsMarkerConverter() :
+	MarkerTypeConverter<DateTimeSecondsMarker>(new DateTimeSecondsConverter());
 
 internal sealed class DateTimeSecondsConverter :
 	JsonConverter<DateTimeOffset>
@@ -140,27 +102,8 @@ internal sealed class DateTimeSecondsConverter :
 
 internal sealed class DateTimeMillisMarker;
 
-internal sealed class DateTimeMillisMarkerConverter :
-	JsonConverter<DateTimeMillisMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public DateTimeMillisMarkerConverter()
-	{
-		WrappedConverter = new DateTimeMillisConverter();
-	}
-
-	public override DateTimeMillisMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, DateTimeMillisMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class DateTimeMillisMarkerConverter() :
+	MarkerTypeConverter<DateTimeMillisMarker>(new DateTimeMillisConverter());
 
 internal sealed class DateTimeMillisConverter :
 	JsonConverter<DateTimeOffset>
@@ -193,27 +136,8 @@ internal sealed class DateTimeMillisConverter :
 
 internal sealed class DateTimeNanosMarker;
 
-internal sealed class DateTimeNanosMarkerConverter :
-	JsonConverter<DateTimeNanosMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public DateTimeNanosMarkerConverter()
-	{
-		WrappedConverter = new DateTimeNanosConverter();
-	}
-
-	public override DateTimeNanosMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, DateTimeNanosMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class DateTimeNanosMarkerConverter() :
+	MarkerTypeConverter<DateTimeNanosMarker>(new DateTimeNanosConverter());
 
 internal sealed class DateTimeNanosConverter :
 	JsonConverter<DateTimeOffset>
@@ -246,27 +170,8 @@ internal sealed class DateTimeNanosConverter :
 
 internal sealed class DateTimeSecondsFloatMarker;
 
-internal sealed class DateTimeSecondsFloatMarkerConverter :
-	JsonConverter<DateTimeSecondsFloatMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public DateTimeSecondsFloatMarkerConverter()
-	{
-		WrappedConverter = new DateTimeSecondsFloatConverter();
-	}
-
-	public override DateTimeSecondsFloatMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, DateTimeSecondsFloatMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class DateTimeSecondsFloatMarkerConverter() :
+	MarkerTypeConverter<DateTimeSecondsFloatMarker>(new DateTimeSecondsFloatConverter());
 
 internal sealed class DateTimeSecondsFloatConverter :
 	JsonConverter<DateTimeOffset>
@@ -299,27 +204,8 @@ internal sealed class DateTimeSecondsFloatConverter :
 
 internal sealed class DateTimeMillisFloatMarker;
 
-internal sealed class DateTimeMillisFloatMarkerConverter :
-	JsonConverter<DateTimeMillisFloatMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public DateTimeMillisFloatMarkerConverter()
-	{
-		WrappedConverter = new DateTimeMillisFloatConverter();
-	}
-
-	public override DateTimeMillisFloatMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, DateTimeMillisFloatMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class DateTimeMillisFloatMarkerConverter() :
+	MarkerTypeConverter<DateTimeMillisFloatMarker>(new DateTimeMillisFloatConverter());
 
 internal sealed class DateTimeMillisFloatConverter :
 	JsonConverter<DateTimeOffset>

@@ -10,27 +10,8 @@ namespace Elastic.Clients.Elasticsearch.Serialization;
 
 internal sealed class SingleOrManyFieldsMarker;
 
-internal sealed class SingleOrManyFieldsMarkerConverter :
-	JsonConverter<SingleOrManyFieldsMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public SingleOrManyFieldsMarkerConverter()
-	{
-		WrappedConverter = new SingleOrManyFieldsConverter();
-	}
-
-	public override SingleOrManyFieldsMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, SingleOrManyFieldsMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class SingleOrManyFieldsMarkerConverter() :
+	MarkerTypeConverter<SingleOrManyFieldsMarker>(new SingleOrManyFieldsConverter());
 
 internal sealed class SingleOrManyFieldsConverter :
 	JsonConverter<Fields>
