@@ -47,6 +47,7 @@
     <Compile Include="IndexManagement\OptionalValueBodyTests.cs" />
     <Compile Include="Serialization\DatafeedTimingStatsTests.cs" />
     <Compile Include="Serialization\HandWrittenUnionNullTests.cs" />
+    <Compile Include="Serialization\NamedUnionNullTests.cs" />
     <Compile Include="Serialization\TimeSpanConverterTests.cs" />
     <Compile Include="XunitBootstrap.cs" />
   </ItemGroup>
