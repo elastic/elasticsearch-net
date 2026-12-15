@@ -2,6 +2,7 @@
 // Elasticsearch B.V licenses this file to you under the Apache 2.0 License.
 // See the LICENSE file in the project root for more information.
 
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json.Serialization;
 
 namespace Elastic.Clients.Elasticsearch;
@@ -22,7 +23,8 @@ public sealed partial class MinimumShouldMatch : Union<int, string>
 
 	public static MinimumShouldMatch Percentage(double percentage) => $"{percentage}%";
 
-	public static implicit operator MinimumShouldMatch(string first) => new(first);
+	[return: NotNullIfNotNull(nameof(first))]
+	public static implicit operator MinimumShouldMatch?(string? first) => first is null ? null : new(first);
 
 	public static implicit operator MinimumShouldMatch(int second) => new(second);
 
