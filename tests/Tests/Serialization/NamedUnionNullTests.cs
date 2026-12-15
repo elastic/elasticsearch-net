@@ -6,6 +6,8 @@
 
 using System.Collections.Generic;
 using Elastic.Clients.Elasticsearch;
+using Elastic.Clients.Elasticsearch.Aggregations;
+using Elastic.Clients.Elasticsearch.Analysis;
 using Elastic.Clients.Elasticsearch.IndexManagement;
 using Elastic.Clients.Elasticsearch.QueryDsl;
 using Elastic.Transport;
@@ -82,5 +84,27 @@ public sealed class NamedUnionNullTests
 		var json = client.RequestResponseSerializer.SerializeToString(translog);
 
 		json.Should().Be("""{"flush_threshold_size":null}""");
+	}
+
+	[Fact]
+	public void CustomCategorizeTextAnalyzer_WhenTheTokenizerGetsANullVariant_WritesNoTokenizer()
+	{
+		var client = new ElasticsearchClient();
+		StandardTokenizer? standard = null;
+		var analyzer = new CustomCategorizeTextAnalyzer { Tokenizer = standard };
+
+		var json = client.RequestResponseSerializer.SerializeToString(analyzer);
+
+		json.Should().Be("{}");
+	}
+
+	[Fact]
+	public void Tokenizer_WhenAVariantConverts_HoldsTheDefinition()
+	{
+		var standard = new StandardTokenizer();
+
+		Tokenizer tokenizer = standard;
+
+		tokenizer.Value2.Should().BeSameAs(standard);
 	}
 }
