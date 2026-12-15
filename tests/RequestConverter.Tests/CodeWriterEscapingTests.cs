@@ -25,9 +25,59 @@ public class CodeWriterEscapingTests
 	[InlineData("héllo wörld", "\"héllo wörld\"")]
 	public void WriteString_escapes_invalid_literal_characters(string input, string expected)
 	{
+		// With raw multi-line strings off, a value with line breaks takes the escaped literal too.
+		var writer = new global::RequestConverter.CodeWriter(new global::RequestConverter.FormattingOptions { UseRawMultiLineStrings = false });
+		writer.WriteString(input);
+		Assert.Equal(expected, writer.ToString());
+	}
+
+	[Theory]
+	// A Console """ string loses its blank edge lines, its shared indent and its last line of spaces. Its lines and the
+	// closing fence sit one level deeper than the opening fence.
+	[InlineData("\n    FROM library\n    | LIMIT 5\n  ", "\"\"\"\n    FROM library\n    | LIMIT 5\n    \"\"\"")]
+	// A single line left after trimming still takes the raw literal.
+	[InlineData("\n    process where name == \"cmd.exe\"\n  ", "\"\"\"\n    process where name == \"cmd.exe\"\n    \"\"\"")]
+	// The fence is longer than any run of quotes. Backslashes need no escape.
+	[InlineData("a \"\"\"b\"\"\"\nc\\d", "\"\"\"\"\n    a \"\"\"b\"\"\"\n    c\\d\n    \"\"\"\"")]
+	// Tabs become spaces before the shared indent is taken, so tab and space indents mix. An inner blank line stays.
+	[InlineData("\t\ta \n\n\t  b\t", "\"\"\"\n      a\n\n    b\n    \"\"\"")]
+	// A tab inside a line fills up to the next tab stop.
+	[InlineData("a\tb\nab\tc", "\"\"\"\n    a   b\n    ab  c\n    \"\"\"")]
+	// CRLF and a lone CR break lines like LF.
+	[InlineData("a\r\nb\rc", "\"\"\"\n    a\n    b\n    c\n    \"\"\"")]
+	public void WriteString_writes_multi_line_strings_as_raw_string_literals(string input, string expected)
+	{
 		var writer = new global::RequestConverter.CodeWriter();
 		writer.WriteString(input);
 		Assert.Equal(expected, writer.ToString());
+	}
+
+	[Theory]
+	// Trimming would empty a value of whitespace alone, such as a separator.
+	[InlineData("\n", "\"\\n\"")]
+	// A raw U+2028 would end the line inside the literal.
+	[InlineData("a\nb\u2028c", "\"a\\nb\\u2028c\"")]
+	public void WriteString_keeps_the_escaped_literal_when_a_raw_literal_cannot_hold_the_value(string input, string expected)
+	{
+		var writer = new global::RequestConverter.CodeWriter();
+		writer.WriteString(input);
+		Assert.Equal(expected, writer.ToString());
+	}
+
+	[Fact]
+	public void WriteString_breaks_raw_string_lines_with_the_configured_line_ending()
+	{
+		var writer = new global::RequestConverter.CodeWriter(new global::RequestConverter.FormattingOptions { NewLine = "\r\n" });
+		writer.WriteString("a\nb");
+		Assert.Equal("\"\"\"\r\n    a\r\n    b\r\n    \"\"\"", writer.ToString());
+	}
+
+	[Fact]
+	public void WriteString_expands_tabs_in_raw_strings_to_the_configured_tab_stops()
+	{
+		var writer = new global::RequestConverter.CodeWriter(new global::RequestConverter.FormattingOptions { SpacesPerTab = 2 });
+		writer.WriteString("\ta\n\t\tb");
+		Assert.Equal("\"\"\"\n    a\n      b\n    \"\"\"", writer.ToString());
 	}
 
 	[Fact]
