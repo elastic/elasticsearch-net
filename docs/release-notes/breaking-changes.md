@@ -27,6 +27,7 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 - [2. Removed `Q(string, IStringable)` overload of request types](#2-query-string-overload)
 - [3. `ChoiceDecisionQuestionDescriptor.Choices` takes a builder of nullable strings](#3-choices-builder)
 - [4. Removed `RetentionPolicy()` and `ChunkingSettings()` setters](#4-removed-parameterless-setters)
+- [5. A `null` converted into a named union leaves the field out](#5-named-union-null)
 
 ### Breaking changes
 
@@ -71,6 +72,20 @@ In a project with nullable annotations a nullable action gets the warning CS8604
 `NullReferenceException`. Pass an action that sets the members of the retention policy or of the chunking settings. Code
 compiled against an earlier version of the client fails with a `MissingMethodException` at a call of a removed setter
 until it is recompiled.
+
+#### 5. A `null` converted into a named union leaves the field out [5-named-union-null]
+
+**Impact**: Low.
+
+A property typed as a named union, such as `ByteSize`, `Fuzziness`, `GeoLocation`, `MinimumShouldMatch` or
+`BucketsPath`, takes a value of one of its types through an implicit conversion. A `null` of such a type, such as a
+`string` variable that is `null`, now converts to `null`, so the property stays unset and the request leaves the field
+out. Earlier versions of the client sent the JSON `null`. An index settings update resets a setting whose value is the
+JSON `null` to its default, so code that reset a setting this way, such as `Translog.FlushThresholdSize = size` with a
+`null` `size`, now leaves the setting as it is. Construct the union to send the `null`:
+`FlushThresholdSize = new ByteSize((string)null!)`. In a project with nullable annotations the conversions take a
+nullable value: assigning a `string?` to a nullable property no longer gets the warning CS8604, and assigning the
+result to a variable that is not nullable gets CS8600.
 
 ## 9.6.0 [elasticsearch-net-client-960-breaking-changes]
 
