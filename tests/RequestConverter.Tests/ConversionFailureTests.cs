@@ -3,6 +3,8 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
 
 using Xunit;
 
@@ -40,6 +42,33 @@ public sealed class ConversionFailureTests
 	[Fact]
 	public void Body_value_that_a_client_converter_rejects_throws_invalid_body() =>
 		Assert.Throws<InvalidBodyException>(() => Convert("indices.put_settings", """{"index":{"refresh_interval":"abc"}}"""));
+
+	[Fact]
+	public void Inline_union_value_that_matches_no_arm_throws_invalid_body_with_its_location()
+	{
+		var e = Assert.Throws<InvalidBodyException>(() =>
+			Convert("search", """{"query":{"function_score":{"functions":[{"random_score":{"seed":true}}]}}}"""));
+
+		// The reader stands behind the offending literal: 65 bytes up to and including "seed": and 4 bytes for the value.
+		Assert.Equal(69, e.BytePositionInLine);
+	}
+
+	[Theory]
+	[InlineData("""{"query":{"function_score":{"functions":[{"random_score":{"seed":42}}]}}}""", "42")]
+	[InlineData("""{"query":{"function_score":{"functions":[{"random_score":{"seed":"abc"}}]}}}""", "\"abc\"")]
+	public void Inline_union_value_of_either_arm_converts(string body, string seed)
+	{
+		var serializer = global::RequestConverter.RequestConverter.DefaultSerializer;
+		var (request, _) = global::RequestConverter.RequestConverter.ConvertCore(serializer, "search", null, null, body);
+
+		using var stream = new MemoryStream();
+		serializer.Serialize(request, request.GetType(), stream);
+		using var json = JsonDocument.Parse(stream.ToArray());
+
+		var value = json.RootElement.GetProperty("query").GetProperty("function_score").GetProperty("functions")[0]
+			.GetProperty("random_score").GetProperty("seed");
+		Assert.Equal(seed, value.GetRawText());
+	}
 
 	[Fact]
 	public void Null_body_for_a_known_endpoint_throws_invalid_body() =>
