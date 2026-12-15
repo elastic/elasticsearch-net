@@ -55,7 +55,8 @@ public sealed partial class BucketsPath : IComplexUnion<BucketsPath.Kind>
 		return false;
 	}
 
-	public static implicit operator BucketsPath(string single) => BucketsPath.Single(single);
+	[return: NotNullIfNotNull(nameof(single))]
+	public static implicit operator BucketsPath?(string? single) => single is null ? null : BucketsPath.Single(single);
 
 	public static BucketsPath Array(string[] array) => new(Kind.Array, array);
 
@@ -73,7 +74,8 @@ public sealed partial class BucketsPath : IComplexUnion<BucketsPath.Kind>
 		return false;
 	}
 
-	public static implicit operator BucketsPath(string[] array) => BucketsPath.Array(array);
+	[return: NotNullIfNotNull(nameof(array))]
+	public static implicit operator BucketsPath?(string[]? array) => array is null ? null : BucketsPath.Array(array);
 
 	public static BucketsPath Dictionary(Dictionary<string, string> dictionary) => new(Kind.Dictionary, dictionary);
 
@@ -91,5 +93,6 @@ public sealed partial class BucketsPath : IComplexUnion<BucketsPath.Kind>
 		return false;
 	}
 
-	public static implicit operator BucketsPath(Dictionary<string, string> dictionary) => BucketsPath.Dictionary(dictionary);
+	[return: NotNullIfNotNull(nameof(dictionary))]
+	public static implicit operator BucketsPath?(Dictionary<string, string>? dictionary) => dictionary is null ? null : BucketsPath.Dictionary(dictionary);
 }
