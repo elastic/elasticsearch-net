@@ -2,6 +2,7 @@
 // Elasticsearch B.V licenses this file to you under the Apache 2.0 License.
 // See the LICENSE file in the project root for more information.
 
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
@@ -33,8 +34,12 @@ public readonly struct ValueOrNull
 /// <see cref="ValueOrNull.Null"/> and for "not set" alike. Compare with <see cref="ValueOrNull.Null"/>, or read
 /// <see cref="IsNull"/>, before you convert.
 /// </para>
+/// <para>
+/// <see cref="Equals(object)"/> is <c>true</c> for an equal <see cref="ValueOrNull{T}"/> alone. Compare with a value
+/// or with <see cref="ValueOrNull.Null"/> through <c>==</c>, as in <c>settings.AutoExpandReplicas == "0-1"</c>.
+/// </para>
 /// </remarks>
-public readonly struct ValueOrNull<T>
+public readonly struct ValueOrNull<T> : IEquatable<ValueOrNull<T>>
 {
 	private readonly T? _value;
 	private readonly State _state;
@@ -82,13 +87,11 @@ public readonly struct ValueOrNull<T>
 
 	public static bool operator !=(ValueOrNull<T> left, ValueOrNull<T> right) => !(left == right);
 
-	public override bool Equals(object? obj) => obj switch
-	{
-		ValueOrNull<T> other => this == other,
-		ValueOrNull other => this == other,
-		T value => this == value,
-		_ => false
-	};
+	public bool Equals(ValueOrNull<T> other) => this == other;
+
+	// Equal to a wrapper alone: the Equals of a T or of the sentinel decides the reverse comparison and returns false, so
+	// accepting them here would make the equality one-sided. The == operator compares with them through the conversions.
+	public override bool Equals(object? obj) => obj is ValueOrNull<T> other && this == other;
 
 	public override int GetHashCode() =>
 		_state is State.Value ? EqualityComparer<T?>.Default.GetHashCode(_value!) : (int)_state;

@@ -57,19 +57,21 @@ public sealed class ValueOrNullTests
 	}
 
 	[Fact]
-	public void Equals_WhenTheArgumentIsTheValue_IsTrue()
+	public void Equals_WhenTheArgumentIsAnEqualWrapper_IsTrue()
 	{
 		ValueOrNull<string>? x = "0-1";
+		object other = (ValueOrNull<string>)"0-1";
 
-		x.Equals("0-1").Should().BeTrue();
+		x.Equals(other).Should().BeTrue();
 	}
 
 	[Fact]
-	public void Equals_WhenTheArgumentIsValueOrNullNull_AgreesWithTheOperator()
+	public void Equals_WhenTheArgumentIsTheValue_IsSymmetric()
 	{
-		ValueOrNull<string>? x = ValueOrNull.Null;
+		ValueOrNull<string>? x = "0-1";
+		object value = "0-1";
 
-		x.Equals(ValueOrNull.Null).Should().BeTrue();
+		x.Equals(value).Should().Be(value.Equals(x));
 	}
 
 	[Fact]
