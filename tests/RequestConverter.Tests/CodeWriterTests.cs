@@ -75,6 +75,15 @@ public class CodeWriterTests
 	}
 
 	[Fact]
+	public void JsonElement_object_keeps_angle_brackets()
+	{
+		var writer = Writer();
+		writer.WriteValue(Json("{\"api_key\":\"<API_KEY>\"}"));
+
+		Assert.Contains("\"api_key\": \"<API_KEY>\"", writer.ToString());
+	}
+
+	[Fact]
 	public void JsonElement_scalar_renders_compact()
 	{
 		var writer = Writer();

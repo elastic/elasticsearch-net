@@ -19,27 +19,8 @@ namespace Elastic.Clients.Elasticsearch.Serialization;
 
 internal sealed class TimeSpanSecondsMarker;
 
-internal sealed class TimeSpanSecondsMarkerConverter :
-	JsonConverter<TimeSpanSecondsMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public TimeSpanSecondsMarkerConverter()
-	{
-		WrappedConverter = new TimeSpanSecondsConverter();
-	}
-
-	public override TimeSpanSecondsMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, TimeSpanSecondsMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class TimeSpanSecondsMarkerConverter() :
+	MarkerTypeConverter<TimeSpanSecondsMarker>(new TimeSpanSecondsConverter());
 
 internal sealed class TimeSpanSecondsConverter :
 	JsonConverter<TimeSpan>
@@ -62,7 +43,8 @@ internal sealed class TimeSpanSecondsConverter :
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
 	{
-		writer.WriteNumberValue(value.Seconds);
+		// Integer division, because TotalSeconds is a double and can round a long duration up to the next second.
+		writer.WriteNumberValue(value.Ticks / TimeSpan.TicksPerSecond);
 	}
 }
 
@@ -72,27 +54,8 @@ internal sealed class TimeSpanSecondsConverter :
 
 internal sealed class TimeSpanMillisMarker;
 
-internal sealed class TimeSpanMillisMarkerConverter :
-	JsonConverter<TimeSpanMillisMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public TimeSpanMillisMarkerConverter()
-	{
-		WrappedConverter = new TimeSpanMillisConverter();
-	}
-
-	public override TimeSpanMillisMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, TimeSpanMillisMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class TimeSpanMillisMarkerConverter() :
+	MarkerTypeConverter<TimeSpanMillisMarker>(new TimeSpanMillisConverter());
 
 internal sealed class TimeSpanMillisConverter :
 	JsonConverter<TimeSpan>
@@ -115,7 +78,8 @@ internal sealed class TimeSpanMillisConverter :
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
 	{
-		writer.WriteNumberValue(value.Milliseconds);
+		// Integer division, because TotalMilliseconds is a double and can round a long duration up by a millisecond.
+		writer.WriteNumberValue(value.Ticks / TimeSpan.TicksPerMillisecond);
 	}
 }
 
@@ -125,27 +89,8 @@ internal sealed class TimeSpanMillisConverter :
 
 internal sealed class TimeSpanNanosMarker;
 
-internal sealed class TimeSpanNanosMarkerConverter :
-	JsonConverter<TimeSpanNanosMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public TimeSpanNanosMarkerConverter()
-	{
-		WrappedConverter = new TimeSpanNanosConverter();
-	}
-
-	public override TimeSpanNanosMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, TimeSpanNanosMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class TimeSpanNanosMarkerConverter() :
+	MarkerTypeConverter<TimeSpanNanosMarker>(new TimeSpanNanosConverter());
 
 internal sealed class TimeSpanNanosConverter :
 	JsonConverter<TimeSpan>
@@ -178,27 +123,8 @@ internal sealed class TimeSpanNanosConverter :
 
 internal sealed class TimeSpanSecondsFloatMarker;
 
-internal sealed class TimeSpanSecondsFloatMarkerConverter :
-	JsonConverter<TimeSpanSecondsFloatMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public TimeSpanSecondsFloatMarkerConverter()
-	{
-		WrappedConverter = new TimeSpanSecondsFloatConverter();
-	}
-
-	public override TimeSpanSecondsFloatMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, TimeSpanSecondsFloatMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class TimeSpanSecondsFloatMarkerConverter() :
+	MarkerTypeConverter<TimeSpanSecondsFloatMarker>(new TimeSpanSecondsFloatConverter());
 
 internal sealed class TimeSpanSecondsFloatConverter :
 	JsonConverter<TimeSpan>
@@ -211,12 +137,12 @@ internal sealed class TimeSpanSecondsFloatConverter :
 			Span<byte> tmp = stackalloc byte[64];
 			var bytes = tmp[..reader.GetValueBytes(tmp)];
 			if (Utf8Parser.TryParse(bytes, out double value, out var consumed) && consumed == bytes.Length)
-				return TimeSpan.FromSeconds(value);
+				return TimeSpanHelper.FromSeconds(value);
 		}
 
 		reader.ValidateToken(JsonTokenType.Number);
 
-		return TimeSpan.FromSeconds(reader.GetDouble());
+		return TimeSpanHelper.FromSeconds(reader.GetDouble());
 	}
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
@@ -231,27 +157,8 @@ internal sealed class TimeSpanSecondsFloatConverter :
 
 internal sealed class TimeSpanMillisFloatMarker;
 
-internal sealed class TimeSpanMillisFloatMarkerConverter :
-	JsonConverter<TimeSpanMillisFloatMarker>,
-	IMarkerTypeConverter
-{
-	public JsonConverter WrappedConverter { get; }
-
-	public TimeSpanMillisFloatMarkerConverter()
-	{
-		WrappedConverter = new TimeSpanMillisFloatConverter();
-	}
-
-	public override TimeSpanMillisFloatMarker Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-
-	public override void Write(Utf8JsonWriter writer, TimeSpanMillisFloatMarker value, JsonSerializerOptions options)
-	{
-		throw new InvalidOperationException();
-	}
-}
+internal sealed class TimeSpanMillisFloatMarkerConverter() :
+	MarkerTypeConverter<TimeSpanMillisFloatMarker>(new TimeSpanMillisFloatConverter());
 
 internal sealed class TimeSpanMillisFloatConverter :
 	JsonConverter<TimeSpan>
@@ -264,12 +171,12 @@ internal sealed class TimeSpanMillisFloatConverter :
 			Span<byte> tmp = stackalloc byte[64];
 			var bytes = tmp[..reader.GetValueBytes(tmp)];
 			if (Utf8Parser.TryParse(bytes, out double value, out var consumed) && consumed == bytes.Length)
-				return TimeSpan.FromMilliseconds(value);
+				return TimeSpanHelper.FromMilliseconds(value);
 		}
 
 		reader.ValidateToken(JsonTokenType.Number);
 
-		return TimeSpan.FromMilliseconds(reader.GetDouble());
+		return TimeSpanHelper.FromMilliseconds(reader.GetDouble());
 	}
 
 	public override void Write(Utf8JsonWriter writer, TimeSpan value, JsonSerializerOptions options)
