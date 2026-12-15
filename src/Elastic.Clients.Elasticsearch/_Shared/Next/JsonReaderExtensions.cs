@@ -515,7 +515,7 @@ internal static class JsonReaderExtensions
 		{
 			1 => (readType1 ?? (static (ref Utf8JsonReader r, JsonSerializerOptions o) => ReadValue<T1>(ref r, o))).Invoke(ref reader, options),
 			2 => (readType2 ?? (static (ref Utf8JsonReader r, JsonSerializerOptions o) => ReadValue<T2>(ref r, o))).Invoke(ref reader, options),
-			_ => throw new JsonException($"Failed to select an union variant for union of type '{typeof(T1).Name}' or '{typeof(T2).Name}'.")
+			_ => throw new JsonException($"Failed to select a union variant for union of type '{typeof(T1).Name}' or '{typeof(T2).Name}'.")
 		};
 	}
 
