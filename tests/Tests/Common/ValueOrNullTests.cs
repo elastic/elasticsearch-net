@@ -4,6 +4,7 @@
 
 #nullable enable
 
+using System.Linq;
 using Elastic.Clients.Elasticsearch;
 using FluentAssertions;
 using Xunit;
@@ -72,6 +73,22 @@ public sealed class ValueOrNullTests
 		object value = "0-1";
 
 		x.Equals(value).Should().Be(value.Equals(x));
+	}
+
+	[Fact]
+	public void OrderBy_WhenTheItemsHoldEachState_SortsNotSetBeforeNullBeforeAValue()
+	{
+		ValueOrNull<string>?[] items = ["0-1", ValueOrNull.Null, default(ValueOrNull<string>)];
+
+		items.OrderBy(x => x).Should().Equal(default(ValueOrNull<string>), ValueOrNull.Null, "0-1");
+	}
+
+	[Fact]
+	public void OrderBy_WhenTheItemsHoldTwoValues_SortsByTheValue()
+	{
+		ValueOrNull<string>?[] items = ["0-2", "0-1"];
+
+		items.OrderBy(x => x).Should().Equal("0-1", "0-2");
 	}
 
 	[Fact]

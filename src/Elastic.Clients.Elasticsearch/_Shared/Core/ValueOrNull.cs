@@ -39,7 +39,7 @@ public readonly struct ValueOrNull
 /// or with <see cref="ValueOrNull.Null"/> through <c>==</c>, as in <c>settings.AutoExpandReplicas == "0-1"</c>.
 /// </para>
 /// </remarks>
-public readonly struct ValueOrNull<T> : IEquatable<ValueOrNull<T>>
+public readonly struct ValueOrNull<T> : IEquatable<ValueOrNull<T>>, IComparable<ValueOrNull<T>>
 {
 	private readonly T? _value;
 	private readonly State _state;
@@ -93,12 +93,25 @@ public readonly struct ValueOrNull<T> : IEquatable<ValueOrNull<T>>
 	// accepting them here would make the equality one-sided. The == operator compares with them through the conversions.
 	public override bool Equals(object? obj) => obj is ValueOrNull<T> other && this == other;
 
+	/// <summary>
+	/// Orders a struct that is not set before <see cref="ValueOrNull.Null"/>, and <see cref="ValueOrNull.Null"/> before
+	/// a value. Two values compare through <see cref="Comparer{T}.Default"/>, which throws for a
+	/// <typeparamref name="T"/> without an order.
+	/// </summary>
+	public int CompareTo(ValueOrNull<T> other) =>
+		_state != other._state
+			? ((byte)_state).CompareTo((byte)other._state)
+			: _state is State.Value
+				? Comparer<T?>.Default.Compare(_value, other._value)
+				: 0;
+
 	public override int GetHashCode() =>
 		_state is State.Value ? EqualityComparer<T?>.Default.GetHashCode(_value!) : (int)_state;
 
 	public override string ToString() => _state is State.Value ? _value!.ToString() ?? string.Empty : string.Empty;
 
-	// The first member is the state of default(ValueOrNull<T>), which has to be "not set".
+	// The first member is the state of default(ValueOrNull<T>), which has to be "not set". The order of the members is the
+	// order of CompareTo.
 	private enum State : byte
 	{
 		NotSet,
