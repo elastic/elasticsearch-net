@@ -45,6 +45,11 @@ public static class ConvertOptionsMapper
 			formatting = formatting with { UseStronglyTypedDocument = useStronglyTypedDocument };
 		}
 
+		if (options?.UseRawMultiLineStrings is { } useRawMultiLineStrings)
+		{
+			formatting = formatting with { UseRawMultiLineStrings = useRawMultiLineStrings };
+		}
+
 		if (!string.IsNullOrEmpty(options?.DocumentTypeName))
 		{
 			formatting = formatting with { DocumentTypeName = options.DocumentTypeName };

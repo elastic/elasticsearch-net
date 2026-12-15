@@ -46,8 +46,9 @@ public sealed class CodeWriter
 	private readonly List<TypeRef> _typeRefs = new();
 
 	// Private-use sentinels delimiting a placeholder slot index in the builder. Real C# source never
-	// contains these, and the only free-form text we emit verbatim (JSON in raw-string literals) does
-	// not carry private-use code points in practice.
+	// contains these. Free-form text reaches the builder verbatim only in raw string literals: JSON, which does
+	// not carry private-use code points in practice, and multi-line strings, which GetRawStringLines refuses
+	// when they hold one.
 	private const char RefOpen = '\uE000';
 	private const char RefClose = '\uE001';
 
@@ -113,15 +114,19 @@ public sealed class CodeWriter
 		return this;
 	}
 
-	/// <summary>Writes a quoted, escaped C# string literal, or <c>null</c> when <paramref name="value"/> is null.</summary>
+	/// <summary>
+	/// Writes <paramref name="value"/> as a C# string literal, or <c>null</c> when it is null. With
+	/// <see cref="FormattingOptions.UseRawMultiLineStrings"/> set, a value with line breaks is written as a raw string
+	/// literal that spans several output lines (see <see cref="GetRawStringLines"/>). Any other value is written as a
+	/// quoted, escaped literal on the current line.
+	/// </summary>
 	public CodeWriter WriteString(string? value)
 	{
 		if (value is null)
 			return Write("null");
 
-		// A multi-line string, such as an ES|QL query, reads as written in a raw string literal.
-		if (IsRawStringCandidate(value))
-			return WriteRawString(value);
+		if (Options.UseRawMultiLineStrings && GetRawStringLines(value) is { } lines)
+			return WriteRawString(lines);
 
 		WriteIndentIfNeeded();
 		_builder.Append('"');
@@ -291,29 +296,55 @@ public sealed class CodeWriter
 		if (json.IndexOf('\n') < 0)
 			return WriteString(json).Write(")");
 
-		return WriteRawString(json).Write(")");
+		return WriteRawString(json.Split('\n')).Write(")");
 	}
 
 	/// <summary>
-	/// Writes <paramref name="text"/> as a raw string literal whose content lines and closing fence sit at the current
-	/// indent, so C# strips exactly that indent and the value stays the same however the snippet is later indented.
+	/// Writes <paramref name="lines"/> as a raw string literal whose content lines and closing fence sit at the current
+	/// indent, so C# strips exactly that indent. The literal's value takes its line breaks from the source, so they
+	/// follow <see cref="FormattingOptions.NewLine"/>.
 	/// </summary>
-	private CodeWriter WriteRawString(string text)
+	private CodeWriter WriteRawString(string[] lines)
 	{
 		// The fence must be longer than any run of quotes in the content so it can never be mistaken for a delimiter.
-		var fence = new string('"', Math.Max(3, LongestQuoteRun(text) + 1));
+		var fence = new string('"', Math.Max(3, lines.Max(LongestQuoteRun) + 1));
 
 		WriteLine(fence);
-		foreach (var line in text.Split('\n'))
+		foreach (var line in lines)
 			WriteLine(line);
 
 		return Write(fence);
 	}
 
-	// Line feeds are the only characters needing an escape that a raw string literal can hold as written. A raw
-	// literal takes its line breaks from the source, so with another line ending its value would change.
-	private bool IsRawStringCandidate(string value) =>
-		Options.NewLine == "\n" && value.Contains('\n') && !value.Any(c => c != '\n' && RequiresUnicodeEscape(c));
+	/// <summary>
+	/// The content lines of the raw string literal for <paramref name="value"/>, or <c>null</c> when the value keeps the
+	/// escaped literal: it has no line break, holds a character that only an escape can spell, or is whitespace alone.
+	/// </summary>
+	/// <remarks>
+	/// The layout owns the whitespace of a raw literal, so the lines drop the blank lines at either end, the indent they
+	/// share and their trailing whitespace. A Console <c>"""</c> string pads its value with a blank first line, an indent
+	/// and a last line of spaces, and without them the literal reads like hand-written code. A value of whitespace alone,
+	/// such as a <c>"\n"</c> separator, would lose its meaning, so it keeps the escaped literal.
+	/// </remarks>
+	private static string[]? GetRawStringLines(string value)
+	{
+		if (value.AsSpan().IndexOfAny('\n', '\r') < 0
+			|| value.Any(c => c is not ('\n' or '\r' or '\t') && RequiresUnicodeEscape(c)))
+			return null;
+
+		var trimmed = Array.ConvertAll(value.ReplaceLineEndings("\n").Split('\n'), line => line.TrimEnd(' ', '\t'));
+		var first = Array.FindIndex(trimmed, line => line.Length > 0);
+		if (first < 0)
+			return null;
+
+		var content = trimmed[first..(Array.FindLastIndex(trimmed, line => line.Length > 0) + 1)];
+		var indent = content
+			.Where(line => line.Length > 0)
+			.Select(line => line[..(line.Length - line.TrimStart(' ', '\t').Length)])
+			.Aggregate((shared, next) => shared[..shared.AsSpan().CommonPrefixLength(next)]);
+
+		return Array.ConvertAll(content, line => line.Length == 0 ? line : line[indent.Length..]);
+	}
 
 	private static int LongestQuoteRun(string text)
 	{

@@ -73,6 +73,10 @@ converts requests already parsed into that shape.
   `descriptor` emits the fluent descriptor chain (`new SearchRequestDescriptor().Query(q => ...)`).
 - `type_name_style` (`Simplified` | `Fqn` | `GlobalFqn`, default `Simplified`) - how type names are
   spelled in the generated code.
+- `use_raw_multi_line_strings` (bool, default `true`) - writes a string value with line breaks, such as an ES|QL
+  query, as a raw string literal (`"""`). Its line breaks follow the snippet's line ending, and the blank lines at
+  either end, the shared indent and trailing whitespace are dropped, so the value can differ from the request in
+  whitespace. `false` keeps the exact escaped literal.
 - `use_strongly_typed_document` (bool, default `false`) - switches field references to
   `Infer.Field<DocumentTypeName>(x => x.Path)` lambdas and a generic request's document body to
   `new DocumentTypeName { ... }`. Pairs with `syntax_mode: "descriptor"` to produce the generic

@@ -67,6 +67,13 @@ snippets can be pasted together.
 references, deduplicated across the batch. Disable it when the host supplies its own directives; with the default
 `type_name_style` of `Simplified` the snippet does not compile without them.
 
+`options.use_raw_multi_line_strings` (bool, default `true`) writes a string value with line breaks, such as an ES|QL
+query written with `"""` in Console, as a raw string literal. The layout owns the whitespace of such a literal: its line
+breaks follow the snippet's line ending, and the blank lines at either end, the indent the lines share and trailing
+whitespace are dropped, so the value can differ from the request in whitespace. A value of whitespace alone keeps the
+escaped literal. `false` keeps the exact escaped literal for each string. It maps to
+[`FormattingOptions`](../RequestConverter/FormattingOptions.cs).
+
 `ParsedRequest` is produced by the host's parser, not by this module: turning Dev Console text into
 the API name and URL parameters needs the Elasticsearch schema, which the host library owns. The
 browser harness below shows the full pipeline (parse with the host, convert with this module).

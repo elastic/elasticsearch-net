@@ -18,6 +18,16 @@ public sealed record FormattingOptions
 	/// <summary>The line ending appended by <see cref="CodeWriter.WriteLine(string)"/>. Defaults to <c>\n</c>.</summary>
 	public string NewLine { get; init; } = "\n";
 
+	/// <summary>
+	/// When <c>true</c> (the default), a string value with line breaks, such as an ES|QL query, is written as a raw
+	/// string literal (<c>"""</c>) that reads as written. Its value then differs from the request in whitespace: the
+	/// line breaks follow <see cref="NewLine"/>, and the blank lines at either end, the indent the lines share and
+	/// trailing whitespace are dropped. A value of whitespace alone, or one holding a character that only an escape can
+	/// spell, keeps the escaped literal. When <c>false</c>, each string keeps its exact escaped literal. Multi-line JSON
+	/// values are raw literals either way.
+	/// </summary>
+	public bool UseRawMultiLineStrings { get; init; } = true;
+
 	/// <summary>Which C# syntax flavor to emit. Defaults to <see cref="SyntaxMode.ObjectInitializer"/>.</summary>
 	public SyntaxMode SyntaxMode { get; init; } = SyntaxMode.ObjectInitializer;
 
