@@ -28,9 +28,10 @@ public sealed record ParsedRequest
 /// <summary>
 /// The host's conversion options. The typed fields - <see cref="TypeNameStyle"/>, <see cref="SyntaxMode"/>,
 /// <see cref="UseStronglyTypedDocument"/>, <see cref="DocumentTypeName"/>, <see cref="ClientCallFormat"/>,
-/// <see cref="ClientCallStyle"/>, and <see cref="EmitUsings"/> - drive the .NET converter output. The remaining
-/// fields exist to round-trip the host contract. <see cref="TypeNameStyle"/> is an extension the harness passes
-/// through the host's open-ended options bag to select the emitted type-name spelling.
+/// <see cref="ClientCallStyle"/>, <see cref="UseRawMultiLineStrings"/>, <see cref="SpacesPerTab"/>, and
+/// <see cref="EmitUsings"/> - drive the .NET converter output. The remaining fields exist to round-trip the host
+/// contract. <see cref="TypeNameStyle"/> is an extension the harness passes through the host's open-ended options bag
+/// to select the emitted type-name spelling.
 /// </summary>
 public sealed record ConvertOptions
 {
@@ -48,6 +49,15 @@ public sealed record ConvertOptions
 	/// <summary>Emit field references as <c>Infer.Field&lt;DocumentTypeName&gt;(x =&gt; x.Path)</c> lambdas and document bodies
 	/// as <c>new DocumentTypeName { ... }</c>. Illustrative: the named type is not generated. Extension to the host contract.</summary>
 	public bool? UseStronglyTypedDocument { get; init; }
+
+	/// <summary>Write a string value with line breaks as a raw string literal whose layout owns its whitespace, so the
+	/// value can differ from the request in line breaks, tabs, edge blank lines, shared indent and trailing whitespace.
+	/// Defaults to <c>true</c>, and <c>false</c> keeps the exact escaped literal. Extension to the host contract.</summary>
+	public bool? UseRawMultiLineStrings { get; init; }
+
+	/// <summary>The tab stops, in columns, at which a tab in a raw multi-line string becomes spaces. Defaults to <c>4</c>,
+	/// which a value below 1 keeps. Extension to the host contract.</summary>
+	public int? SpacesPerTab { get; init; }
 
 	/// <summary>The placeholder document type name used when <see cref="UseStronglyTypedDocument"/> is set. Defaults to <c>MyDocument</c>.</summary>
 	public string? DocumentTypeName { get; init; }
