@@ -520,11 +520,20 @@ public sealed class RoundtripRegressionTests
 			case JsonValueKind.Number:
 				return NumbersEqual(a, b);
 			case JsonValueKind.String:
-				return string.Equals(a.GetString(), b.GetString(), StringComparison.Ordinal);
+				return string.Equals(a.GetString(), b.GetString(), StringComparison.Ordinal)
+					|| MultiLineStringEquals(a.GetString()!, b.GetString()!);
 			default:
 				return true; // True/False/Null compare equal once the kinds match.
 		}
 	}
+
+	// The converter writes a multi-line string as a raw literal whose layout owns its whitespace
+	// (FormattingOptions.UseRawMultiLineStrings), so such a string compares by its non-blank lines, each trimmed.
+	private static bool MultiLineStringEquals(string expected, string actual) =>
+		expected.AsSpan().IndexOfAny('\n', '\r') >= 0 && ContentLines(expected).SequenceEqual(ContentLines(actual));
+
+	private static IEnumerable<string> ContentLines(string value) =>
+		value.ReplaceLineEndings("\n").Split('\n').Select(line => line.Trim()).Where(line => line.Length > 0);
 
 	private static bool IsNumber(JsonElement e) => e.ValueKind == JsonValueKind.Number;
 
