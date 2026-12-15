@@ -65,13 +65,13 @@ using var document = JsonDocument.Parse("""
 """);
 var content = document.RootElement.Clone();
 
-var filter = new UnknownTokenFilter("sql_normalizer", content);
+var filter = new UnknownTokenFilterDefinition("sql_normalizer", content);
 
-var json = client.RequestResponseSerializer.SerializeToString<ITokenFilter>(filter);
+var json = client.RequestResponseSerializer.SerializeToString<ITokenFilterDefinition>(filter);
 // {"type":"sql_normalizer","preserve_original":true}
 ```
 
-Construct the carrier with the discriminator the server-side plugin expects and a raw JSON object containing the plugin's configuration. Serializing via the union interface (`ITokenFilter`) causes the converter to write the discriminator first, then every other property from `Content`.
+Construct the carrier with the discriminator the server-side plugin expects and a raw JSON object containing the plugin's configuration. Serializing via the union interface (`ITokenFilterDefinition`) causes the converter to write the discriminator first, then every other property from `Content`.
 
 ## Registering a strongly-typed CLR variant [register]
 
