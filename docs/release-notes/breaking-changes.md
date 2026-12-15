@@ -27,6 +27,7 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 - [2. Removed `Q(string, IStringable)` overload of request types](#2-query-string-overload)
 - [3. `ChoiceDecisionQuestionDescriptor.Choices` takes a builder of nullable strings](#3-choices-builder)
 - [4. Removed `RetentionPolicy()` and `ChunkingSettings()` setters](#4-removed-parameterless-setters)
+- [5. Tokenizers, token filters and char filters are a name or a definition](#5-analysis-component-unions)
 
 ### Breaking changes
 
@@ -71,6 +72,101 @@ In a project with nullable annotations a nullable action gets the warning CS8604
 `NullReferenceException`. Pass an action that sets the members of the retention policy or of the chunking settings. Code
 compiled against an earlier version of the client fails with a `MissingMethodException` at a call of a removed setter
 until it is recompiled.
+
+#### 5. Tokenizers, token filters and char filters are a name or a definition [5-analysis-component-unions]
+
+**Impact**: High.
+
+The analyze request, the categorization analyzer of a machine learning job and the custom analyzer of the
+`categorize_text` aggregation take each tokenizer, token filter and char filter by name or by definition, as
+Elasticsearch accepts them. The classes `Tokenizer`, `TokenFilter` and `CharFilter` of the namespace
+`Elastic.Clients.Elasticsearch.Analysis` hold a name or a definition. A JSON string reads as a name and a JSON object as
+a definition. A job whose categorization analyzer names its tokenizer, such as the analyzer that Elasticsearch gives a
+job with a categorization field and no analyzer of its own (`"tokenizer": "ml_standard"`), made the read of the job
+throw a `JsonException`. The client now reads the names.
+
+The definitions keep the names of the Elasticsearch specification, so the types and members of the three families carry
+`Definition` after the family name:
+
+- `ITokenizer`, `ITokenFilter` and `ICharFilter` become `ITokenizerDefinition`, `ITokenFilterDefinition` and
+  `ICharFilterDefinition`.
+- The dictionary types `Tokenizers`, `TokenFilters` and `CharFilters` become `TokenizerDefinitions`,
+  `TokenFilterDefinitions` and `CharFilterDefinitions`, and their descriptors `TokenizersDescriptor`,
+  `TokenFiltersDescriptor` and `CharFiltersDescriptor` become `TokenizerDefinitionsDescriptor`,
+  `TokenFilterDefinitionsDescriptor` and `CharFilterDefinitionsDescriptor`.
+- The plugin carriers `UnknownTokenizer`, `UnknownTokenFilter` and `UnknownCharFilter` become
+  `UnknownTokenizerDefinition`, `UnknownTokenFilterDefinition` and `UnknownCharFilterDefinition`.
+- The lookups `TryGetTokenizer(string, out ITokenizer)` and `TryGetTokenizer<T>` of the dictionaries become
+  `TryGetTokenizerDefinition(string, out ITokenizerDefinition)` and `TryGetTokenizerDefinition<T>`, and the same holds
+  for `TryGetTokenFilter` and `TryGetCharFilter`.
+- The public converters of the namespace `Elastic.Clients.Elasticsearch.Analysis.Json` follow their types:
+  `ITokenizerConverter`, `TokenizersConverter` and `UnknownTokenizerConverter` become `ITokenizerDefinitionConverter`,
+  `TokenizerDefinitionsConverter` and `UnknownTokenizerDefinitionConverter`, and the same holds for the token filters
+  and the char filters.
+
+A variant method carries the full name of its variant class, such as `StandardTokenizer(...)` in place of
+`Standard(...)` and `LowercaseTokenFilter(...)` in place of `Lowercase(...)`. In the index settings,
+`.Tokenizers(t => t.Standard("t1"))` becomes `.Tokenizers(t => t.StandardTokenizer("t1"))`. The factories
+`TokenizerFactory`, `TokenFilterFactory` and `CharFilterFactory` build a name with `Name(...)` or a definition with
+`Definition(...)`, and the variant methods move to `TokenizerDefinitionFactory`, `TokenFilterDefinitionFactory` and
+`CharFilterDefinitionFactory`: `.Tokenizer(t => t.Standard())` becomes
+`.Tokenizer(t => t.Definition(d => d.StandardTokenizer()))`, and `.Filter(f => f.Lowercase())` becomes
+`.Filter(f => f.Definition(d => d.LowercaseTokenFilter()))`.
+
+The properties change their types:
+
+| Type | Property | Earlier type | New type |
+|---|---|---|---|
+| `AnalyzeIndexRequest`, `CategorizationAnalyzerDefinition` | `Tokenizer` | `ITokenizer?` | `Tokenizer?` |
+| `AnalyzeIndexRequest`, `CategorizationAnalyzerDefinition` | `Filter` | `ICollection<ITokenFilter>?` | `ICollection<TokenFilter>?` |
+| `AnalyzeIndexRequest`, `CategorizationAnalyzerDefinition` | `CharFilter` | `ICollection<ICharFilter>?` | `ICollection<CharFilter>?` |
+| `CustomCategorizeTextAnalyzer` | `Tokenizer` | `string?` | `Tokenizer?` |
+| `CustomCategorizeTextAnalyzer` | `Filter` | `ICollection<string>?` | `ICollection<TokenFilter>?` |
+| `CustomCategorizeTextAnalyzer` | `CharFilter` | `ICollection<string>?` | `ICollection<CharFilter>?` |
+| `IndexSettingsAnalysis` | `Tokenizers` | `Tokenizers?` | `TokenizerDefinitions?` |
+| `IndexSettingsAnalysis` | `TokenFilters` | `TokenFilters?` | `TokenFilterDefinitions?` |
+| `IndexSettingsAnalysis` | `CharFilters` | `CharFilters?` | `CharFilterDefinitions?` |
+
+The descriptors of the first three types take `Tokenizer?` or `Func<TokenizerFactory, Tokenizer>` for the tokenizer,
+and a collection, `params TokenFilter[]` or `params Func<TokenFilterFactory, TokenFilter>[]` for the token filters, and
+the same for the char filters. The descriptor of `IndexSettingsAnalysis` keeps its method names and takes the renamed
+dictionary types and descriptors.
+
+A string, a variant class and a collection expression of both assign to these properties without a change, as in
+`Tokenizer = "standard"`, `Tokenizer = new StandardTokenizer()` or `Filter = ["lowercase", new StopTokenFilter()]`.
+These forms need a change:
+
+- A read of a property as an interface or a string, as in `ITokenizer t = request.Tokenizer`. A `Tokenizer` holds a
+  name in `Value1` or a definition in `Value2`, and its `Tag` is `UnionTag.T1` for a name and `UnionTag.T2` for a
+  definition.
+- An assignment of a `List<ITokenFilter>` or a `string[]` variable. Convert each item, as in
+  `names.Select(x => new TokenFilter(x)).ToList()`.
+- An assignment of a value that has no implicit conversion: a value whose static type is a definition interface, a
+  plugin carrier such as `UnknownTokenFilterDefinition`, and a class of your own that you register for a plugin
+  variant. Pass such a value to the constructor, as in `Filter = [new TokenFilter(value)]`.
+- The registration of a plugin variant: `settings.Variants.Register<ITokenFilter, T>(...)` becomes
+  `Register<ITokenFilterDefinition, T>(...)`, and the class `T` implements `ITokenFilterDefinition`.
+
+Some calls on the collections of these properties compile and behave differently. `Contains`, `Remove` and `IndexOf`
+with a string or a variant class find no entry, because the argument converts to a new `TokenFilter` or `CharFilter`,
+which compares by reference. `analyzer.Filter.Remove("lowercase")` returns `false` and leaves the entry. Find the entry
+through `Tag` and `Value1` for a name or `Value2` for a definition, then pass the entry you found:
+
+```csharp
+var lowercase = analyzer.Filter.First(x => x.Tag == UnionTag.T1 && x.Value1 == "lowercase");
+analyzer.Filter.Remove(lowercase);
+```
+
+`OfType<StopTokenFilter>()` and the like on these collections find nothing, because each entry is a `TokenFilter`.
+`analyzer.Filter.Select(x => x.Value2).OfType<StopTokenFilter>()` finds the definitions.
+
+A compiler before C# 13 does not order overloads by priority. With such a compiler, the calls `Filter()`,
+`CharFilter()` and `Tokenizer(null)` of `CustomCategorizeTextAnalyzerDescriptor` report CS0121, because each property
+has a setter for a value and a setter for a factory. `Filter(Array.Empty<TokenFilter>())`,
+`CharFilter(Array.Empty<CharFilter>())` and `Tokenizer((Tokenizer?)null)` compile.
+
+Code compiled against an earlier version of the client that uses a renamed type or member, or a property or setter of
+these types, fails with a `TypeLoadException` or a `MissingMethodException` until it is recompiled.
 
 ## 9.6.0 [elasticsearch-net-client-960-breaking-changes]
 
