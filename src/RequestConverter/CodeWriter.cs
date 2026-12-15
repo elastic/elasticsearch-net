@@ -283,7 +283,8 @@ public sealed class CodeWriter
 	/// <summary>
 	/// Emits a <see cref="JsonElement"/> as a <c>Deserialize&lt;JsonElement&gt;("…")</c> call. Objects and arrays are
 	/// re-serialized with canonical indentation and rendered as a raw string literal (<c>"""</c>) whose content lines and
-	/// closing fence sit at the current indent, so C# strips exactly the wrapper indent and leaves clean 2-space JSON.
+	/// closing fence sit one level below the current indent, so C# strips exactly the wrapper indent and leaves clean
+	/// 2-space JSON.
 	/// Scalars keep the compact escaped form. Newlines are normalized to <c>\n</c>.
 	/// </summary>
 	private CodeWriter WriteJsonElement(JsonElement value)
@@ -300,9 +301,9 @@ public sealed class CodeWriter
 	}
 
 	/// <summary>
-	/// Writes <paramref name="lines"/> as a raw string literal whose content lines and closing fence sit at the current
-	/// indent, so C# strips exactly that indent. The literal's value takes its line breaks from the source, so they
-	/// follow <see cref="FormattingOptions.NewLine"/>.
+	/// Writes <paramref name="lines"/> as a raw string literal whose content lines and closing fence sit one level below
+	/// the current indent, the usual C# layout, so C# strips exactly that indent. The literal's value takes its line
+	/// breaks from the source, so they follow <see cref="FormattingOptions.NewLine"/>.
 	/// </summary>
 	private CodeWriter WriteRawString(string[] lines)
 	{
@@ -310,10 +311,13 @@ public sealed class CodeWriter
 		var fence = new string('"', Math.Max(3, lines.Max(LongestQuoteRun) + 1));
 
 		WriteLine(fence);
-		foreach (var line in lines)
-			WriteLine(line);
+		using (Indent())
+		{
+			foreach (var line in lines)
+				WriteLine(line);
 
-		return Write(fence);
+			return Write(fence);
+		}
 	}
 
 	/// <summary>
