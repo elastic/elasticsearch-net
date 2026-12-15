@@ -25,6 +25,7 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 
 - [1. `WaitForActiveShards` is a URL parameter](#1-wait-for-active-shards)
 - [2. Removed `Q(string, IStringable)` overload of request types](#2-query-string-overload)
+- [3. A `null` converted into a named union leaves the field out](#3-named-union-null)
 
 ### Breaking changes
 
@@ -43,6 +44,20 @@ The parameterless `GetString()` is removed. Use `Value`, which holds the same te
 **Impact**: Low.
 
 The protected method `Q(string, IStringable)` of the request base class `Request<TParameters>` is removed. A class that derives from a request type and calls it binds to `Q(string, object?)` after a recompile. A `WaitForActiveShards` argument needs no change, because the transport formats it through `IUrlParameter` and the query value stays the same. For an argument of a type of your own that implements `IStringable`, the transport formats the value without a call to `IStringable.GetString()`, so pass `value.GetString()` to keep the query value. A derived class compiled against an earlier version of the client fails with a `MissingMethodException` until it is recompiled.
+
+#### 3. A `null` converted into a named union leaves the field out [3-named-union-null]
+
+**Impact**: Low.
+
+A property typed as a named union, such as `ByteSize`, `Fuzziness`, `GeoLocation`, `MinimumShouldMatch` or
+`BucketsPath`, takes a value of one of its types through an implicit conversion. A `null` of such a type, such as a
+`string` variable that is `null`, now converts to `null`, so the property stays unset and the request leaves the field
+out. Earlier versions of the client sent the JSON `null`. An index settings update resets a setting whose value is the
+JSON `null` to its default, so code that reset a setting this way, such as `Translog.FlushThresholdSize = size` with a
+`null` `size`, now leaves the setting as it is. Construct the union to send the `null`:
+`FlushThresholdSize = new ByteSize((string)null!)`. In a project with nullable annotations the conversions take a
+nullable value: assigning a `string?` to a nullable property no longer gets the warning CS8604, and assigning the
+result to a variable that is not nullable gets CS8600.
 
 ## 9.6.0 [elasticsearch-net-client-960-breaking-changes]
 
