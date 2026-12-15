@@ -383,5 +383,33 @@ internal static class JsonWriterExtensions
 		writeValue(writer, options, value);
 	}
 
+	// A wrapper that is not set leaves the field out, which has to be decided before the name is written, so these
+	// overloads take the write lambda of TValue. The state alone decides, whatever the ignore condition: the JSON null
+	// is written under WhenWritingNull, and a wrapper that is not set is left out under Never.
+	public static void WriteProperty<TName, TValue>(this Utf8JsonWriter writer, JsonSerializerOptions options,
+		[DisallowNull] TName name, ValueOrNull<TValue> value,
+		JsonWriteFunc<TName>? writeName, JsonWriteFunc<TValue>? writeValue)
+	{
+		if (!value.IsSet)
+		{
+			return;
+		}
+
+		writer.WritePropertyName(options, name, writeName);
+
+		if (value.IsNull)
+		{
+			writer.WriteNullValue();
+			return;
+		}
+
+		writer.WriteValue(options, value.Value, writeValue);
+	}
+
+	public static void WriteProperty<TName, TValue>(this Utf8JsonWriter writer, JsonSerializerOptions options,
+		[DisallowNull] TName name, ValueOrNull<TValue>? value,
+		JsonWriteFunc<TName>? writeName, JsonWriteFunc<TValue>? writeValue) =>
+		writer.WriteProperty(options, name, value.GetValueOrDefault(), writeName, writeValue);
+
 	#endregion Property Write Methods
 }
