@@ -266,10 +266,10 @@ public sealed class ClientCallTests
 		// checkout's line endings.
 		Assert.Equal(
 			"var response = await client.IndexAsync<JsonElement>(document: JsonSerializer.Deserialize<JsonElement>(\"\"\"\n"
-			+ "{\n"
-			+ "  \"name\": \"book\"\n"
-			+ "}\n"
-			+ "\"\"\"), index: \"books\", id: null);",
+			+ "    {\n"
+			+ "      \"name\": \"book\"\n"
+			+ "    }\n"
+			+ "    \"\"\"), index: \"books\", id: null);",
 			result.Code);
 	}
 
