@@ -119,4 +119,13 @@ public sealed class ConversionFailureTests
 
 		Assert.Throws<InvalidBodyException>(() => Convert("search", "null", pathParameters: pathParameters));
 	}
+
+	[Fact]
+	public void Named_union_value_that_matches_no_arm_throws_invalid_body_with_its_location()
+	{
+		var e = Assert.Throws<InvalidBodyException>(() => Convert("search", """{"track_total_hits":"all"}"""));
+
+		// The reader stands behind the offending string: 20 bytes for {"track_total_hits": and 5 bytes for the value.
+		Assert.Equal(25, e.BytePositionInLine);
+	}
 }
