@@ -4,7 +4,7 @@
 
 namespace Elastic.Clients.Elasticsearch;
 
-public sealed partial class Fields : RequestConverter.ICodeFormattable
+public sealed partial class Fields : RequestConverter.ICodeFormattable, RequestConverter.IFormattedType
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
@@ -34,6 +34,11 @@ public sealed partial class Fields : RequestConverter.ICodeFormattable
 
 		writer.WriteImplicitArray(ListOfFields, static (w, field) => w.WriteValue(field));
 	}
+
+	// Infer.Fields<T>(...) and the implicit array of FormatCode in object-initializer mode, the mode in which a union
+	// writes the value of its arm.
+	public System.Type GetFormattedType(RequestConverter.CodeWriter writer) =>
+		writer.Options.UseStronglyTypedDocument && TryGetLambdaBodies(out _) ? typeof(Fields) : typeof(string[]);
 
 	private bool TryGetLambdaBodies(out System.Collections.Generic.List<string> lambdas)
 	{

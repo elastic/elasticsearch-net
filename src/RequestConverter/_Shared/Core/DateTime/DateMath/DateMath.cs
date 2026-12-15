@@ -6,10 +6,12 @@ using System.Text;
 
 namespace Elastic.Clients.Elasticsearch;
 
-public abstract partial class DateMath : RequestConverter.ICodeFormattable
+public abstract partial class DateMath : RequestConverter.ICodeFormattable, RequestConverter.IFormattedType
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
 		writer.WriteString(ToString());
 	}
+
+	public System.Type GetFormattedType(RequestConverter.CodeWriter writer) => typeof(string);
 }
