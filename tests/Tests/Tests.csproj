@@ -42,6 +42,7 @@
     <Compile Include="Common\UrlParameters\WaitForActiveShards\WaitForActiveShardsTests.cs" />
     <Compile Include="Common\ValueOrNullTests.cs" />
     <Compile Include="Document\Multiple\BulkAll\BulkAllDisposeTests.cs" />
+    <Compile Include="Serialization\NamedUnionNullTests.cs" />
     <Compile Include="Serialization\TimeSpanConverterTests.cs" />
     <Compile Include="XunitBootstrap.cs" />
   </ItemGroup>
