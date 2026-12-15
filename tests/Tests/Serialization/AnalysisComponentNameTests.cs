@@ -4,6 +4,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Text.Json.Nodes;
 using Elastic.Clients.Elasticsearch;
 using Elastic.Clients.Elasticsearch.Analysis;
@@ -51,6 +52,28 @@ public sealed class AnalysisComponentNameTests
 		var body = JsonNode.Parse(response.ApiCallDetails.RequestBodyInBytes)!;
 		JsonNode.DeepEquals(body, JsonNode.Parse("""{"filter":["lowercase",{"type":"stop"}],"tokenizer":"whitespace"}"""))
 			.Should().BeTrue(body.ToJsonString());
+	}
+
+	[Fact]
+	public void Analyze_WhenTheTokenizerNameIsSetToNull_LeavesTheTokenizerOut()
+	{
+		var client = Client("{}"u8.ToArray());
+
+		// The cast selects the text setter. A bare null binds to Tokenizer(ITokenizer).
+		var response = client.Indices.Analyze(d => d.Tokenizer("standard").Tokenizer((string)null));
+
+		Encoding.UTF8.GetString(response.ApiCallDetails.RequestBodyInBytes).Should().Be("{}");
+	}
+
+	[Fact]
+	public void Analyze_WhenTheFilterNamesAreSetToNull_LeavesTheFilterOut()
+	{
+		var client = Client("{}"u8.ToArray());
+
+		// The cast selects the text setter. A bare null binds to a setter that takes token filters.
+		var response = client.Indices.Analyze(d => d.Filter("lowercase").Filter((string[])null));
+
+		Encoding.UTF8.GetString(response.ApiCallDetails.RequestBodyInBytes).Should().Be("{}");
 	}
 
 	private static ElasticsearchClient Client(byte[] responseBody)
