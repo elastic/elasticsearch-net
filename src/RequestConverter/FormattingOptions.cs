@@ -21,12 +21,18 @@ public sealed record FormattingOptions
 	/// <summary>
 	/// When <c>true</c> (the default), a string value with line breaks, such as an ES|QL query, is written as a raw
 	/// string literal (<c>"""</c>) that reads as written. Its value then differs from the request in whitespace: the
-	/// line breaks follow <see cref="NewLine"/>, and the blank lines at either end, the indent the lines share and
-	/// trailing whitespace are dropped. A value of whitespace alone, or one holding a character that only an escape can
-	/// spell, keeps the escaped literal. When <c>false</c>, each string keeps its exact escaped literal. Multi-line JSON
-	/// values are raw literals either way.
+	/// line breaks follow <see cref="NewLine"/>, tabs become spaces (see <see cref="SpacesPerTab"/>), and the blank
+	/// lines at either end, the indent the lines share and trailing whitespace are dropped. A value of whitespace alone,
+	/// or one holding a character that only an escape can spell, keeps the escaped literal. When <c>false</c>, each
+	/// string keeps its exact escaped literal. Multi-line JSON values are raw literals either way.
 	/// </summary>
 	public bool UseRawMultiLineStrings { get; init; } = true;
+
+	/// <summary>
+	/// The tab stops, in columns, at which a tab in a raw multi-line string becomes spaces: a tab fills up to the next
+	/// multiple of this count (see <see cref="UseRawMultiLineStrings"/>). Must be at least 1. Defaults to 4.
+	/// </summary>
+	public int SpacesPerTab { get; init; } = 4;
 
 	/// <summary>Which C# syntax flavor to emit. Defaults to <see cref="SyntaxMode.ObjectInitializer"/>.</summary>
 	public SyntaxMode SyntaxMode { get; init; } = SyntaxMode.ObjectInitializer;

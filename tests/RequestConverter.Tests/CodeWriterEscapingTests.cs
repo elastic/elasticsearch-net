@@ -38,8 +38,10 @@ public class CodeWriterEscapingTests
 	[InlineData("\n    process where name == \"cmd.exe\"\n  ", "\"\"\"\nprocess where name == \"cmd.exe\"\n\"\"\"")]
 	// The fence is longer than any run of quotes. Backslashes need no escape.
 	[InlineData("a \"\"\"b\"\"\"\nc\\d", "\"\"\"\"\na \"\"\"b\"\"\"\nc\\d\n\"\"\"\"")]
-	// Tabs stay as written, the shared indent is a common prefix of tabs and spaces, and an inner blank line stays.
-	[InlineData("\t\ta \n\n\t  b\t", "\"\"\"\n\ta\n\n  b\n\"\"\"")]
+	// Tabs become spaces before the shared indent is taken, so tab and space indents mix. An inner blank line stays.
+	[InlineData("\t\ta \n\n\t  b\t", "\"\"\"\n  a\n\nb\n\"\"\"")]
+	// A tab inside a line fills up to the next tab stop.
+	[InlineData("a\tb\nab\tc", "\"\"\"\na   b\nab  c\n\"\"\"")]
 	// CRLF and a lone CR break lines like LF.
 	[InlineData("a\r\nb\rc", "\"\"\"\na\nb\nc\n\"\"\"")]
 	public void WriteString_writes_multi_line_strings_as_raw_string_literals(string input, string expected)
@@ -67,6 +69,14 @@ public class CodeWriterEscapingTests
 		var writer = new global::RequestConverter.CodeWriter(new global::RequestConverter.FormattingOptions { NewLine = "\r\n" });
 		writer.WriteString("a\nb");
 		Assert.Equal("\"\"\"\r\na\r\nb\r\n\"\"\"", writer.ToString());
+	}
+
+	[Fact]
+	public void WriteString_expands_tabs_in_raw_strings_to_the_configured_tab_stops()
+	{
+		var writer = new global::RequestConverter.CodeWriter(new global::RequestConverter.FormattingOptions { SpacesPerTab = 2 });
+		writer.WriteString("\ta\n\t\tb");
+		Assert.Equal("\"\"\"\na\n  b\n\"\"\"", writer.ToString());
 	}
 
 	[Fact]

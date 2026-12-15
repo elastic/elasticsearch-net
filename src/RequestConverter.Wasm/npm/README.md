@@ -68,15 +68,17 @@ converts requests already parsed into that shape.
 
 - `document_type_name` (string, default `MyDocument`) - the placeholder document type name used when
   `use_strongly_typed_document` is set.
+- `spaces_per_tab` (int, default `4`) - the width of a tab stop when `use_raw_multi_line_strings` turns a string's
+  tabs into spaces.
 - `syntax_mode` (`object_initializer` | `descriptor`, default `object_initializer`) - the emitted C#
   syntax. `object_initializer` emits object initializers (`new SearchRequest { Query = ... }`);
   `descriptor` emits the fluent descriptor chain (`new SearchRequestDescriptor().Query(q => ...)`).
 - `type_name_style` (`Simplified` | `Fqn` | `GlobalFqn`, default `Simplified`) - how type names are
   spelled in the generated code.
 - `use_raw_multi_line_strings` (bool, default `true`) - writes a string value with line breaks, such as an ES|QL
-  query, as a raw string literal (`"""`). Its line breaks follow the snippet's line ending, and the blank lines at
-  either end, the shared indent and trailing whitespace are dropped, so the value can differ from the request in
-  whitespace. `false` keeps the exact escaped literal.
+  query, as a raw string literal (`"""`). Its line breaks follow the snippet's line ending, its tabs become spaces up
+  to the next tab stop, and the blank lines at either end, the shared indent and trailing whitespace are dropped, so
+  the value can differ from the request in whitespace. `false` keeps the exact escaped literal.
 - `use_strongly_typed_document` (bool, default `false`) - switches field references to
   `Infer.Field<DocumentTypeName>(x => x.Path)` lambdas and a generic request's document body to
   `new DocumentTypeName { ... }`. Pairs with `syntax_mode: "descriptor"` to produce the generic

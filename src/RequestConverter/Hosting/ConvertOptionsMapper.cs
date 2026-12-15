@@ -50,6 +50,12 @@ public static class ConvertOptionsMapper
 			formatting = formatting with { UseRawMultiLineStrings = useRawMultiLineStrings };
 		}
 
+		// Like an unknown style name, a tab width the converter cannot use keeps the default.
+		if (options?.SpacesPerTab is int spacesPerTab and > 0)
+		{
+			formatting = formatting with { SpacesPerTab = spacesPerTab };
+		}
+
 		if (!string.IsNullOrEmpty(options?.DocumentTypeName))
 		{
 			formatting = formatting with { DocumentTypeName = options.DocumentTypeName };

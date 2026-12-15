@@ -125,7 +125,7 @@ public sealed class CodeWriter
 		if (value is null)
 			return Write("null");
 
-		if (Options.UseRawMultiLineStrings && GetRawStringLines(value) is { } lines)
+		if (Options.UseRawMultiLineStrings && GetRawStringLines(value, Options.SpacesPerTab) is { } lines)
 			return WriteRawString(lines);
 
 		WriteIndentIfNeeded();
@@ -321,29 +321,46 @@ public sealed class CodeWriter
 	/// escaped literal: it has no line break, holds a character that only an escape can spell, or is whitespace alone.
 	/// </summary>
 	/// <remarks>
-	/// The layout owns the whitespace of a raw literal, so the lines drop the blank lines at either end, the indent they
-	/// share and their trailing whitespace. A Console <c>"""</c> string pads its value with a blank first line, an indent
-	/// and a last line of spaces, and without them the literal reads like hand-written code. A value of whitespace alone,
-	/// such as a <c>"\n"</c> separator, would lose its meaning, so it keeps the escaped literal.
+	/// The layout owns the whitespace of a raw literal, so tabs become spaces up to the next multiple of
+	/// <paramref name="spacesPerTab"/> columns, and the lines drop the blank lines at either end, the indent they share and
+	/// their trailing spaces. A Console <c>"""</c> string pads its value with a blank first line, an indent and a last
+	/// line of spaces, and without them the literal reads like hand-written code. A value of whitespace alone, such as a
+	/// <c>"\n"</c> separator, would lose its meaning, so it keeps the escaped literal.
 	/// </remarks>
-	private static string[]? GetRawStringLines(string value)
+	private static string[]? GetRawStringLines(string value, int spacesPerTab)
 	{
 		if (value.AsSpan().IndexOfAny('\n', '\r') < 0
 			|| value.Any(c => c is not ('\n' or '\r' or '\t') && RequiresUnicodeEscape(c)))
 			return null;
 
-		var trimmed = Array.ConvertAll(value.ReplaceLineEndings("\n").Split('\n'), line => line.TrimEnd(' ', '\t'));
+		var trimmed = Array.ConvertAll(
+			value.ReplaceLineEndings("\n").Split('\n'),
+			line => ExpandTabs(line, spacesPerTab).TrimEnd(' '));
 		var first = Array.FindIndex(trimmed, line => line.Length > 0);
 		if (first < 0)
 			return null;
 
 		var content = trimmed[first..(Array.FindLastIndex(trimmed, line => line.Length > 0) + 1)];
-		var indent = content
-			.Where(line => line.Length > 0)
-			.Select(line => line[..(line.Length - line.TrimStart(' ', '\t').Length)])
-			.Aggregate((shared, next) => shared[..shared.AsSpan().CommonPrefixLength(next)]);
+		var indent = content.Where(line => line.Length > 0).Min(line => line.Length - line.TrimStart(' ').Length);
 
-		return Array.ConvertAll(content, line => line.Length == 0 ? line : line[indent.Length..]);
+		return Array.ConvertAll(content, line => line.Length == 0 ? line : line[indent..]);
+	}
+
+	private static string ExpandTabs(string line, int spacesPerTab)
+	{
+		if (!line.Contains('\t'))
+			return line;
+
+		var builder = new StringBuilder(line.Length + spacesPerTab);
+		foreach (var c in line)
+		{
+			if (c == '\t')
+				builder.Append(' ', spacesPerTab - builder.Length % spacesPerTab);
+			else
+				builder.Append(c);
+		}
+
+		return builder.ToString();
 	}
 
 	private static int LongestQuoteRun(string text)
