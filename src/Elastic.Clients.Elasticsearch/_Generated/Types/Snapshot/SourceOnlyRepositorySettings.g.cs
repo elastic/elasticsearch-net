@@ -80,6 +80,7 @@ public readonly partial struct SourceOnlyRepositorySettingsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Snapshot.SourceOnlyRepositorySettings(Elastic.Clients.Elasticsearch.Snapshot.SourceOnlyRepositorySettingsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="SourceOnlyRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.SourceOnlyRepositorySettings#chunk_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.SourceOnlyRepositorySettingsDescriptor ChunkSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.ChunkSize = value;
@@ -115,6 +116,7 @@ public readonly partial struct SourceOnlyRepositorySettingsDescriptor
 	}
 
 	/// <include file="SourceOnlyRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.SourceOnlyRepositorySettings#max_restore_bytes_per_sec']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.SourceOnlyRepositorySettingsDescriptor MaxRestoreBytesPerSec(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxRestoreBytesPerSec = value;
@@ -129,6 +131,7 @@ public readonly partial struct SourceOnlyRepositorySettingsDescriptor
 	}
 
 	/// <include file="SourceOnlyRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.SourceOnlyRepositorySettings#max_snapshot_bytes_per_sec']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.SourceOnlyRepositorySettingsDescriptor MaxSnapshotBytesPerSec(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxSnapshotBytesPerSec = value;

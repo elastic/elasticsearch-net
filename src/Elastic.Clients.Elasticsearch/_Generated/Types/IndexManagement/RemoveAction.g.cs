@@ -88,9 +88,9 @@ public readonly partial struct RemoveActionDescriptor
 	}
 
 	/// <include file="RemoveAction.g.xml" path="doc/member[@key='indices.update_aliases.RemoveAction#aliases']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.RemoveActionDescriptor Aliases(params Elastic.Clients.Elasticsearch.IndexAlias[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.RemoveActionDescriptor Aliases(params Elastic.Clients.Elasticsearch.IndexAlias[]? values)
 	{
-		Instance.Aliases = [.. values];
+		Instance.Aliases = values is null ? null : [.. values];
 		return this;
 	}
 

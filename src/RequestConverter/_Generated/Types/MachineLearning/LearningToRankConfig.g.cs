@@ -31,12 +31,12 @@ public partial class LearningToRankConfig : RequestConverter.ICodeFormattable
 		{
 			if (DefaultParams is not null)
 			{
-				writer.WriteFluentCall("DefaultParams", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(DefaultParams, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+				writer.WriteFluentCall("DefaultParams", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(DefaultParams, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 			}
 
 			if (FeatureExtractors is not null)
 			{
-				writer.WriteFluentCall("FeatureExtractors", (w) => { w.WriteInlineList(FeatureExtractors, (w, item) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("Elastic.Clients.Elasticsearch.MachineLearning.QueryFeatureExtractor"); w.Write(">()"); w.WriteBlockList(item, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); }); }); });
+				writer.WriteFluentCall("FeatureExtractors", (w) => { w.WriteInlineList(FeatureExtractors, (w, item) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("Elastic.Clients.Elasticsearch.MachineLearning.QueryFeatureExtractor"); w.Write(">()"); w.WriteBlockList(item, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); }); }); });
 			}
 
 			{
@@ -56,13 +56,13 @@ public partial class LearningToRankConfig : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(DefaultParams, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(DefaultParams, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			if (FeatureExtractors is not null)
 			{
 				initializer.Property("FeatureExtractors");
-				writer.WriteInlineList(FeatureExtractors, (w, item) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("Elastic.Clients.Elasticsearch.MachineLearning.QueryFeatureExtractor"); w.Write(">()"); w.WriteBlockList(item, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); }); });
+				writer.WriteInlineList(FeatureExtractors, (w, item) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("Elastic.Clients.Elasticsearch.MachineLearning.QueryFeatureExtractor"); w.Write(">()"); w.WriteBlockList(item, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); }); });
 			}
 
 			{

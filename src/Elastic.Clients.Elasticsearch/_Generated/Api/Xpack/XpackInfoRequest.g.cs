@@ -86,8 +86,8 @@ public readonly partial struct XpackInfoRequestDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Xpack.XpackInfoRequestDescriptor(Elastic.Clients.Elasticsearch.Xpack.XpackInfoRequest instance) => new Elastic.Clients.Elasticsearch.Xpack.XpackInfoRequestDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Xpack.XpackInfoRequest(Elastic.Clients.Elasticsearch.Xpack.XpackInfoRequestDescriptor descriptor) => descriptor.Instance;
 
-	[System.Obsolete("Deprecated in '8.0.0'. Supported for backwards compatibility with 7.x")]
 	/// <include file="XpackInfoRequest.g.xml" path="doc/member[@key='xpack.info.Request#accept_enterprise']/*"/>
+	[System.Obsolete("Deprecated in '8.0.0'. Supported for backwards compatibility with 7.x")]
 	public Elastic.Clients.Elasticsearch.Xpack.XpackInfoRequestDescriptor AcceptEnterprise(bool? value = true)
 	{
 		Instance.AcceptEnterprise = value;
@@ -102,9 +102,9 @@ public readonly partial struct XpackInfoRequestDescriptor
 	}
 
 	/// <include file="XpackInfoRequest.g.xml" path="doc/member[@key='xpack.info.Request#categories']/*"/>
-	public Elastic.Clients.Elasticsearch.Xpack.XpackInfoRequestDescriptor Categories(params Elastic.Clients.Elasticsearch.Xpack.XPackCategory[] values)
+	public Elastic.Clients.Elasticsearch.Xpack.XpackInfoRequestDescriptor Categories(params Elastic.Clients.Elasticsearch.Xpack.XPackCategory[]? values)
 	{
-		Instance.Categories = [.. values];
+		Instance.Categories = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -156,6 +156,7 @@ public readonly partial struct XpackInfoRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Xpack.XpackInfoRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

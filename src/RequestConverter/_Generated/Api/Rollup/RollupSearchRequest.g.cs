@@ -75,7 +75,7 @@ public partial class RollupSearchRequest : RequestConverter.IClientCallFormattab
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Aggregations.Aggregation");
 				writer.Write(">()");
-				writer.WriteBlockList(Aggregations, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(Aggregations, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			if (Query is not null)
@@ -118,12 +118,12 @@ public partial class RollupSearchRequest : RequestConverter.IClientCallFormattab
 
 		if (Aggregations is not null)
 		{
-			writer.WriteFluentDescriptorCall("Aggregations", (w) => { w.WriteFluentDictionaryAdds("Add", Aggregations, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+			writer.WriteFluentDescriptorCall("Aggregations", (w) => { w.WriteFluentDictionaryAdds("Add", Aggregations, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 		}
 
 		if (Query is not null)
 		{
-			writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, (w) => { Query.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, true);
 		}
 
 		if (Size is not null)

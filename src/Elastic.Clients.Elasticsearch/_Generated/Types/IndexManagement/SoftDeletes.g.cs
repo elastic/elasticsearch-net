@@ -72,6 +72,7 @@ public readonly partial struct SoftDeletesDescriptor
 	}
 
 	/// <include file="SoftDeletes.g.xml" path="doc/member[@key='indices._types.SoftDeletes#retention_lease']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SoftDeletesDescriptor RetentionLease(Elastic.Clients.Elasticsearch.IndexManagement.RetentionLease? value)
 	{
 		Instance.RetentionLease = value;

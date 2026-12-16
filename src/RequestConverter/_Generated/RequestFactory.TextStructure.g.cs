@@ -25,7 +25,7 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateTextStructureFindFieldStructure(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateTextStructureFindFieldStructure(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.TextStructure.FindFieldStructureRequest>(serializer, body, "text_structure.find_field_structure");
 		if (queryParameters is not null)
@@ -151,7 +151,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateTextStructureFindMessageStructure(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateTextStructureFindMessageStructure(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.TextStructure.FindMessageStructureRequest>(serializer, body, "text_structure.find_message_structure");
 		if (queryParameters is not null)
@@ -256,7 +256,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateTextStructureTestGrokPattern(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateTextStructureTestGrokPattern(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.TextStructure.TestGrokPatternRequest>(serializer, body, "text_structure.test_grok_pattern");
 		if (queryParameters is not null)

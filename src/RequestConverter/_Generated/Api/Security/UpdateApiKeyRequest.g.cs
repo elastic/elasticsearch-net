@@ -69,7 +69,7 @@ public partial class UpdateApiKeyRequest : RequestConverter.IClientCallFormattab
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			if (RoleDescriptors is not null)
@@ -82,7 +82,7 @@ public partial class UpdateApiKeyRequest : RequestConverter.IClientCallFormattab
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Security.RoleDescriptor");
 				writer.Write(">()");
-				writer.WriteBlockList(RoleDescriptors, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(RoleDescriptors, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			initializer.Dispose();
@@ -108,12 +108,12 @@ public partial class UpdateApiKeyRequest : RequestConverter.IClientCallFormattab
 
 		if (Metadata is not null)
 		{
-			writer.WriteFluentCall("Metadata", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+			writer.WriteFluentCall("Metadata", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 		}
 
 		if (RoleDescriptors is not null)
 		{
-			writer.WriteFluentDescriptorCall("RoleDescriptors", (w) => { w.WriteFluentDictionaryAdds("Add", RoleDescriptors, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+			writer.WriteFluentDescriptorCall("RoleDescriptors", (w) => { w.WriteFluentDictionaryAdds("Add", RoleDescriptors, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 		}
 	}
 }

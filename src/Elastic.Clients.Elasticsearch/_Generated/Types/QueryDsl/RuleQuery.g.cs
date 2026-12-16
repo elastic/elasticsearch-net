@@ -116,9 +116,9 @@ public readonly partial struct RuleQueryDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.QueryDsl.RuleQueryDescriptor<TDocument> RulesetIds(params Elastic.Clients.Elasticsearch.Id[] values)
+	public Elastic.Clients.Elasticsearch.QueryDsl.RuleQueryDescriptor<TDocument> RulesetIds(params Elastic.Clients.Elasticsearch.Id[]? values)
 	{
-		Instance.RulesetIds = [.. values];
+		Instance.RulesetIds = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -200,9 +200,9 @@ public readonly partial struct RuleQueryDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.QueryDsl.RuleQueryDescriptor RulesetIds(params Elastic.Clients.Elasticsearch.Id[] values)
+	public Elastic.Clients.Elasticsearch.QueryDsl.RuleQueryDescriptor RulesetIds(params Elastic.Clients.Elasticsearch.Id[]? values)
 	{
-		Instance.RulesetIds = [.. values];
+		Instance.RulesetIds = values is null ? null : [.. values];
 		return this;
 	}
 

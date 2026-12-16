@@ -72,6 +72,7 @@ public readonly partial struct TranslogRetentionDescriptor
 	}
 
 	/// <include file="TranslogRetention.g.xml" path="doc/member[@key='indices._types.TranslogRetention#size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.TranslogRetentionDescriptor Size(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.Size = value;

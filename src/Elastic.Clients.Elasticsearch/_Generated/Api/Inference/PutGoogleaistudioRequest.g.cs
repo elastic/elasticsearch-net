@@ -135,6 +135,7 @@ public readonly partial struct PutGoogleaistudioRequestDescriptor
 	}
 
 	/// <include file="PutGoogleaistudioRequest.g.xml" path="doc/member[@key='inference.put_googleaistudio.Request#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutGoogleaistudioRequestDescriptor ChunkingSettings(Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;
@@ -212,6 +213,7 @@ public readonly partial struct PutGoogleaistudioRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutGoogleaistudioRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

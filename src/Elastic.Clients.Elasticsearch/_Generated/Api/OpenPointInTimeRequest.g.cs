@@ -153,9 +153,9 @@ public readonly partial struct OpenPointInTimeRequestDescriptor
 	}
 
 	/// <include file="OpenPointInTimeRequest.g.xml" path="doc/member[@key='_global.open_point_in_time.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.OpenPointInTimeRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.OpenPointInTimeRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -195,6 +195,7 @@ public readonly partial struct OpenPointInTimeRequestDescriptor
 	}
 
 	/// <include file="OpenPointInTimeRequest.g.xml" path="doc/member[@key='_global.open_point_in_time.Request#index_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.OpenPointInTimeRequestDescriptor IndexFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.IndexFilter = value;
@@ -258,6 +259,7 @@ public readonly partial struct OpenPointInTimeRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.OpenPointInTimeRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -318,9 +320,9 @@ public readonly partial struct OpenPointInTimeRequestDescriptor<TDocument>
 	}
 
 	/// <include file="OpenPointInTimeRequest.g.xml" path="doc/member[@key='_global.open_point_in_time.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.OpenPointInTimeRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.OpenPointInTimeRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -360,6 +362,7 @@ public readonly partial struct OpenPointInTimeRequestDescriptor<TDocument>
 	}
 
 	/// <include file="OpenPointInTimeRequest.g.xml" path="doc/member[@key='_global.open_point_in_time.Request#index_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.OpenPointInTimeRequestDescriptor<TDocument> IndexFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.IndexFilter = value;
@@ -416,6 +419,7 @@ public readonly partial struct OpenPointInTimeRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.OpenPointInTimeRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

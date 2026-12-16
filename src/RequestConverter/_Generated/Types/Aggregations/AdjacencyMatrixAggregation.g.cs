@@ -31,7 +31,7 @@ public partial class AdjacencyMatrixAggregation : RequestConverter.ICodeFormatta
 		{
 			if (Filters is not null)
 			{
-				writer.WriteFluentDescriptorCall("Filters", (w) => { w.WriteFluentDictionaryAdds("Add", Filters, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+				writer.WriteFluentDescriptorCall("Filters", (w) => { w.WriteFluentDictionaryAdds("Add", Filters, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 			}
 
 			if (Separator is not null)
@@ -52,7 +52,7 @@ public partial class AdjacencyMatrixAggregation : RequestConverter.ICodeFormatta
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.QueryDsl.Query");
 				writer.Write(">()");
-				writer.WriteBlockList(Filters, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(Filters, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			if (Separator is not null)

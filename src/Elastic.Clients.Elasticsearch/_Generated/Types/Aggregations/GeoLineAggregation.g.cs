@@ -108,6 +108,7 @@ public readonly partial struct GeoLineAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="GeoLineAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeoLineAggregation#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeoLineAggregationDescriptor<TDocument> Sort(Elastic.Clients.Elasticsearch.Aggregations.GeoLineSort? value)
 	{
 		Instance.Sort = value;
@@ -193,6 +194,7 @@ public readonly partial struct GeoLineAggregationDescriptor
 	}
 
 	/// <include file="GeoLineAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeoLineAggregation#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeoLineAggregationDescriptor Sort(Elastic.Clients.Elasticsearch.Aggregations.GeoLineSort? value)
 	{
 		Instance.Sort = value;

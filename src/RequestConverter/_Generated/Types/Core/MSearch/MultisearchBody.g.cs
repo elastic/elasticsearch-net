@@ -31,17 +31,17 @@ public partial class MultisearchBody : RequestConverter.ICodeFormattable
 		{
 			if (Aggregations is not null)
 			{
-				writer.WriteFluentDescriptorCall("Aggregations", (w) => { w.WriteFluentDictionaryAdds("Add", Aggregations, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+				writer.WriteFluentDescriptorCall("Aggregations", (w) => { w.WriteFluentDictionaryAdds("Add", Aggregations, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 			}
 
 			if (Collapse is not null)
 			{
-				writer.WriteFluentDescriptorCall("Collapse", (w) => { Collapse.FormatCode(w); }, (w) => { Collapse.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Collapse", (w) => { Collapse.FormatCode(w); }, true);
 			}
 
 			if (DocvalueFields is not null)
 			{
-				writer.WriteFluentDescriptorParams("DocvalueFields", DocvalueFields, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("DocvalueFields", DocvalueFields, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>"); w.Write("()"); });
 			}
 
 			if (Explain is not null)
@@ -51,12 +51,12 @@ public partial class MultisearchBody : RequestConverter.ICodeFormattable
 
 			if (Ext is not null)
 			{
-				writer.WriteFluentCall("Ext", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Ext, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+				writer.WriteFluentCall("Ext", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Ext, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 			}
 
 			if (Fields is not null)
 			{
-				writer.WriteFluentDescriptorParams("Fields", Fields, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Fields", Fields, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>"); w.Write("()"); });
 			}
 
 			if (From is not null)
@@ -66,17 +66,17 @@ public partial class MultisearchBody : RequestConverter.ICodeFormattable
 
 			if (Highlight is not null)
 			{
-				writer.WriteFluentDescriptorCall("Highlight", (w) => { Highlight.FormatCode(w); }, (w) => { Highlight.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Highlight", (w) => { Highlight.FormatCode(w); }, true);
 			}
 
 			if (IndicesBoost is not null)
 			{
-				writer.WriteFluentCall("IndicesBoost", (w) => { w.WriteInlineList(IndicesBoost, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.IndexName,double>"); item.Key.FormatCode(w); w.Write(", "); w.WriteValue(item.Value); w.Write("d"); w.Write(")"); }); });
+				writer.WriteFluentCall("IndicesBoost", (w) => { w.WriteInlineList(IndicesBoost, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.IndexName,double>"); item.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(item.Value, (w, v) => { w.WriteValue(v); w.Write("d"); }); w.Write(")"); }); });
 			}
 
 			if (Knn is not null)
 			{
-				writer.WriteFluentDescriptorParams("Knn", Knn, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.KnnSearch>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Knn", Knn, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.KnnSearch>"); w.Write("()"); });
 			}
 
 			if (MinScore is not null)
@@ -86,12 +86,12 @@ public partial class MultisearchBody : RequestConverter.ICodeFormattable
 
 			if (Pit is not null)
 			{
-				writer.WriteFluentDescriptorCall("Pit", (w) => { Pit.FormatCode(w); }, (w) => { Pit.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Pit", (w) => { Pit.FormatCode(w); }, true);
 			}
 
 			if (PostFilter is not null)
 			{
-				writer.WriteFluentDescriptorCall("PostFilter", (w) => { PostFilter.FormatCode(w); }, (w) => { PostFilter.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("PostFilter", (w) => { PostFilter.FormatCode(w); }, true);
 			}
 
 			if (Profile is not null)
@@ -101,22 +101,22 @@ public partial class MultisearchBody : RequestConverter.ICodeFormattable
 
 			if (Query is not null)
 			{
-				writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, (w) => { Query.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, true);
 			}
 
 			if (Rescore is not null)
 			{
-				writer.WriteFluentDescriptorParams("Rescore", Rescore, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Core.Search.Rescore>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Rescore", Rescore, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Core.Search.Rescore>"); w.Write("()"); });
 			}
 
 			if (RuntimeMappings is not null)
 			{
-				writer.WriteFluentDescriptorCall("RuntimeMappings", (w) => { w.WriteFluentDictionaryAdds("Add", RuntimeMappings, (w, kvp) => { kvp.Key.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+				writer.WriteFluentDescriptorCall("RuntimeMappings", (w) => { w.WriteFluentDictionaryAdds("Add", RuntimeMappings, (w, kvp) => { kvp.Key.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 			}
 
 			if (ScriptFields is not null)
 			{
-				writer.WriteFluentDescriptorCall("ScriptFields", (w) => { w.WriteFluentDictionaryAdds("Add", ScriptFields, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+				writer.WriteFluentDescriptorCall("ScriptFields", (w) => { w.WriteFluentDictionaryAdds("Add", ScriptFields, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 			}
 
 			if (SearchAfter is not null)
@@ -136,7 +136,7 @@ public partial class MultisearchBody : RequestConverter.ICodeFormattable
 
 			if (Sort is not null)
 			{
-				writer.WriteFluentDescriptorParams("Sort", Sort, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.SortOptions>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Sort", Sort, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.SortOptions>"); w.Write("()"); });
 			}
 
 			if (Source is not null)
@@ -197,7 +197,7 @@ public partial class MultisearchBody : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Aggregations.Aggregation");
 				writer.Write(">()");
-				writer.WriteBlockList(Aggregations, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(Aggregations, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			if (Collapse is not null)
@@ -228,7 +228,7 @@ public partial class MultisearchBody : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(Ext, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Ext, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			if (Fields is not null)
@@ -252,7 +252,7 @@ public partial class MultisearchBody : RequestConverter.ICodeFormattable
 			if (IndicesBoost is not null)
 			{
 				initializer.Property("IndicesBoost");
-				writer.WriteInlineList(IndicesBoost, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.IndexName,double>"); item.Key.FormatCode(w); w.Write(", "); w.WriteValue(item.Value); w.Write("d"); w.Write(")"); });
+				writer.WriteInlineList(IndicesBoost, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.IndexName,double>"); item.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(item.Value, (w, v) => { w.WriteValue(v); w.Write("d"); }); w.Write(")"); });
 			}
 
 			if (Knn is not null)
@@ -308,7 +308,7 @@ public partial class MultisearchBody : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Mapping.RuntimeField");
 				writer.Write(">()");
-				writer.WriteBlockList(RuntimeMappings, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(RuntimeMappings, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			if (ScriptFields is not null)
@@ -321,7 +321,7 @@ public partial class MultisearchBody : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.ScriptField");
 				writer.Write(">()");
-				writer.WriteBlockList(ScriptFields, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(ScriptFields, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			if (SearchAfter is not null)

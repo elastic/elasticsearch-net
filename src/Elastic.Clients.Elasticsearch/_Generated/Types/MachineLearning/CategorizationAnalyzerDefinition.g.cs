@@ -68,6 +68,7 @@ public readonly partial struct CategorizationAnalyzerDefinitionDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzerDefinition(Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzerDefinitionDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="CategorizationAnalyzerDefinition.g.xml" path="doc/member[@key='ml._types.CategorizationAnalyzerDefinition#char_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzerDefinitionDescriptor CharFilter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Analysis.ICharFilter>? value)
 	{
 		Instance.CharFilter = value;
@@ -75,9 +76,10 @@ public readonly partial struct CategorizationAnalyzerDefinitionDescriptor
 	}
 
 	/// <include file="CategorizationAnalyzerDefinition.g.xml" path="doc/member[@key='ml._types.CategorizationAnalyzerDefinition#char_filter']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzerDefinitionDescriptor CharFilter(params Elastic.Clients.Elasticsearch.Analysis.ICharFilter[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzerDefinitionDescriptor CharFilter(params Elastic.Clients.Elasticsearch.Analysis.ICharFilter[]? values)
 	{
-		Instance.CharFilter = [.. values];
+		Instance.CharFilter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -95,6 +97,7 @@ public readonly partial struct CategorizationAnalyzerDefinitionDescriptor
 	}
 
 	/// <include file="CategorizationAnalyzerDefinition.g.xml" path="doc/member[@key='ml._types.CategorizationAnalyzerDefinition#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzerDefinitionDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Analysis.ITokenFilter>? value)
 	{
 		Instance.Filter = value;
@@ -102,9 +105,10 @@ public readonly partial struct CategorizationAnalyzerDefinitionDescriptor
 	}
 
 	/// <include file="CategorizationAnalyzerDefinition.g.xml" path="doc/member[@key='ml._types.CategorizationAnalyzerDefinition#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzerDefinitionDescriptor Filter(params Elastic.Clients.Elasticsearch.Analysis.ITokenFilter[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzerDefinitionDescriptor Filter(params Elastic.Clients.Elasticsearch.Analysis.ITokenFilter[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -122,6 +126,7 @@ public readonly partial struct CategorizationAnalyzerDefinitionDescriptor
 	}
 
 	/// <include file="CategorizationAnalyzerDefinition.g.xml" path="doc/member[@key='ml._types.CategorizationAnalyzerDefinition#tokenizer']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzerDefinitionDescriptor Tokenizer(Elastic.Clients.Elasticsearch.Analysis.ITokenizer? value)
 	{
 		Instance.Tokenizer = value;

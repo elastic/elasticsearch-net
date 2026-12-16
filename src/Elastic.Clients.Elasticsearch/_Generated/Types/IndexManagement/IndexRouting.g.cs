@@ -61,6 +61,7 @@ public readonly partial struct IndexRoutingDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.IndexRouting instance) => new Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexRouting(Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingDescriptor Allocation(Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocation? value)
 	{
 		Instance.Allocation = value;
@@ -79,6 +80,7 @@ public readonly partial struct IndexRoutingDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingDescriptor Rebalance(Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingRebalance? value)
 	{
 		Instance.Rebalance = value;

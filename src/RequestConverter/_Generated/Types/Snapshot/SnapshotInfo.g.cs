@@ -85,7 +85,7 @@ public partial class SnapshotInfo : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Snapshot.IndexDetails");
 			writer.Write(">()");
-			writer.WriteBlockList(IndexDetails, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+			writer.WriteBlockList(IndexDetails, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 		}
 
 		if (Indices is not null)
@@ -104,7 +104,7 @@ public partial class SnapshotInfo : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("object");
 			writer.Write(">()");
-			writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 		}
 
 		if (Reason is not null)

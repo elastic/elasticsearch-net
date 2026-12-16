@@ -120,6 +120,7 @@ public readonly partial struct TextExpansionQueryDescriptor<TDocument>
 	}
 
 	/// <include file="TextExpansionQuery.g.xml" path="doc/member[@key='_types.query_dsl.TextExpansionQuery#pruning_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.TextExpansionQueryDescriptor<TDocument> PruningConfig(Elastic.Clients.Elasticsearch.TokenPruningConfig? value)
 	{
 		Instance.PruningConfig = value;
@@ -209,6 +210,7 @@ public readonly partial struct TextExpansionQueryDescriptor
 	}
 
 	/// <include file="TextExpansionQuery.g.xml" path="doc/member[@key='_types.query_dsl.TextExpansionQuery#pruning_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.TextExpansionQueryDescriptor PruningConfig(Elastic.Clients.Elasticsearch.TokenPruningConfig? value)
 	{
 		Instance.PruningConfig = value;

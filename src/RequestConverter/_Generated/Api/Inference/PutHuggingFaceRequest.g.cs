@@ -106,7 +106,7 @@ public partial class PutHuggingFaceRequest : RequestConverter.IClientCallFormatt
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("ServiceSettings", (w) => { ServiceSettings.FormatCode(w); }, (w) => { ServiceSettings.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("ServiceSettings", (w) => { ServiceSettings.FormatCode(w); }, true);
 		}
 
 		if (TaskSettings is not null)

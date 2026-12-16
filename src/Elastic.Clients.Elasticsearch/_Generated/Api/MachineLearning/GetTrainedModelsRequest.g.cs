@@ -176,8 +176,8 @@ public readonly partial struct GetTrainedModelsRequestDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.10.0'.")]
 	/// <include file="GetTrainedModelsRequest.g.xml" path="doc/member[@key='ml.get_trained_models.Request#include_model_definition']/*"/>
+	[System.Obsolete("Deprecated in '7.10.0'.")]
 	public Elastic.Clients.Elasticsearch.MachineLearning.GetTrainedModelsRequestDescriptor IncludeModelDefinition(bool? value = true)
 	{
 		Instance.IncludeModelDefinition = value;
@@ -199,9 +199,9 @@ public readonly partial struct GetTrainedModelsRequestDescriptor
 	}
 
 	/// <include file="GetTrainedModelsRequest.g.xml" path="doc/member[@key='ml.get_trained_models.Request#tags']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.GetTrainedModelsRequestDescriptor Tags(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.GetTrainedModelsRequestDescriptor Tags(params string[]? values)
 	{
-		Instance.Tags = [.. values];
+		Instance.Tags = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -253,6 +253,7 @@ public readonly partial struct GetTrainedModelsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.GetTrainedModelsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

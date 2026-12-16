@@ -171,9 +171,9 @@ public readonly partial struct MountRequestDescriptor
 	}
 
 	/// <include file="MountRequest.g.xml" path="doc/member[@key='searchable_snapshots.mount.Request#ignore_index_settings']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchableSnapshots.MountRequestDescriptor IgnoreIndexSettings(params string[] values)
+	public Elastic.Clients.Elasticsearch.SearchableSnapshots.MountRequestDescriptor IgnoreIndexSettings(params string[]? values)
 	{
-		Instance.IgnoreIndexSettings = [.. values];
+		Instance.IgnoreIndexSettings = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -185,6 +185,7 @@ public readonly partial struct MountRequestDescriptor
 	}
 
 	/// <include file="MountRequest.g.xml" path="doc/member[@key='searchable_snapshots.mount.Request#index_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchableSnapshots.MountRequestDescriptor IndexSettings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.IndexSettings = value;
@@ -262,6 +263,7 @@ public readonly partial struct MountRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchableSnapshots.MountRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

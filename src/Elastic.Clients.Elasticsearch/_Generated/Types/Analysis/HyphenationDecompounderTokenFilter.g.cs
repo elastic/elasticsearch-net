@@ -158,9 +158,9 @@ public readonly partial struct HyphenationDecompounderTokenFilterDescriptor
 	}
 
 	/// <include file="HyphenationDecompounderTokenFilter.g.xml" path="doc/member[@key='_types.analysis.HyphenationDecompounderTokenFilter#word_list']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.HyphenationDecompounderTokenFilterDescriptor WordList(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.HyphenationDecompounderTokenFilterDescriptor WordList(params string[]? values)
 	{
-		Instance.WordList = [.. values];
+		Instance.WordList = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -80,15 +80,17 @@ public readonly partial struct PinnedRetrieverDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor<TDocument>(Elastic.Clients.Elasticsearch.PinnedRetriever instance) => new Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.PinnedRetriever(Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor<TDocument> Docs(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SpecifiedDocument>? value)
 	{
 		Instance.Docs = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor<TDocument> Docs(params Elastic.Clients.Elasticsearch.SpecifiedDocument[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor<TDocument> Docs(params Elastic.Clients.Elasticsearch.SpecifiedDocument[]? values)
 	{
-		Instance.Docs = [.. values];
+		Instance.Docs = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -105,6 +107,7 @@ public readonly partial struct PinnedRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="PinnedRetriever.g.xml" path="doc/member[@key='_types.PinnedRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor<TDocument> Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -112,9 +115,10 @@ public readonly partial struct PinnedRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="PinnedRetriever.g.xml" path="doc/member[@key='_types.PinnedRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -137,9 +141,9 @@ public readonly partial struct PinnedRetrieverDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor<TDocument> Ids(params string[] values)
+	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor<TDocument> Ids(params string[]? values)
 	{
-		Instance.Ids = [.. values];
+		Instance.Ids = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -206,15 +210,17 @@ public readonly partial struct PinnedRetrieverDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor(Elastic.Clients.Elasticsearch.PinnedRetriever instance) => new Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.PinnedRetriever(Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor Docs(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SpecifiedDocument>? value)
 	{
 		Instance.Docs = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor Docs(params Elastic.Clients.Elasticsearch.SpecifiedDocument[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor Docs(params Elastic.Clients.Elasticsearch.SpecifiedDocument[]? values)
 	{
-		Instance.Docs = [.. values];
+		Instance.Docs = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -231,6 +237,7 @@ public readonly partial struct PinnedRetrieverDescriptor
 	}
 
 	/// <include file="PinnedRetriever.g.xml" path="doc/member[@key='_types.PinnedRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -238,9 +245,10 @@ public readonly partial struct PinnedRetrieverDescriptor
 	}
 
 	/// <include file="PinnedRetriever.g.xml" path="doc/member[@key='_types.PinnedRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -276,9 +284,9 @@ public readonly partial struct PinnedRetrieverDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor Ids(params string[] values)
+	public Elastic.Clients.Elasticsearch.PinnedRetrieverDescriptor Ids(params string[]? values)
 	{
-		Instance.Ids = [.. values];
+		Instance.Ids = values is null ? null : [.. values];
 		return this;
 	}
 

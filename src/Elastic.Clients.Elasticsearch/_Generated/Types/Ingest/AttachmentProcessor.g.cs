@@ -167,6 +167,7 @@ public readonly partial struct AttachmentProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="AttachmentProcessor.g.xml" path="doc/member[@key='ingest._types.AttachmentProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.AttachmentProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -174,9 +175,10 @@ public readonly partial struct AttachmentProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="AttachmentProcessor.g.xml" path="doc/member[@key='ingest._types.AttachmentProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.AttachmentProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.AttachmentProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -201,9 +203,9 @@ public readonly partial struct AttachmentProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="AttachmentProcessor.g.xml" path="doc/member[@key='ingest._types.AttachmentProcessor#properties']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.AttachmentProcessorDescriptor<TDocument> Properties(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.AttachmentProcessorDescriptor<TDocument> Properties(params string[]? values)
 	{
-		Instance.Properties = [.. values];
+		Instance.Properties = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -335,6 +337,7 @@ public readonly partial struct AttachmentProcessorDescriptor
 	}
 
 	/// <include file="AttachmentProcessor.g.xml" path="doc/member[@key='ingest._types.AttachmentProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.AttachmentProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -342,9 +345,10 @@ public readonly partial struct AttachmentProcessorDescriptor
 	}
 
 	/// <include file="AttachmentProcessor.g.xml" path="doc/member[@key='ingest._types.AttachmentProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.AttachmentProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.AttachmentProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -382,9 +386,9 @@ public readonly partial struct AttachmentProcessorDescriptor
 	}
 
 	/// <include file="AttachmentProcessor.g.xml" path="doc/member[@key='ingest._types.AttachmentProcessor#properties']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.AttachmentProcessorDescriptor Properties(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.AttachmentProcessorDescriptor Properties(params string[]? values)
 	{
-		Instance.Properties = [.. values];
+		Instance.Properties = values is null ? null : [.. values];
 		return this;
 	}
 

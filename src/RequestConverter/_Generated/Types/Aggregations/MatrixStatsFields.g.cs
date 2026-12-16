@@ -37,7 +37,7 @@ public partial class MatrixStatsFields : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("double");
 			writer.Write(">()");
-			writer.WriteBlockList(Correlation, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("d"); w.Write(" }"); });
+			writer.WriteBlockList(Correlation, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("d"); }); w.Write(" }"); });
 		}
 
 		{
@@ -55,7 +55,7 @@ public partial class MatrixStatsFields : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("double");
 			writer.Write(">()");
-			writer.WriteBlockList(Covariance, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("d"); w.Write(" }"); });
+			writer.WriteBlockList(Covariance, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("d"); }); w.Write(" }"); });
 		}
 
 		{

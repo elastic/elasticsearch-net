@@ -31,22 +31,22 @@ public partial class AggregateOutput : RequestConverter.ICodeFormattable
 		{
 			if (Exponent is not null)
 			{
-				writer.WriteFluentDescriptorCall("Exponent", (w) => { Exponent.FormatCode(w); }, (w) => { Exponent.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Exponent", (w) => { Exponent.FormatCode(w); }, true);
 			}
 
 			if (LogisticRegression is not null)
 			{
-				writer.WriteFluentDescriptorCall("LogisticRegression", (w) => { LogisticRegression.FormatCode(w); }, (w) => { LogisticRegression.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("LogisticRegression", (w) => { LogisticRegression.FormatCode(w); }, true);
 			}
 
 			if (WeightedMode is not null)
 			{
-				writer.WriteFluentDescriptorCall("WeightedMode", (w) => { WeightedMode.FormatCode(w); }, (w) => { WeightedMode.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("WeightedMode", (w) => { WeightedMode.FormatCode(w); }, true);
 			}
 
 			if (WeightedSum is not null)
 			{
-				writer.WriteFluentDescriptorCall("WeightedSum", (w) => { WeightedSum.FormatCode(w); }, (w) => { WeightedSum.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("WeightedSum", (w) => { WeightedSum.FormatCode(w); }, true);
 			}
 		}
 		else

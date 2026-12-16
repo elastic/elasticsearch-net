@@ -95,6 +95,7 @@ public readonly partial struct TerminateProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="TerminateProcessor.g.xml" path="doc/member[@key='ingest._types.TerminateProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.TerminateProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -102,9 +103,10 @@ public readonly partial struct TerminateProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="TerminateProcessor.g.xml" path="doc/member[@key='ingest._types.TerminateProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.TerminateProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.TerminateProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -184,6 +186,7 @@ public readonly partial struct TerminateProcessorDescriptor
 	}
 
 	/// <include file="TerminateProcessor.g.xml" path="doc/member[@key='ingest._types.TerminateProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.TerminateProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -191,9 +194,10 @@ public readonly partial struct TerminateProcessorDescriptor
 	}
 
 	/// <include file="TerminateProcessor.g.xml" path="doc/member[@key='ingest._types.TerminateProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.TerminateProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.TerminateProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

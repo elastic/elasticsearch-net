@@ -23,65 +23,138 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.MachineLearning;
 
-public partial class GetModelSnapshotsRequest : RequestConverter.ICodeFormattable
+public partial class GetModelSnapshotsRequest : RequestConverter.IClientCallFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		using var _objectInitializer = writer.ForceObjectInitializer();
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.MachineLearning.GetModelSnapshotsRequest", false);
+		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
-			initializer.Property("JobId");
+			if (writer.Options.UseStronglyTypedDocument)
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.MachineLearning.GetModelSnapshotsRequestDescriptor<TDocument>");
+			}
+			else
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.MachineLearning.GetModelSnapshotsRequestDescriptor");
+			}
+
+			writer.Write("(");
+			FormatDescriptorHeadArguments(writer);
+			writer.Write(")");
+			FormatDescriptorChain(writer);
+		}
+		else
+		{
+			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.MachineLearning.GetModelSnapshotsRequest", false);
+			{
+				initializer.Property("JobId");
+				JobId.FormatCode(writer);
+			}
+
+			if (SnapshotId is not null)
+			{
+				initializer.Property("SnapshotId");
+				SnapshotId.FormatCode(writer);
+			}
+
+			if (From is not null)
+			{
+				initializer.Property("From");
+				writer.WriteValue(From.Value);
+			}
+
+			if (Size is not null)
+			{
+				initializer.Property("Size");
+				writer.WriteValue(Size.Value);
+			}
+
+			if (Desc is not null)
+			{
+				initializer.Property("Desc");
+				writer.WriteValue(Desc.Value);
+			}
+
+			if (End is not null)
+			{
+				initializer.Property("End");
+				writer.WriteValue(End.Value);
+			}
+
+			if (Page is not null)
+			{
+				initializer.Property("Page");
+				Page.FormatCode(writer);
+			}
+
+			if (Sort is not null)
+			{
+				initializer.Property("Sort");
+				Sort.FormatCode(writer);
+			}
+
+			if (Start is not null)
+			{
+				initializer.Property("Start");
+				writer.WriteValue(Start.Value);
+			}
+
+			initializer.Dispose();
+		}
+	}
+
+	public void FormatDescriptorHeadArguments(RequestConverter.CodeWriter writer)
+	{
+		writer.WriteInlineArgumentLabel("jobId");
+		{
+			using var _oi = writer.ForceObjectInitializer();
 			JobId.FormatCode(writer);
 		}
+	}
 
+	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
+	{
+		using var _chainIndent = writer.Indent();
 		if (SnapshotId is not null)
 		{
-			initializer.Property("SnapshotId");
-			SnapshotId.FormatCode(writer);
+			writer.WriteFluentCall("SnapshotId", (w) => { SnapshotId.FormatCode(w); });
 		}
 
 		if (From is not null)
 		{
-			initializer.Property("From");
-			writer.WriteValue(From.Value);
+			writer.WriteFluentCall("From", (w) => { w.WriteValue(From.Value); });
 		}
 
 		if (Size is not null)
 		{
-			initializer.Property("Size");
-			writer.WriteValue(Size.Value);
+			writer.WriteFluentCall("Size", (w) => { w.WriteValue(Size.Value); });
 		}
 
 		if (Desc is not null)
 		{
-			initializer.Property("Desc");
-			writer.WriteValue(Desc.Value);
+			writer.WriteFluentCall("Desc", (w) => { w.WriteValue(Desc.Value); });
 		}
 
 		if (End is not null)
 		{
-			initializer.Property("End");
-			writer.WriteValue(End.Value);
+			writer.WriteFluentCall("End", (w) => { w.WriteValue(End.Value); });
 		}
 
 		if (Page is not null)
 		{
-			initializer.Property("Page");
-			Page.FormatCode(writer);
+			writer.WriteFluentDescriptorCall("Page", (w) => { Page.FormatCode(w); });
 		}
 
 		if (Sort is not null)
 		{
-			initializer.Property("Sort");
-			Sort.FormatCode(writer);
+			writer.WriteFluentCall("Sort", (w) => { Sort.FormatCode(w); }, false);
 		}
 
 		if (Start is not null)
 		{
-			initializer.Property("Start");
-			writer.WriteValue(Start.Value);
+			writer.WriteFluentCall("Start", (w) => { w.WriteValue(Start.Value); });
 		}
-
-		initializer.Dispose();
 	}
 }

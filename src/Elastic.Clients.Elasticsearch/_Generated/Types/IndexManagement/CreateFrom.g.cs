@@ -68,6 +68,7 @@ public readonly partial struct CreateFromDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.CreateFrom(Elastic.Clients.Elasticsearch.IndexManagement.CreateFromDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="CreateFrom.g.xml" path="doc/member[@key='indices.create_from.CreateFrom#mappings_override']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.CreateFromDescriptor<TDocument> MappingsOverride(Elastic.Clients.Elasticsearch.Mapping.TypeMapping? value)
 	{
 		Instance.MappingsOverride = value;
@@ -96,6 +97,7 @@ public readonly partial struct CreateFromDescriptor<TDocument>
 	}
 
 	/// <include file="CreateFrom.g.xml" path="doc/member[@key='indices.create_from.CreateFrom#settings_override']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.CreateFromDescriptor<TDocument> SettingsOverride(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.SettingsOverride = value;
@@ -151,6 +153,7 @@ public readonly partial struct CreateFromDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.CreateFrom(Elastic.Clients.Elasticsearch.IndexManagement.CreateFromDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="CreateFrom.g.xml" path="doc/member[@key='indices.create_from.CreateFrom#mappings_override']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.CreateFromDescriptor MappingsOverride(Elastic.Clients.Elasticsearch.Mapping.TypeMapping? value)
 	{
 		Instance.MappingsOverride = value;
@@ -186,6 +189,7 @@ public readonly partial struct CreateFromDescriptor
 	}
 
 	/// <include file="CreateFrom.g.xml" path="doc/member[@key='indices.create_from.CreateFrom#settings_override']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.CreateFromDescriptor SettingsOverride(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.SettingsOverride = value;

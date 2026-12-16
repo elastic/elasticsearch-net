@@ -30,7 +30,7 @@ public partial class GlobalPrivilege : RequestConverter.ICodeFormattable
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
 			{
-				writer.WriteFluentDescriptorCall("Application", (w) => { Application.FormatCode(w); }, (w) => { Application.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Application", (w) => { Application.FormatCode(w); }, true);
 			}
 		}
 		else

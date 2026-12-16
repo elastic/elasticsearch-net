@@ -117,6 +117,7 @@ public readonly partial struct KnnSearchDescriptor<TDocument>
 	}
 
 	/// <include file="KnnSearch.g.xml" path="doc/member[@key='_types.KnnSearch#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor<TDocument> Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -124,9 +125,10 @@ public readonly partial struct KnnSearchDescriptor<TDocument>
 	}
 
 	/// <include file="KnnSearch.g.xml" path="doc/member[@key='_types.KnnSearch#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -144,6 +146,7 @@ public readonly partial struct KnnSearchDescriptor<TDocument>
 	}
 
 	/// <include file="KnnSearch.g.xml" path="doc/member[@key='_types.KnnSearch#inner_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor<TDocument> InnerHits(Elastic.Clients.Elasticsearch.Core.Search.InnerHits? value)
 	{
 		Instance.InnerHits = value;
@@ -192,13 +195,14 @@ public readonly partial struct KnnSearchDescriptor<TDocument>
 	}
 
 	/// <include file="KnnSearch.g.xml" path="doc/member[@key='_types.KnnSearch#query_vector']/*"/>
-	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor<TDocument> QueryVector(params float[] values)
+	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor<TDocument> QueryVector(params float[]? values)
 	{
-		Instance.QueryVector = [.. values];
+		Instance.QueryVector = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="KnnSearch.g.xml" path="doc/member[@key='_types.KnnSearch#query_vector_builder']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor<TDocument> QueryVectorBuilder(Elastic.Clients.Elasticsearch.QueryVectorBuilder? value)
 	{
 		Instance.QueryVectorBuilder = value;
@@ -213,6 +217,7 @@ public readonly partial struct KnnSearchDescriptor<TDocument>
 	}
 
 	/// <include file="KnnSearch.g.xml" path="doc/member[@key='_types.KnnSearch#rescore_vector']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor<TDocument> RescoreVector(Elastic.Clients.Elasticsearch.RescoreVector? value)
 	{
 		Instance.RescoreVector = value;
@@ -284,6 +289,7 @@ public readonly partial struct KnnSearchDescriptor
 	}
 
 	/// <include file="KnnSearch.g.xml" path="doc/member[@key='_types.KnnSearch#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -291,9 +297,10 @@ public readonly partial struct KnnSearchDescriptor
 	}
 
 	/// <include file="KnnSearch.g.xml" path="doc/member[@key='_types.KnnSearch#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -324,6 +331,7 @@ public readonly partial struct KnnSearchDescriptor
 	}
 
 	/// <include file="KnnSearch.g.xml" path="doc/member[@key='_types.KnnSearch#inner_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor InnerHits(Elastic.Clients.Elasticsearch.Core.Search.InnerHits? value)
 	{
 		Instance.InnerHits = value;
@@ -379,13 +387,14 @@ public readonly partial struct KnnSearchDescriptor
 	}
 
 	/// <include file="KnnSearch.g.xml" path="doc/member[@key='_types.KnnSearch#query_vector']/*"/>
-	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor QueryVector(params float[] values)
+	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor QueryVector(params float[]? values)
 	{
-		Instance.QueryVector = [.. values];
+		Instance.QueryVector = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="KnnSearch.g.xml" path="doc/member[@key='_types.KnnSearch#query_vector_builder']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor QueryVectorBuilder(Elastic.Clients.Elasticsearch.QueryVectorBuilder? value)
 	{
 		Instance.QueryVectorBuilder = value;
@@ -400,6 +409,7 @@ public readonly partial struct KnnSearchDescriptor
 	}
 
 	/// <include file="KnnSearch.g.xml" path="doc/member[@key='_types.KnnSearch#rescore_vector']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnSearchDescriptor RescoreVector(Elastic.Clients.Elasticsearch.RescoreVector? value)
 	{
 		Instance.RescoreVector = value;

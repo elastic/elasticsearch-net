@@ -38,7 +38,7 @@ public partial class CCSStats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Cluster.RemoteClusterInfo");
 			writer.Write(">()");
-			writer.WriteBlockList(Clusters, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+			writer.WriteBlockList(Clusters, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 		}
 
 		if (Esql is not null)

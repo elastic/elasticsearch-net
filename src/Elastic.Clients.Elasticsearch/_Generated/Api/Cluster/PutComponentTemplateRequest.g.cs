@@ -161,6 +161,7 @@ public readonly partial struct PutComponentTemplateRequestDescriptor
 	}
 
 	/// <include file="PutComponentTemplateRequest.g.xml" path="doc/member[@key='cluster.put_component_template.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Cluster.PutComponentTemplateRequestDescriptor Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -266,6 +267,7 @@ public readonly partial struct PutComponentTemplateRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Cluster.PutComponentTemplateRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -343,6 +345,7 @@ public readonly partial struct PutComponentTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutComponentTemplateRequest.g.xml" path="doc/member[@key='cluster.put_component_template.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Cluster.PutComponentTemplateRequestDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -441,6 +444,7 @@ public readonly partial struct PutComponentTemplateRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Cluster.PutComponentTemplateRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

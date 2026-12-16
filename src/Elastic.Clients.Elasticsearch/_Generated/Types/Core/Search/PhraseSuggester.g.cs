@@ -113,6 +113,7 @@ public readonly partial struct PhraseSuggesterDescriptor<TDocument>
 	}
 
 	/// <include file="PhraseSuggester.g.xml" path="doc/member[@key='_global.search._types.PhraseSuggester#collate']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggesterDescriptor<TDocument> Collate(Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggestCollate? value)
 	{
 		Instance.Collate = value;
@@ -134,6 +135,7 @@ public readonly partial struct PhraseSuggesterDescriptor<TDocument>
 	}
 
 	/// <include file="PhraseSuggester.g.xml" path="doc/member[@key='_global.search._types.PhraseSuggester#direct_generator']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggesterDescriptor<TDocument> DirectGenerator(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.DirectGenerator>? value)
 	{
 		Instance.DirectGenerator = value;
@@ -141,9 +143,10 @@ public readonly partial struct PhraseSuggesterDescriptor<TDocument>
 	}
 
 	/// <include file="PhraseSuggester.g.xml" path="doc/member[@key='_global.search._types.PhraseSuggester#direct_generator']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggesterDescriptor<TDocument> DirectGenerator(params Elastic.Clients.Elasticsearch.Core.Search.DirectGenerator[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggesterDescriptor<TDocument> DirectGenerator(params Elastic.Clients.Elasticsearch.Core.Search.DirectGenerator[]? values)
 	{
-		Instance.DirectGenerator = [.. values];
+		Instance.DirectGenerator = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -188,6 +191,7 @@ public readonly partial struct PhraseSuggesterDescriptor<TDocument>
 	}
 
 	/// <include file="PhraseSuggester.g.xml" path="doc/member[@key='_global.search._types.PhraseSuggester#highlight']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggesterDescriptor<TDocument> Highlight(Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggestHighlight? value)
 	{
 		Instance.Highlight = value;
@@ -237,6 +241,7 @@ public readonly partial struct PhraseSuggesterDescriptor<TDocument>
 	}
 
 	/// <include file="PhraseSuggester.g.xml" path="doc/member[@key='_global.search._types.PhraseSuggester#smoothing']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggesterDescriptor<TDocument> Smoothing(Elastic.Clients.Elasticsearch.Core.Search.SmoothingModel? value)
 	{
 		Instance.Smoothing = value;
@@ -293,6 +298,7 @@ public readonly partial struct PhraseSuggesterDescriptor
 	}
 
 	/// <include file="PhraseSuggester.g.xml" path="doc/member[@key='_global.search._types.PhraseSuggester#collate']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggesterDescriptor Collate(Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggestCollate? value)
 	{
 		Instance.Collate = value;
@@ -314,6 +320,7 @@ public readonly partial struct PhraseSuggesterDescriptor
 	}
 
 	/// <include file="PhraseSuggester.g.xml" path="doc/member[@key='_global.search._types.PhraseSuggester#direct_generator']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggesterDescriptor DirectGenerator(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.DirectGenerator>? value)
 	{
 		Instance.DirectGenerator = value;
@@ -321,9 +328,10 @@ public readonly partial struct PhraseSuggesterDescriptor
 	}
 
 	/// <include file="PhraseSuggester.g.xml" path="doc/member[@key='_global.search._types.PhraseSuggester#direct_generator']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggesterDescriptor DirectGenerator(params Elastic.Clients.Elasticsearch.Core.Search.DirectGenerator[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggesterDescriptor DirectGenerator(params Elastic.Clients.Elasticsearch.Core.Search.DirectGenerator[]? values)
 	{
-		Instance.DirectGenerator = [.. values];
+		Instance.DirectGenerator = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -381,6 +389,7 @@ public readonly partial struct PhraseSuggesterDescriptor
 	}
 
 	/// <include file="PhraseSuggester.g.xml" path="doc/member[@key='_global.search._types.PhraseSuggester#highlight']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggesterDescriptor Highlight(Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggestHighlight? value)
 	{
 		Instance.Highlight = value;
@@ -430,6 +439,7 @@ public readonly partial struct PhraseSuggesterDescriptor
 	}
 
 	/// <include file="PhraseSuggester.g.xml" path="doc/member[@key='_global.search._types.PhraseSuggester#smoothing']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggesterDescriptor Smoothing(Elastic.Clients.Elasticsearch.Core.Search.SmoothingModel? value)
 	{
 		Instance.Smoothing = value;

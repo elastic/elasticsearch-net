@@ -81,9 +81,9 @@ public readonly partial struct IndexSegmentSortDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSortDescriptor<TDocument> Missing(params Elastic.Clients.Elasticsearch.IndexManagement.SegmentSortMissing[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSortDescriptor<TDocument> Missing(params Elastic.Clients.Elasticsearch.IndexManagement.SegmentSortMissing[]? values)
 	{
-		Instance.Missing = [.. values];
+		Instance.Missing = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -93,9 +93,9 @@ public readonly partial struct IndexSegmentSortDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSortDescriptor<TDocument> Mode(params Elastic.Clients.Elasticsearch.IndexManagement.SegmentSortMode[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSortDescriptor<TDocument> Mode(params Elastic.Clients.Elasticsearch.IndexManagement.SegmentSortMode[]? values)
 	{
-		Instance.Mode = [.. values];
+		Instance.Mode = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -105,9 +105,9 @@ public readonly partial struct IndexSegmentSortDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSortDescriptor<TDocument> Order(params Elastic.Clients.Elasticsearch.IndexManagement.SegmentSortOrder[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSortDescriptor<TDocument> Order(params Elastic.Clients.Elasticsearch.IndexManagement.SegmentSortOrder[]? values)
 	{
-		Instance.Order = [.. values];
+		Instance.Order = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -163,9 +163,9 @@ public readonly partial struct IndexSegmentSortDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSortDescriptor Missing(params Elastic.Clients.Elasticsearch.IndexManagement.SegmentSortMissing[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSortDescriptor Missing(params Elastic.Clients.Elasticsearch.IndexManagement.SegmentSortMissing[]? values)
 	{
-		Instance.Missing = [.. values];
+		Instance.Missing = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -175,9 +175,9 @@ public readonly partial struct IndexSegmentSortDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSortDescriptor Mode(params Elastic.Clients.Elasticsearch.IndexManagement.SegmentSortMode[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSortDescriptor Mode(params Elastic.Clients.Elasticsearch.IndexManagement.SegmentSortMode[]? values)
 	{
-		Instance.Mode = [.. values];
+		Instance.Mode = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -187,9 +187,9 @@ public readonly partial struct IndexSegmentSortDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSortDescriptor Order(params Elastic.Clients.Elasticsearch.IndexManagement.SegmentSortOrder[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSortDescriptor Order(params Elastic.Clients.Elasticsearch.IndexManagement.SegmentSortOrder[]? values)
 	{
-		Instance.Order = [.. values];
+		Instance.Order = values is null ? null : [.. values];
 		return this;
 	}
 

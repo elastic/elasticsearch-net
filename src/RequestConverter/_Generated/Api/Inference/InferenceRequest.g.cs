@@ -23,52 +23,105 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Inference;
 
-public partial class InferenceRequest : RequestConverter.ICodeFormattable
+public partial class InferenceRequest : RequestConverter.IClientCallFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		using var _objectInitializer = writer.ForceObjectInitializer();
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Inference.InferenceRequest", false);
+		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
-			initializer.Property("InferenceId");
+			writer.Write("new ");
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Inference.InferenceRequestDescriptor");
+			writer.Write("(");
+			FormatDescriptorHeadArguments(writer);
+			writer.Write(")");
+			FormatDescriptorChain(writer);
+		}
+		else
+		{
+			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Inference.InferenceRequest", false);
+			{
+				initializer.Property("InferenceId");
+				InferenceId.FormatCode(writer);
+			}
+
+			if (TaskType is not null)
+			{
+				initializer.Property("TaskType");
+				Elastic.Clients.Elasticsearch.Inference.TaskTypeCodeFormatter.FormatCode(TaskType.Value, writer);
+			}
+
+			if (Timeout is not null)
+			{
+				initializer.Property("Timeout");
+				Timeout.FormatCode(writer);
+			}
+
+			{
+				initializer.Property("Input");
+				writer.WriteInlineList(Input, (w, item) => { w.WriteString(item); });
+			}
+
+			if (InputType is not null)
+			{
+				initializer.Property("InputType");
+				writer.WriteString(InputType);
+			}
+
+			if (Query is not null)
+			{
+				initializer.Property("Query");
+				writer.WriteString(Query);
+			}
+
+			if (TaskSettings is not null)
+			{
+				initializer.Property("TaskSettings");
+				writer.WriteObjectValue(TaskSettings);
+			}
+
+			initializer.Dispose();
+		}
+	}
+
+	public void FormatDescriptorHeadArguments(RequestConverter.CodeWriter writer)
+	{
+		writer.WriteInlineArgumentLabel("inferenceId");
+		{
+			using var _oi = writer.ForceObjectInitializer();
 			InferenceId.FormatCode(writer);
 		}
+	}
 
+	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
+	{
+		using var _chainIndent = writer.Indent();
 		if (TaskType is not null)
 		{
-			initializer.Property("TaskType");
-			Elastic.Clients.Elasticsearch.Inference.TaskTypeCodeFormatter.FormatCode(TaskType.Value, writer);
+			writer.WriteFluentCall("TaskType", (w) => { Elastic.Clients.Elasticsearch.Inference.TaskTypeCodeFormatter.FormatCode(TaskType.Value, w); });
 		}
 
 		if (Timeout is not null)
 		{
-			initializer.Property("Timeout");
-			Timeout.FormatCode(writer);
+			writer.WriteFluentCall("Timeout", (w) => { Timeout.FormatCode(w); });
 		}
 
 		{
-			initializer.Property("Input");
-			writer.WriteInlineList(Input, (w, item) => { w.WriteString(item); });
+			writer.WriteFluentParams("Input", Input, (w, item) => { w.WriteString(item); });
 		}
 
 		if (InputType is not null)
 		{
-			initializer.Property("InputType");
-			writer.WriteString(InputType);
+			writer.WriteFluentCall("InputType", (w) => { w.WriteString(InputType); });
 		}
 
 		if (Query is not null)
 		{
-			initializer.Property("Query");
-			writer.WriteString(Query);
+			writer.WriteFluentCall("Query", (w) => { w.WriteString(Query); });
 		}
 
 		if (TaskSettings is not null)
 		{
-			initializer.Property("TaskSettings");
-			writer.WriteObjectValue(TaskSettings);
+			writer.WriteFluentCall("TaskSettings", (w) => { w.WriteObjectValue(TaskSettings); });
 		}
-
-		initializer.Dispose();
 	}
 }

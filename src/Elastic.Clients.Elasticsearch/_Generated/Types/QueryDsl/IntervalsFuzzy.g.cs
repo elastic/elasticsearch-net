@@ -90,6 +90,7 @@ public readonly partial struct IntervalsFuzzyDescriptor<TDocument>
 	}
 
 	/// <include file="IntervalsFuzzy.g.xml" path="doc/member[@key='_types.query_dsl.IntervalsFuzzy#fuzziness']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFuzzyDescriptor<TDocument> Fuzziness(Elastic.Clients.Elasticsearch.Fuzziness? value)
 	{
 		Instance.Fuzziness = value;
@@ -175,6 +176,7 @@ public readonly partial struct IntervalsFuzzyDescriptor
 	}
 
 	/// <include file="IntervalsFuzzy.g.xml" path="doc/member[@key='_types.query_dsl.IntervalsFuzzy#fuzziness']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFuzzyDescriptor Fuzziness(Elastic.Clients.Elasticsearch.Fuzziness? value)
 	{
 		Instance.Fuzziness = value;

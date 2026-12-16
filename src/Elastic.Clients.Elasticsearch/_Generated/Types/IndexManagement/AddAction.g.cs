@@ -106,13 +106,14 @@ public readonly partial struct AddActionDescriptor<TDocument>
 	}
 
 	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#aliases']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor<TDocument> Aliases(params Elastic.Clients.Elasticsearch.IndexAlias[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor<TDocument> Aliases(params Elastic.Clients.Elasticsearch.IndexAlias[]? values)
 	{
-		Instance.Aliases = [.. values];
+		Instance.Aliases = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor<TDocument> Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;
@@ -231,13 +232,14 @@ public readonly partial struct AddActionDescriptor
 	}
 
 	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#aliases']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor Aliases(params Elastic.Clients.Elasticsearch.IndexAlias[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor Aliases(params Elastic.Clients.Elasticsearch.IndexAlias[]? values)
 	{
-		Instance.Aliases = [.. values];
+		Instance.Aliases = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;

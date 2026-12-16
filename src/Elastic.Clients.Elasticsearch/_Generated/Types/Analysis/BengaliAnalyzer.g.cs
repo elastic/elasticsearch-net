@@ -73,9 +73,9 @@ public readonly partial struct BengaliAnalyzerDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.BengaliAnalyzerDescriptor StemExclusion(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.BengaliAnalyzerDescriptor StemExclusion(params string[]? values)
 	{
-		Instance.StemExclusion = [.. values];
+		Instance.StemExclusion = values is null ? null : [.. values];
 		return this;
 	}
 

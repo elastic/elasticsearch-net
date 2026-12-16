@@ -84,9 +84,9 @@ public readonly partial struct SlmConfigurationDescriptor
 	}
 
 	/// <include file="SlmConfiguration.g.xml" path="doc/member[@key='slm._types.Configuration#feature_states']/*"/>
-	public Elastic.Clients.Elasticsearch.SnapshotLifecycleManagement.SlmConfigurationDescriptor FeatureStates(params string[] values)
+	public Elastic.Clients.Elasticsearch.SnapshotLifecycleManagement.SlmConfigurationDescriptor FeatureStates(params string[]? values)
 	{
-		Instance.FeatureStates = [.. values];
+		Instance.FeatureStates = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -112,6 +112,7 @@ public readonly partial struct SlmConfigurationDescriptor
 	}
 
 	/// <include file="SlmConfiguration.g.xml" path="doc/member[@key='slm._types.Configuration#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SnapshotLifecycleManagement.SlmConfigurationDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;

@@ -157,9 +157,9 @@ public readonly partial struct FieldCapsRequestDescriptor
 	}
 
 	/// <include file="FieldCapsRequest.g.xml" path="doc/member[@key='_global.field_caps.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -199,9 +199,9 @@ public readonly partial struct FieldCapsRequestDescriptor
 	}
 
 	/// <include file="FieldCapsRequest.g.xml" path="doc/member[@key='_global.field_caps.Request#types']/*"/>
-	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor Types(params string[] values)
+	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor Types(params string[]? values)
 	{
-		Instance.Types = [.. values];
+		Instance.Types = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -220,6 +220,7 @@ public readonly partial struct FieldCapsRequestDescriptor
 	}
 
 	/// <include file="FieldCapsRequest.g.xml" path="doc/member[@key='_global.field_caps.Request#index_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor IndexFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.IndexFilter = value;
@@ -241,6 +242,7 @@ public readonly partial struct FieldCapsRequestDescriptor
 	}
 
 	/// <include file="FieldCapsRequest.g.xml" path="doc/member[@key='_global.field_caps.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -358,6 +360,7 @@ public readonly partial struct FieldCapsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -418,9 +421,9 @@ public readonly partial struct FieldCapsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="FieldCapsRequest.g.xml" path="doc/member[@key='_global.field_caps.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -460,9 +463,9 @@ public readonly partial struct FieldCapsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="FieldCapsRequest.g.xml" path="doc/member[@key='_global.field_caps.Request#types']/*"/>
-	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor<TDocument> Types(params string[] values)
+	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor<TDocument> Types(params string[]? values)
 	{
-		Instance.Types = [.. values];
+		Instance.Types = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -481,6 +484,7 @@ public readonly partial struct FieldCapsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="FieldCapsRequest.g.xml" path="doc/member[@key='_global.field_caps.Request#index_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor<TDocument> IndexFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.IndexFilter = value;
@@ -495,6 +499,7 @@ public readonly partial struct FieldCapsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="FieldCapsRequest.g.xml" path="doc/member[@key='_global.field_caps.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -591,6 +596,7 @@ public readonly partial struct FieldCapsRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.FieldCapsRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

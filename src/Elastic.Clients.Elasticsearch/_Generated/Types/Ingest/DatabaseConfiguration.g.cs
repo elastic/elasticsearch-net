@@ -98,6 +98,7 @@ public readonly partial struct DatabaseConfigurationDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Ingest.DatabaseConfigurationDescriptor(Elastic.Clients.Elasticsearch.Ingest.DatabaseConfiguration instance) => new Elastic.Clients.Elasticsearch.Ingest.DatabaseConfigurationDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Ingest.DatabaseConfiguration(Elastic.Clients.Elasticsearch.Ingest.DatabaseConfigurationDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DatabaseConfigurationDescriptor Ipinfo(Elastic.Clients.Elasticsearch.Ingest.Ipinfo? value)
 	{
 		Instance.Ipinfo = value;
@@ -116,6 +117,7 @@ public readonly partial struct DatabaseConfigurationDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DatabaseConfigurationDescriptor Maxmind(Elastic.Clients.Elasticsearch.Ingest.Maxmind? value)
 	{
 		Instance.Maxmind = value;

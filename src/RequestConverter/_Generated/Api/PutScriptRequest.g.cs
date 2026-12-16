@@ -23,40 +23,83 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch;
 
-public partial class PutScriptRequest : RequestConverter.ICodeFormattable
+public partial class PutScriptRequest : RequestConverter.IClientCallFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		using var _objectInitializer = writer.ForceObjectInitializer();
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.PutScriptRequest", false);
+		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
+		{
+			writer.Write("new ");
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.PutScriptRequestDescriptor");
+			writer.Write("(");
+			FormatDescriptorHeadArguments(writer);
+			writer.Write(")");
+			FormatDescriptorChain(writer);
+		}
+		else
+		{
+			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.PutScriptRequest", false);
+			if (Context is not null)
+			{
+				initializer.Property("Context");
+				Context.FormatCode(writer);
+			}
+
+			{
+				initializer.Property("Id");
+				Id.FormatCode(writer);
+			}
+
+			if (MasterTimeout is not null)
+			{
+				initializer.Property("MasterTimeout");
+				MasterTimeout.FormatCode(writer);
+			}
+
+			if (Timeout is not null)
+			{
+				initializer.Property("Timeout");
+				Timeout.FormatCode(writer);
+			}
+
+			{
+				initializer.Property("Script");
+				Script.FormatCode(writer);
+			}
+
+			initializer.Dispose();
+		}
+	}
+
+	public void FormatDescriptorHeadArguments(RequestConverter.CodeWriter writer)
+	{
+		writer.WriteInlineArgumentLabel("id");
+		{
+			using var _oi = writer.ForceObjectInitializer();
+			Id.FormatCode(writer);
+		}
+	}
+
+	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
+	{
+		using var _chainIndent = writer.Indent();
 		if (Context is not null)
 		{
-			initializer.Property("Context");
-			Context.FormatCode(writer);
-		}
-
-		{
-			initializer.Property("Id");
-			Id.FormatCode(writer);
+			writer.WriteFluentCall("Context", (w) => { Context.FormatCode(w); });
 		}
 
 		if (MasterTimeout is not null)
 		{
-			initializer.Property("MasterTimeout");
-			MasterTimeout.FormatCode(writer);
+			writer.WriteFluentCall("MasterTimeout", (w) => { MasterTimeout.FormatCode(w); });
 		}
 
 		if (Timeout is not null)
 		{
-			initializer.Property("Timeout");
-			Timeout.FormatCode(writer);
+			writer.WriteFluentCall("Timeout", (w) => { Timeout.FormatCode(w); });
 		}
 
 		{
-			initializer.Property("Script");
-			Script.FormatCode(writer);
+			writer.WriteFluentDescriptorCall("Script", (w) => { Script.FormatCode(w); }, true);
 		}
-
-		initializer.Dispose();
 	}
 }

@@ -32,7 +32,7 @@ public sealed partial class FieldDateMathConverter : System.Text.Json.Serializat
 		{
 			1 => new Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath(reader.ReadValue<Elastic.Clients.Elasticsearch.DateMath>(options, null)),
 			2 => new Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath(reader.ReadValue<long>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath)}'.")
 		};
 	}
 

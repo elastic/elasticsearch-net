@@ -50,7 +50,7 @@ public partial class FieldSort : RequestConverter.ICodeFormattable
 
 			if (Nested is not null)
 			{
-				writer.WriteFluentDescriptorCall("Nested", (w) => { Nested.FormatCode(w); }, (w) => { Nested.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Nested", (w) => { Nested.FormatCode(w); }, true);
 			}
 
 			if (NumericType is not null)

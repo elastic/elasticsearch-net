@@ -111,7 +111,7 @@ public partial class TermVectorsRequest<TDocument> : RequestConverter.IClientCal
 				writer.Write(", ");
 				writer.WriteTypeRef("string");
 				writer.Write(">()");
-				writer.WriteBlockList(PerFieldAnalyzer, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(PerFieldAnalyzer, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); });
 			}
 
 			if (Positions is not null)
@@ -159,15 +159,7 @@ public partial class TermVectorsRequest<TDocument> : RequestConverter.IClientCal
 
 		writer.Write(", ");
 		writer.WriteInlineArgumentLabel("id");
-		if (Id is not null)
-		{
-			using var _oi = writer.ForceObjectInitializer();
-			Id.FormatCode(writer);
-		}
-		else
-		{
-			writer.Write("null");
-		}
+		writer.WriteNullOr(Id, (w, v) => { using var _oi = w.ForceObjectInitializer(); v.FormatCode(w); });
 	}
 
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
@@ -215,7 +207,7 @@ public partial class TermVectorsRequest<TDocument> : RequestConverter.IClientCal
 
 		if (PerFieldAnalyzer is not null)
 		{
-			writer.WriteFluentCall("PerFieldAnalyzer", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("string"); w.Write(">()"); w.WriteBlockList(PerFieldAnalyzer, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); }); });
+			writer.WriteFluentCall("PerFieldAnalyzer", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("string"); w.Write(">()"); w.WriteBlockList(PerFieldAnalyzer, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); }); });
 		}
 
 		if (Positions is not null)

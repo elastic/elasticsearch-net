@@ -82,6 +82,7 @@ public readonly partial struct MatrixStatsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="MatrixStatsAggregation.g.xml" path="doc/member[@key='_types.aggregations.MatrixStatsAggregation#missing']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.MatrixStatsAggregationDescriptor<TDocument> Missing(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, double>? value)
 	{
 		Instance.Missing = value;
@@ -172,6 +173,7 @@ public readonly partial struct MatrixStatsAggregationDescriptor
 	}
 
 	/// <include file="MatrixStatsAggregation.g.xml" path="doc/member[@key='_types.aggregations.MatrixStatsAggregation#missing']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.MatrixStatsAggregationDescriptor Missing(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, double>? value)
 	{
 		Instance.Missing = value;

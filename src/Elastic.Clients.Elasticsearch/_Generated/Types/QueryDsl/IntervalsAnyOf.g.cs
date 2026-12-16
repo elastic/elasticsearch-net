@@ -71,6 +71,7 @@ public readonly partial struct IntervalsAnyOfDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.IntervalsAnyOf(Elastic.Clients.Elasticsearch.QueryDsl.IntervalsAnyOfDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="IntervalsAnyOf.g.xml" path="doc/member[@key='_types.query_dsl.IntervalsAnyOf#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsAnyOfDescriptor<TDocument> Filter(Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilter? value)
 	{
 		Instance.Filter = value;
@@ -141,6 +142,7 @@ public readonly partial struct IntervalsAnyOfDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.IntervalsAnyOf(Elastic.Clients.Elasticsearch.QueryDsl.IntervalsAnyOfDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="IntervalsAnyOf.g.xml" path="doc/member[@key='_types.query_dsl.IntervalsAnyOf#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsAnyOfDescriptor Filter(Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilter? value)
 	{
 		Instance.Filter = value;

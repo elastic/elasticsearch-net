@@ -154,6 +154,7 @@ public readonly partial struct SimulateRequestDescriptor
 	}
 
 	/// <include file="SimulateRequest.g.xml" path="doc/member[@key='ingest.simulate.Request#pipeline']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.SimulateRequestDescriptor Pipeline(Elastic.Clients.Elasticsearch.Ingest.Pipeline? value)
 	{
 		Instance.Pipeline = value;
@@ -224,6 +225,7 @@ public readonly partial struct SimulateRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.SimulateRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -306,6 +308,7 @@ public readonly partial struct SimulateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SimulateRequest.g.xml" path="doc/member[@key='ingest.simulate.Request#pipeline']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.SimulateRequestDescriptor<TDocument> Pipeline(Elastic.Clients.Elasticsearch.Ingest.Pipeline? value)
 	{
 		Instance.Pipeline = value;
@@ -369,6 +372,7 @@ public readonly partial struct SimulateRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.SimulateRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

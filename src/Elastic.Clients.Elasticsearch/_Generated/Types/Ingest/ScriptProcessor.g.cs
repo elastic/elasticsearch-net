@@ -121,6 +121,7 @@ public readonly partial struct ScriptProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="ScriptProcessor.g.xml" path="doc/member[@key='ingest._types.ScriptProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.ScriptProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -128,9 +129,10 @@ public readonly partial struct ScriptProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="ScriptProcessor.g.xml" path="doc/member[@key='ingest._types.ScriptProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.ScriptProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.ScriptProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -148,6 +150,7 @@ public readonly partial struct ScriptProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="ScriptProcessor.g.xml" path="doc/member[@key='ingest._types.ScriptProcessor#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.ScriptProcessorDescriptor<TDocument> Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;
@@ -259,6 +262,7 @@ public readonly partial struct ScriptProcessorDescriptor
 	}
 
 	/// <include file="ScriptProcessor.g.xml" path="doc/member[@key='ingest._types.ScriptProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.ScriptProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -266,9 +270,10 @@ public readonly partial struct ScriptProcessorDescriptor
 	}
 
 	/// <include file="ScriptProcessor.g.xml" path="doc/member[@key='ingest._types.ScriptProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.ScriptProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.ScriptProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -299,6 +304,7 @@ public readonly partial struct ScriptProcessorDescriptor
 	}
 
 	/// <include file="ScriptProcessor.g.xml" path="doc/member[@key='ingest._types.ScriptProcessor#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.ScriptProcessorDescriptor Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;

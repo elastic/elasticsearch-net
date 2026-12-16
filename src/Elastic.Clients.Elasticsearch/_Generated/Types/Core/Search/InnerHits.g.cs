@@ -83,6 +83,7 @@ public readonly partial struct InnerHitsDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument>(Elastic.Clients.Elasticsearch.Core.Search.InnerHits instance) => new Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.InnerHits(Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument> Collapse(Elastic.Clients.Elasticsearch.Core.Search.FieldCollapse? value)
 	{
 		Instance.Collapse = value;
@@ -95,15 +96,17 @@ public readonly partial struct InnerHitsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument> DocvalueFields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.DocvalueFields = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument> DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument> DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.DocvalueFields = [.. values];
+		Instance.DocvalueFields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -144,6 +147,7 @@ public readonly partial struct InnerHitsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument> Highlight(Elastic.Clients.Elasticsearch.Core.Search.Highlight? value)
 	{
 		Instance.Highlight = value;
@@ -169,6 +173,7 @@ public readonly partial struct InnerHitsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument> ScriptFields(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -229,6 +234,7 @@ public readonly partial struct InnerHitsDescriptor<TDocument>
 	}
 
 	/// <include file="InnerHits.g.xml" path="doc/member[@key='_global.search._types.InnerHits#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -236,9 +242,10 @@ public readonly partial struct InnerHitsDescriptor<TDocument>
 	}
 
 	/// <include file="InnerHits.g.xml" path="doc/member[@key='_global.search._types.InnerHits#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -255,6 +262,7 @@ public readonly partial struct InnerHitsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;
@@ -325,6 +333,7 @@ public readonly partial struct InnerHitsDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor(Elastic.Clients.Elasticsearch.Core.Search.InnerHits instance) => new Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.InnerHits(Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor Collapse(Elastic.Clients.Elasticsearch.Core.Search.FieldCollapse? value)
 	{
 		Instance.Collapse = value;
@@ -343,15 +352,17 @@ public readonly partial struct InnerHitsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor DocvalueFields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.DocvalueFields = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.DocvalueFields = [.. values];
+		Instance.DocvalueFields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -404,6 +415,7 @@ public readonly partial struct InnerHitsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor Highlight(Elastic.Clients.Elasticsearch.Core.Search.Highlight? value)
 	{
 		Instance.Highlight = value;
@@ -435,6 +447,7 @@ public readonly partial struct InnerHitsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor ScriptFields(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -501,6 +514,7 @@ public readonly partial struct InnerHitsDescriptor
 	}
 
 	/// <include file="InnerHits.g.xml" path="doc/member[@key='_global.search._types.InnerHits#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -508,9 +522,10 @@ public readonly partial struct InnerHitsDescriptor
 	}
 
 	/// <include file="InnerHits.g.xml" path="doc/member[@key='_global.search._types.InnerHits#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -540,6 +555,7 @@ public readonly partial struct InnerHitsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.InnerHitsDescriptor Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;

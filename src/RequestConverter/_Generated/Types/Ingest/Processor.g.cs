@@ -31,22 +31,22 @@ public partial class Processor : RequestConverter.ICodeFormattable
 		{
 			if (Append is not null)
 			{
-				writer.WriteFluentDescriptorCall("Append", (w) => { Append.FormatCode(w); }, (w) => { Append.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Append", (w) => { Append.FormatCode(w); }, true);
 			}
 
 			if (Attachment is not null)
 			{
-				writer.WriteFluentDescriptorCall("Attachment", (w) => { Attachment.FormatCode(w); }, (w) => { Attachment.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Attachment", (w) => { Attachment.FormatCode(w); }, true);
 			}
 
 			if (Bytes is not null)
 			{
-				writer.WriteFluentDescriptorCall("Bytes", (w) => { Bytes.FormatCode(w); }, (w) => { Bytes.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Bytes", (w) => { Bytes.FormatCode(w); }, true);
 			}
 
 			if (Circle is not null)
 			{
-				writer.WriteFluentDescriptorCall("Circle", (w) => { Circle.FormatCode(w); }, (w) => { Circle.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Circle", (w) => { Circle.FormatCode(w); }, true);
 			}
 
 			if (CommunityId is not null)
@@ -56,32 +56,32 @@ public partial class Processor : RequestConverter.ICodeFormattable
 
 			if (Convert is not null)
 			{
-				writer.WriteFluentDescriptorCall("Convert", (w) => { Convert.FormatCode(w); }, (w) => { Convert.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Convert", (w) => { Convert.FormatCode(w); }, true);
 			}
 
 			if (Csv is not null)
 			{
-				writer.WriteFluentDescriptorCall("Csv", (w) => { Csv.FormatCode(w); }, (w) => { Csv.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Csv", (w) => { Csv.FormatCode(w); }, true);
 			}
 
 			if (Date is not null)
 			{
-				writer.WriteFluentDescriptorCall("Date", (w) => { Date.FormatCode(w); }, (w) => { Date.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Date", (w) => { Date.FormatCode(w); }, true);
 			}
 
 			if (DateIndexName is not null)
 			{
-				writer.WriteFluentDescriptorCall("DateIndexName", (w) => { DateIndexName.FormatCode(w); }, (w) => { DateIndexName.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("DateIndexName", (w) => { DateIndexName.FormatCode(w); }, true);
 			}
 
 			if (Dissect is not null)
 			{
-				writer.WriteFluentDescriptorCall("Dissect", (w) => { Dissect.FormatCode(w); }, (w) => { Dissect.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Dissect", (w) => { Dissect.FormatCode(w); }, true);
 			}
 
 			if (DotExpander is not null)
 			{
-				writer.WriteFluentDescriptorCall("DotExpander", (w) => { DotExpander.FormatCode(w); }, (w) => { DotExpander.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("DotExpander", (w) => { DotExpander.FormatCode(w); }, true);
 			}
 
 			if (Drop is not null)
@@ -91,77 +91,77 @@ public partial class Processor : RequestConverter.ICodeFormattable
 
 			if (Enrich is not null)
 			{
-				writer.WriteFluentDescriptorCall("Enrich", (w) => { Enrich.FormatCode(w); }, (w) => { Enrich.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Enrich", (w) => { Enrich.FormatCode(w); }, true);
 			}
 
 			if (Fail is not null)
 			{
-				writer.WriteFluentDescriptorCall("Fail", (w) => { Fail.FormatCode(w); }, (w) => { Fail.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Fail", (w) => { Fail.FormatCode(w); }, true);
 			}
 
 			if (Fingerprint is not null)
 			{
-				writer.WriteFluentDescriptorCall("Fingerprint", (w) => { Fingerprint.FormatCode(w); }, (w) => { Fingerprint.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Fingerprint", (w) => { Fingerprint.FormatCode(w); }, true);
 			}
 
 			if (Foreach is not null)
 			{
-				writer.WriteFluentDescriptorCall("Foreach", (w) => { Foreach.FormatCode(w); }, (w) => { Foreach.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Foreach", (w) => { Foreach.FormatCode(w); }, true);
 			}
 
 			if (GeoGrid is not null)
 			{
-				writer.WriteFluentDescriptorCall("GeoGrid", (w) => { GeoGrid.FormatCode(w); }, (w) => { GeoGrid.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("GeoGrid", (w) => { GeoGrid.FormatCode(w); }, true);
 			}
 
 			if (Geoip is not null)
 			{
-				writer.WriteFluentDescriptorCall("Geoip", (w) => { Geoip.FormatCode(w); }, (w) => { Geoip.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Geoip", (w) => { Geoip.FormatCode(w); }, true);
 			}
 
 			if (Grok is not null)
 			{
-				writer.WriteFluentDescriptorCall("Grok", (w) => { Grok.FormatCode(w); }, (w) => { Grok.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Grok", (w) => { Grok.FormatCode(w); }, true);
 			}
 
 			if (Gsub is not null)
 			{
-				writer.WriteFluentDescriptorCall("Gsub", (w) => { Gsub.FormatCode(w); }, (w) => { Gsub.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Gsub", (w) => { Gsub.FormatCode(w); }, true);
 			}
 
 			if (HtmlStrip is not null)
 			{
-				writer.WriteFluentDescriptorCall("HtmlStrip", (w) => { HtmlStrip.FormatCode(w); }, (w) => { HtmlStrip.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("HtmlStrip", (w) => { HtmlStrip.FormatCode(w); }, true);
 			}
 
 			if (Inference is not null)
 			{
-				writer.WriteFluentDescriptorCall("Inference", (w) => { Inference.FormatCode(w); }, (w) => { Inference.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Inference", (w) => { Inference.FormatCode(w); }, true);
 			}
 
 			if (IpLocation is not null)
 			{
-				writer.WriteFluentDescriptorCall("IpLocation", (w) => { IpLocation.FormatCode(w); }, (w) => { IpLocation.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("IpLocation", (w) => { IpLocation.FormatCode(w); }, true);
 			}
 
 			if (Join is not null)
 			{
-				writer.WriteFluentDescriptorCall("Join", (w) => { Join.FormatCode(w); }, (w) => { Join.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Join", (w) => { Join.FormatCode(w); }, true);
 			}
 
 			if (Json is not null)
 			{
-				writer.WriteFluentDescriptorCall("Json", (w) => { Json.FormatCode(w); }, (w) => { Json.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Json", (w) => { Json.FormatCode(w); }, true);
 			}
 
 			if (Kv is not null)
 			{
-				writer.WriteFluentDescriptorCall("Kv", (w) => { Kv.FormatCode(w); }, (w) => { Kv.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Kv", (w) => { Kv.FormatCode(w); }, true);
 			}
 
 			if (Lowercase is not null)
 			{
-				writer.WriteFluentDescriptorCall("Lowercase", (w) => { Lowercase.FormatCode(w); }, (w) => { Lowercase.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Lowercase", (w) => { Lowercase.FormatCode(w); }, true);
 			}
 
 			if (NetworkDirection is not null)
@@ -171,27 +171,27 @@ public partial class Processor : RequestConverter.ICodeFormattable
 
 			if (Pipeline is not null)
 			{
-				writer.WriteFluentDescriptorCall("Pipeline", (w) => { Pipeline.FormatCode(w); }, (w) => { Pipeline.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Pipeline", (w) => { Pipeline.FormatCode(w); }, true);
 			}
 
 			if (Redact is not null)
 			{
-				writer.WriteFluentDescriptorCall("Redact", (w) => { Redact.FormatCode(w); }, (w) => { Redact.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Redact", (w) => { Redact.FormatCode(w); }, true);
 			}
 
 			if (RegisteredDomain is not null)
 			{
-				writer.WriteFluentDescriptorCall("RegisteredDomain", (w) => { RegisteredDomain.FormatCode(w); }, (w) => { RegisteredDomain.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("RegisteredDomain", (w) => { RegisteredDomain.FormatCode(w); }, true);
 			}
 
 			if (Remove is not null)
 			{
-				writer.WriteFluentDescriptorCall("Remove", (w) => { Remove.FormatCode(w); }, (w) => { Remove.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Remove", (w) => { Remove.FormatCode(w); }, true);
 			}
 
 			if (Rename is not null)
 			{
-				writer.WriteFluentDescriptorCall("Rename", (w) => { Rename.FormatCode(w); }, (w) => { Rename.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Rename", (w) => { Rename.FormatCode(w); }, true);
 			}
 
 			if (Reroute is not null)
@@ -206,22 +206,22 @@ public partial class Processor : RequestConverter.ICodeFormattable
 
 			if (Set is not null)
 			{
-				writer.WriteFluentDescriptorCall("Set", (w) => { Set.FormatCode(w); }, (w) => { Set.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Set", (w) => { Set.FormatCode(w); }, true);
 			}
 
 			if (SetSecurityUser is not null)
 			{
-				writer.WriteFluentDescriptorCall("SetSecurityUser", (w) => { SetSecurityUser.FormatCode(w); }, (w) => { SetSecurityUser.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SetSecurityUser", (w) => { SetSecurityUser.FormatCode(w); }, true);
 			}
 
 			if (Sort is not null)
 			{
-				writer.WriteFluentDescriptorCall("Sort", (w) => { Sort.FormatCode(w); }, (w) => { Sort.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Sort", (w) => { Sort.FormatCode(w); }, true);
 			}
 
 			if (Split is not null)
 			{
-				writer.WriteFluentDescriptorCall("Split", (w) => { Split.FormatCode(w); }, (w) => { Split.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Split", (w) => { Split.FormatCode(w); }, true);
 			}
 
 			if (Terminate is not null)
@@ -231,27 +231,27 @@ public partial class Processor : RequestConverter.ICodeFormattable
 
 			if (Trim is not null)
 			{
-				writer.WriteFluentDescriptorCall("Trim", (w) => { Trim.FormatCode(w); }, (w) => { Trim.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Trim", (w) => { Trim.FormatCode(w); }, true);
 			}
 
 			if (Uppercase is not null)
 			{
-				writer.WriteFluentDescriptorCall("Uppercase", (w) => { Uppercase.FormatCode(w); }, (w) => { Uppercase.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Uppercase", (w) => { Uppercase.FormatCode(w); }, true);
 			}
 
 			if (UriParts is not null)
 			{
-				writer.WriteFluentDescriptorCall("UriParts", (w) => { UriParts.FormatCode(w); }, (w) => { UriParts.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("UriParts", (w) => { UriParts.FormatCode(w); }, true);
 			}
 
 			if (UrlDecode is not null)
 			{
-				writer.WriteFluentDescriptorCall("UrlDecode", (w) => { UrlDecode.FormatCode(w); }, (w) => { UrlDecode.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("UrlDecode", (w) => { UrlDecode.FormatCode(w); }, true);
 			}
 
 			if (UserAgent is not null)
 			{
-				writer.WriteFluentDescriptorCall("UserAgent", (w) => { UserAgent.FormatCode(w); }, (w) => { UserAgent.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("UserAgent", (w) => { UserAgent.FormatCode(w); }, true);
 			}
 		}
 		else

@@ -38,7 +38,7 @@ public partial class Stats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Nodes.AdaptiveSelection");
 			writer.Write(">()");
-			writer.WriteBlockList(AdaptiveSelection, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+			writer.WriteBlockList(AdaptiveSelection, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 		}
 
 		if (Allocations is not null)
@@ -57,7 +57,7 @@ public partial class Stats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("string");
 			writer.Write(">()");
-			writer.WriteBlockList(Attributes, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Attributes, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); });
 		}
 
 		if (Breakers is not null)
@@ -70,7 +70,7 @@ public partial class Stats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Nodes.Breaker");
 			writer.Write(">()");
-			writer.WriteBlockList(Breakers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+			writer.WriteBlockList(Breakers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 		}
 
 		if (Discovery is not null)
@@ -167,7 +167,7 @@ public partial class Stats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Nodes.ScriptCache>");
 			writer.Write(">()");
-			writer.WriteBlockList(ScriptCache, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteInlineList(kvp.Value, (w, item) => { item.FormatCode(w); }); w.Write(" }"); });
+			writer.WriteBlockList(ScriptCache, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteInlineList(v, (w, item) => { item.FormatCode(w); }); }); w.Write(" }"); });
 		}
 
 		if (ThreadPool is not null)
@@ -180,7 +180,7 @@ public partial class Stats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Nodes.ThreadCount");
 			writer.Write(">()");
-			writer.WriteBlockList(ThreadPool, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+			writer.WriteBlockList(ThreadPool, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 		}
 
 		if (Timestamp is not null)

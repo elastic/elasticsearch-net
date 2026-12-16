@@ -82,9 +82,9 @@ public readonly partial struct UkrainianAnalyzerDescriptor
 	}
 
 	/// <include file="UkrainianAnalyzer.g.xml" path="doc/member[@key='_types.analysis.UkrainianAnalyzer#stem_exclusion']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzerDescriptor StemExclusion(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.UkrainianAnalyzerDescriptor StemExclusion(params string[]? values)
 	{
-		Instance.StemExclusion = [.. values];
+		Instance.StemExclusion = values is null ? null : [.. values];
 		return this;
 	}
 

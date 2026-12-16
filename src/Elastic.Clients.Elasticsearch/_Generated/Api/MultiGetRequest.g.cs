@@ -187,6 +187,7 @@ public readonly partial struct MultiGetRequestDescriptor
 	}
 
 	/// <include file="MultiGetRequest.g.xml" path="doc/member[@key='_global.mget.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam? value)
 	{
 		Instance.Source = value;
@@ -250,6 +251,7 @@ public readonly partial struct MultiGetRequestDescriptor
 	}
 
 	/// <include file="MultiGetRequest.g.xml" path="doc/member[@key='_global.mget.Request#docs']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor Docs(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.MGet.MultiGetOperation>? value)
 	{
 		Instance.Docs = value;
@@ -257,9 +259,10 @@ public readonly partial struct MultiGetRequestDescriptor
 	}
 
 	/// <include file="MultiGetRequest.g.xml" path="doc/member[@key='_global.mget.Request#docs']/*"/>
-	public Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor Docs(params Elastic.Clients.Elasticsearch.Core.MGet.MultiGetOperation[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor Docs(params Elastic.Clients.Elasticsearch.Core.MGet.MultiGetOperation[]? values)
 	{
-		Instance.Docs = [.. values];
+		Instance.Docs = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -344,6 +347,7 @@ public readonly partial struct MultiGetRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -425,6 +429,7 @@ public readonly partial struct MultiGetRequestDescriptor<TDocument>
 	}
 
 	/// <include file="MultiGetRequest.g.xml" path="doc/member[@key='_global.mget.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam? value)
 	{
 		Instance.Source = value;
@@ -481,6 +486,7 @@ public readonly partial struct MultiGetRequestDescriptor<TDocument>
 	}
 
 	/// <include file="MultiGetRequest.g.xml" path="doc/member[@key='_global.mget.Request#docs']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor<TDocument> Docs(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.MGet.MultiGetOperation>? value)
 	{
 		Instance.Docs = value;
@@ -488,9 +494,10 @@ public readonly partial struct MultiGetRequestDescriptor<TDocument>
 	}
 
 	/// <include file="MultiGetRequest.g.xml" path="doc/member[@key='_global.mget.Request#docs']/*"/>
-	public Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor<TDocument> Docs(params Elastic.Clients.Elasticsearch.Core.MGet.MultiGetOperation[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor<TDocument> Docs(params Elastic.Clients.Elasticsearch.Core.MGet.MultiGetOperation[]? values)
 	{
-		Instance.Docs = [.. values];
+		Instance.Docs = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -562,6 +569,7 @@ public readonly partial struct MultiGetRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

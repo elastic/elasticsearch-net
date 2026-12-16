@@ -87,7 +87,7 @@ public partial class DownsampleRequest : RequestConverter.IClientCallFormattable
 	{
 		using var _chainIndent = writer.Indent();
 		{
-			writer.WriteFluentDescriptorCall("Config", (w) => { Config.FormatCode(w); }, (w) => { Config.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Config", (w) => { Config.FormatCode(w); }, true);
 		}
 	}
 }

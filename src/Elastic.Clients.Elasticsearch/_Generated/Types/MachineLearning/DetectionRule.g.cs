@@ -75,13 +75,14 @@ public readonly partial struct DetectionRuleDescriptor<TDocument>
 	}
 
 	/// <include file="DetectionRule.g.xml" path="doc/member[@key='ml._types.DetectionRule#actions']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.DetectionRuleDescriptor<TDocument> Actions(params Elastic.Clients.Elasticsearch.MachineLearning.RuleAction[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.DetectionRuleDescriptor<TDocument> Actions(params Elastic.Clients.Elasticsearch.MachineLearning.RuleAction[]? values)
 	{
-		Instance.Actions = [.. values];
+		Instance.Actions = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="DetectionRule.g.xml" path="doc/member[@key='ml._types.DetectionRule#conditions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DetectionRuleDescriptor<TDocument> Conditions(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.MachineLearning.RuleCondition>? value)
 	{
 		Instance.Conditions = value;
@@ -89,9 +90,10 @@ public readonly partial struct DetectionRuleDescriptor<TDocument>
 	}
 
 	/// <include file="DetectionRule.g.xml" path="doc/member[@key='ml._types.DetectionRule#conditions']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.DetectionRuleDescriptor<TDocument> Conditions(params Elastic.Clients.Elasticsearch.MachineLearning.RuleCondition[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.DetectionRuleDescriptor<TDocument> Conditions(params Elastic.Clients.Elasticsearch.MachineLearning.RuleCondition[]? values)
 	{
-		Instance.Conditions = [.. values];
+		Instance.Conditions = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -109,6 +111,7 @@ public readonly partial struct DetectionRuleDescriptor<TDocument>
 	}
 
 	/// <include file="DetectionRule.g.xml" path="doc/member[@key='ml._types.DetectionRule#scope']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DetectionRuleDescriptor<TDocument> Scope(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.MachineLearning.FilterRef>? value)
 	{
 		Instance.Scope = value;
@@ -199,13 +202,14 @@ public readonly partial struct DetectionRuleDescriptor
 	}
 
 	/// <include file="DetectionRule.g.xml" path="doc/member[@key='ml._types.DetectionRule#actions']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.DetectionRuleDescriptor Actions(params Elastic.Clients.Elasticsearch.MachineLearning.RuleAction[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.DetectionRuleDescriptor Actions(params Elastic.Clients.Elasticsearch.MachineLearning.RuleAction[]? values)
 	{
-		Instance.Actions = [.. values];
+		Instance.Actions = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="DetectionRule.g.xml" path="doc/member[@key='ml._types.DetectionRule#conditions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DetectionRuleDescriptor Conditions(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.MachineLearning.RuleCondition>? value)
 	{
 		Instance.Conditions = value;
@@ -213,9 +217,10 @@ public readonly partial struct DetectionRuleDescriptor
 	}
 
 	/// <include file="DetectionRule.g.xml" path="doc/member[@key='ml._types.DetectionRule#conditions']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.DetectionRuleDescriptor Conditions(params Elastic.Clients.Elasticsearch.MachineLearning.RuleCondition[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.DetectionRuleDescriptor Conditions(params Elastic.Clients.Elasticsearch.MachineLearning.RuleCondition[]? values)
 	{
-		Instance.Conditions = [.. values];
+		Instance.Conditions = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -233,6 +238,7 @@ public readonly partial struct DetectionRuleDescriptor
 	}
 
 	/// <include file="DetectionRule.g.xml" path="doc/member[@key='ml._types.DetectionRule#scope']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DetectionRuleDescriptor Scope(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.MachineLearning.FilterRef>? value)
 	{
 		Instance.Scope = value;

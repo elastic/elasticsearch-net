@@ -83,6 +83,7 @@ public readonly partial struct DataStreamLifecycleDescriptor
 	}
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#downsampling']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor Downsampling(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound>? value)
 	{
 		Instance.Downsampling = value;
@@ -90,9 +91,10 @@ public readonly partial struct DataStreamLifecycleDescriptor
 	}
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#downsampling']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor Downsampling(params Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor Downsampling(params Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound[]? values)
 	{
-		Instance.Downsampling = [.. values];
+		Instance.Downsampling = values is null ? null : [.. values];
 		return this;
 	}
 

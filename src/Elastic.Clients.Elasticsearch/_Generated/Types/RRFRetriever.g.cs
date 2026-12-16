@@ -91,13 +91,14 @@ public readonly partial struct RrfRetrieverDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.RrfRetrieverDescriptor<TDocument> Fields(params string[] values)
+	public Elastic.Clients.Elasticsearch.RrfRetrieverDescriptor<TDocument> Fields(params string[]? values)
 	{
-		Instance.Fields = [.. values];
+		Instance.Fields = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="RRFRetriever.g.xml" path="doc/member[@key='_types.RRFRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RrfRetrieverDescriptor<TDocument> Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -105,9 +106,10 @@ public readonly partial struct RrfRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="RRFRetriever.g.xml" path="doc/member[@key='_types.RRFRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.RrfRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.RrfRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -220,13 +222,14 @@ public readonly partial struct RrfRetrieverDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.RrfRetrieverDescriptor Fields(params string[] values)
+	public Elastic.Clients.Elasticsearch.RrfRetrieverDescriptor Fields(params string[]? values)
 	{
-		Instance.Fields = [.. values];
+		Instance.Fields = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="RRFRetriever.g.xml" path="doc/member[@key='_types.RRFRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RrfRetrieverDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -234,9 +237,10 @@ public readonly partial struct RrfRetrieverDescriptor
 	}
 
 	/// <include file="RRFRetriever.g.xml" path="doc/member[@key='_types.RRFRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.RrfRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.RrfRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 

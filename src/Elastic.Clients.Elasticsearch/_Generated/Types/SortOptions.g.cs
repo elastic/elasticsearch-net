@@ -98,6 +98,7 @@ public readonly partial struct SortOptionsDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.SortOptionsDescriptor<TDocument>(Elastic.Clients.Elasticsearch.SortOptions instance) => new Elastic.Clients.Elasticsearch.SortOptionsDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.SortOptions(Elastic.Clients.Elasticsearch.SortOptionsDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SortOptionsDescriptor<TDocument> Doc(Elastic.Clients.Elasticsearch.ScoreSort? value)
 	{
 		Instance.Doc = value;
@@ -116,6 +117,7 @@ public readonly partial struct SortOptionsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SortOptionsDescriptor<TDocument> Field(Elastic.Clients.Elasticsearch.FieldSort? value)
 	{
 		Instance.Field = value;
@@ -128,6 +130,7 @@ public readonly partial struct SortOptionsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SortOptionsDescriptor<TDocument> GeoDistance(Elastic.Clients.Elasticsearch.GeoDistanceSort? value)
 	{
 		Instance.GeoDistance = value;
@@ -140,6 +143,7 @@ public readonly partial struct SortOptionsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SortOptionsDescriptor<TDocument> Score(Elastic.Clients.Elasticsearch.ScoreSort? value)
 	{
 		Instance.Score = value;
@@ -158,6 +162,7 @@ public readonly partial struct SortOptionsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SortOptionsDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.ScriptSort? value)
 	{
 		Instance.Script = value;
@@ -198,6 +203,7 @@ public readonly partial struct SortOptionsDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.SortOptionsDescriptor(Elastic.Clients.Elasticsearch.SortOptions instance) => new Elastic.Clients.Elasticsearch.SortOptionsDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.SortOptions(Elastic.Clients.Elasticsearch.SortOptionsDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SortOptionsDescriptor Doc(Elastic.Clients.Elasticsearch.ScoreSort? value)
 	{
 		Instance.Doc = value;
@@ -216,6 +222,7 @@ public readonly partial struct SortOptionsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SortOptionsDescriptor Field(Elastic.Clients.Elasticsearch.FieldSort? value)
 	{
 		Instance.Field = value;
@@ -234,6 +241,7 @@ public readonly partial struct SortOptionsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SortOptionsDescriptor GeoDistance(Elastic.Clients.Elasticsearch.GeoDistanceSort? value)
 	{
 		Instance.GeoDistance = value;
@@ -252,6 +260,7 @@ public readonly partial struct SortOptionsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SortOptionsDescriptor Score(Elastic.Clients.Elasticsearch.ScoreSort? value)
 	{
 		Instance.Score = value;
@@ -270,6 +279,7 @@ public readonly partial struct SortOptionsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SortOptionsDescriptor Script(Elastic.Clients.Elasticsearch.ScriptSort? value)
 	{
 		Instance.Script = value;

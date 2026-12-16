@@ -151,6 +151,7 @@ public readonly partial struct UpdateTransformRequestDescriptor
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#dest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor Dest(Elastic.Clients.Elasticsearch.TransformManagement.Destination? value)
 	{
 		Instance.Dest = value;
@@ -179,6 +180,7 @@ public readonly partial struct UpdateTransformRequestDescriptor
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -207,6 +209,7 @@ public readonly partial struct UpdateTransformRequestDescriptor
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#retention_policy']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor RetentionPolicy(Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicy? value)
 	{
 		Instance.RetentionPolicy = value;
@@ -214,27 +217,21 @@ public readonly partial struct UpdateTransformRequestDescriptor
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#retention_policy']/*"/>
-	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor RetentionPolicy()
-	{
-		Instance.RetentionPolicy = Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor.Build(null);
-		return this;
-	}
-
-	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#retention_policy']/*"/>
-	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor RetentionPolicy(System.Action<Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor>? action)
+	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor RetentionPolicy(System.Action<Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor> action)
 	{
 		Instance.RetentionPolicy = Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor.Build(action);
 		return this;
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#retention_policy']/*"/>
-	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor RetentionPolicy<T>(System.Action<Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor<T>>? action)
+	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor RetentionPolicy<T>(System.Action<Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor<T>> action)
 	{
 		Instance.RetentionPolicy = Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor<T>.Build(action);
 		return this;
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor Settings(Elastic.Clients.Elasticsearch.TransformManagement.Settings? value)
 	{
 		Instance.Settings = value;
@@ -256,6 +253,7 @@ public readonly partial struct UpdateTransformRequestDescriptor
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor Source(Elastic.Clients.Elasticsearch.TransformManagement.Source? value)
 	{
 		Instance.Source = value;
@@ -277,6 +275,7 @@ public readonly partial struct UpdateTransformRequestDescriptor
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#sync']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor Sync(Elastic.Clients.Elasticsearch.TransformManagement.Sync? value)
 	{
 		Instance.Sync = value;
@@ -340,6 +339,7 @@ public readonly partial struct UpdateTransformRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -408,6 +408,7 @@ public readonly partial struct UpdateTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#dest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor<TDocument> Dest(Elastic.Clients.Elasticsearch.TransformManagement.Destination? value)
 	{
 		Instance.Dest = value;
@@ -436,6 +437,7 @@ public readonly partial struct UpdateTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -464,6 +466,7 @@ public readonly partial struct UpdateTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#retention_policy']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor<TDocument> RetentionPolicy(Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicy? value)
 	{
 		Instance.RetentionPolicy = value;
@@ -471,20 +474,14 @@ public readonly partial struct UpdateTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#retention_policy']/*"/>
-	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor<TDocument> RetentionPolicy()
-	{
-		Instance.RetentionPolicy = Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor<TDocument>.Build(null);
-		return this;
-	}
-
-	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#retention_policy']/*"/>
-	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor<TDocument> RetentionPolicy(System.Action<Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor<TDocument>>? action)
+	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor<TDocument> RetentionPolicy(System.Action<Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor<TDocument>> action)
 	{
 		Instance.RetentionPolicy = Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor<TDocument>.Build(action);
 		return this;
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor<TDocument> Settings(Elastic.Clients.Elasticsearch.TransformManagement.Settings? value)
 	{
 		Instance.Settings = value;
@@ -506,6 +503,7 @@ public readonly partial struct UpdateTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.TransformManagement.Source? value)
 	{
 		Instance.Source = value;
@@ -520,6 +518,7 @@ public readonly partial struct UpdateTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateTransformRequest.g.xml" path="doc/member[@key='transform.update_transform.Request#sync']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor<TDocument> Sync(Elastic.Clients.Elasticsearch.TransformManagement.Sync? value)
 	{
 		Instance.Sync = value;
@@ -576,6 +575,7 @@ public readonly partial struct UpdateTransformRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.UpdateTransformRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

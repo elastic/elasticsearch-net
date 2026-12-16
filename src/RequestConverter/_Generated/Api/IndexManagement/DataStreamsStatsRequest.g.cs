@@ -33,6 +33,7 @@ public partial class DataStreamsStatsRequest : RequestConverter.IClientCallForma
 			{
 				writer.Write("new ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.IndexManagement.DataStreamsStatsRequestDescriptor<TDocument>");
+				writer.ChainDescriptorHasDocumentType = true;
 			}
 			else
 			{
@@ -71,6 +72,11 @@ public partial class DataStreamsStatsRequest : RequestConverter.IClientCallForma
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
+		if (Name is null && writer.ChainDescriptorHasDocumentType)
+		{
+			writer.WriteFluentCall("Name", (w) => { w.Write("null"); });
+		}
+
 		if (Name is not null)
 		{
 			writer.WriteFluentCall("Name", (w) => { Name.FormatCode(w); });

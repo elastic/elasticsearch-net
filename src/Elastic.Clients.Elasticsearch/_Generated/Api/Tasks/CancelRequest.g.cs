@@ -123,9 +123,9 @@ public readonly partial struct CancelRequestDescriptor
 	}
 
 	/// <include file="CancelRequest.g.xml" path="doc/member[@key='tasks.cancel.Request#actions']/*"/>
-	public Elastic.Clients.Elasticsearch.Tasks.CancelRequestDescriptor Actions(params string[] values)
+	public Elastic.Clients.Elasticsearch.Tasks.CancelRequestDescriptor Actions(params string[]? values)
 	{
-		Instance.Actions = [.. values];
+		Instance.Actions = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -137,9 +137,9 @@ public readonly partial struct CancelRequestDescriptor
 	}
 
 	/// <include file="CancelRequest.g.xml" path="doc/member[@key='tasks.cancel.Request#nodes']/*"/>
-	public Elastic.Clients.Elasticsearch.Tasks.CancelRequestDescriptor Nodes(params string[] values)
+	public Elastic.Clients.Elasticsearch.Tasks.CancelRequestDescriptor Nodes(params string[]? values)
 	{
-		Instance.Nodes = [.. values];
+		Instance.Nodes = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -205,6 +205,7 @@ public readonly partial struct CancelRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Tasks.CancelRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

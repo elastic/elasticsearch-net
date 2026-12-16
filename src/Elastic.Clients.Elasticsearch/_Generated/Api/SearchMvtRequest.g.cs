@@ -188,6 +188,7 @@ public readonly partial struct SearchMvtRequestDescriptor
 	}
 
 	/// <include file="SearchMvtRequest.g.xml" path="doc/member[@key='_global.search_mvt.Request#aggs']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor Aggs(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggs = value;
@@ -293,6 +294,7 @@ public readonly partial struct SearchMvtRequestDescriptor
 	}
 
 	/// <include file="SearchMvtRequest.g.xml" path="doc/member[@key='_global.search_mvt.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -314,6 +316,7 @@ public readonly partial struct SearchMvtRequestDescriptor
 	}
 
 	/// <include file="SearchMvtRequest.g.xml" path="doc/member[@key='_global.search_mvt.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -391,6 +394,7 @@ public readonly partial struct SearchMvtRequestDescriptor
 	}
 
 	/// <include file="SearchMvtRequest.g.xml" path="doc/member[@key='_global.search_mvt.Request#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -398,9 +402,10 @@ public readonly partial struct SearchMvtRequestDescriptor
 	}
 
 	/// <include file="SearchMvtRequest.g.xml" path="doc/member[@key='_global.search_mvt.Request#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -431,6 +436,7 @@ public readonly partial struct SearchMvtRequestDescriptor
 	}
 
 	/// <include file="SearchMvtRequest.g.xml" path="doc/member[@key='_global.search_mvt.Request#track_total_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor TrackTotalHits(Elastic.Clients.Elasticsearch.Core.Search.TrackHits? value)
 	{
 		Instance.TrackTotalHits = value;
@@ -494,6 +500,7 @@ public readonly partial struct SearchMvtRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -576,6 +583,7 @@ public readonly partial struct SearchMvtRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchMvtRequest.g.xml" path="doc/member[@key='_global.search_mvt.Request#aggs']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor<TDocument> Aggs(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggs = value;
@@ -667,6 +675,7 @@ public readonly partial struct SearchMvtRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchMvtRequest.g.xml" path="doc/member[@key='_global.search_mvt.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -681,6 +690,7 @@ public readonly partial struct SearchMvtRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchMvtRequest.g.xml" path="doc/member[@key='_global.search_mvt.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -737,6 +747,7 @@ public readonly partial struct SearchMvtRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchMvtRequest.g.xml" path="doc/member[@key='_global.search_mvt.Request#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -744,9 +755,10 @@ public readonly partial struct SearchMvtRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchMvtRequest.g.xml" path="doc/member[@key='_global.search_mvt.Request#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -764,6 +776,7 @@ public readonly partial struct SearchMvtRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchMvtRequest.g.xml" path="doc/member[@key='_global.search_mvt.Request#track_total_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor<TDocument> TrackTotalHits(Elastic.Clients.Elasticsearch.Core.Search.TrackHits? value)
 	{
 		Instance.TrackTotalHits = value;
@@ -827,6 +840,7 @@ public readonly partial struct SearchMvtRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchMvtRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

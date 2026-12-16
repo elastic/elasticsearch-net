@@ -137,9 +137,9 @@ public readonly partial struct RequestChatCompletionDescriptor
 	}
 
 	/// <include file="RequestChatCompletion.g.xml" path="doc/member[@key='inference._types.RequestChatCompletion#stop']/*"/>
-	public Elastic.Clients.Elasticsearch.Inference.RequestChatCompletionDescriptor Stop(params string[] values)
+	public Elastic.Clients.Elasticsearch.Inference.RequestChatCompletionDescriptor Stop(params string[]? values)
 	{
-		Instance.Stop = [.. values];
+		Instance.Stop = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -158,6 +158,7 @@ public readonly partial struct RequestChatCompletionDescriptor
 	}
 
 	/// <include file="RequestChatCompletion.g.xml" path="doc/member[@key='inference._types.RequestChatCompletion#tools']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.RequestChatCompletionDescriptor Tools(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Inference.CompletionTool>? value)
 	{
 		Instance.Tools = value;
@@ -165,9 +166,10 @@ public readonly partial struct RequestChatCompletionDescriptor
 	}
 
 	/// <include file="RequestChatCompletion.g.xml" path="doc/member[@key='inference._types.RequestChatCompletion#tools']/*"/>
-	public Elastic.Clients.Elasticsearch.Inference.RequestChatCompletionDescriptor Tools(params Elastic.Clients.Elasticsearch.Inference.CompletionTool[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Inference.RequestChatCompletionDescriptor Tools(params Elastic.Clients.Elasticsearch.Inference.CompletionTool[]? values)
 	{
-		Instance.Tools = [.. values];
+		Instance.Tools = values is null ? null : [.. values];
 		return this;
 	}
 

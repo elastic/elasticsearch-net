@@ -316,6 +316,7 @@ public readonly partial struct UpdateRequestDescriptor<TDocument, TPartialDocume
 	}
 
 	/// <include file="UpdateRequest.g.xml" path="doc/member[@key='_global.update.Request#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateRequestDescriptor<TDocument,TPartialDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -344,6 +345,7 @@ public readonly partial struct UpdateRequestDescriptor<TDocument, TPartialDocume
 	}
 
 	/// <include file="UpdateRequest.g.xml" path="doc/member[@key='_global.update.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateRequestDescriptor<TDocument,TPartialDocument> Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;
@@ -407,6 +409,7 @@ public readonly partial struct UpdateRequestDescriptor<TDocument, TPartialDocume
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateRequestDescriptor<TDocument,TPartialDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

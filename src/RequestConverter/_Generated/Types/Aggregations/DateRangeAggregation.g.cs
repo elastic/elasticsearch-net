@@ -46,7 +46,7 @@ public partial class DateRangeAggregation : RequestConverter.ICodeFormattable
 
 			if (Ranges is not null)
 			{
-				writer.WriteFluentDescriptorParams("Ranges", Ranges, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Aggregations.DateRangeExpression>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Ranges", Ranges, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Aggregations.DateRangeExpression>"); w.Write("()"); });
 			}
 
 			if (TimeZone is not null)

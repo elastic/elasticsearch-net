@@ -72,6 +72,7 @@ public readonly partial struct NerInferenceUpdateOptionsDescriptor
 	}
 
 	/// <include file="NerInferenceUpdateOptions.g.xml" path="doc/member[@key='ml._types.NerInferenceUpdateOptions#tokenization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.NerInferenceUpdateOptionsDescriptor Tokenization(Elastic.Clients.Elasticsearch.MachineLearning.NlpTokenizationUpdateOptions? value)
 	{
 		Instance.Tokenization = value;

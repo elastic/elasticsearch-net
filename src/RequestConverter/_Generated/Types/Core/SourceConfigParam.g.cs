@@ -29,16 +29,18 @@ public partial class SourceConfigParam : RequestConverter.ICodeFormattable
 	{
 		if (Tag == Elastic.Clients.Elasticsearch.UnionTag.T1)
 		{
-			writer.Write("new ");
-			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam");
-			writer.Write("(");
 			writer.WriteValue(Value1);
-			writer.Write(")");
 			return;
 		}
 
 		if (Tag == Elastic.Clients.Elasticsearch.UnionTag.T2)
 		{
+			if (Value2 is RequestConverter.IFormattedType formatted && formatted.GetFormattedType(writer) is var type && (type == typeof(bool) || type == typeof(Elastic.Clients.Elasticsearch.Fields)))
+			{
+				Value2.FormatCode(writer);
+				return;
+			}
+
 			writer.Write("new ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam");
 			writer.Write("(");

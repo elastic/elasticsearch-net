@@ -70,6 +70,7 @@ public readonly partial struct IndexTemplateSummaryDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummary(Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="IndexTemplateSummary.g.xml" path="doc/member[@key='indices._types.IndexTemplateSummary#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryDescriptor<TDocument> Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -131,6 +132,7 @@ public readonly partial struct IndexTemplateSummaryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryDescriptor<TDocument> DataStreamOptions(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptions? value)
 	{
 		Instance.DataStreamOptions = value;
@@ -149,6 +151,7 @@ public readonly partial struct IndexTemplateSummaryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryDescriptor<TDocument> Lifecycle(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleWithRollover? value)
 	{
 		Instance.Lifecycle = value;
@@ -168,6 +171,7 @@ public readonly partial struct IndexTemplateSummaryDescriptor<TDocument>
 	}
 
 	/// <include file="IndexTemplateSummary.g.xml" path="doc/member[@key='indices._types.IndexTemplateSummary#mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryDescriptor<TDocument> Mappings(Elastic.Clients.Elasticsearch.Mapping.TypeMapping? value)
 	{
 		Instance.Mappings = value;
@@ -189,6 +193,7 @@ public readonly partial struct IndexTemplateSummaryDescriptor<TDocument>
 	}
 
 	/// <include file="IndexTemplateSummary.g.xml" path="doc/member[@key='indices._types.IndexTemplateSummary#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryDescriptor<TDocument> Settings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Settings = value;
@@ -244,6 +249,7 @@ public readonly partial struct IndexTemplateSummaryDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummary(Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="IndexTemplateSummary.g.xml" path="doc/member[@key='indices._types.IndexTemplateSummary#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryDescriptor Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -319,6 +325,7 @@ public readonly partial struct IndexTemplateSummaryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryDescriptor DataStreamOptions(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptions? value)
 	{
 		Instance.DataStreamOptions = value;
@@ -337,6 +344,7 @@ public readonly partial struct IndexTemplateSummaryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryDescriptor Lifecycle(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleWithRollover? value)
 	{
 		Instance.Lifecycle = value;
@@ -356,6 +364,7 @@ public readonly partial struct IndexTemplateSummaryDescriptor
 	}
 
 	/// <include file="IndexTemplateSummary.g.xml" path="doc/member[@key='indices._types.IndexTemplateSummary#mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryDescriptor Mappings(Elastic.Clients.Elasticsearch.Mapping.TypeMapping? value)
 	{
 		Instance.Mappings = value;
@@ -384,6 +393,7 @@ public readonly partial struct IndexTemplateSummaryDescriptor
 	}
 
 	/// <include file="IndexTemplateSummary.g.xml" path="doc/member[@key='indices._types.IndexTemplateSummary#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummaryDescriptor Settings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Settings = value;

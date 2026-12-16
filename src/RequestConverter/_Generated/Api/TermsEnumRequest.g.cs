@@ -121,7 +121,7 @@ public partial class TermsEnumRequest : RequestConverter.IClientCallFormattable
 
 		if (IndexFilter is not null)
 		{
-			writer.WriteFluentDescriptorCall("IndexFilter", (w) => { IndexFilter.FormatCode(w); }, (w) => { IndexFilter.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("IndexFilter", (w) => { IndexFilter.FormatCode(w); }, true);
 		}
 
 		if (SearchAfter is not null)

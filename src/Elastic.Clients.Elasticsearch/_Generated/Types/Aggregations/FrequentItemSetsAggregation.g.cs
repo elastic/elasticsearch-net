@@ -107,6 +107,7 @@ public readonly partial struct FrequentItemSetsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="FrequentItemSetsAggregation.g.xml" path="doc/member[@key='_types.aggregations.FrequentItemSetsAggregation#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.FrequentItemSetsAggregationDescriptor<TDocument> Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;
@@ -211,6 +212,7 @@ public readonly partial struct FrequentItemSetsAggregationDescriptor
 	}
 
 	/// <include file="FrequentItemSetsAggregation.g.xml" path="doc/member[@key='_types.aggregations.FrequentItemSetsAggregation#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.FrequentItemSetsAggregationDescriptor Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;

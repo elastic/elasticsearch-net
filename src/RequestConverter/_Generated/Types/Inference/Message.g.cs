@@ -45,7 +45,7 @@ public partial class Message : RequestConverter.ICodeFormattable
 
 			if (ToolCalls is not null)
 			{
-				writer.WriteFluentDescriptorParams("ToolCalls", ToolCalls, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Inference.ToolCall>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("ToolCalls", ToolCalls, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Inference.ToolCall>"); w.Write("()"); });
 			}
 		}
 		else

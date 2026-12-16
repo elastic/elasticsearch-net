@@ -134,6 +134,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument>(Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBody instance) => new Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBody(Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -166,6 +167,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Collapse(Elastic.Clients.Elasticsearch.Core.Search.FieldCollapse? value)
 	{
 		Instance.Collapse = value;
@@ -179,6 +181,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#docvalue_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> DocvalueFields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.DocvalueFields = value;
@@ -186,9 +189,10 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#docvalue_fields']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.DocvalueFields = [.. values];
+		Instance.DocvalueFields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -213,6 +217,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#ext']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Ext(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Ext = value;
@@ -241,6 +246,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Fields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.Fields = value;
@@ -248,9 +254,10 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#fields']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.Fields = [.. values];
+		Instance.Fields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -274,6 +281,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Highlight(Elastic.Clients.Elasticsearch.Core.Search.Highlight? value)
 	{
 		Instance.Highlight = value;
@@ -287,6 +295,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#indices_boost']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> IndicesBoost(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.IndexName, double>>? value)
 	{
 		Instance.IndicesBoost = value;
@@ -315,6 +324,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#knn']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Knn(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.KnnSearch>? value)
 	{
 		Instance.Knn = value;
@@ -322,9 +332,10 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#knn']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Knn(params Elastic.Clients.Elasticsearch.KnnSearch[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Knn(params Elastic.Clients.Elasticsearch.KnnSearch[]? values)
 	{
-		Instance.Knn = [.. values];
+		Instance.Knn = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -349,6 +360,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#pit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Pit(Elastic.Clients.Elasticsearch.Core.Search.PointInTimeReference? value)
 	{
 		Instance.Pit = value;
@@ -362,6 +374,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> PostFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.PostFilter = value;
@@ -381,6 +394,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -394,15 +408,17 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Rescore(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.Rescore>? value)
 	{
 		Instance.Rescore = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Rescore(params Elastic.Clients.Elasticsearch.Core.Search.Rescore[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Rescore(params Elastic.Clients.Elasticsearch.Core.Search.Rescore[]? values)
 	{
-		Instance.Rescore = [.. values];
+		Instance.Rescore = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -419,6 +435,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -468,6 +485,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -508,9 +526,9 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[] values)
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[]? values)
 	{
-		Instance.SearchAfter = [.. values];
+		Instance.SearchAfter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -528,15 +546,17 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -553,6 +573,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;
@@ -574,9 +595,9 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#stats']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Stats(params string[] values)
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Stats(params string[]? values)
 	{
-		Instance.Stats = [.. values];
+		Instance.Stats = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -594,6 +615,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> Suggest(Elastic.Clients.Elasticsearch.Core.Search.Suggester? value)
 	{
 		Instance.Suggest = value;
@@ -634,6 +656,7 @@ public readonly partial struct MultisearchBodyDescriptor<TDocument>
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#track_total_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor<TDocument> TrackTotalHits(Elastic.Clients.Elasticsearch.Core.Search.TrackHits? value)
 	{
 		Instance.TrackTotalHits = value;
@@ -688,6 +711,7 @@ public readonly partial struct MultisearchBodyDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor(Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBody instance) => new Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBody(Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -733,6 +757,7 @@ public readonly partial struct MultisearchBodyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Collapse(Elastic.Clients.Elasticsearch.Core.Search.FieldCollapse? value)
 	{
 		Instance.Collapse = value;
@@ -752,6 +777,7 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#docvalue_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor DocvalueFields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.DocvalueFields = value;
@@ -759,9 +785,10 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#docvalue_fields']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.DocvalueFields = [.. values];
+		Instance.DocvalueFields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -799,6 +826,7 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#ext']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Ext(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Ext = value;
@@ -827,6 +855,7 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Fields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.Fields = value;
@@ -834,9 +863,10 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#fields']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.Fields = [.. values];
+		Instance.Fields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -873,6 +903,7 @@ public readonly partial struct MultisearchBodyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Highlight(Elastic.Clients.Elasticsearch.Core.Search.Highlight? value)
 	{
 		Instance.Highlight = value;
@@ -892,6 +923,7 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#indices_boost']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor IndicesBoost(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.IndexName, double>>? value)
 	{
 		Instance.IndicesBoost = value;
@@ -920,6 +952,7 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#knn']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Knn(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.KnnSearch>? value)
 	{
 		Instance.Knn = value;
@@ -927,9 +960,10 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#knn']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Knn(params Elastic.Clients.Elasticsearch.KnnSearch[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Knn(params Elastic.Clients.Elasticsearch.KnnSearch[]? values)
 	{
-		Instance.Knn = [.. values];
+		Instance.Knn = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -967,6 +1001,7 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#pit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Pit(Elastic.Clients.Elasticsearch.Core.Search.PointInTimeReference? value)
 	{
 		Instance.Pit = value;
@@ -980,6 +1015,7 @@ public readonly partial struct MultisearchBodyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor PostFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.PostFilter = value;
@@ -1005,6 +1041,7 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -1025,15 +1062,17 @@ public readonly partial struct MultisearchBodyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Rescore(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.Rescore>? value)
 	{
 		Instance.Rescore = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Rescore(params Elastic.Clients.Elasticsearch.Core.Search.Rescore[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Rescore(params Elastic.Clients.Elasticsearch.Core.Search.Rescore[]? values)
 	{
-		Instance.Rescore = [.. values];
+		Instance.Rescore = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1062,6 +1101,7 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -1132,6 +1172,7 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -1172,9 +1213,9 @@ public readonly partial struct MultisearchBodyDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[] values)
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[]? values)
 	{
-		Instance.SearchAfter = [.. values];
+		Instance.SearchAfter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1192,15 +1233,17 @@ public readonly partial struct MultisearchBodyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1229,6 +1272,7 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;
@@ -1257,9 +1301,9 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#stats']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Stats(params string[] values)
+	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Stats(params string[]? values)
 	{
-		Instance.Stats = [.. values];
+		Instance.Stats = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1277,6 +1321,7 @@ public readonly partial struct MultisearchBodyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor Suggest(Elastic.Clients.Elasticsearch.Core.Search.Suggester? value)
 	{
 		Instance.Suggest = value;
@@ -1323,6 +1368,7 @@ public readonly partial struct MultisearchBodyDescriptor
 	}
 
 	/// <include file="MultisearchBody.g.xml" path="doc/member[@key='_global.msearch.MultisearchBody#track_total_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MSearch.MultisearchBodyDescriptor TrackTotalHits(Elastic.Clients.Elasticsearch.Core.Search.TrackHits? value)
 	{
 		Instance.TrackTotalHits = value;

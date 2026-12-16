@@ -93,6 +93,7 @@ public readonly partial struct CompletionSuggesterDescriptor<TDocument>
 	}
 
 	/// <include file="CompletionSuggester.g.xml" path="doc/member[@key='_global.search._types.CompletionSuggester#contexts']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.CompletionSuggesterDescriptor<TDocument> Contexts(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.CompletionContext>>? value)
 	{
 		Instance.Contexts = value;
@@ -182,6 +183,7 @@ public readonly partial struct CompletionSuggesterDescriptor<TDocument>
 	}
 
 	/// <include file="CompletionSuggester.g.xml" path="doc/member[@key='_global.search._types.CompletionSuggester#fuzzy']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.CompletionSuggesterDescriptor<TDocument> Fuzzy(Elastic.Clients.Elasticsearch.Core.Search.SuggestFuzziness? value)
 	{
 		Instance.Fuzzy = value;
@@ -203,6 +205,7 @@ public readonly partial struct CompletionSuggesterDescriptor<TDocument>
 	}
 
 	/// <include file="CompletionSuggester.g.xml" path="doc/member[@key='_global.search._types.CompletionSuggester#regex']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.CompletionSuggesterDescriptor<TDocument> Regex(Elastic.Clients.Elasticsearch.Core.Search.RegexOptions? value)
 	{
 		Instance.Regex = value;
@@ -274,6 +277,7 @@ public readonly partial struct CompletionSuggesterDescriptor
 	}
 
 	/// <include file="CompletionSuggester.g.xml" path="doc/member[@key='_global.search._types.CompletionSuggester#contexts']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.CompletionSuggesterDescriptor Contexts(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.CompletionContext>>? value)
 	{
 		Instance.Contexts = value;
@@ -370,6 +374,7 @@ public readonly partial struct CompletionSuggesterDescriptor
 	}
 
 	/// <include file="CompletionSuggester.g.xml" path="doc/member[@key='_global.search._types.CompletionSuggester#fuzzy']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.CompletionSuggesterDescriptor Fuzzy(Elastic.Clients.Elasticsearch.Core.Search.SuggestFuzziness? value)
 	{
 		Instance.Fuzzy = value;
@@ -391,6 +396,7 @@ public readonly partial struct CompletionSuggesterDescriptor
 	}
 
 	/// <include file="CompletionSuggester.g.xml" path="doc/member[@key='_global.search._types.CompletionSuggester#regex']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.CompletionSuggesterDescriptor Regex(Elastic.Clients.Elasticsearch.Core.Search.RegexOptions? value)
 	{
 		Instance.Regex = value;

@@ -92,6 +92,7 @@ public readonly partial struct SemanticTextIndexOptionsDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor(Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions instance) => new Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions(Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptionsDescriptor DenseVector(Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptions? value)
 	{
 		Instance.DenseVector = value;

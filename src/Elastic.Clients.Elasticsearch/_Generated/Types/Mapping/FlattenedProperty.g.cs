@@ -109,6 +109,7 @@ public readonly partial struct FlattenedPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.FlattenedPropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -140,6 +141,7 @@ public readonly partial struct FlattenedPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="FlattenedProperty.g.xml" path="doc/member[@key='_types.mapping.FlattenedProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.FlattenedPropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -173,6 +175,7 @@ public readonly partial struct FlattenedPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.FlattenedPropertyDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -209,9 +212,9 @@ public readonly partial struct FlattenedPropertyDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.FlattenedPropertyDescriptor<TDocument> TimeSeriesDimensions(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.FlattenedPropertyDescriptor<TDocument> TimeSeriesDimensions(params string[]? values)
 	{
-		Instance.TimeSeriesDimensions = [.. values];
+		Instance.TimeSeriesDimensions = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -279,6 +282,7 @@ public readonly partial struct FlattenedPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.FlattenedPropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -316,6 +320,7 @@ public readonly partial struct FlattenedPropertyDescriptor
 	}
 
 	/// <include file="FlattenedProperty.g.xml" path="doc/member[@key='_types.mapping.FlattenedProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.FlattenedPropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -349,6 +354,7 @@ public readonly partial struct FlattenedPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.FlattenedPropertyDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -391,9 +397,9 @@ public readonly partial struct FlattenedPropertyDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.FlattenedPropertyDescriptor TimeSeriesDimensions(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.FlattenedPropertyDescriptor TimeSeriesDimensions(params string[]? values)
 	{
-		Instance.TimeSeriesDimensions = [.. values];
+		Instance.TimeSeriesDimensions = values is null ? null : [.. values];
 		return this;
 	}
 

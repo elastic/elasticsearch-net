@@ -87,6 +87,7 @@ public readonly partial struct RolloverActionDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.RolloverActionDescriptor MaxPrimaryShardSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxPrimaryShardSize = value;
@@ -99,6 +100,7 @@ public readonly partial struct RolloverActionDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.RolloverActionDescriptor MaxSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxSize = value;
@@ -129,6 +131,7 @@ public readonly partial struct RolloverActionDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.RolloverActionDescriptor MinPrimaryShardSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MinPrimaryShardSize = value;
@@ -141,6 +144,7 @@ public readonly partial struct RolloverActionDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.RolloverActionDescriptor MinSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MinSize = value;

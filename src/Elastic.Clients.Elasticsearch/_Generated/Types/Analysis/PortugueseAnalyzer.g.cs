@@ -73,9 +73,9 @@ public readonly partial struct PortugueseAnalyzerDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.PortugueseAnalyzerDescriptor StemExclusion(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.PortugueseAnalyzerDescriptor StemExclusion(params string[]? values)
 	{
-		Instance.StemExclusion = [.. values];
+		Instance.StemExclusion = values is null ? null : [.. values];
 		return this;
 	}
 

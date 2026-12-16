@@ -81,6 +81,7 @@ public readonly partial struct IndexingSlowlogSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexingSlowlogSettingsDescriptor Threshold(Elastic.Clients.Elasticsearch.IndexManagement.IndexingSlowlogTresholds? value)
 	{
 		Instance.Threshold = value;

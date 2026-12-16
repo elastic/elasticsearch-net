@@ -73,9 +73,9 @@ public readonly partial struct BulgarianAnalyzerDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.BulgarianAnalyzerDescriptor StemExclusion(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.BulgarianAnalyzerDescriptor StemExclusion(params string[]? values)
 	{
-		Instance.StemExclusion = [.. values];
+		Instance.StemExclusion = values is null ? null : [.. values];
 		return this;
 	}
 

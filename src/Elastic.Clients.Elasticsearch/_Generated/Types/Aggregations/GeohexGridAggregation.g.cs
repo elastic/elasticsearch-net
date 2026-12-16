@@ -80,6 +80,7 @@ public readonly partial struct GeohexGridAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.GeohexGridAggregation(Elastic.Clients.Elasticsearch.Aggregations.GeohexGridAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="GeohexGridAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeohexGridAggregation#bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeohexGridAggregationDescriptor<TDocument> Bounds(Elastic.Clients.Elasticsearch.GeoBounds? value)
 	{
 		Instance.Bounds = value;
@@ -158,6 +159,7 @@ public readonly partial struct GeohexGridAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.GeohexGridAggregation(Elastic.Clients.Elasticsearch.Aggregations.GeohexGridAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="GeohexGridAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeohexGridAggregation#bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeohexGridAggregationDescriptor Bounds(Elastic.Clients.Elasticsearch.GeoBounds? value)
 	{
 		Instance.Bounds = value;

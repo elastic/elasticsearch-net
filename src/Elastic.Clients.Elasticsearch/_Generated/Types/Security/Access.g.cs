@@ -65,6 +65,7 @@ public readonly partial struct AccessDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.Access(Elastic.Clients.Elasticsearch.Security.AccessDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="Access.g.xml" path="doc/member[@key='security._types.Access#replication']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.AccessDescriptor<TDocument> Replication(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.ReplicationAccess>? value)
 	{
 		Instance.Replication = value;
@@ -72,9 +73,10 @@ public readonly partial struct AccessDescriptor<TDocument>
 	}
 
 	/// <include file="Access.g.xml" path="doc/member[@key='security._types.Access#replication']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.AccessDescriptor<TDocument> Replication(params Elastic.Clients.Elasticsearch.Security.ReplicationAccess[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.AccessDescriptor<TDocument> Replication(params Elastic.Clients.Elasticsearch.Security.ReplicationAccess[]? values)
 	{
-		Instance.Replication = [.. values];
+		Instance.Replication = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -92,6 +94,7 @@ public readonly partial struct AccessDescriptor<TDocument>
 	}
 
 	/// <include file="Access.g.xml" path="doc/member[@key='security._types.Access#search']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.AccessDescriptor<TDocument> Search(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.SearchAccess>? value)
 	{
 		Instance.Search = value;
@@ -99,9 +102,10 @@ public readonly partial struct AccessDescriptor<TDocument>
 	}
 
 	/// <include file="Access.g.xml" path="doc/member[@key='security._types.Access#search']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.AccessDescriptor<TDocument> Search(params Elastic.Clients.Elasticsearch.Security.SearchAccess[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.AccessDescriptor<TDocument> Search(params Elastic.Clients.Elasticsearch.Security.SearchAccess[]? values)
 	{
-		Instance.Search = [.. values];
+		Instance.Search = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -153,6 +157,7 @@ public readonly partial struct AccessDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.Access(Elastic.Clients.Elasticsearch.Security.AccessDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="Access.g.xml" path="doc/member[@key='security._types.Access#replication']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.AccessDescriptor Replication(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.ReplicationAccess>? value)
 	{
 		Instance.Replication = value;
@@ -160,9 +165,10 @@ public readonly partial struct AccessDescriptor
 	}
 
 	/// <include file="Access.g.xml" path="doc/member[@key='security._types.Access#replication']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.AccessDescriptor Replication(params Elastic.Clients.Elasticsearch.Security.ReplicationAccess[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.AccessDescriptor Replication(params Elastic.Clients.Elasticsearch.Security.ReplicationAccess[]? values)
 	{
-		Instance.Replication = [.. values];
+		Instance.Replication = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -180,6 +186,7 @@ public readonly partial struct AccessDescriptor
 	}
 
 	/// <include file="Access.g.xml" path="doc/member[@key='security._types.Access#search']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.AccessDescriptor Search(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.SearchAccess>? value)
 	{
 		Instance.Search = value;
@@ -187,9 +194,10 @@ public readonly partial struct AccessDescriptor
 	}
 
 	/// <include file="Access.g.xml" path="doc/member[@key='security._types.Access#search']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.AccessDescriptor Search(params Elastic.Clients.Elasticsearch.Security.SearchAccess[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.AccessDescriptor Search(params Elastic.Clients.Elasticsearch.Security.SearchAccess[]? values)
 	{
-		Instance.Search = [.. values];
+		Instance.Search = values is null ? null : [.. values];
 		return this;
 	}
 

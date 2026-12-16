@@ -81,9 +81,9 @@ public readonly partial struct TextClassificationInferenceOptionsDescriptor
 	}
 
 	/// <include file="TextClassificationInferenceOptions.g.xml" path="doc/member[@key='ml._types.TextClassificationInferenceOptions#classification_labels']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.TextClassificationInferenceOptionsDescriptor ClassificationLabels(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.TextClassificationInferenceOptionsDescriptor ClassificationLabels(params string[]? values)
 	{
-		Instance.ClassificationLabels = [.. values];
+		Instance.ClassificationLabels = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -102,6 +102,7 @@ public readonly partial struct TextClassificationInferenceOptionsDescriptor
 	}
 
 	/// <include file="TextClassificationInferenceOptions.g.xml" path="doc/member[@key='ml._types.TextClassificationInferenceOptions#tokenization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.TextClassificationInferenceOptionsDescriptor Tokenization(Elastic.Clients.Elasticsearch.MachineLearning.TokenizationConfig? value)
 	{
 		Instance.Tokenization = value;
@@ -115,6 +116,7 @@ public readonly partial struct TextClassificationInferenceOptionsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.TextClassificationInferenceOptionsDescriptor Vocabulary(Elastic.Clients.Elasticsearch.MachineLearning.Vocabulary? value)
 	{
 		Instance.Vocabulary = value;

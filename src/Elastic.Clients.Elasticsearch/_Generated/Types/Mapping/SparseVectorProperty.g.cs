@@ -79,6 +79,7 @@ public readonly partial struct SparseVectorPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SparseVectorPropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -98,6 +99,7 @@ public readonly partial struct SparseVectorPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="SparseVectorProperty.g.xml" path="doc/member[@key='_types.mapping.SparseVectorProperty#index_options']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SparseVectorPropertyDescriptor<TDocument> IndexOptions(Elastic.Clients.Elasticsearch.Mapping.SparseVectorIndexOptions? value)
 	{
 		Instance.IndexOptions = value;
@@ -119,6 +121,7 @@ public readonly partial struct SparseVectorPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="SparseVectorProperty.g.xml" path="doc/member[@key='_types.mapping.SparseVectorProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SparseVectorPropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -146,6 +149,7 @@ public readonly partial struct SparseVectorPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SparseVectorPropertyDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -210,6 +214,7 @@ public readonly partial struct SparseVectorPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SparseVectorPropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -235,6 +240,7 @@ public readonly partial struct SparseVectorPropertyDescriptor
 	}
 
 	/// <include file="SparseVectorProperty.g.xml" path="doc/member[@key='_types.mapping.SparseVectorProperty#index_options']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SparseVectorPropertyDescriptor IndexOptions(Elastic.Clients.Elasticsearch.Mapping.SparseVectorIndexOptions? value)
 	{
 		Instance.IndexOptions = value;
@@ -256,6 +262,7 @@ public readonly partial struct SparseVectorPropertyDescriptor
 	}
 
 	/// <include file="SparseVectorProperty.g.xml" path="doc/member[@key='_types.mapping.SparseVectorProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SparseVectorPropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -283,6 +290,7 @@ public readonly partial struct SparseVectorPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SparseVectorPropertyDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;

@@ -129,6 +129,7 @@ public readonly partial struct RollupSearchRequestDescriptor
 	}
 
 	/// <include file="RollupSearchRequest.g.xml" path="doc/member[@key='rollup.rollup_search.Request#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.RollupSearchRequestDescriptor Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -178,6 +179,7 @@ public readonly partial struct RollupSearchRequestDescriptor
 	}
 
 	/// <include file="RollupSearchRequest.g.xml" path="doc/member[@key='rollup.rollup_search.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.RollupSearchRequestDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -248,6 +250,7 @@ public readonly partial struct RollupSearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.RollupSearchRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -308,6 +311,7 @@ public readonly partial struct RollupSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="RollupSearchRequest.g.xml" path="doc/member[@key='rollup.rollup_search.Request#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.RollupSearchRequestDescriptor<TDocument> Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -343,6 +347,7 @@ public readonly partial struct RollupSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="RollupSearchRequest.g.xml" path="doc/member[@key='rollup.rollup_search.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.RollupSearchRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -406,6 +411,7 @@ public readonly partial struct RollupSearchRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.RollupSearchRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

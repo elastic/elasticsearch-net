@@ -31,7 +31,7 @@ public partial class RoleDescriptor : RequestConverter.ICodeFormattable
 		{
 			if (Applications is not null)
 			{
-				writer.WriteFluentDescriptorParams("Applications", Applications, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Applications", Applications, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges>"); w.Write("()"); });
 			}
 
 			if (Cluster is not null)
@@ -46,32 +46,32 @@ public partial class RoleDescriptor : RequestConverter.ICodeFormattable
 
 			if (Global is not null)
 			{
-				writer.WriteFluentDescriptorCall("Global", (w) => { Global.FormatCode(w); }, (w) => { Global.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Global", (w) => { Global.FormatCode(w); }, true);
 			}
 
 			if (Indices is not null)
 			{
-				writer.WriteFluentDescriptorParams("Indices", Indices, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.IndicesPrivileges>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Indices", Indices, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.IndicesPrivileges>"); w.Write("()"); });
 			}
 
 			if (Metadata is not null)
 			{
-				writer.WriteFluentCall("Metadata", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+				writer.WriteFluentCall("Metadata", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 			}
 
 			if (RemoteCluster is not null)
 			{
-				writer.WriteFluentDescriptorParams("RemoteCluster", RemoteCluster, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("RemoteCluster", RemoteCluster, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges>"); w.Write("()"); });
 			}
 
 			if (RemoteIndices is not null)
 			{
-				writer.WriteFluentDescriptorParams("RemoteIndices", RemoteIndices, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("RemoteIndices", RemoteIndices, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges>"); w.Write("()"); });
 			}
 
 			if (Restriction is not null)
 			{
-				writer.WriteFluentDescriptorCall("Restriction", (w) => { Restriction.FormatCode(w); }, (w) => { Restriction.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Restriction", (w) => { Restriction.FormatCode(w); }, true);
 			}
 
 			if (RunAs is not null)
@@ -81,7 +81,7 @@ public partial class RoleDescriptor : RequestConverter.ICodeFormattable
 
 			if (TransientMetadata is not null)
 			{
-				writer.WriteFluentCall("TransientMetadata", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(TransientMetadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+				writer.WriteFluentCall("TransientMetadata", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(TransientMetadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 			}
 		}
 		else
@@ -127,7 +127,7 @@ public partial class RoleDescriptor : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			if (RemoteCluster is not null)
@@ -164,7 +164,7 @@ public partial class RoleDescriptor : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(TransientMetadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(TransientMetadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			initializer.Dispose();

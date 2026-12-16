@@ -78,9 +78,9 @@ public readonly partial struct NerInferenceOptionsDescriptor
 	}
 
 	/// <include file="NerInferenceOptions.g.xml" path="doc/member[@key='ml._types.NerInferenceOptions#classification_labels']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.NerInferenceOptionsDescriptor ClassificationLabels(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.NerInferenceOptionsDescriptor ClassificationLabels(params string[]? values)
 	{
-		Instance.ClassificationLabels = [.. values];
+		Instance.ClassificationLabels = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -92,6 +92,7 @@ public readonly partial struct NerInferenceOptionsDescriptor
 	}
 
 	/// <include file="NerInferenceOptions.g.xml" path="doc/member[@key='ml._types.NerInferenceOptions#tokenization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.NerInferenceOptionsDescriptor Tokenization(Elastic.Clients.Elasticsearch.MachineLearning.TokenizationConfig? value)
 	{
 		Instance.Tokenization = value;
@@ -105,6 +106,7 @@ public readonly partial struct NerInferenceOptionsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.NerInferenceOptionsDescriptor Vocabulary(Elastic.Clients.Elasticsearch.MachineLearning.Vocabulary? value)
 	{
 		Instance.Vocabulary = value;

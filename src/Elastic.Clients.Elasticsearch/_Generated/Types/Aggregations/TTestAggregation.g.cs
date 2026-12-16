@@ -68,6 +68,7 @@ public readonly partial struct TTestAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.TTestAggregation(Elastic.Clients.Elasticsearch.Aggregations.TTestAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="TTestAggregation.g.xml" path="doc/member[@key='_types.aggregations.TTestAggregation#a']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TTestAggregationDescriptor<TDocument> A(Elastic.Clients.Elasticsearch.Aggregations.TestPopulation? value)
 	{
 		Instance.A = value;
@@ -82,6 +83,7 @@ public readonly partial struct TTestAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TTestAggregation.g.xml" path="doc/member[@key='_types.aggregations.TTestAggregation#b']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TTestAggregationDescriptor<TDocument> B(Elastic.Clients.Elasticsearch.Aggregations.TestPopulation? value)
 	{
 		Instance.B = value;
@@ -137,6 +139,7 @@ public readonly partial struct TTestAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.TTestAggregation(Elastic.Clients.Elasticsearch.Aggregations.TTestAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="TTestAggregation.g.xml" path="doc/member[@key='_types.aggregations.TTestAggregation#a']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TTestAggregationDescriptor A(Elastic.Clients.Elasticsearch.Aggregations.TestPopulation? value)
 	{
 		Instance.A = value;
@@ -158,6 +161,7 @@ public readonly partial struct TTestAggregationDescriptor
 	}
 
 	/// <include file="TTestAggregation.g.xml" path="doc/member[@key='_types.aggregations.TTestAggregation#b']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TTestAggregationDescriptor B(Elastic.Clients.Elasticsearch.Aggregations.TestPopulation? value)
 	{
 		Instance.B = value;

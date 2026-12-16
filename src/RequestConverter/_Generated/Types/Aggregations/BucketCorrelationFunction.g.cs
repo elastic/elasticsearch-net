@@ -30,7 +30,7 @@ public partial class BucketCorrelationFunction : RequestConverter.ICodeFormattab
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
 			{
-				writer.WriteFluentDescriptorCall("CountCorrelation", (w) => { CountCorrelation.FormatCode(w); }, (w) => { CountCorrelation.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("CountCorrelation", (w) => { CountCorrelation.FormatCode(w); }, true);
 			}
 		}
 		else

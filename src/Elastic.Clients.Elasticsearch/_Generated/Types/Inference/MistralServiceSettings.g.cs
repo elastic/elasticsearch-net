@@ -99,6 +99,7 @@ public readonly partial struct MistralServiceSettingsDescriptor
 	}
 
 	/// <include file="MistralServiceSettings.g.xml" path="doc/member[@key='inference._types.MistralServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.MistralServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

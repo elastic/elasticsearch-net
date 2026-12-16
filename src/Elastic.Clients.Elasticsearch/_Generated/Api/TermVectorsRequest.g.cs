@@ -203,6 +203,7 @@ public readonly partial struct TermVectorsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="TermVectorsRequest.g.xml" path="doc/member[@key='_global.termvectors.Request#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TermVectorsRequestDescriptor<TDocument> Filter(Elastic.Clients.Elasticsearch.Core.TermVectors.Filter? value)
 	{
 		Instance.Filter = value;
@@ -238,6 +239,7 @@ public readonly partial struct TermVectorsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="TermVectorsRequest.g.xml" path="doc/member[@key='_global.termvectors.Request#per_field_analyzer']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TermVectorsRequestDescriptor<TDocument> PerFieldAnalyzer(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, string>? value)
 	{
 		Instance.PerFieldAnalyzer = value;
@@ -350,6 +352,7 @@ public readonly partial struct TermVectorsRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TermVectorsRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

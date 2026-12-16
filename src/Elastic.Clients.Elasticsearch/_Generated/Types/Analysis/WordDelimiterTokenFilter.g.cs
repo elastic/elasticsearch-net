@@ -150,9 +150,9 @@ public readonly partial struct WordDelimiterTokenFilterDescriptor
 	}
 
 	/// <include file="WordDelimiterTokenFilter.g.xml" path="doc/member[@key='_types.analysis.WordDelimiterTokenFilter#protected_words']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.WordDelimiterTokenFilterDescriptor ProtectedWords(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.WordDelimiterTokenFilterDescriptor ProtectedWords(params string[]? values)
 	{
-		Instance.ProtectedWords = [.. values];
+		Instance.ProtectedWords = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -192,9 +192,9 @@ public readonly partial struct WordDelimiterTokenFilterDescriptor
 	}
 
 	/// <include file="WordDelimiterTokenFilter.g.xml" path="doc/member[@key='_types.analysis.WordDelimiterTokenFilter#type_table']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.WordDelimiterTokenFilterDescriptor TypeTable(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.WordDelimiterTokenFilterDescriptor TypeTable(params string[]? values)
 	{
-		Instance.TypeTable = [.. values];
+		Instance.TypeTable = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -86,6 +86,7 @@ public readonly partial struct SharedFileSystemRepositorySettingsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Snapshot.SharedFileSystemRepositorySettings(Elastic.Clients.Elasticsearch.Snapshot.SharedFileSystemRepositorySettingsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="SharedFileSystemRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.SharedFileSystemRepositorySettings#chunk_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.SharedFileSystemRepositorySettingsDescriptor ChunkSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.ChunkSize = value;
@@ -121,6 +122,7 @@ public readonly partial struct SharedFileSystemRepositorySettingsDescriptor
 	}
 
 	/// <include file="SharedFileSystemRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.SharedFileSystemRepositorySettings#max_restore_bytes_per_sec']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.SharedFileSystemRepositorySettingsDescriptor MaxRestoreBytesPerSec(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxRestoreBytesPerSec = value;
@@ -135,6 +137,7 @@ public readonly partial struct SharedFileSystemRepositorySettingsDescriptor
 	}
 
 	/// <include file="SharedFileSystemRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.SharedFileSystemRepositorySettings#max_snapshot_bytes_per_sec']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.SharedFileSystemRepositorySettingsDescriptor MaxSnapshotBytesPerSec(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxSnapshotBytesPerSec = value;

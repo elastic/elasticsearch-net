@@ -60,6 +60,7 @@ public readonly partial struct IndexSettingsUnassignedDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsUnassignedDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsUnassigned instance) => new Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsUnassignedDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsUnassigned(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsUnassignedDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsUnassignedDescriptor NodeLeft(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsUnassignedNodeLeft? value)
 	{
 		Instance.NodeLeft = value;

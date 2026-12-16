@@ -90,6 +90,7 @@ public readonly partial struct RemoteSourceDescriptor
 	}
 
 	/// <include file="RemoteSource.g.xml" path="doc/member[@key='_global.reindex.RemoteSource#headers']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.RemoteSourceDescriptor Headers(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Headers = value;

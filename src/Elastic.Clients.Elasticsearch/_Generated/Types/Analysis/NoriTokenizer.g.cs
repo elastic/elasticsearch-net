@@ -91,9 +91,9 @@ public readonly partial struct NoriTokenizerDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.NoriTokenizerDescriptor UserDictionaryRules(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.NoriTokenizerDescriptor UserDictionaryRules(params string[]? values)
 	{
-		Instance.UserDictionaryRules = [.. values];
+		Instance.UserDictionaryRules = values is null ? null : [.. values];
 		return this;
 	}
 

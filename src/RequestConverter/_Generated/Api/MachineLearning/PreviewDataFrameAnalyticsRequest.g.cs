@@ -78,7 +78,7 @@ public partial class PreviewDataFrameAnalyticsRequest : RequestConverter.IClient
 
 		if (Config is not null)
 		{
-			writer.WriteFluentDescriptorCall("Config", (w) => { Config.FormatCode(w); }, (w) => { Config.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Config", (w) => { Config.FormatCode(w); }, true);
 		}
 	}
 }

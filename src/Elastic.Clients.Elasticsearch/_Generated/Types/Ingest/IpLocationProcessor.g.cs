@@ -164,6 +164,7 @@ public readonly partial struct IpLocationProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="IpLocationProcessor.g.xml" path="doc/member[@key='ingest._types.IpLocationProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.IpLocationProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -171,9 +172,10 @@ public readonly partial struct IpLocationProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="IpLocationProcessor.g.xml" path="doc/member[@key='ingest._types.IpLocationProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.IpLocationProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.IpLocationProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -198,9 +200,9 @@ public readonly partial struct IpLocationProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="IpLocationProcessor.g.xml" path="doc/member[@key='ingest._types.IpLocationProcessor#properties']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.IpLocationProcessorDescriptor<TDocument> Properties(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.IpLocationProcessorDescriptor<TDocument> Properties(params string[]? values)
 	{
-		Instance.Properties = [.. values];
+		Instance.Properties = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -318,6 +320,7 @@ public readonly partial struct IpLocationProcessorDescriptor
 	}
 
 	/// <include file="IpLocationProcessor.g.xml" path="doc/member[@key='ingest._types.IpLocationProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.IpLocationProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -325,9 +328,10 @@ public readonly partial struct IpLocationProcessorDescriptor
 	}
 
 	/// <include file="IpLocationProcessor.g.xml" path="doc/member[@key='ingest._types.IpLocationProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.IpLocationProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.IpLocationProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -365,9 +369,9 @@ public readonly partial struct IpLocationProcessorDescriptor
 	}
 
 	/// <include file="IpLocationProcessor.g.xml" path="doc/member[@key='ingest._types.IpLocationProcessor#properties']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.IpLocationProcessorDescriptor Properties(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.IpLocationProcessorDescriptor Properties(params string[]? values)
 	{
-		Instance.Properties = [.. values];
+		Instance.Properties = values is null ? null : [.. values];
 		return this;
 	}
 

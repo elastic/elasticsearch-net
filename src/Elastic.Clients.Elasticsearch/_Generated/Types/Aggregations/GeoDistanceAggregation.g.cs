@@ -95,6 +95,7 @@ public readonly partial struct GeoDistanceAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="GeoDistanceAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeoDistanceAggregation#origin']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeoDistanceAggregationDescriptor<TDocument> Origin(Elastic.Clients.Elasticsearch.GeoLocation? value)
 	{
 		Instance.Origin = value;
@@ -109,6 +110,7 @@ public readonly partial struct GeoDistanceAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="GeoDistanceAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeoDistanceAggregation#ranges']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeoDistanceAggregationDescriptor<TDocument> Ranges(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Aggregations.AggregationRange>? value)
 	{
 		Instance.Ranges = value;
@@ -116,9 +118,10 @@ public readonly partial struct GeoDistanceAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="GeoDistanceAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeoDistanceAggregation#ranges']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.GeoDistanceAggregationDescriptor<TDocument> Ranges(params Elastic.Clients.Elasticsearch.Aggregations.AggregationRange[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.GeoDistanceAggregationDescriptor<TDocument> Ranges(params Elastic.Clients.Elasticsearch.Aggregations.AggregationRange[]? values)
 	{
-		Instance.Ranges = [.. values];
+		Instance.Ranges = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -198,6 +201,7 @@ public readonly partial struct GeoDistanceAggregationDescriptor
 	}
 
 	/// <include file="GeoDistanceAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeoDistanceAggregation#origin']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeoDistanceAggregationDescriptor Origin(Elastic.Clients.Elasticsearch.GeoLocation? value)
 	{
 		Instance.Origin = value;
@@ -212,6 +216,7 @@ public readonly partial struct GeoDistanceAggregationDescriptor
 	}
 
 	/// <include file="GeoDistanceAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeoDistanceAggregation#ranges']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeoDistanceAggregationDescriptor Ranges(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Aggregations.AggregationRange>? value)
 	{
 		Instance.Ranges = value;
@@ -219,9 +224,10 @@ public readonly partial struct GeoDistanceAggregationDescriptor
 	}
 
 	/// <include file="GeoDistanceAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeoDistanceAggregation#ranges']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.GeoDistanceAggregationDescriptor Ranges(params Elastic.Clients.Elasticsearch.Aggregations.AggregationRange[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.GeoDistanceAggregationDescriptor Ranges(params Elastic.Clients.Elasticsearch.Aggregations.AggregationRange[]? values)
 	{
-		Instance.Ranges = [.. values];
+		Instance.Ranges = values is null ? null : [.. values];
 		return this;
 	}
 

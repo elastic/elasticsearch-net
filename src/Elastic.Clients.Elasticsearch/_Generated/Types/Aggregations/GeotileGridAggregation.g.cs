@@ -74,6 +74,7 @@ public readonly partial struct GeotileGridAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.GeotileGridAggregation(Elastic.Clients.Elasticsearch.Aggregations.GeotileGridAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="GeotileGridAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeotileGridAggregation#bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeotileGridAggregationDescriptor<TDocument> Bounds(Elastic.Clients.Elasticsearch.GeoBounds? value)
 	{
 		Instance.Bounds = value;
@@ -157,6 +158,7 @@ public readonly partial struct GeotileGridAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.GeotileGridAggregation(Elastic.Clients.Elasticsearch.Aggregations.GeotileGridAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="GeotileGridAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeotileGridAggregation#bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeotileGridAggregationDescriptor Bounds(Elastic.Clients.Elasticsearch.GeoBounds? value)
 	{
 		Instance.Bounds = value;

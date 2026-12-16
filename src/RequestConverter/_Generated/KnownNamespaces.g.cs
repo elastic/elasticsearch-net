@@ -432,6 +432,7 @@ internal static class KnownNamespaces
 				"UpdateRequestParameters",
 				"UpdateResponse",
 				"Username",
+				"ValueOrNull",
 				"VersionType",
 				"WaitForActiveShardOptions",
 				"WaitForActiveShards",

@@ -139,6 +139,7 @@ public readonly partial struct UpdateUserProfileDataRequestDescriptor
 	}
 
 	/// <include file="UpdateUserProfileDataRequest.g.xml" path="doc/member[@key='security.update_user_profile_data.Request#data']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UpdateUserProfileDataRequestDescriptor Data(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Data = value;
@@ -167,6 +168,7 @@ public readonly partial struct UpdateUserProfileDataRequestDescriptor
 	}
 
 	/// <include file="UpdateUserProfileDataRequest.g.xml" path="doc/member[@key='security.update_user_profile_data.Request#labels']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UpdateUserProfileDataRequestDescriptor Labels(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Labels = value;
@@ -237,6 +239,7 @@ public readonly partial struct UpdateUserProfileDataRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UpdateUserProfileDataRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

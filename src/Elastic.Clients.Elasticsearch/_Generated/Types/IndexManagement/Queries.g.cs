@@ -60,6 +60,7 @@ public readonly partial struct QueriesDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.QueriesDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.Queries instance) => new Elastic.Clients.Elasticsearch.IndexManagement.QueriesDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.Queries(Elastic.Clients.Elasticsearch.IndexManagement.QueriesDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.QueriesDescriptor Cache(Elastic.Clients.Elasticsearch.IndexManagement.CacheQueries? value)
 	{
 		Instance.Cache = value;

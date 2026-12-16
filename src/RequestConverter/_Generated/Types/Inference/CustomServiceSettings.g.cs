@@ -50,11 +50,11 @@ public partial class CustomServiceSettings : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Request", (w) => { Request.FormatCode(w); }, (w) => { Request.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Request", (w) => { Request.FormatCode(w); }, true);
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Response", (w) => { Response.FormatCode(w); }, (w) => { Response.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Response", (w) => { Response.FormatCode(w); }, true);
 			}
 
 			{

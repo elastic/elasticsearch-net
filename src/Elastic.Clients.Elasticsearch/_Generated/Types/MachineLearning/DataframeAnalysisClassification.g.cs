@@ -178,6 +178,7 @@ public readonly partial struct DataframeAnalysisClassificationDescriptor<TDocume
 	}
 
 	/// <include file="DataframeAnalysisClassification.g.xml" path="doc/member[@key='ml._types.DataframeAnalysisClassification#feature_processors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisClassificationDescriptor<TDocument> FeatureProcessors(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisFeatureProcessor>? value)
 	{
 		Instance.FeatureProcessors = value;
@@ -185,9 +186,10 @@ public readonly partial struct DataframeAnalysisClassificationDescriptor<TDocume
 	}
 
 	/// <include file="DataframeAnalysisClassification.g.xml" path="doc/member[@key='ml._types.DataframeAnalysisClassification#feature_processors']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisClassificationDescriptor<TDocument> FeatureProcessors(params Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisFeatureProcessor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisClassificationDescriptor<TDocument> FeatureProcessors(params Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisFeatureProcessor[]? values)
 	{
-		Instance.FeatureProcessors = [.. values];
+		Instance.FeatureProcessors = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -282,6 +284,7 @@ public readonly partial struct DataframeAnalysisClassificationDescriptor<TDocume
 	}
 
 	/// <include file="DataframeAnalysisClassification.g.xml" path="doc/member[@key='ml._types.DataframeAnalysisClassification#training_percent']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisClassificationDescriptor<TDocument> TrainingPercent(Elastic.Clients.Elasticsearch.Percentage? value)
 	{
 		Instance.TrainingPercent = value;
@@ -380,6 +383,7 @@ public readonly partial struct DataframeAnalysisClassificationDescriptor
 	}
 
 	/// <include file="DataframeAnalysisClassification.g.xml" path="doc/member[@key='ml._types.DataframeAnalysisClassification#feature_processors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisClassificationDescriptor FeatureProcessors(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisFeatureProcessor>? value)
 	{
 		Instance.FeatureProcessors = value;
@@ -387,9 +391,10 @@ public readonly partial struct DataframeAnalysisClassificationDescriptor
 	}
 
 	/// <include file="DataframeAnalysisClassification.g.xml" path="doc/member[@key='ml._types.DataframeAnalysisClassification#feature_processors']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisClassificationDescriptor FeatureProcessors(params Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisFeatureProcessor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisClassificationDescriptor FeatureProcessors(params Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisFeatureProcessor[]? values)
 	{
-		Instance.FeatureProcessors = [.. values];
+		Instance.FeatureProcessors = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -497,6 +502,7 @@ public readonly partial struct DataframeAnalysisClassificationDescriptor
 	}
 
 	/// <include file="DataframeAnalysisClassification.g.xml" path="doc/member[@key='ml._types.DataframeAnalysisClassification#training_percent']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisClassificationDescriptor TrainingPercent(Elastic.Clients.Elasticsearch.Percentage? value)
 	{
 		Instance.TrainingPercent = value;

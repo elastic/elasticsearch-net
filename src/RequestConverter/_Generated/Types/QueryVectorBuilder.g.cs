@@ -31,7 +31,7 @@ public partial class QueryVectorBuilder : RequestConverter.ICodeFormattable
 		{
 			if (TextEmbedding is not null)
 			{
-				writer.WriteFluentDescriptorCall("TextEmbedding", (w) => { TextEmbedding.FormatCode(w); }, (w) => { TextEmbedding.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("TextEmbedding", (w) => { TextEmbedding.FormatCode(w); }, true);
 			}
 		}
 		else

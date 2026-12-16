@@ -103,6 +103,7 @@ public readonly partial struct MultiTermsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="MultiTermsAggregation.g.xml" path="doc/member[@key='_types.aggregations.MultiTermsAggregation#order']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.MultiTermsAggregationDescriptor<TDocument> Order(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.SortOrder>>? value)
 	{
 		Instance.Order = value;
@@ -236,6 +237,7 @@ public readonly partial struct MultiTermsAggregationDescriptor
 	}
 
 	/// <include file="MultiTermsAggregation.g.xml" path="doc/member[@key='_types.aggregations.MultiTermsAggregation#order']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.MultiTermsAggregationDescriptor Order(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.SortOrder>>? value)
 	{
 		Instance.Order = value;

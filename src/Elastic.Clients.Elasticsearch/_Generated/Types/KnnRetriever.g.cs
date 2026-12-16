@@ -103,6 +103,7 @@ public readonly partial struct KnnRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="KnnRetriever.g.xml" path="doc/member[@key='_types.KnnRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor<TDocument> Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -110,9 +111,10 @@ public readonly partial struct KnnRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="KnnRetriever.g.xml" path="doc/member[@key='_types.KnnRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -165,13 +167,14 @@ public readonly partial struct KnnRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="KnnRetriever.g.xml" path="doc/member[@key='_types.KnnRetriever#query_vector']/*"/>
-	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor<TDocument> QueryVector(params float[] values)
+	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor<TDocument> QueryVector(params float[]? values)
 	{
-		Instance.QueryVector = [.. values];
+		Instance.QueryVector = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="KnnRetriever.g.xml" path="doc/member[@key='_types.KnnRetriever#query_vector_builder']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor<TDocument> QueryVectorBuilder(Elastic.Clients.Elasticsearch.QueryVectorBuilder? value)
 	{
 		Instance.QueryVectorBuilder = value;
@@ -186,6 +189,7 @@ public readonly partial struct KnnRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="KnnRetriever.g.xml" path="doc/member[@key='_types.KnnRetriever#rescore_vector']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor<TDocument> RescoreVector(Elastic.Clients.Elasticsearch.RescoreVector? value)
 	{
 		Instance.RescoreVector = value;
@@ -243,6 +247,7 @@ public readonly partial struct KnnRetrieverDescriptor
 	}
 
 	/// <include file="KnnRetriever.g.xml" path="doc/member[@key='_types.KnnRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -250,9 +255,10 @@ public readonly partial struct KnnRetrieverDescriptor
 	}
 
 	/// <include file="KnnRetriever.g.xml" path="doc/member[@key='_types.KnnRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -318,13 +324,14 @@ public readonly partial struct KnnRetrieverDescriptor
 	}
 
 	/// <include file="KnnRetriever.g.xml" path="doc/member[@key='_types.KnnRetriever#query_vector']/*"/>
-	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor QueryVector(params float[] values)
+	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor QueryVector(params float[]? values)
 	{
-		Instance.QueryVector = [.. values];
+		Instance.QueryVector = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="KnnRetriever.g.xml" path="doc/member[@key='_types.KnnRetriever#query_vector_builder']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor QueryVectorBuilder(Elastic.Clients.Elasticsearch.QueryVectorBuilder? value)
 	{
 		Instance.QueryVectorBuilder = value;
@@ -339,6 +346,7 @@ public readonly partial struct KnnRetrieverDescriptor
 	}
 
 	/// <include file="KnnRetriever.g.xml" path="doc/member[@key='_types.KnnRetriever#rescore_vector']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnRetrieverDescriptor RescoreVector(Elastic.Clients.Elasticsearch.RescoreVector? value)
 	{
 		Instance.RescoreVector = value;

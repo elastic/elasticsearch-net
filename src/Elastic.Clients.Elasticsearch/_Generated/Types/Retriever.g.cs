@@ -106,6 +106,7 @@ public readonly partial struct RetrieverDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.RetrieverDescriptor<TDocument>(Elastic.Clients.Elasticsearch.Retriever instance) => new Elastic.Clients.Elasticsearch.RetrieverDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Retriever(Elastic.Clients.Elasticsearch.RetrieverDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor<TDocument> Knn(Elastic.Clients.Elasticsearch.KnnRetriever? value)
 	{
 		Instance.Knn = value;
@@ -118,6 +119,7 @@ public readonly partial struct RetrieverDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor<TDocument> Linear(Elastic.Clients.Elasticsearch.LinearRetriever? value)
 	{
 		Instance.Linear = value;
@@ -136,6 +138,7 @@ public readonly partial struct RetrieverDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor<TDocument> Pinned(Elastic.Clients.Elasticsearch.PinnedRetriever? value)
 	{
 		Instance.Pinned = value;
@@ -148,6 +151,7 @@ public readonly partial struct RetrieverDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor<TDocument> Rescorer(Elastic.Clients.Elasticsearch.RescorerRetriever? value)
 	{
 		Instance.Rescorer = value;
@@ -160,6 +164,7 @@ public readonly partial struct RetrieverDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor<TDocument> Rrf(Elastic.Clients.Elasticsearch.RRFRetriever? value)
 	{
 		Instance.Rrf = value;
@@ -172,6 +177,7 @@ public readonly partial struct RetrieverDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor<TDocument> Rule(Elastic.Clients.Elasticsearch.RuleRetriever? value)
 	{
 		Instance.Rule = value;
@@ -184,6 +190,7 @@ public readonly partial struct RetrieverDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor<TDocument> Standard(Elastic.Clients.Elasticsearch.StandardRetriever? value)
 	{
 		Instance.Standard = value;
@@ -202,6 +209,7 @@ public readonly partial struct RetrieverDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor<TDocument> TextSimilarityReranker(Elastic.Clients.Elasticsearch.TextSimilarityReranker? value)
 	{
 		Instance.TextSimilarityReranker = value;
@@ -242,6 +250,7 @@ public readonly partial struct RetrieverDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.RetrieverDescriptor(Elastic.Clients.Elasticsearch.Retriever instance) => new Elastic.Clients.Elasticsearch.RetrieverDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Retriever(Elastic.Clients.Elasticsearch.RetrieverDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor Knn(Elastic.Clients.Elasticsearch.KnnRetriever? value)
 	{
 		Instance.Knn = value;
@@ -260,6 +269,7 @@ public readonly partial struct RetrieverDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor Linear(Elastic.Clients.Elasticsearch.LinearRetriever? value)
 	{
 		Instance.Linear = value;
@@ -284,6 +294,7 @@ public readonly partial struct RetrieverDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor Pinned(Elastic.Clients.Elasticsearch.PinnedRetriever? value)
 	{
 		Instance.Pinned = value;
@@ -302,6 +313,7 @@ public readonly partial struct RetrieverDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor Rescorer(Elastic.Clients.Elasticsearch.RescorerRetriever? value)
 	{
 		Instance.Rescorer = value;
@@ -320,6 +332,7 @@ public readonly partial struct RetrieverDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor Rrf(Elastic.Clients.Elasticsearch.RRFRetriever? value)
 	{
 		Instance.Rrf = value;
@@ -338,6 +351,7 @@ public readonly partial struct RetrieverDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor Rule(Elastic.Clients.Elasticsearch.RuleRetriever? value)
 	{
 		Instance.Rule = value;
@@ -356,6 +370,7 @@ public readonly partial struct RetrieverDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor Standard(Elastic.Clients.Elasticsearch.StandardRetriever? value)
 	{
 		Instance.Standard = value;
@@ -380,6 +395,7 @@ public readonly partial struct RetrieverDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RetrieverDescriptor TextSimilarityReranker(Elastic.Clients.Elasticsearch.TextSimilarityReranker? value)
 	{
 		Instance.TextSimilarityReranker = value;

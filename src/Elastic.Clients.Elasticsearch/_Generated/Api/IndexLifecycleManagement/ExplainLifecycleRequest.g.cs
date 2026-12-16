@@ -125,9 +125,9 @@ public readonly partial struct ExplainLifecycleRequestDescriptor
 	}
 
 	/// <include file="ExplainLifecycleRequest.g.xml" path="doc/member[@key='ilm.explain_lifecycle.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ExplainLifecycleRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ExplainLifecycleRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -195,6 +195,7 @@ public readonly partial struct ExplainLifecycleRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ExplainLifecycleRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -248,9 +249,9 @@ public readonly partial struct ExplainLifecycleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ExplainLifecycleRequest.g.xml" path="doc/member[@key='ilm.explain_lifecycle.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ExplainLifecycleRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ExplainLifecycleRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -318,6 +319,7 @@ public readonly partial struct ExplainLifecycleRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ExplainLifecycleRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

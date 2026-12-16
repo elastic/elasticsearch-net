@@ -435,7 +435,7 @@ public partial class UpdateByQueryRequest : RequestConverter.IClientCallFormatta
 
 		if (Query is not null)
 		{
-			writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, (w) => { Query.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, true);
 		}
 
 		if (Script is not null)
@@ -445,7 +445,7 @@ public partial class UpdateByQueryRequest : RequestConverter.IClientCallFormatta
 
 		if (Slice is not null)
 		{
-			writer.WriteFluentDescriptorCall("Slice", (w) => { Slice.FormatCode(w); }, (w) => { Slice.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Slice", (w) => { Slice.FormatCode(w); }, true);
 		}
 	}
 }

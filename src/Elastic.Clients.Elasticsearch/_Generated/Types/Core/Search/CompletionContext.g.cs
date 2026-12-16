@@ -101,6 +101,7 @@ public readonly partial struct CompletionContextDescriptor
 	}
 
 	/// <include file="CompletionContext.g.xml" path="doc/member[@key='_global.search._types.CompletionContext#neighbours']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.CompletionContextDescriptor Neighbours(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.GeohashPrecision>? value)
 	{
 		Instance.Neighbours = value;
@@ -108,9 +109,10 @@ public readonly partial struct CompletionContextDescriptor
 	}
 
 	/// <include file="CompletionContext.g.xml" path="doc/member[@key='_global.search._types.CompletionContext#neighbours']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.CompletionContextDescriptor Neighbours(params Elastic.Clients.Elasticsearch.GeohashPrecision[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.Search.CompletionContextDescriptor Neighbours(params Elastic.Clients.Elasticsearch.GeohashPrecision[]? values)
 	{
-		Instance.Neighbours = [.. values];
+		Instance.Neighbours = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -128,6 +130,7 @@ public readonly partial struct CompletionContextDescriptor
 	}
 
 	/// <include file="CompletionContext.g.xml" path="doc/member[@key='_global.search._types.CompletionContext#precision']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.CompletionContextDescriptor Precision(Elastic.Clients.Elasticsearch.GeohashPrecision? value)
 	{
 		Instance.Precision = value;

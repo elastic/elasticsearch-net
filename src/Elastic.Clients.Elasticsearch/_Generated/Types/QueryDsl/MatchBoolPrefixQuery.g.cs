@@ -130,6 +130,7 @@ public readonly partial struct MatchBoolPrefixQueryDescriptor<TDocument>
 	}
 
 	/// <include file="MatchBoolPrefixQuery.g.xml" path="doc/member[@key='_types.query_dsl.MatchBoolPrefixQuery#fuzziness']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.MatchBoolPrefixQueryDescriptor<TDocument> Fuzziness(Elastic.Clients.Elasticsearch.Fuzziness? value)
 	{
 		Instance.Fuzziness = value;
@@ -254,6 +255,7 @@ public readonly partial struct MatchBoolPrefixQueryDescriptor
 	}
 
 	/// <include file="MatchBoolPrefixQuery.g.xml" path="doc/member[@key='_types.query_dsl.MatchBoolPrefixQuery#fuzziness']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.MatchBoolPrefixQueryDescriptor Fuzziness(Elastic.Clients.Elasticsearch.Fuzziness? value)
 	{
 		Instance.Fuzziness = value;

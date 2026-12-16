@@ -70,6 +70,7 @@ public readonly partial struct IndexTemplateMappingDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMapping(Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMappingDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="IndexTemplateMapping.g.xml" path="doc/member[@key='indices.put_index_template.IndexTemplateMapping#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMappingDescriptor<TDocument> Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -131,6 +132,7 @@ public readonly partial struct IndexTemplateMappingDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMappingDescriptor<TDocument> DataStreamOptions(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptionsTemplate? value)
 	{
 		Instance.DataStreamOptions = value;
@@ -149,6 +151,7 @@ public readonly partial struct IndexTemplateMappingDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMappingDescriptor<TDocument> Lifecycle(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycle? value)
 	{
 		Instance.Lifecycle = value;
@@ -168,6 +171,7 @@ public readonly partial struct IndexTemplateMappingDescriptor<TDocument>
 	}
 
 	/// <include file="IndexTemplateMapping.g.xml" path="doc/member[@key='indices.put_index_template.IndexTemplateMapping#mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMappingDescriptor<TDocument> Mappings(Elastic.Clients.Elasticsearch.Mapping.TypeMapping? value)
 	{
 		Instance.Mappings = value;
@@ -189,6 +193,7 @@ public readonly partial struct IndexTemplateMappingDescriptor<TDocument>
 	}
 
 	/// <include file="IndexTemplateMapping.g.xml" path="doc/member[@key='indices.put_index_template.IndexTemplateMapping#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMappingDescriptor<TDocument> Settings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Settings = value;
@@ -244,6 +249,7 @@ public readonly partial struct IndexTemplateMappingDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMapping(Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMappingDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="IndexTemplateMapping.g.xml" path="doc/member[@key='indices.put_index_template.IndexTemplateMapping#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMappingDescriptor Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -319,6 +325,7 @@ public readonly partial struct IndexTemplateMappingDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMappingDescriptor DataStreamOptions(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptionsTemplate? value)
 	{
 		Instance.DataStreamOptions = value;
@@ -337,6 +344,7 @@ public readonly partial struct IndexTemplateMappingDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMappingDescriptor Lifecycle(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycle? value)
 	{
 		Instance.Lifecycle = value;
@@ -356,6 +364,7 @@ public readonly partial struct IndexTemplateMappingDescriptor
 	}
 
 	/// <include file="IndexTemplateMapping.g.xml" path="doc/member[@key='indices.put_index_template.IndexTemplateMapping#mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMappingDescriptor Mappings(Elastic.Clients.Elasticsearch.Mapping.TypeMapping? value)
 	{
 		Instance.Mappings = value;
@@ -384,6 +393,7 @@ public readonly partial struct IndexTemplateMappingDescriptor
 	}
 
 	/// <include file="IndexTemplateMapping.g.xml" path="doc/member[@key='indices.put_index_template.IndexTemplateMapping#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMappingDescriptor Settings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Settings = value;

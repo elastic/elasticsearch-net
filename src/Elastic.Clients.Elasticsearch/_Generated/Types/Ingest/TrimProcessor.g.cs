@@ -131,6 +131,7 @@ public readonly partial struct TrimProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="TrimProcessor.g.xml" path="doc/member[@key='ingest._types.TrimProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.TrimProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -138,9 +139,10 @@ public readonly partial struct TrimProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="TrimProcessor.g.xml" path="doc/member[@key='ingest._types.TrimProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.TrimProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.TrimProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -250,6 +252,7 @@ public readonly partial struct TrimProcessorDescriptor
 	}
 
 	/// <include file="TrimProcessor.g.xml" path="doc/member[@key='ingest._types.TrimProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.TrimProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -257,9 +260,10 @@ public readonly partial struct TrimProcessorDescriptor
 	}
 
 	/// <include file="TrimProcessor.g.xml" path="doc/member[@key='ingest._types.TrimProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.TrimProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.TrimProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

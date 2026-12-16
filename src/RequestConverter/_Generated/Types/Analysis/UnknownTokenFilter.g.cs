@@ -27,7 +27,12 @@ public partial class UnknownTokenFilter : RequestConverter.ICodeFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Analysis.UnknownTokenFilter", false);
-		initializer.Dispose();
+		writer.Write("new ");
+		writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.UnknownTokenFilter");
+		writer.Write("(");
+		writer.WriteString(Type);
+		writer.Write(", ");
+		writer.WriteValue(Content);
+		writer.Write(")");
 	}
 }

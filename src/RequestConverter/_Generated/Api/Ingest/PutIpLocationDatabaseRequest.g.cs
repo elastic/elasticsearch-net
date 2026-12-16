@@ -88,7 +88,7 @@ public partial class PutIpLocationDatabaseRequest : RequestConverter.IClientCall
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("Configuration", (w) => { Configuration.FormatCode(w); }, (w) => { Configuration.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Configuration", (w) => { Configuration.FormatCode(w); }, true);
 		}
 	}
 }

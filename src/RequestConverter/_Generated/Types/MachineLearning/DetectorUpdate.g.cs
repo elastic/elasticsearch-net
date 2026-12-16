@@ -31,7 +31,7 @@ public partial class DetectorUpdate : RequestConverter.ICodeFormattable
 		{
 			if (CustomRules is not null)
 			{
-				writer.WriteFluentDescriptorParams("CustomRules", CustomRules, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.MachineLearning.DetectionRule>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("CustomRules", CustomRules, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.MachineLearning.DetectionRule>"); w.Write("()"); });
 			}
 
 			if (Description is not null)

@@ -90,6 +90,7 @@ public readonly partial struct ScriptsPainlessExecuteRequestDescriptor
 	}
 
 	/// <include file="ScriptsPainlessExecuteRequest.g.xml" path="doc/member[@key='_global.scripts_painless_execute.Request#context_setup']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ScriptsPainlessExecuteRequestDescriptor ContextSetup(Elastic.Clients.Elasticsearch.Core.ScriptsPainlessExecute.PainlessContextSetup? value)
 	{
 		Instance.ContextSetup = value;
@@ -111,6 +112,7 @@ public readonly partial struct ScriptsPainlessExecuteRequestDescriptor
 	}
 
 	/// <include file="ScriptsPainlessExecuteRequest.g.xml" path="doc/member[@key='_global.scripts_painless_execute.Request#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ScriptsPainlessExecuteRequestDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -179,6 +181,7 @@ public readonly partial struct ScriptsPainlessExecuteRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ScriptsPainlessExecuteRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -220,6 +223,7 @@ public readonly partial struct ScriptsPainlessExecuteRequestDescriptor<TDocument
 	}
 
 	/// <include file="ScriptsPainlessExecuteRequest.g.xml" path="doc/member[@key='_global.scripts_painless_execute.Request#context_setup']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ScriptsPainlessExecuteRequestDescriptor<TDocument> ContextSetup(Elastic.Clients.Elasticsearch.Core.ScriptsPainlessExecute.PainlessContextSetup? value)
 	{
 		Instance.ContextSetup = value;
@@ -234,6 +238,7 @@ public readonly partial struct ScriptsPainlessExecuteRequestDescriptor<TDocument
 	}
 
 	/// <include file="ScriptsPainlessExecuteRequest.g.xml" path="doc/member[@key='_global.scripts_painless_execute.Request#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ScriptsPainlessExecuteRequestDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -302,6 +307,7 @@ public readonly partial struct ScriptsPainlessExecuteRequestDescriptor<TDocument
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ScriptsPainlessExecuteRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

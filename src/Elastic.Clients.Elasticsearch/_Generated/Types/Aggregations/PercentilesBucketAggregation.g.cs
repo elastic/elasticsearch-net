@@ -99,9 +99,9 @@ public readonly partial struct PercentilesBucketAggregationDescriptor
 	}
 
 	/// <include file="PercentilesBucketAggregation.g.xml" path="doc/member[@key='_types.aggregations.PercentilesBucketAggregation#percents']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.PercentilesBucketAggregationDescriptor Percents(params double[] values)
+	public Elastic.Clients.Elasticsearch.Aggregations.PercentilesBucketAggregationDescriptor Percents(params double[]? values)
 	{
-		Instance.Percents = [.. values];
+		Instance.Percents = values is null ? null : [.. values];
 		return this;
 	}
 

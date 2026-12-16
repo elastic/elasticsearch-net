@@ -55,11 +55,11 @@ public partial class ForeachProcessor : RequestConverter.ICodeFormattable
 
 			if (OnFailure is not null)
 			{
-				writer.WriteFluentDescriptorParams("OnFailure", OnFailure, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Ingest.Processor>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("OnFailure", OnFailure, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Ingest.Processor>"); w.Write("()"); });
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Processor", (w) => { Processor.FormatCode(w); }, (w) => { Processor.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Processor", (w) => { Processor.FormatCode(w); }, true);
 			}
 
 			if (Tag is not null)

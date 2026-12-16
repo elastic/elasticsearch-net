@@ -107,6 +107,7 @@ public readonly partial struct AmazonBedrockServiceSettingsDescriptor
 	}
 
 	/// <include file="AmazonBedrockServiceSettings.g.xml" path="doc/member[@key='inference._types.AmazonBedrockServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.AmazonBedrockServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

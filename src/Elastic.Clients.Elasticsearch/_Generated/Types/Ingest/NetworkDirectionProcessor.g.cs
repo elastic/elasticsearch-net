@@ -141,9 +141,9 @@ public readonly partial struct NetworkDirectionProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="NetworkDirectionProcessor.g.xml" path="doc/member[@key='ingest._types.NetworkDirectionProcessor#internal_networks']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.NetworkDirectionProcessorDescriptor<TDocument> InternalNetworks(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.NetworkDirectionProcessorDescriptor<TDocument> InternalNetworks(params string[]? values)
 	{
-		Instance.InternalNetworks = [.. values];
+		Instance.InternalNetworks = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -162,6 +162,7 @@ public readonly partial struct NetworkDirectionProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="NetworkDirectionProcessor.g.xml" path="doc/member[@key='ingest._types.NetworkDirectionProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.NetworkDirectionProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -169,9 +170,10 @@ public readonly partial struct NetworkDirectionProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="NetworkDirectionProcessor.g.xml" path="doc/member[@key='ingest._types.NetworkDirectionProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.NetworkDirectionProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.NetworkDirectionProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -307,9 +309,9 @@ public readonly partial struct NetworkDirectionProcessorDescriptor
 	}
 
 	/// <include file="NetworkDirectionProcessor.g.xml" path="doc/member[@key='ingest._types.NetworkDirectionProcessor#internal_networks']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.NetworkDirectionProcessorDescriptor InternalNetworks(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.NetworkDirectionProcessorDescriptor InternalNetworks(params string[]? values)
 	{
-		Instance.InternalNetworks = [.. values];
+		Instance.InternalNetworks = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -328,6 +330,7 @@ public readonly partial struct NetworkDirectionProcessorDescriptor
 	}
 
 	/// <include file="NetworkDirectionProcessor.g.xml" path="doc/member[@key='ingest._types.NetworkDirectionProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.NetworkDirectionProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -335,9 +338,10 @@ public readonly partial struct NetworkDirectionProcessorDescriptor
 	}
 
 	/// <include file="NetworkDirectionProcessor.g.xml" path="doc/member[@key='ingest._types.NetworkDirectionProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.NetworkDirectionProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.NetworkDirectionProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -44,7 +44,7 @@ public partial class Hit<TDocument> : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("object");
 			writer.Write(">()");
-			writer.WriteBlockList(Fields, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Fields, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 		}
 
 		if (Highlight is not null)
@@ -57,7 +57,7 @@ public partial class Hit<TDocument> : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("System.Collections.Generic.IReadOnlyCollection<string>");
 			writer.Write(">()");
-			writer.WriteBlockList(Highlight, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteInlineList(kvp.Value, (w, item) => { w.WriteString(item); }); w.Write(" }"); });
+			writer.WriteBlockList(Highlight, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteInlineList(v, (w, item) => { w.WriteString(item); }); }); w.Write(" }"); });
 		}
 
 		{
@@ -81,7 +81,7 @@ public partial class Hit<TDocument> : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("System.Collections.Generic.IReadOnlyCollection<object>");
 			writer.Write(">()");
-			writer.WriteBlockList(IgnoredFieldValues, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteInlineList(kvp.Value, (w, item) => { w.WriteObjectValue(item); }); w.Write(" }"); });
+			writer.WriteBlockList(IgnoredFieldValues, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteInlineList(v, (w, item) => { w.WriteObjectValue(item); }); }); w.Write(" }"); });
 		}
 
 		{
@@ -99,7 +99,7 @@ public partial class Hit<TDocument> : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Core.Search.InnerHitsResult");
 			writer.Write(">()");
-			writer.WriteBlockList(InnerHits, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+			writer.WriteBlockList(InnerHits, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 		}
 
 		if (MatchedQueries is not null)
@@ -121,7 +121,7 @@ public partial class Hit<TDocument> : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("double");
 				writer.Write(">()");
-				writer.WriteBlockList(MatchedQueries.Value2, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("d"); w.Write(" }"); });
+				writer.WriteBlockList(MatchedQueries.Value2, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("d"); }); w.Write(" }"); });
 			}
 		}
 

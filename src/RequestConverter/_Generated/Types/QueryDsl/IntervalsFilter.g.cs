@@ -31,42 +31,42 @@ public partial class IntervalsFilter : RequestConverter.ICodeFormattable
 		{
 			if (After is not null)
 			{
-				writer.WriteFluentDescriptorCall("After", (w) => { After.FormatCode(w); }, (w) => { After.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("After", (w) => { After.FormatCode(w); }, true);
 			}
 
 			if (Before is not null)
 			{
-				writer.WriteFluentDescriptorCall("Before", (w) => { Before.FormatCode(w); }, (w) => { Before.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Before", (w) => { Before.FormatCode(w); }, true);
 			}
 
 			if (ContainedBy is not null)
 			{
-				writer.WriteFluentDescriptorCall("ContainedBy", (w) => { ContainedBy.FormatCode(w); }, (w) => { ContainedBy.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("ContainedBy", (w) => { ContainedBy.FormatCode(w); }, true);
 			}
 
 			if (Containing is not null)
 			{
-				writer.WriteFluentDescriptorCall("Containing", (w) => { Containing.FormatCode(w); }, (w) => { Containing.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Containing", (w) => { Containing.FormatCode(w); }, true);
 			}
 
 			if (NotContainedBy is not null)
 			{
-				writer.WriteFluentDescriptorCall("NotContainedBy", (w) => { NotContainedBy.FormatCode(w); }, (w) => { NotContainedBy.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("NotContainedBy", (w) => { NotContainedBy.FormatCode(w); }, true);
 			}
 
 			if (NotContaining is not null)
 			{
-				writer.WriteFluentDescriptorCall("NotContaining", (w) => { NotContaining.FormatCode(w); }, (w) => { NotContaining.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("NotContaining", (w) => { NotContaining.FormatCode(w); }, true);
 			}
 
 			if (NotOverlapping is not null)
 			{
-				writer.WriteFluentDescriptorCall("NotOverlapping", (w) => { NotOverlapping.FormatCode(w); }, (w) => { NotOverlapping.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("NotOverlapping", (w) => { NotOverlapping.FormatCode(w); }, true);
 			}
 
 			if (Overlapping is not null)
 			{
-				writer.WriteFluentDescriptorCall("Overlapping", (w) => { Overlapping.FormatCode(w); }, (w) => { Overlapping.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Overlapping", (w) => { Overlapping.FormatCode(w); }, true);
 			}
 
 			if (Script is not null)

@@ -31,7 +31,7 @@ public partial class Retriever : RequestConverter.ICodeFormattable
 		{
 			if (Knn is not null)
 			{
-				writer.WriteFluentDescriptorCall("Knn", (w) => { Knn.FormatCode(w); }, (w) => { Knn.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Knn", (w) => { Knn.FormatCode(w); }, true);
 			}
 
 			if (Linear is not null)
@@ -41,22 +41,22 @@ public partial class Retriever : RequestConverter.ICodeFormattable
 
 			if (Pinned is not null)
 			{
-				writer.WriteFluentDescriptorCall("Pinned", (w) => { Pinned.FormatCode(w); }, (w) => { Pinned.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Pinned", (w) => { Pinned.FormatCode(w); }, true);
 			}
 
 			if (Rescorer is not null)
 			{
-				writer.WriteFluentDescriptorCall("Rescorer", (w) => { Rescorer.FormatCode(w); }, (w) => { Rescorer.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Rescorer", (w) => { Rescorer.FormatCode(w); }, true);
 			}
 
 			if (Rrf is not null)
 			{
-				writer.WriteFluentDescriptorCall("Rrf", (w) => { Rrf.FormatCode(w); }, (w) => { Rrf.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Rrf", (w) => { Rrf.FormatCode(w); }, true);
 			}
 
 			if (Rule is not null)
 			{
-				writer.WriteFluentDescriptorCall("Rule", (w) => { Rule.FormatCode(w); }, (w) => { Rule.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Rule", (w) => { Rule.FormatCode(w); }, true);
 			}
 
 			if (Standard is not null)
@@ -66,7 +66,7 @@ public partial class Retriever : RequestConverter.ICodeFormattable
 
 			if (TextSimilarityReranker is not null)
 			{
-				writer.WriteFluentDescriptorCall("TextSimilarityReranker", (w) => { TextSimilarityReranker.FormatCode(w); }, (w) => { TextSimilarityReranker.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("TextSimilarityReranker", (w) => { TextSimilarityReranker.FormatCode(w); }, true);
 			}
 		}
 		else

@@ -86,6 +86,7 @@ public readonly partial struct DataStreamLifecycleWithRolloverDescriptor
 	}
 
 	/// <include file="DataStreamLifecycleWithRollover.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycleWithRollover#downsampling']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleWithRolloverDescriptor Downsampling(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound>? value)
 	{
 		Instance.Downsampling = value;
@@ -93,9 +94,10 @@ public readonly partial struct DataStreamLifecycleWithRolloverDescriptor
 	}
 
 	/// <include file="DataStreamLifecycleWithRollover.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycleWithRollover#downsampling']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleWithRolloverDescriptor Downsampling(params Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleWithRolloverDescriptor Downsampling(params Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound[]? values)
 	{
-		Instance.Downsampling = [.. values];
+		Instance.Downsampling = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -134,6 +136,7 @@ public readonly partial struct DataStreamLifecycleWithRolloverDescriptor
 	}
 
 	/// <include file="DataStreamLifecycleWithRollover.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycleWithRollover#rollover']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleWithRolloverDescriptor Rollover(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleRolloverConditions? value)
 	{
 		Instance.Rollover = value;

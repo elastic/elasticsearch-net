@@ -89,6 +89,7 @@ public readonly partial struct PainlessContextSetupDescriptor<TDocument>
 	}
 
 	/// <include file="PainlessContextSetup.g.xml" path="doc/member[@key='_global.scripts_painless_execute.PainlessContextSetup#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.ScriptsPainlessExecute.PainlessContextSetupDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -146,6 +147,7 @@ public readonly partial struct PainlessContextSetupDescriptor
 	}
 
 	/// <include file="PainlessContextSetup.g.xml" path="doc/member[@key='_global.scripts_painless_execute.PainlessContextSetup#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.ScriptsPainlessExecute.PainlessContextSetupDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;

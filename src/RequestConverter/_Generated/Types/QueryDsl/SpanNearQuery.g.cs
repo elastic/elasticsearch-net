@@ -35,7 +35,7 @@ public partial class SpanNearQuery : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorParams("Clauses", Clauses, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.QueryDsl.SpanQuery>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Clauses", Clauses, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.QueryDsl.SpanQuery>"); w.Write("()"); });
 			}
 
 			if (InOrder is not null)

@@ -122,9 +122,9 @@ public readonly partial struct DictionaryDecompounderTokenFilterDescriptor
 	}
 
 	/// <include file="DictionaryDecompounderTokenFilter.g.xml" path="doc/member[@key='_types.analysis.DictionaryDecompounderTokenFilter#word_list']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.DictionaryDecompounderTokenFilterDescriptor WordList(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.DictionaryDecompounderTokenFilterDescriptor WordList(params string[]? values)
 	{
-		Instance.WordList = [.. values];
+		Instance.WordList = values is null ? null : [.. values];
 		return this;
 	}
 

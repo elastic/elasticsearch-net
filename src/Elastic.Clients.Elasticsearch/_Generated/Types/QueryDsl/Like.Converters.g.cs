@@ -32,7 +32,7 @@ public sealed partial class LikeConverter : System.Text.Json.Serialization.JsonC
 		{
 			1 => new Elastic.Clients.Elasticsearch.QueryDsl.Like(reader.ReadValue<string>(options, null)),
 			2 => new Elastic.Clients.Elasticsearch.QueryDsl.Like(reader.ReadValue<Elastic.Clients.Elasticsearch.QueryDsl.LikeDocument>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.QueryDsl.Like)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.QueryDsl.Like)}'.")
 		};
 	}
 

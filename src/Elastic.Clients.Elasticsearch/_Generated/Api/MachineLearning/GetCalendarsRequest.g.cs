@@ -121,6 +121,7 @@ public readonly partial struct GetCalendarsRequestDescriptor
 	}
 
 	/// <include file="GetCalendarsRequest.g.xml" path="doc/member[@key='ml.get_calendars.Request#page']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.GetCalendarsRequestDescriptor Page(Elastic.Clients.Elasticsearch.MachineLearning.Page? value)
 	{
 		Instance.Page = value;
@@ -189,6 +190,7 @@ public readonly partial struct GetCalendarsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.GetCalendarsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

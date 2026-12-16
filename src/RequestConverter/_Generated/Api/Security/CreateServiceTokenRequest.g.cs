@@ -23,34 +23,75 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Security;
 
-public partial class CreateServiceTokenRequest : RequestConverter.ICodeFormattable
+public partial class CreateServiceTokenRequest : RequestConverter.IClientCallFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		using var _objectInitializer = writer.ForceObjectInitializer();
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Security.CreateServiceTokenRequest", false);
-		if (Name is not null)
+		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
-			initializer.Property("Name");
-			Name.FormatCode(writer);
+			writer.Write("new ");
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Security.CreateServiceTokenRequestDescriptor");
+			writer.Write("(");
+			FormatDescriptorHeadArguments(writer);
+			writer.Write(")");
+			FormatDescriptorChain(writer);
 		}
-
+		else
 		{
-			initializer.Property("Namespace");
+			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Security.CreateServiceTokenRequest", false);
+			if (Name is not null)
+			{
+				initializer.Property("Name");
+				Name.FormatCode(writer);
+			}
+
+			{
+				initializer.Property("Namespace");
+				writer.WriteString(Namespace);
+			}
+
+			{
+				initializer.Property("Service");
+				writer.WriteString(Service);
+			}
+
+			if (Refresh is not null)
+			{
+				initializer.Property("Refresh");
+				Elastic.Clients.Elasticsearch.RefreshCodeFormatter.FormatCode(Refresh.Value, writer);
+			}
+
+			initializer.Dispose();
+		}
+	}
+
+	public void FormatDescriptorHeadArguments(RequestConverter.CodeWriter writer)
+	{
+		writer.WriteInlineArgumentLabel("@namespace");
+		{
+			using var _oi = writer.ForceObjectInitializer();
 			writer.WriteString(Namespace);
 		}
 
+		writer.Write(", ");
+		writer.WriteInlineArgumentLabel("service");
 		{
-			initializer.Property("Service");
+			using var _oi = writer.ForceObjectInitializer();
 			writer.WriteString(Service);
+		}
+	}
+
+	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
+	{
+		using var _chainIndent = writer.Indent();
+		if (Name is not null)
+		{
+			writer.WriteFluentCall("Name", (w) => { Name.FormatCode(w); });
 		}
 
 		if (Refresh is not null)
 		{
-			initializer.Property("Refresh");
-			Elastic.Clients.Elasticsearch.RefreshCodeFormatter.FormatCode(Refresh.Value, writer);
+			writer.WriteFluentCall("Refresh", (w) => { Elastic.Clients.Elasticsearch.RefreshCodeFormatter.FormatCode(Refresh.Value, w); });
 		}
-
-		initializer.Dispose();
 	}
 }
