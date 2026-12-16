@@ -162,6 +162,7 @@ public readonly partial struct DeleteComponentTemplateRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Cluster.DeleteComponentTemplateRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

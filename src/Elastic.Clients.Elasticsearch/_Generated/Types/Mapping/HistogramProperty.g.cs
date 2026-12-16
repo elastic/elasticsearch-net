@@ -77,6 +77,7 @@ public readonly partial struct HistogramPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.HistogramPropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -102,6 +103,7 @@ public readonly partial struct HistogramPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="HistogramProperty.g.xml" path="doc/member[@key='_types.mapping.HistogramProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.HistogramPropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -129,6 +131,7 @@ public readonly partial struct HistogramPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.HistogramPropertyDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -193,6 +196,7 @@ public readonly partial struct HistogramPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.HistogramPropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -224,6 +228,7 @@ public readonly partial struct HistogramPropertyDescriptor
 	}
 
 	/// <include file="HistogramProperty.g.xml" path="doc/member[@key='_types.mapping.HistogramProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.HistogramPropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -251,6 +256,7 @@ public readonly partial struct HistogramPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.HistogramPropertyDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;

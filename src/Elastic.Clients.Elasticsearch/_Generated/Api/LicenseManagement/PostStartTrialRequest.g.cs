@@ -159,6 +159,7 @@ public readonly partial struct PostStartTrialRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.LicenseManagement.PostStartTrialRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

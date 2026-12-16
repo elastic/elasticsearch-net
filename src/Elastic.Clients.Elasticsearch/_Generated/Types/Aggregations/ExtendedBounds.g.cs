@@ -65,6 +65,7 @@ public readonly partial struct ExtendedBoundsOfFieldDateMathDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.ExtendedBounds<Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath>(Elastic.Clients.Elasticsearch.Aggregations.ExtendedBoundsOfFieldDateMathDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="ExtendedBounds.g.xml" path="doc/member[@key='_types.aggregations.ExtendedBounds#max']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ExtendedBoundsOfFieldDateMathDescriptor Max(Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath? value)
 	{
 		Instance.Max = value;
@@ -86,6 +87,7 @@ public readonly partial struct ExtendedBoundsOfFieldDateMathDescriptor
 	}
 
 	/// <include file="ExtendedBounds.g.xml" path="doc/member[@key='_types.aggregations.ExtendedBounds#min']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ExtendedBoundsOfFieldDateMathDescriptor Min(Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath? value)
 	{
 		Instance.Min = value;

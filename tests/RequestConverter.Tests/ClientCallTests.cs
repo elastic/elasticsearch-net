@@ -4,6 +4,10 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 
 using Xunit;
 
@@ -94,7 +98,7 @@ public sealed class ClientCallTests
 	{
 		var result = Convert("esql.query", """{"query":"FROM library"}""", new FormattingOptions());
 
-		Assert.Equal(new ClientCallInfo("Esql", "Query", 0, 0), result.ClientCall);
+		Assert.Equal(new ClientCallInfo("Esql", "Query", 0, 0, 1, false), result.ClientCall);
 	}
 
 	[Fact]
@@ -246,6 +250,18 @@ public sealed class ClientCallTests
 		Assert.Equal("var response = await client.SearchAsync<JsonElement>();", result.Code);
 	}
 
+	// The body of this request is one optional value, the index template. An empty object read as the body would be
+	// a template that the input does not have.
+	[Fact]
+	public void Absent_value_body_stays_absent()
+	{
+		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("indices.simulate_index_template", null, options,
+			new Dictionary<string, string> { ["name"] = "my-index-000001" });
+
+		Assert.Equal("var response = await client.Indices.SimulateIndexTemplateAsync(name: \"my-index-000001\");", result.Code);
+	}
+
 	[Fact]
 	public void Inline_descriptor_falls_back_to_the_request_form_for_bulk()
 	{
@@ -313,14 +329,24 @@ public sealed class ClientCallTests
 	}
 
 	[Fact]
-	public void Inline_descriptor_falls_back_without_a_matching_descriptor_overload()
+	public void Inline_descriptor_hoists_only_the_required_path_arguments()
 	{
 		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
-		var result = Convert("put_script", """{"script":{"lang":"painless","source":"ctx._source.counter += 1"}}""", options,
-			new Dictionary<string, string> { ["id"] = "my-script" });
+		var result = Convert("delete", "{}", options,
+			new Dictionary<string, string> { ["index"] = "books", ["id"] = "1" });
 
-		Assert.StartsWith("var response = await client\n    .PutScriptAsync(new PutScriptRequest", result.Code, StringComparison.Ordinal);
-		Assert.DoesNotContain(" => ", result.Code, StringComparison.Ordinal);
+		Assert.Equal("var response = await client.DeleteAsync(index: \"books\", id: \"1\");", result.Code);
+	}
+
+	[Fact]
+	public void Inline_descriptor_writes_an_optional_path_parameter_in_the_chain()
+	{
+		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("delete", "{}", options,
+			new Dictionary<string, string> { ["index"] = "books", ["id"] = "1", ["_slice"] = "s1" });
+
+		Assert.StartsWith("var response = await client\n    .DeleteAsync(index: \"books\", id: \"1\", ", result.Code, StringComparison.Ordinal);
+		Assert.Contains(".RouteSlice(\"s1\")", result.Code, StringComparison.Ordinal);
 	}
 
 	[Fact]
@@ -346,5 +372,200 @@ public sealed class ClientCallTests
 		var result = Convert("search", """{"query":{"match_all":{}}}""", options);
 
 		Assert.StartsWith("var response = await client\n    .SearchAsync<MyDocument>(", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Inline_descriptor_typed_document_mode_names_the_typed_descriptor_overload()
+	{
+		var options = new FormattingOptions
+		{
+			ClientCallFormat = ClientCallFormat.Inline,
+			SyntaxMode = SyntaxMode.Descriptor,
+			UseStronglyTypedDocument = true
+		};
+		var result = Convert("delete_by_query", """{"query":{"term":{"user.id":"kimchy"}}}""", options,
+			new Dictionary<string, string> { ["index"] = "my-index-000001" });
+
+		Assert.StartsWith("var response = await client\n    .DeleteByQueryAsync<MyDocument>(indices: ", result.Code,
+			StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Inline_descriptor_typed_document_mode_keeps_the_plain_overload_without_a_lambda()
+	{
+		var options = new FormattingOptions
+		{
+			ClientCallFormat = ClientCallFormat.Inline,
+			SyntaxMode = SyntaxMode.Descriptor,
+			UseStronglyTypedDocument = true
+		};
+		var result = Convert("delete_by_query", "{}", options,
+			new Dictionary<string, string> { ["index"] = "my-index-000001" });
+
+		Assert.StartsWith("var response = await client.DeleteByQueryAsync(indices: ", result.Code,
+			StringComparison.Ordinal);
+	}
+
+	// The parameterless constructor of the typed analyze descriptor takes the index from the document type, so the
+	// client would send this request to the default index of its settings, or throw when the settings have none.
+	[Fact]
+	public void Typed_descriptor_without_an_index_sets_the_index_to_null()
+	{
+		var options = new FormattingOptions
+		{
+			ClientCallFormat = ClientCallFormat.Inline,
+			SyntaxMode = SyntaxMode.Descriptor,
+			UseStronglyTypedDocument = true
+		};
+		var result = Convert("indices.analyze", """{"analyzer":"standard","text":"x"}""", options);
+
+		Assert.StartsWith(
+			"var response = await client.Indices\n"
+			+ "    .AnalyzeAsync<MyDocument>(d1 => d1\n"
+			+ "        .Index(null)\n"
+			+ "        .Analyzer(\"standard\")",
+			result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Typed_descriptor_with_an_index_keeps_the_index()
+	{
+		var options = new FormattingOptions
+		{
+			ClientCallFormat = ClientCallFormat.Inline,
+			SyntaxMode = SyntaxMode.Descriptor,
+			UseStronglyTypedDocument = true
+		};
+		var result = Convert("indices.analyze", """{"analyzer":"standard","text":"x"}""", options,
+			new Dictionary<string, string> { ["index"] = "my-index" });
+
+		Assert.Contains(".Index(\"my-index\")", result.Code, StringComparison.Ordinal);
+		Assert.DoesNotContain(".Index(null)", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Descriptor_without_the_document_type_writes_no_index()
+	{
+		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("indices.analyze", """{"analyzer":"standard","text":"x"}""", options);
+
+		Assert.DoesNotContain(".Index(", result.Code, StringComparison.Ordinal);
+	}
+
+	// The client has no mget overload on a plain descriptor, so the string mode builds the typed descriptor too.
+	[Fact]
+	public void Descriptor_overload_with_the_document_type_sets_the_index_to_null_in_string_mode()
+	{
+		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("mget", """{"docs":[{"_index":"my-index","_id":"1"}]}""", options);
+
+		Assert.StartsWith(
+			"var response = await client\n"
+			+ "    .MultiGetAsync<JsonElement>(d1 => d1\n"
+			+ "        .Index(null)\n"
+			+ "        .Docs(",
+			result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Standalone_typed_descriptor_without_an_index_sets_the_index_to_null()
+	{
+		var options = new FormattingOptions { SyntaxMode = SyntaxMode.Descriptor, UseStronglyTypedDocument = true };
+		var result = Convert("indices.analyze", """{"analyzer":"standard","text":"x"}""", options);
+
+		Assert.StartsWith(
+			"new AnalyzeIndexRequestDescriptor<MyDocument>()\n"
+			+ "    .Index(null)\n"
+			+ "    .Analyzer(\"standard\")",
+			result.Code, StringComparison.Ordinal);
+	}
+
+	// The setter has a params overload of lambdas and one of values. A lambda beside a value matches neither (CS1729),
+	// and a target-typed new() matches both (CS0121). A list that fits on one line also closes on that line.
+	[Theory]
+	[InlineData(
+		"""{"aggs":{"r":{"range":{"field":"price","ranges":[{"to":100},{}]}}}}""",
+		".Ranges(new AggregationRange()\n"
+		+ "                {\n"
+		+ "                    To = 100d\n"
+		+ "                }, new AggregationRange()\n"
+		+ "                )")]
+	[InlineData(
+		"""{"aggs":{"r":{"range":{"field":"price","ranges":[{}]}}}}""",
+		".Ranges(new AggregationRange())")]
+	public void Descriptor_params_list_with_an_empty_item_writes_each_item_as_a_value(string body, string expected)
+	{
+		var options = new FormattingOptions { SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("search", body, options);
+
+		Assert.Contains(expected, result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Descriptor_keeps_the_cast_for_a_null_where_the_dictionary_value_is_not_nullable()
+	{
+		var options = new FormattingOptions { ClientCallFormat = ClientCallFormat.Inline, SyntaxMode = SyntaxMode.Descriptor };
+		var result = Convert("search", """{"runtime_mappings":{"day_of_week":null}}""", options);
+
+		Assert.Contains(".Add(\"day_of_week\", (RuntimeField)null!)", result.Code, StringComparison.Ordinal);
+	}
+
+	// A params list probes its items before it writes them, and the probe writes the lists nested in those items. When a
+	// probe decides a nested list again, the time doubles per level, and 60 levels take years. Decided once per list, they
+	// take milliseconds, so only the doubling reaches the bound of 30 s. The conversion runs on a thread of its own, so
+	// the test fails at the bound instead of hanging the run.
+	[Fact]
+	public async Task Descriptor_mode_converts_params_lists_nested_60_deep_within_the_bound()
+	{
+		var body = """{"query":"""
+			+ string.Concat(Enumerable.Repeat("""{"bool":{"must":[""", 60))
+			+ """{"term":{"user":"kimchy"}}"""
+			+ string.Concat(Enumerable.Repeat("]}}", 60))
+			+ "}";
+		var options = new FormattingOptions { SyntaxMode = SyntaxMode.Descriptor };
+
+		var conversion = Task.Factory.StartNew(() => Convert("search", body, options),
+			CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+		var result = await conversion.WaitAsync(TimeSpan.FromSeconds(30));
+
+		Assert.Equal(60, Regex.Matches(result.Code, @"\.Must\(").Count);
+	}
+
+	[Fact]
+	public void Rerank_input_of_objects_takes_the_object_arm()
+	{
+		var result = Convert("inference.rerank",
+			"""{"query":"q","input":[{"type":"image","format":"url","value":"https://example.com/1.jpg"}]}""",
+			new FormattingOptions(), new Dictionary<string, string> { ["inference_id"] = "r" });
+
+		Assert.Contains("RerankInputObject", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Rerank_input_of_one_object_takes_the_object_arm()
+	{
+		var result = Convert("inference.rerank",
+			"""{"query":"q","input":{"type":"image","format":"url","value":"https://example.com/1.jpg"}}""",
+			new FormattingOptions(), new Dictionary<string, string> { ["inference_id"] = "r" });
+
+		Assert.Contains("RerankInputObject", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Rerank_input_of_texts_takes_the_text_arm()
+	{
+		var result = Convert("inference.rerank", """{"query":"q","input":["a","b"]}""",
+			new FormattingOptions(), new Dictionary<string, string> { ["inference_id"] = "r" });
+
+		Assert.Contains("new string[] { \"a\", \"b\" }", result.Code, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void Rerank_input_of_one_text_takes_the_text_arm()
+	{
+		var result = Convert("inference.rerank", """{"query":"q","input":"a"}""",
+			new FormattingOptions(), new Dictionary<string, string> { ["inference_id"] = "r" });
+
+		Assert.Contains("Input = new string[] { \"a\" }", result.Code, StringComparison.Ordinal);
 	}
 }

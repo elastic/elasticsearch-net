@@ -31,7 +31,7 @@ public partial class Queries : RequestConverter.ICodeFormattable
 		{
 			if (Cache is not null)
 			{
-				writer.WriteFluentDescriptorCall("Cache", (w) => { Cache.FormatCode(w); }, (w) => { Cache.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Cache", (w) => { Cache.FormatCode(w); }, true);
 			}
 		}
 		else

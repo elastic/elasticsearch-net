@@ -23,47 +23,105 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Prometheus;
 
-public partial class LabelValuesRequest : RequestConverter.ICodeFormattable
+public partial class LabelValuesRequest : RequestConverter.IClientCallFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		using var _objectInitializer = writer.ForceObjectInitializer();
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Prometheus.LabelValuesRequest", false);
+		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
+		{
+			if (writer.Options.UseStronglyTypedDocument)
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Prometheus.LabelValuesRequestDescriptor<TDocument>");
+			}
+			else
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Prometheus.LabelValuesRequestDescriptor");
+			}
+
+			writer.Write("(");
+			FormatDescriptorHeadArguments(writer);
+			writer.Write(")");
+			FormatDescriptorChain(writer);
+		}
+		else
+		{
+			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Prometheus.LabelValuesRequest", false);
+			if (Index is not null)
+			{
+				initializer.Property("Index");
+				Index.FormatCode(writer);
+			}
+
+			{
+				initializer.Property("Name");
+				writer.WriteString(Name);
+			}
+
+			if (End is not null)
+			{
+				initializer.Property("End");
+				writer.WriteString(End);
+			}
+
+			if (Limit is not null)
+			{
+				initializer.Property("Limit");
+				writer.WriteValue(Limit.Value);
+			}
+
+			if (Match is not null)
+			{
+				initializer.Property("Match");
+				writer.WriteInlineList(Match, (w, item) => { w.WriteString(item); });
+			}
+
+			if (Start is not null)
+			{
+				initializer.Property("Start");
+				writer.WriteString(Start);
+			}
+
+			initializer.Dispose();
+		}
+	}
+
+	public void FormatDescriptorHeadArguments(RequestConverter.CodeWriter writer)
+	{
+		writer.WriteInlineArgumentLabel("name");
+		{
+			using var _oi = writer.ForceObjectInitializer();
+			writer.WriteString(Name);
+		}
+	}
+
+	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
+	{
+		using var _chainIndent = writer.Indent();
 		if (Index is not null)
 		{
-			initializer.Property("Index");
-			Index.FormatCode(writer);
-		}
-
-		{
-			initializer.Property("Name");
-			writer.WriteString(Name);
+			writer.WriteFluentCall("Index", (w) => { Index.FormatCode(w); });
 		}
 
 		if (End is not null)
 		{
-			initializer.Property("End");
-			writer.WriteString(End);
+			writer.WriteFluentCall("End", (w) => { w.WriteString(End); });
 		}
 
 		if (Limit is not null)
 		{
-			initializer.Property("Limit");
-			writer.WriteValue(Limit.Value);
+			writer.WriteFluentCall("Limit", (w) => { w.WriteValue(Limit.Value); });
 		}
 
 		if (Match is not null)
 		{
-			initializer.Property("Match");
-			writer.WriteInlineList(Match, (w, item) => { w.WriteString(item); });
+			writer.WriteFluentParams("Match", Match, (w, item) => { w.WriteString(item); });
 		}
 
 		if (Start is not null)
 		{
-			initializer.Property("Start");
-			writer.WriteString(Start);
+			writer.WriteFluentCall("Start", (w) => { w.WriteString(Start); });
 		}
-
-		initializer.Dispose();
 	}
 }

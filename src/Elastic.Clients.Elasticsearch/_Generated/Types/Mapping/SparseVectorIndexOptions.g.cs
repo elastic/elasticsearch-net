@@ -72,6 +72,7 @@ public readonly partial struct SparseVectorIndexOptionsDescriptor
 	}
 
 	/// <include file="SparseVectorIndexOptions.g.xml" path="doc/member[@key='_types.mapping.SparseVectorIndexOptions#pruning_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SparseVectorIndexOptionsDescriptor PruningConfig(Elastic.Clients.Elasticsearch.TokenPruningConfig? value)
 	{
 		Instance.PruningConfig = value;

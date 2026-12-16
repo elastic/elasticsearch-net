@@ -71,9 +71,9 @@ public readonly partial struct MappingCharFilterDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.MappingCharFilterDescriptor Mappings(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.MappingCharFilterDescriptor Mappings(params string[]? values)
 	{
-		Instance.Mappings = [.. values];
+		Instance.Mappings = values is null ? null : [.. values];
 		return this;
 	}
 

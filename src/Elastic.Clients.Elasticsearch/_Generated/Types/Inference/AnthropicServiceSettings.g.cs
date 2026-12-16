@@ -89,6 +89,7 @@ public readonly partial struct AnthropicServiceSettingsDescriptor
 	}
 
 	/// <include file="AnthropicServiceSettings.g.xml" path="doc/member[@key='inference._types.AnthropicServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.AnthropicServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

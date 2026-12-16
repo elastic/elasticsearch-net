@@ -76,6 +76,7 @@ public readonly partial struct ScriptSortDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ScriptSortDescriptor<TDocument> Nested(Elastic.Clients.Elasticsearch.NestedSortValue? value)
 	{
 		Instance.Nested = value;
@@ -153,6 +154,7 @@ public readonly partial struct ScriptSortDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ScriptSortDescriptor Nested(Elastic.Clients.Elasticsearch.NestedSortValue? value)
 	{
 		Instance.Nested = value;

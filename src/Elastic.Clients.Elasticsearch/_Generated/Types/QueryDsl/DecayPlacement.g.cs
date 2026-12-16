@@ -147,6 +147,7 @@ public readonly partial struct DecayPlacementOfGeoLocationStringDescriptor
 	}
 
 	/// <include file="DecayPlacement.g.xml" path="doc/member[@key='_types.query_dsl.DecayPlacement#origin']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.DecayPlacementOfGeoLocationStringDescriptor Origin(Elastic.Clients.Elasticsearch.GeoLocation? value)
 	{
 		Instance.Origin = value;

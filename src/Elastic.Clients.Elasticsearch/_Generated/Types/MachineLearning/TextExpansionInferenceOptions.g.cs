@@ -75,6 +75,7 @@ public readonly partial struct TextExpansionInferenceOptionsDescriptor
 	}
 
 	/// <include file="TextExpansionInferenceOptions.g.xml" path="doc/member[@key='ml._types.TextExpansionInferenceOptions#tokenization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.TextExpansionInferenceOptionsDescriptor Tokenization(Elastic.Clients.Elasticsearch.MachineLearning.TokenizationConfig? value)
 	{
 		Instance.Tokenization = value;
@@ -88,6 +89,7 @@ public readonly partial struct TextExpansionInferenceOptionsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.TextExpansionInferenceOptionsDescriptor Vocabulary(Elastic.Clients.Elasticsearch.MachineLearning.Vocabulary? value)
 	{
 		Instance.Vocabulary = value;

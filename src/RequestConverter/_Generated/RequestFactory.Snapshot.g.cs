@@ -25,7 +25,7 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotCleanupRepository(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotCleanupRepository(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Snapshot.CleanupRepositoryRequest>(serializer, body, "snapshot.cleanup_repository");
 		if (pathParameters is not null)
@@ -94,7 +94,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotClone(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotClone(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Snapshot.CloneSnapshotRequest>(serializer, body, "snapshot.clone");
 		if (pathParameters is not null)
@@ -168,7 +168,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotCreate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotCreate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Snapshot.CreateSnapshotRequest>(serializer, body, "snapshot.create");
 		if (pathParameters is not null)
@@ -243,7 +243,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotCreateRepository(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotCreateRepository(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Snapshot.CreateRepositoryRequest>(serializer, body, "snapshot.create_repository");
 		if (pathParameters is not null)
@@ -319,7 +319,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotDelete(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotDelete(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Snapshot.DeleteSnapshotRequest>(serializer, body, "snapshot.delete");
 		if (pathParameters is not null)
@@ -394,7 +394,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotDeleteRepository(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotDeleteRepository(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Snapshot.DeleteRepositoryRequest>(serializer, body, "snapshot.delete_repository");
 		if (pathParameters is not null)
@@ -463,7 +463,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotGet(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotGet(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Snapshot.GetSnapshotRequest>(serializer, body, "snapshot.get");
 		if (pathParameters is not null)
@@ -630,7 +630,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotGetRepository(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotGetRepository(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Snapshot.GetRepositoryRequest>(serializer, body, "snapshot.get_repository");
 		if (pathParameters is not null)
@@ -700,7 +700,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotRepositoryAnalyze(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotRepositoryAnalyze(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Snapshot.RepositoryAnalyzeRequest>(serializer, body, "snapshot.repository_analyze");
 		if (pathParameters is not null)
@@ -846,7 +846,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotRepositoryVerifyIntegrity(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotRepositoryVerifyIntegrity(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Snapshot.RepositoryVerifyIntegrityRequest>(serializer, body, "snapshot.repository_verify_integrity");
 		if (pathParameters is not null)
@@ -957,7 +957,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotRestore(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotRestore(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Snapshot.RestoreRequest>(serializer, body, "snapshot.restore");
 		if (pathParameters is not null)
@@ -1032,7 +1032,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotStatus(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotStatus(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Snapshot.SnapshotStatusRequest>(serializer, body, "snapshot.status");
 		if (pathParameters is not null)
@@ -1109,7 +1109,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotVerifyRepository(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSnapshotVerifyRepository(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Snapshot.VerifyRepositoryRequest>(serializer, body, "snapshot.verify_repository");
 		if (pathParameters is not null)

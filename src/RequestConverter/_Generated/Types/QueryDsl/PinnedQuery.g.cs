@@ -35,7 +35,7 @@ public partial class PinnedQuery : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Organic", (w) => { Organic.FormatCode(w); }, (w) => { Organic.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Organic", (w) => { Organic.FormatCode(w); }, true);
 			}
 
 			if (QueryName is not null)
@@ -45,7 +45,7 @@ public partial class PinnedQuery : RequestConverter.ICodeFormattable
 
 			if (Docs is not null)
 			{
-				writer.WriteFluentDescriptorParams("Docs", Docs, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.QueryDsl.PinnedDoc>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Docs", Docs, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.QueryDsl.PinnedDoc>"); w.Write("()"); });
 			}
 
 			if (Ids is not null)

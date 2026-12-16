@@ -32,7 +32,7 @@ public sealed partial class MultiGetResponseItemConverter<TDocument> : System.Te
 		{
 			1 => new Elastic.Clients.Elasticsearch.Core.MGet.MultiGetResponseItem<TDocument>(reader.ReadValue<Elastic.Clients.Elasticsearch.Core.Get.GetResult<TDocument>>(options, null)),
 			2 => new Elastic.Clients.Elasticsearch.Core.MGet.MultiGetResponseItem<TDocument>(reader.ReadValue<Elastic.Clients.Elasticsearch.Core.MGet.MultiGetError>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Core.MGet.MultiGetResponseItem<TDocument>)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Core.MGet.MultiGetResponseItem<TDocument>)}'.")
 		};
 	}
 

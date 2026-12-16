@@ -62,6 +62,7 @@ public readonly partial struct DataStreamOptionsTemplateDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptionsTemplateDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptionsTemplate instance) => new Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptionsTemplateDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptionsTemplate(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptionsTemplateDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptionsTemplateDescriptor FailureStore(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamFailureStoreTemplate? value)
 	{
 		Instance.FailureStore = value;

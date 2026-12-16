@@ -91,6 +91,7 @@ public readonly partial struct DataframeEvaluationClassificationDescriptor<TDocu
 	}
 
 	/// <include file="DataframeEvaluationClassification.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationClassification#metrics']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationDescriptor<TDocument> Metrics(Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationMetrics? value)
 	{
 		Instance.Metrics = value;
@@ -183,6 +184,7 @@ public readonly partial struct DataframeEvaluationClassificationDescriptor
 	}
 
 	/// <include file="DataframeEvaluationClassification.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationClassification#metrics']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationDescriptor Metrics(Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationMetrics? value)
 	{
 		Instance.Metrics = value;

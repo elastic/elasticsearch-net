@@ -149,6 +149,7 @@ public readonly partial struct PutUserRequestDescriptor
 	}
 
 	/// <include file="PutUserRequest.g.xml" path="doc/member[@key='security.put_user.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutUserRequestDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -198,9 +199,9 @@ public readonly partial struct PutUserRequestDescriptor
 	}
 
 	/// <include file="PutUserRequest.g.xml" path="doc/member[@key='security.put_user.Request#roles']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutUserRequestDescriptor Roles(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.PutUserRequestDescriptor Roles(params string[]? values)
 	{
-		Instance.Roles = [.. values];
+		Instance.Roles = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -247,6 +248,7 @@ public readonly partial struct PutUserRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutUserRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

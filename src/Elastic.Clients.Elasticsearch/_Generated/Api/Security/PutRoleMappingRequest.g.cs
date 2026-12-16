@@ -130,6 +130,7 @@ public readonly partial struct PutRoleMappingRequestDescriptor
 	}
 
 	/// <include file="PutRoleMappingRequest.g.xml" path="doc/member[@key='security.put_role_mapping.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -165,13 +166,14 @@ public readonly partial struct PutRoleMappingRequestDescriptor
 	}
 
 	/// <include file="PutRoleMappingRequest.g.xml" path="doc/member[@key='security.put_role_mapping.Request#roles']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor Roles(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor Roles(params string[]? values)
 	{
-		Instance.Roles = [.. values];
+		Instance.Roles = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="PutRoleMappingRequest.g.xml" path="doc/member[@key='security.put_role_mapping.Request#role_templates']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor RoleTemplates(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.RoleTemplate>? value)
 	{
 		Instance.RoleTemplates = value;
@@ -179,9 +181,10 @@ public readonly partial struct PutRoleMappingRequestDescriptor
 	}
 
 	/// <include file="PutRoleMappingRequest.g.xml" path="doc/member[@key='security.put_role_mapping.Request#role_templates']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor RoleTemplates(params Elastic.Clients.Elasticsearch.Security.RoleTemplate[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor RoleTemplates(params Elastic.Clients.Elasticsearch.Security.RoleTemplate[]? values)
 	{
-		Instance.RoleTemplates = [.. values];
+		Instance.RoleTemplates = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -199,6 +202,7 @@ public readonly partial struct PutRoleMappingRequestDescriptor
 	}
 
 	/// <include file="PutRoleMappingRequest.g.xml" path="doc/member[@key='security.put_role_mapping.Request#rules']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor Rules(Elastic.Clients.Elasticsearch.Security.RoleMappingRule? value)
 	{
 		Instance.Rules = value;
@@ -225,9 +229,9 @@ public readonly partial struct PutRoleMappingRequestDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor RunAs(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor RunAs(params string[]? values)
 	{
-		Instance.RunAs = [.. values];
+		Instance.RunAs = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -274,6 +278,7 @@ public readonly partial struct PutRoleMappingRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -335,6 +340,7 @@ public readonly partial struct PutRoleMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleMappingRequest.g.xml" path="doc/member[@key='security.put_role_mapping.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor<TDocument> Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -370,13 +376,14 @@ public readonly partial struct PutRoleMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleMappingRequest.g.xml" path="doc/member[@key='security.put_role_mapping.Request#roles']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor<TDocument> Roles(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor<TDocument> Roles(params string[]? values)
 	{
-		Instance.Roles = [.. values];
+		Instance.Roles = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="PutRoleMappingRequest.g.xml" path="doc/member[@key='security.put_role_mapping.Request#role_templates']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor<TDocument> RoleTemplates(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.RoleTemplate>? value)
 	{
 		Instance.RoleTemplates = value;
@@ -384,9 +391,10 @@ public readonly partial struct PutRoleMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleMappingRequest.g.xml" path="doc/member[@key='security.put_role_mapping.Request#role_templates']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor<TDocument> RoleTemplates(params Elastic.Clients.Elasticsearch.Security.RoleTemplate[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor<TDocument> RoleTemplates(params Elastic.Clients.Elasticsearch.Security.RoleTemplate[]? values)
 	{
-		Instance.RoleTemplates = [.. values];
+		Instance.RoleTemplates = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -404,6 +412,7 @@ public readonly partial struct PutRoleMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleMappingRequest.g.xml" path="doc/member[@key='security.put_role_mapping.Request#rules']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor<TDocument> Rules(Elastic.Clients.Elasticsearch.Security.RoleMappingRule? value)
 	{
 		Instance.Rules = value;
@@ -423,9 +432,9 @@ public readonly partial struct PutRoleMappingRequestDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor<TDocument> RunAs(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor<TDocument> RunAs(params string[]? values)
 	{
-		Instance.RunAs = [.. values];
+		Instance.RunAs = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -472,6 +481,7 @@ public readonly partial struct PutRoleMappingRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

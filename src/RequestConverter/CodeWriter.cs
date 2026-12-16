@@ -63,7 +63,23 @@ public sealed class CodeWriter
 	// WriteInlineArgumentLabel.
 	private bool _inlineArgumentLabels;
 
-	public CodeWriter(FormattingOptions? options = null) => Options = options ?? FormattingOptions.Default;
+	// Whether WriteFluentDescriptorParams writes a list as values, keyed by the list object and shared with each probe
+	// writer created from this writer. A probe of a list writes the lists nested in its items, so a list decided again in
+	// each enclosing probe would double the work per level of nesting. Each decision is made by fresh probe writers in
+	// descriptor mode, so it depends on the list alone and holds wherever the same list is written.
+	private readonly Dictionary<object, bool> _paramsListsAsValues;
+
+	public CodeWriter(FormattingOptions? options = null)
+	{
+		Options = options ?? FormattingOptions.Default;
+		_paramsListsAsValues = new(ReferenceEqualityComparer.Instance);
+	}
+
+	private CodeWriter(CodeWriter owner)
+	{
+		Options = owner.Options;
+		_paramsListsAsValues = owner._paramsListsAsValues;
+	}
 
 	public FormattingOptions Options { get; }
 
@@ -253,6 +269,24 @@ public sealed class CodeWriter
 
 	/// <inheritdoc cref="WriteValue(object?)"/>
 	public CodeWriter WriteValue<T>(T value) => WriteValue((object?)value);
+
+	/// <summary>
+	/// Writes <c>null</c> when <paramref name="value"/> is <c>null</c>, and calls <paramref name="write"/> with the value
+	/// otherwise. A request can give a JSON <c>null</c> as the value of a pair or of a dictionary entry, for example to
+	/// remove a runtime field from a mapping, and the generated writers of most types read a member of the value. A
+	/// request can also leave an optional path value unset, for example the id of <c>POST /idx/_doc</c>, and the head
+	/// argument that carries it is positional, so it cannot be left out and is written as <c>null</c>.
+	/// <typeparamref name="T"/> has no constraint, so the generated code passes a class, a struct and a nullable value
+	/// type through the same call.
+	/// </summary>
+	public CodeWriter WriteNullOr<T>(T value, Action<CodeWriter, T> write)
+	{
+		if (value is null)
+			return Write("null");
+
+		write(this, value);
+		return this;
+	}
 
 	/// <summary>
 	/// Whether <paramref name="value"/> should be rendered as a property assignment. Filters out
@@ -672,6 +706,15 @@ public sealed class CodeWriter
 	public string CurrentDescriptorParameter => "d" + _descriptorDepth;
 
 	/// <summary>
+	/// Whether the request descriptor chain being written extends a descriptor with a document type parameter. The
+	/// parameterless constructor of some of these descriptors takes the index from the document type, for example that of
+	/// <c>AnalyzeIndexRequestDescriptor&lt;TDocument&gt;</c>, so the generated chain of such a request writes
+	/// <c>.Index(null)</c> when the request has no index. The descriptor-mode <c>FormatCode</c> of such a request sets
+	/// this when it writes that descriptor, and the inline client call sets it for the overload that it names.
+	/// </summary>
+	internal bool ChainDescriptorHasDocumentType { get; set; }
+
+	/// <summary>
 	/// Writes one fluent call <c>.<paramref name="method"/>(args)</c> on its own line at the current indent, so a chain
 	/// reads one call per line. <paramref name="writeArgs"/> emits the argument list (omit for a no-arg call). Arguments
 	/// are value-position, so they render in object-initializer mode by default; pass
@@ -759,25 +802,26 @@ public sealed class CodeWriter
 	/// <c>.<paramref name="method"/>(dN =&gt; dN.A(..).B(..))</c>. <paramref name="writeBody"/> emits the nested chain
 	/// (typically a nested value's <c>FormatCode</c>), which appends onto the fresh parameter <c>dN</c> allocated by
 	/// nesting depth so lambdas never shadow. When the body emits nothing (an empty nested object, e.g. a no-field
-	/// variant), the identity lambda <c>dN =&gt; dN</c> would be invalid C#: if <paramref name="writeEmpty"/> is supplied it
-	/// emits that argument instead (the value form, for a setter with no no-arg overload), otherwise this collapses to the
-	/// no-arg overload <c>.<paramref name="method"/>()</c> (which exists for a configurable-optional member).
+	/// variant), the identity lambda <c>dN =&gt; dN</c> would be invalid C#: if <paramref name="writeValueWhenEmpty"/> is
+	/// set, this calls <paramref name="writeBody"/> again in object-initializer mode, where it emits the value form (for a
+	/// setter with no no-arg overload), otherwise this collapses to the no-arg overload <c>.<paramref name="method"/>()</c>
+	/// (which exists for a configurable-optional member).
 	/// </summary>
-	public CodeWriter WriteFluentDescriptorCall(string method, Action<CodeWriter> writeBody, Action<CodeWriter>? writeEmpty = null)
+	public CodeWriter WriteFluentDescriptorCall(string method, Action<CodeWriter> writeBody, bool writeValueWhenEmpty = false)
 	{
 		WriteLine();
 		Write(".").Write(method).Write("(");
 
 		if (!TryWriteDescriptorLambda(_builder.Length, writeBody, out var multiline))
 		{
-			if (writeEmpty is not null)
+			if (writeValueWhenEmpty)
 			{
 				// The empty fallback is a value argument to a setter that also has an Action<Descriptor>
 				// overload, so it must render as an object-initializer value with an explicit constructor
 				// (a target-typed new() would be ambiguous, CS0121).
 				using var _oi = ForceObjectInitializer();
 				using var _ec = ForceExplicitConstructor();
-				writeEmpty(this);
+				writeBody(this);
 			}
 
 			return Write(")");
@@ -791,13 +835,13 @@ public sealed class CodeWriter
 
 	/// <summary>
 	/// Whether <paramref name="writeBody"/> emits no text, probed against a scratch writer with the same options
-	/// (type refs and state recorded during the probe are discarded with it). The inline client call asks this
-	/// about the descriptor chain before writing anything: a non-empty chain wraps the method call onto its own
-	/// line, and that break precedes text the chain itself only produces later.
+	/// (type refs and state recorded during the probe are discarded with it). The probe runs
+	/// <paramref name="writeBody"/> once more over the whole body. It shares the params-list decisions of this writer,
+	/// so a params list in the body is decided once, whether the probe or this writer reaches it first.
 	/// </summary>
 	public bool WritesNothing(Action<CodeWriter> writeBody)
 	{
-		var probe = new CodeWriter(Options);
+		var probe = new CodeWriter(this);
 		writeBody(probe);
 		return probe._builder.Length == 0;
 	}
@@ -806,11 +850,12 @@ public sealed class CodeWriter
 	/// Whether <paramref name="writeBody"/> emits at least one line break, probed against a scratch writer with the
 	/// same options (type refs and state recorded during the probe are discarded with it). The inline client call
 	/// asks this about the request argument before writing anything: a multi-line argument wraps the method call
-	/// onto its own line, and that break precedes text the argument itself only produces later.
+	/// onto its own line, and that break precedes text the argument itself only produces later. The probe shares the
+	/// params-list decisions of this writer, as the one of <see cref="WritesNothing"/> does.
 	/// </summary>
 	public bool WritesMultipleLines(Action<CodeWriter> writeBody)
 	{
-		var probe = new CodeWriter(Options);
+		var probe = new CodeWriter(this);
 		writeBody(probe);
 		return probe._lineCount > 0;
 	}
@@ -867,15 +912,15 @@ public sealed class CodeWriter
 	/// Writes a fluent call whose arguments are a <c>params</c> array of descriptor-configuration lambdas, one per item:
 	/// <c>.<paramref name="method"/>(dN =&gt; dN…, dN =&gt; dN…)</c>. Used for collection-of-complex members, whose fluent
 	/// setter takes <c>params Action&lt;ItemDescriptor&gt;[]</c>. Each lambda body is written by
-	/// <paramref name="writeItem"/>; an item whose body is empty collapses to a bare <c>dN =&gt; dN</c> identity, which is
-	/// invalid, so such an item instead emits the item's object-initializer value via <paramref name="writeFallback"/>
-	/// (the <c>params ItemValue[]</c> overload also exists, so a value arg is assignment-compatible).
+	/// <paramref name="writeItem"/>. An item whose body is empty has no lambda form, because a bare <c>dN =&gt; dN</c>
+	/// identity is invalid. When one item has none, each item instead calls <paramref name="writeItem"/> in
+	/// object-initializer mode with an explicit constructor, where it emits the item's value form for the
+	/// <c>params ItemValue[]</c> overload.
 	/// </summary>
 	public CodeWriter WriteFluentDescriptorParams<T>(
 		string method,
 		IEnumerable<T> items,
 		Action<CodeWriter, T> writeItem,
-		Action<CodeWriter, T> writeFallback,
 		Action<CodeWriter>? writeEmpty = null)
 	{
 		WriteLine();
@@ -894,6 +939,14 @@ public sealed class CodeWriter
 			}
 		}
 
+		// No overload of the setter takes a lambda beside a value, so one empty item puts each item into its value form.
+		// A target-typed new() matches both params overloads (CS0121), so each value names its type.
+		if (!_paramsListsAsValues.TryGetValue(items, out var asValues))
+		{
+			asValues = items.Any(item => WritesNothing(w => writeItem(w, item)));
+			_paramsListsAsValues[items] = asValues;
+		}
+
 		var first = true;
 		var linesBefore = _lineCount;
 		foreach (var item in items)
@@ -903,17 +956,20 @@ public sealed class CodeWriter
 
 			first = false;
 
-			if (!TryWriteDescriptorLambda(_builder.Length, w => writeItem(w, item), out _))
+			if (asValues)
 			{
-				// Empty configuration: replace the invalid identity lambda with the item's value form, which is
-				// value-position and so must render in object-initializer mode.
 				using var _oi = ForceObjectInitializer();
-				writeFallback(this, item);
+				using var _ec = ForceExplicitConstructor();
+				writeItem(this, item);
+			}
+			else
+			{
+				TryWriteDescriptorLambda(_builder.Length, w => writeItem(w, item), out _);
 			}
 		}
 
-		// Close on its own line when any item lambda spanned multiple lines (each starts its first call on a new line);
-		// otherwise stay inline. The line-count delta cascades upward, so an ancestor whose only call is this one also wraps.
+		// Close on its own line when any item spanned multiple lines, otherwise stay inline. The line-count delta cascades
+		// upward, so an ancestor whose only call is this one also wraps.
 		return _lineCount > linesBefore ? WriteLine().Write(")") : Write(")");
 	}
 
@@ -924,10 +980,10 @@ public sealed class CodeWriter
 	/// onto the lambda's helper receiver. <paramref name="writeKey"/> emits the key argument; <paramref name="writeValue"/>
 	/// emits the value's descriptor chain onto the fresh parameter <c>dN</c> (allocated by nesting depth so lambdas never
 	/// shadow). When an entry's value body is empty (a no-field value), the identity lambda <c>dN =&gt; dN</c> would be
-	/// invalid, so that entry instead emits its value form via <paramref name="writeValueFallback"/> (the scalar
-	/// <c>.<paramref name="method"/>(key, value)</c> overload also exists, so a value arg is assignment-compatible).
-	/// For an entry whose value is <c>null</c>, neither value writer runs and the call is
-	/// <c>.<paramref name="method"/>(key, null)</c> when <paramref name="nullableValue"/> is true, or
+	/// invalid, so that entry instead calls <paramref name="writeValue"/> again in object-initializer mode, where it
+	/// emits the value form (the scalar <c>.<paramref name="method"/>(key, value)</c> overload also exists, so a value
+	/// arg is assignment-compatible). For an entry whose value is <c>null</c>, <paramref name="writeValue"/> does not
+	/// run and the call is <c>.<paramref name="method"/>(key, null)</c> when <paramref name="nullableValue"/> is true, or
 	/// <c>.<paramref name="method"/>(key, (TValue)null!)</c> when it is false. The caller passes
 	/// <paramref name="nullableValue"/> because <typeparamref name="TValue"/> says neither whether the value parameter
 	/// of the client method is nullable nor whether its overload has the higher priority.
@@ -937,7 +993,6 @@ public sealed class CodeWriter
 		IEnumerable<KeyValuePair<TKey, TValue>> entries,
 		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeKey,
 		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeValue,
-		Action<CodeWriter, KeyValuePair<TKey, TValue>> writeValueFallback,
 		bool nullableValue = false)
 	{
 		foreach (var entry in entries)
@@ -975,7 +1030,7 @@ public sealed class CodeWriter
 				// object-initializer value with an explicit constructor (a target-typed new() would be ambiguous, CS0121).
 				using var _oi = ForceObjectInitializer();
 				using var _ec = ForceExplicitConstructor();
-				writeValueFallback(this, entry);
+				writeValue(this, entry);
 			}
 
 			// When the value lambda spanned multiple lines, close ")" on its own line at the entry call's indent.

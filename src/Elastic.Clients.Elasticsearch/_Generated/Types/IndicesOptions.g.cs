@@ -87,9 +87,9 @@ public readonly partial struct IndicesOptionsDescriptor
 	}
 
 	/// <include file="IndicesOptions.g.xml" path="doc/member[@key='_types.IndicesOptions#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndicesOptionsDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndicesOptionsDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -35,7 +35,7 @@ public sealed partial class ScriptConverter : System.Text.Json.Serialization.Jso
 	{
 		if (reader.TokenType is not System.Text.Json.JsonTokenType.StartObject)
 		{
-			var value = reader.ReadValue<string?>(options, null);
+			var value = reader.ReadValue<string?>(options, static string? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadValueEx<string?>(o, typeof(Elastic.Clients.Elasticsearch.Serialization.JsonTextMarker)));
 			return new Elastic.Clients.Elasticsearch.Script(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance)
 			{
 				Source = value
@@ -70,7 +70,7 @@ public sealed partial class ScriptConverter : System.Text.Json.Serialization.Jso
 				continue;
 			}
 
-			if (propSource.TryReadProperty(ref reader, options, PropSource, null))
+			if (propSource.TryReadProperty(ref reader, options, PropSource, static string? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadValueEx<string?>(o, typeof(Elastic.Clients.Elasticsearch.Serialization.JsonTextMarker))))
 			{
 				continue;
 			}
@@ -102,7 +102,7 @@ public sealed partial class ScriptConverter : System.Text.Json.Serialization.Jso
 		writer.WriteProperty(options, PropLang, value.Lang, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, Elastic.Clients.Elasticsearch.ScriptLanguage? v) => w.WriteNullableValue<Elastic.Clients.Elasticsearch.ScriptLanguage>(o, v));
 		writer.WriteProperty(options, PropOptions, value.Options, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.Collections.Generic.IDictionary<string, string>? v) => w.WriteDictionaryValue<string, string>(o, v, null, null));
 		writer.WriteProperty(options, PropParams, value.Params, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.Collections.Generic.IDictionary<string, object>? v) => w.WriteDictionaryValue<string, object>(o, v, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, object v) => w.WriteValueEx<object>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.SourceMarker<object>))));
-		writer.WriteProperty(options, PropSource, value.Source, null, null);
+		writer.WriteProperty(options, PropSource, value.Source, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, string? v) => w.WriteValueEx<string?>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.JsonTextMarker)));
 		writer.WriteEndObject();
 	}
 }

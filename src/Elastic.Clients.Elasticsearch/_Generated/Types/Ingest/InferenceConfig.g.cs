@@ -94,6 +94,7 @@ public readonly partial struct InferenceConfigDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.Ingest.InferenceConfigDescriptor<TDocument>(Elastic.Clients.Elasticsearch.Ingest.InferenceConfig instance) => new Elastic.Clients.Elasticsearch.Ingest.InferenceConfigDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Ingest.InferenceConfig(Elastic.Clients.Elasticsearch.Ingest.InferenceConfigDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceConfigDescriptor<TDocument> Classification(Elastic.Clients.Elasticsearch.Ingest.InferenceConfigClassification? value)
 	{
 		Instance.Classification = value;
@@ -112,6 +113,7 @@ public readonly partial struct InferenceConfigDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceConfigDescriptor<TDocument> Regression(Elastic.Clients.Elasticsearch.Ingest.InferenceConfigRegression? value)
 	{
 		Instance.Regression = value;
@@ -158,6 +160,7 @@ public readonly partial struct InferenceConfigDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Ingest.InferenceConfigDescriptor(Elastic.Clients.Elasticsearch.Ingest.InferenceConfig instance) => new Elastic.Clients.Elasticsearch.Ingest.InferenceConfigDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Ingest.InferenceConfig(Elastic.Clients.Elasticsearch.Ingest.InferenceConfigDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceConfigDescriptor Classification(Elastic.Clients.Elasticsearch.Ingest.InferenceConfigClassification? value)
 	{
 		Instance.Classification = value;
@@ -182,6 +185,7 @@ public readonly partial struct InferenceConfigDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceConfigDescriptor Regression(Elastic.Clients.Elasticsearch.Ingest.InferenceConfigRegression? value)
 	{
 		Instance.Regression = value;

@@ -31,7 +31,7 @@ public partial class FunctionScore : RequestConverter.ICodeFormattable
 		{
 			if (Filter is not null)
 			{
-				writer.WriteFluentDescriptorCall("Filter", (w) => { Filter.FormatCode(w); }, (w) => { Filter.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Filter", (w) => { Filter.FormatCode(w); }, true);
 			}
 
 			if (Name is not null)
@@ -51,7 +51,7 @@ public partial class FunctionScore : RequestConverter.ICodeFormattable
 
 			if (FieldValueFactor is not null)
 			{
-				writer.WriteFluentDescriptorCall("FieldValueFactor", (w) => { FieldValueFactor.FormatCode(w); }, (w) => { FieldValueFactor.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("FieldValueFactor", (w) => { FieldValueFactor.FormatCode(w); }, true);
 			}
 
 			if (Gauss is not null)
@@ -71,7 +71,7 @@ public partial class FunctionScore : RequestConverter.ICodeFormattable
 
 			if (ScriptScore is not null)
 			{
-				writer.WriteFluentDescriptorCall("ScriptScore", (w) => { ScriptScore.FormatCode(w); }, (w) => { ScriptScore.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("ScriptScore", (w) => { ScriptScore.FormatCode(w); }, true);
 			}
 		}
 		else

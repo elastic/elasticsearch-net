@@ -138,6 +138,7 @@ public readonly partial struct PutFireworksaiRequestDescriptor
 	}
 
 	/// <include file="PutFireworksaiRequest.g.xml" path="doc/member[@key='inference.put_fireworksai.Request#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutFireworksaiRequestDescriptor ChunkingSettings(Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;
@@ -173,6 +174,7 @@ public readonly partial struct PutFireworksaiRequestDescriptor
 	}
 
 	/// <include file="PutFireworksaiRequest.g.xml" path="doc/member[@key='inference.put_fireworksai.Request#task_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutFireworksaiRequestDescriptor TaskSettings(Elastic.Clients.Elasticsearch.Inference.FireworksAITaskSettings? value)
 	{
 		Instance.TaskSettings = value;
@@ -236,6 +238,7 @@ public readonly partial struct PutFireworksaiRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutFireworksaiRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -42,7 +42,7 @@ public partial class JobUsage : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("long");
 			writer.Write(">()");
-			writer.WriteBlockList(CreatedBy, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("L"); w.Write(" }"); });
+			writer.WriteBlockList(CreatedBy, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("L"); }); w.Write(" }"); });
 		}
 
 		{

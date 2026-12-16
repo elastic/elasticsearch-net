@@ -130,6 +130,7 @@ public readonly partial struct GrokProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="GrokProcessor.g.xml" path="doc/member[@key='ingest._types.GrokProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.GrokProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -165,6 +166,7 @@ public readonly partial struct GrokProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="GrokProcessor.g.xml" path="doc/member[@key='ingest._types.GrokProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.GrokProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -172,9 +174,10 @@ public readonly partial struct GrokProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="GrokProcessor.g.xml" path="doc/member[@key='ingest._types.GrokProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.GrokProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.GrokProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -192,6 +195,7 @@ public readonly partial struct GrokProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="GrokProcessor.g.xml" path="doc/member[@key='ingest._types.GrokProcessor#pattern_definitions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.GrokProcessorDescriptor<TDocument> PatternDefinitions(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.PatternDefinitions = value;
@@ -312,6 +316,7 @@ public readonly partial struct GrokProcessorDescriptor
 	}
 
 	/// <include file="GrokProcessor.g.xml" path="doc/member[@key='ingest._types.GrokProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.GrokProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -347,6 +352,7 @@ public readonly partial struct GrokProcessorDescriptor
 	}
 
 	/// <include file="GrokProcessor.g.xml" path="doc/member[@key='ingest._types.GrokProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.GrokProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -354,9 +360,10 @@ public readonly partial struct GrokProcessorDescriptor
 	}
 
 	/// <include file="GrokProcessor.g.xml" path="doc/member[@key='ingest._types.GrokProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.GrokProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.GrokProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -387,6 +394,7 @@ public readonly partial struct GrokProcessorDescriptor
 	}
 
 	/// <include file="GrokProcessor.g.xml" path="doc/member[@key='ingest._types.GrokProcessor#pattern_definitions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.GrokProcessorDescriptor PatternDefinitions(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.PatternDefinitions = value;

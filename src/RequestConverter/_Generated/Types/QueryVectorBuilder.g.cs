@@ -31,17 +31,17 @@ public partial class QueryVectorBuilder : RequestConverter.ICodeFormattable
 		{
 			if (Embedding is not null)
 			{
-				writer.WriteFluentDescriptorCall("Embedding", (w) => { Embedding.FormatCode(w); }, (w) => { Embedding.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Embedding", (w) => { Embedding.FormatCode(w); }, true);
 			}
 
 			if (Lookup is not null)
 			{
-				writer.WriteFluentDescriptorCall("Lookup", (w) => { Lookup.FormatCode(w); }, (w) => { Lookup.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Lookup", (w) => { Lookup.FormatCode(w); }, true);
 			}
 
 			if (TextEmbedding is not null)
 			{
-				writer.WriteFluentDescriptorCall("TextEmbedding", (w) => { TextEmbedding.FormatCode(w); }, (w) => { TextEmbedding.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("TextEmbedding", (w) => { TextEmbedding.FormatCode(w); }, true);
 			}
 		}
 		else

@@ -77,6 +77,7 @@ public readonly partial struct SemanticTextPropertyDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Mapping.SemanticTextProperty(Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor<TDocument> ChunkingSettings(Elastic.Clients.Elasticsearch.Mapping.ChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;
@@ -84,20 +85,14 @@ public readonly partial struct SemanticTextPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#chunking_settings']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor<TDocument> ChunkingSettings()
-	{
-		Instance.ChunkingSettings = Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor.Build(null);
-		return this;
-	}
-
-	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#chunking_settings']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor<TDocument> ChunkingSettings(System.Action<Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor>? action)
+	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor<TDocument> ChunkingSettings(System.Action<Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor> action)
 	{
 		Instance.ChunkingSettings = Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor.Build(action);
 		return this;
 	}
 
 	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -112,6 +107,7 @@ public readonly partial struct SemanticTextPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#index_options']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor<TDocument> IndexOptions(Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions? value)
 	{
 		Instance.IndexOptions = value;
@@ -132,6 +128,7 @@ public readonly partial struct SemanticTextPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -199,6 +196,7 @@ public readonly partial struct SemanticTextPropertyDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Mapping.SemanticTextProperty(Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor ChunkingSettings(Elastic.Clients.Elasticsearch.Mapping.ChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;
@@ -206,20 +204,14 @@ public readonly partial struct SemanticTextPropertyDescriptor
 	}
 
 	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#chunking_settings']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor ChunkingSettings()
-	{
-		Instance.ChunkingSettings = Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor.Build(null);
-		return this;
-	}
-
-	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#chunking_settings']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor ChunkingSettings(System.Action<Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor>? action)
+	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor ChunkingSettings(System.Action<Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor> action)
 	{
 		Instance.ChunkingSettings = Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor.Build(action);
 		return this;
 	}
 
 	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -241,6 +233,7 @@ public readonly partial struct SemanticTextPropertyDescriptor
 	}
 
 	/// <include file="SemanticTextProperty.g.xml" path="doc/member[@key='_types.mapping.SemanticTextProperty#index_options']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor IndexOptions(Elastic.Clients.Elasticsearch.Mapping.SemanticTextIndexOptions? value)
 	{
 		Instance.IndexOptions = value;
@@ -261,6 +254,7 @@ public readonly partial struct SemanticTextPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.SemanticTextPropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;

@@ -94,6 +94,7 @@ public readonly partial struct InferenceConfigDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.Aggregations.InferenceConfigDescriptor<TDocument>(Elastic.Clients.Elasticsearch.Aggregations.InferenceConfig instance) => new Elastic.Clients.Elasticsearch.Aggregations.InferenceConfigDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.InferenceConfig(Elastic.Clients.Elasticsearch.Aggregations.InferenceConfigDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.InferenceConfigDescriptor<TDocument> Classification(Elastic.Clients.Elasticsearch.MachineLearning.ClassificationInferenceOptions? value)
 	{
 		Instance.Classification = value;
@@ -112,6 +113,7 @@ public readonly partial struct InferenceConfigDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.InferenceConfigDescriptor<TDocument> Regression(Elastic.Clients.Elasticsearch.MachineLearning.RegressionInferenceOptions? value)
 	{
 		Instance.Regression = value;
@@ -158,6 +160,7 @@ public readonly partial struct InferenceConfigDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Aggregations.InferenceConfigDescriptor(Elastic.Clients.Elasticsearch.Aggregations.InferenceConfig instance) => new Elastic.Clients.Elasticsearch.Aggregations.InferenceConfigDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.InferenceConfig(Elastic.Clients.Elasticsearch.Aggregations.InferenceConfigDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.InferenceConfigDescriptor Classification(Elastic.Clients.Elasticsearch.MachineLearning.ClassificationInferenceOptions? value)
 	{
 		Instance.Classification = value;
@@ -176,6 +179,7 @@ public readonly partial struct InferenceConfigDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.InferenceConfigDescriptor Regression(Elastic.Clients.Elasticsearch.MachineLearning.RegressionInferenceOptions? value)
 	{
 		Instance.Regression = value;

@@ -166,15 +166,7 @@ public partial class IndexRequest<TDocument> : RequestConverter.IClientCallForma
 
 		writer.Write(", ");
 		writer.WriteInlineArgumentLabel("id");
-		if (Id is not null)
-		{
-			using var _oi = writer.ForceObjectInitializer();
-			Id.FormatCode(writer);
-		}
-		else
-		{
-			writer.Write("null");
-		}
+		writer.WriteNullOr(Id, (w, v) => { using var _oi = w.ForceObjectInitializer(); v.FormatCode(w); });
 	}
 
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)

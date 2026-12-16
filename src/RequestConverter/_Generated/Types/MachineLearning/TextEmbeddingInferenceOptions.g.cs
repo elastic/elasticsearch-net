@@ -41,12 +41,12 @@ public partial class TextEmbeddingInferenceOptions : RequestConverter.ICodeForma
 
 			if (Tokenization is not null)
 			{
-				writer.WriteFluentDescriptorCall("Tokenization", (w) => { Tokenization.FormatCode(w); }, (w) => { Tokenization.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Tokenization", (w) => { Tokenization.FormatCode(w); }, true);
 			}
 
 			if (Vocabulary is not null)
 			{
-				writer.WriteFluentDescriptorCall("Vocabulary", (w) => { Vocabulary.FormatCode(w); }, (w) => { Vocabulary.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Vocabulary", (w) => { Vocabulary.FormatCode(w); }, true);
 			}
 		}
 		else

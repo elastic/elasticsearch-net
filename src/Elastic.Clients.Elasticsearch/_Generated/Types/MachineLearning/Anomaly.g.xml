@@ -45,6 +45,9 @@ If true, this is an interim result. In other words, the results are calculated b
   <member key="ml._types.Anomaly#job_id"><summary><para>
 Identifier for the anomaly detection job.
 </para></summary></member>
+  <member key="ml._types.Anomaly#multi_bucket_impact"><summary><para>
+An indication of how strongly the anomaly is multi bucket or single bucket. The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is purely single bucket and +5.0 means the anomaly is purely multi bucket. It is not the same as <c>anomaly_score_explanation.multi_bucket_impact</c>, which is an integer. This field is not present for population analysis results.
+</para></summary></member>
   <member key="ml._types.Anomaly#over_field_name"><summary><para>
 The field used to split the data. In particular, this property is used for analyzing the splits with respect to the history of all splits. It is used for finding unusual values in the population of all splits.
 </para></summary></member>

@@ -267,7 +267,7 @@ public partial class CountRequest : RequestConverter.IClientCallFormattable
 
 		if (Query is not null)
 		{
-			writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, (w) => { Query.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, true);
 		}
 	}
 }

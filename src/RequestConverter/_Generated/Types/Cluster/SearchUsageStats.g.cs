@@ -42,7 +42,7 @@ public partial class SearchUsageStats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("long");
 			writer.Write(">()");
-			writer.WriteBlockList(Queries, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("L"); w.Write(" }"); });
+			writer.WriteBlockList(Queries, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("L"); }); w.Write(" }"); });
 		}
 
 		{
@@ -54,7 +54,7 @@ public partial class SearchUsageStats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("long");
 			writer.Write(">()");
-			writer.WriteBlockList(Rescorers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("L"); w.Write(" }"); });
+			writer.WriteBlockList(Rescorers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("L"); }); w.Write(" }"); });
 		}
 
 		{
@@ -66,7 +66,7 @@ public partial class SearchUsageStats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("long");
 			writer.Write(">()");
-			writer.WriteBlockList(Retrievers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("L"); w.Write(" }"); });
+			writer.WriteBlockList(Retrievers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("L"); }); w.Write(" }"); });
 		}
 
 		{
@@ -78,7 +78,7 @@ public partial class SearchUsageStats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("long");
 			writer.Write(">()");
-			writer.WriteBlockList(Sections, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("L"); w.Write(" }"); });
+			writer.WriteBlockList(Sections, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("L"); }); w.Write(" }"); });
 		}
 
 		{

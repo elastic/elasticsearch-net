@@ -56,7 +56,7 @@ public partial class StringStatsAggregate : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("double");
 			writer.Write(">()");
-			writer.WriteBlockList(Distribution, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("d"); w.Write(" }"); });
+			writer.WriteBlockList(Distribution, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("d"); }); w.Write(" }"); });
 		}
 
 		{
@@ -86,7 +86,7 @@ public partial class StringStatsAggregate : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("object");
 			writer.Write(">()");
-			writer.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 		}
 
 		{

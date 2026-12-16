@@ -79,9 +79,9 @@ public readonly partial struct ElisionTokenFilterDescriptor
 	}
 
 	/// <include file="ElisionTokenFilter.g.xml" path="doc/member[@key='_types.analysis.ElisionTokenFilter#articles']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.ElisionTokenFilterDescriptor Articles(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.ElisionTokenFilterDescriptor Articles(params string[]? values)
 	{
-		Instance.Articles = [.. values];
+		Instance.Articles = values is null ? null : [.. values];
 		return this;
 	}
 

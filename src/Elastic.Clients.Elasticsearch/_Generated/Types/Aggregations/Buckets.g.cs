@@ -36,8 +36,10 @@ public sealed partial class Buckets<TBucket> : Elastic.Clients.Elasticsearch.Uni
 	{
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.Buckets<TBucket>(System.Collections.Generic.Dictionary<string, TBucket> value) => new Elastic.Clients.Elasticsearch.Aggregations.Buckets<TBucket>(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.Buckets<TBucket>(TBucket[] value) => new Elastic.Clients.Elasticsearch.Aggregations.Buckets<TBucket>(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.Buckets<TBucket>?(System.Collections.Generic.Dictionary<string, TBucket>? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Aggregations.Buckets<TBucket>(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.Buckets<TBucket>?(TBucket[]? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Aggregations.Buckets<TBucket>(value);
 }
 
 public readonly partial struct BucketsOfQueryFactory<TDocument>

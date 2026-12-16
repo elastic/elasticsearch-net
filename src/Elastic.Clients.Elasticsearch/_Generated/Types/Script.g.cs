@@ -85,6 +85,7 @@ public readonly partial struct ScriptDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ScriptDescriptor Options(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Options = value;
@@ -111,6 +112,7 @@ public readonly partial struct ScriptDescriptor
 	}
 
 	/// <include file="Script.g.xml" path="doc/member[@key='_types.Script#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ScriptDescriptor Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;

@@ -40,7 +40,7 @@ public sealed partial class PhraseSuggestCollateQueryConverter : System.Text.Jso
 				continue;
 			}
 
-			if (propSource.TryReadProperty(ref reader, options, PropSource, null))
+			if (propSource.TryReadProperty(ref reader, options, PropSource, static string? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadValueEx<string?>(o, typeof(Elastic.Clients.Elasticsearch.Serialization.JsonTextMarker))))
 			{
 				continue;
 			}
@@ -66,7 +66,7 @@ public sealed partial class PhraseSuggestCollateQueryConverter : System.Text.Jso
 	{
 		writer.WriteStartObject();
 		writer.WriteProperty(options, PropId, value.Id, null, null);
-		writer.WriteProperty(options, PropSource, value.Source, null, null);
+		writer.WriteProperty(options, PropSource, value.Source, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, string? v) => w.WriteValueEx<string?>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.JsonTextMarker)));
 		writer.WriteEndObject();
 	}
 }

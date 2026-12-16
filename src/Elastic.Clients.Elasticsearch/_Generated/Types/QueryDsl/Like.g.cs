@@ -36,8 +36,10 @@ public sealed partial class Like : Elastic.Clients.Elasticsearch.Union<string, E
 	{
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Like(string value) => new Elastic.Clients.Elasticsearch.QueryDsl.Like(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Like(Elastic.Clients.Elasticsearch.QueryDsl.LikeDocument value) => new Elastic.Clients.Elasticsearch.QueryDsl.Like(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Like?(string? value) => value is null ? null : new Elastic.Clients.Elasticsearch.QueryDsl.Like(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.Like?(Elastic.Clients.Elasticsearch.QueryDsl.LikeDocument? value) => value is null ? null : new Elastic.Clients.Elasticsearch.QueryDsl.Like(value);
 }
 
 public readonly partial struct LikeFactory<TDocument>

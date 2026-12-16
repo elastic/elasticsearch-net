@@ -156,6 +156,7 @@ public readonly partial struct GetCategoriesRequestDescriptor
 	}
 
 	/// <include file="GetCategoriesRequest.g.xml" path="doc/member[@key='ml.get_categories.Request#page']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.GetCategoriesRequestDescriptor Page(Elastic.Clients.Elasticsearch.MachineLearning.Page? value)
 	{
 		Instance.Page = value;
@@ -219,6 +220,7 @@ public readonly partial struct GetCategoriesRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.GetCategoriesRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -105,6 +105,7 @@ public readonly partial struct FireworksAiServiceSettingsDescriptor
 	}
 
 	/// <include file="FireworksAIServiceSettings.g.xml" path="doc/member[@key='inference._types.FireworksAIServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.FireworksAiServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

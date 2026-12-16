@@ -31,17 +31,17 @@ public partial class Preprocessor : RequestConverter.ICodeFormattable
 		{
 			if (FrequencyEncoding is not null)
 			{
-				writer.WriteFluentDescriptorCall("FrequencyEncoding", (w) => { FrequencyEncoding.FormatCode(w); }, (w) => { FrequencyEncoding.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("FrequencyEncoding", (w) => { FrequencyEncoding.FormatCode(w); }, true);
 			}
 
 			if (OneHotEncoding is not null)
 			{
-				writer.WriteFluentDescriptorCall("OneHotEncoding", (w) => { OneHotEncoding.FormatCode(w); }, (w) => { OneHotEncoding.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("OneHotEncoding", (w) => { OneHotEncoding.FormatCode(w); }, true);
 			}
 
 			if (TargetMeanEncoding is not null)
 			{
-				writer.WriteFluentDescriptorCall("TargetMeanEncoding", (w) => { TargetMeanEncoding.FormatCode(w); }, (w) => { TargetMeanEncoding.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("TargetMeanEncoding", (w) => { TargetMeanEncoding.FormatCode(w); }, true);
 			}
 		}
 		else

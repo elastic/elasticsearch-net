@@ -102,6 +102,7 @@ public readonly partial struct UpdateAliasesRequestDescriptor
 	}
 
 	/// <include file="UpdateAliasesRequest.g.xml" path="doc/member[@key='indices.update_aliases.Request#actions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.UpdateAliasesRequestDescriptor Actions(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesAction>? value)
 	{
 		Instance.Actions = value;
@@ -109,9 +110,10 @@ public readonly partial struct UpdateAliasesRequestDescriptor
 	}
 
 	/// <include file="UpdateAliasesRequest.g.xml" path="doc/member[@key='indices.update_aliases.Request#actions']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.UpdateAliasesRequestDescriptor Actions(params Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesAction[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.UpdateAliasesRequestDescriptor Actions(params Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesAction[]? values)
 	{
-		Instance.Actions = [.. values];
+		Instance.Actions = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -189,6 +191,7 @@ public readonly partial struct UpdateAliasesRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.UpdateAliasesRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -237,6 +240,7 @@ public readonly partial struct UpdateAliasesRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateAliasesRequest.g.xml" path="doc/member[@key='indices.update_aliases.Request#actions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.UpdateAliasesRequestDescriptor<TDocument> Actions(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesAction>? value)
 	{
 		Instance.Actions = value;
@@ -244,9 +248,10 @@ public readonly partial struct UpdateAliasesRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateAliasesRequest.g.xml" path="doc/member[@key='indices.update_aliases.Request#actions']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.UpdateAliasesRequestDescriptor<TDocument> Actions(params Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesAction[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.UpdateAliasesRequestDescriptor<TDocument> Actions(params Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesAction[]? values)
 	{
-		Instance.Actions = [.. values];
+		Instance.Actions = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -311,6 +316,7 @@ public readonly partial struct UpdateAliasesRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.UpdateAliasesRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

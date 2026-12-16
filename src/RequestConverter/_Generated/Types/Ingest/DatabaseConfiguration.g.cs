@@ -40,7 +40,7 @@ public partial class DatabaseConfiguration : RequestConverter.ICodeFormattable
 
 			if (Maxmind is not null)
 			{
-				writer.WriteFluentDescriptorCall("Maxmind", (w) => { Maxmind.FormatCode(w); }, (w) => { Maxmind.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Maxmind", (w) => { Maxmind.FormatCode(w); }, true);
 			}
 		}
 		else

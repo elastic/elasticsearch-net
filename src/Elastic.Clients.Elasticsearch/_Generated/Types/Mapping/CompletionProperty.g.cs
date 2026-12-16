@@ -84,15 +84,17 @@ public readonly partial struct CompletionPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CompletionPropertyDescriptor<TDocument> Contexts(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Mapping.SuggestContext>? value)
 	{
 		Instance.Contexts = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.CompletionPropertyDescriptor<TDocument> Contexts(params Elastic.Clients.Elasticsearch.Mapping.SuggestContext[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Mapping.CompletionPropertyDescriptor<TDocument> Contexts(params Elastic.Clients.Elasticsearch.Mapping.SuggestContext[]? values)
 	{
-		Instance.Contexts = [.. values];
+		Instance.Contexts = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -132,6 +134,7 @@ public readonly partial struct CompletionPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CompletionPropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -157,6 +160,7 @@ public readonly partial struct CompletionPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="CompletionProperty.g.xml" path="doc/member[@key='_types.mapping.CompletionProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CompletionPropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -196,6 +200,7 @@ public readonly partial struct CompletionPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CompletionPropertyDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -266,15 +271,17 @@ public readonly partial struct CompletionPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CompletionPropertyDescriptor Contexts(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Mapping.SuggestContext>? value)
 	{
 		Instance.Contexts = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.CompletionPropertyDescriptor Contexts(params Elastic.Clients.Elasticsearch.Mapping.SuggestContext[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Mapping.CompletionPropertyDescriptor Contexts(params Elastic.Clients.Elasticsearch.Mapping.SuggestContext[]? values)
 	{
-		Instance.Contexts = [.. values];
+		Instance.Contexts = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -326,6 +333,7 @@ public readonly partial struct CompletionPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CompletionPropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -357,6 +365,7 @@ public readonly partial struct CompletionPropertyDescriptor
 	}
 
 	/// <include file="CompletionProperty.g.xml" path="doc/member[@key='_types.mapping.CompletionProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CompletionPropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -396,6 +405,7 @@ public readonly partial struct CompletionPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CompletionPropertyDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;

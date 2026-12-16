@@ -30,18 +30,14 @@ public partial class TaskInfos : RequestConverter.ICodeFormattable
 		if (Tag == Elastic.Clients.Elasticsearch.UnionTag.T1)
 		{
 			writer.Write("new ");
-			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Tasks.TaskInfos");
-			writer.Write("(");
-			writer.WriteInlineList(Value1, (w, item) => { item.FormatCode(w); });
-			writer.Write(")");
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Tasks.TaskInfo");
+			writer.Write("[] ");
+			writer.WriteInlineList(Value1, (w, item) => { item.FormatCode(w); }, "{ ", " }", ", ");
 			return;
 		}
 
 		if (Tag == Elastic.Clients.Elasticsearch.UnionTag.T2)
 		{
-			writer.Write("new ");
-			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Tasks.TaskInfos");
-			writer.Write("(");
 			writer.Write("new ");
 			writer.WriteTypeRef("System.Collections.Generic.Dictionary");
 			writer.Write("<");
@@ -49,8 +45,7 @@ public partial class TaskInfos : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Tasks.ParentTaskInfo");
 			writer.Write(">()");
-			writer.WriteBlockList(Value2, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
-			writer.Write(")");
+			writer.WriteBlockList(Value2, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			return;
 		}
 	}

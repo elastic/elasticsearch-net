@@ -161,9 +161,9 @@ public readonly partial struct FindMessageStructureRequestDescriptor
 	}
 
 	/// <include file="FindMessageStructureRequest.g.xml" path="doc/member[@key='text_structure.find_message_structure.Request#column_names']/*"/>
-	public Elastic.Clients.Elasticsearch.TextStructure.FindMessageStructureRequestDescriptor ColumnNames(params string[] values)
+	public Elastic.Clients.Elasticsearch.TextStructure.FindMessageStructureRequestDescriptor ColumnNames(params string[]? values)
 	{
-		Instance.ColumnNames = [.. values];
+		Instance.ColumnNames = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -308,6 +308,7 @@ public readonly partial struct FindMessageStructureRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TextStructure.FindMessageStructureRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -349,9 +350,9 @@ public readonly partial struct FindMessageStructureRequestDescriptor<TDocument>
 	}
 
 	/// <include file="FindMessageStructureRequest.g.xml" path="doc/member[@key='text_structure.find_message_structure.Request#column_names']/*"/>
-	public Elastic.Clients.Elasticsearch.TextStructure.FindMessageStructureRequestDescriptor<TDocument> ColumnNames(params string[] values)
+	public Elastic.Clients.Elasticsearch.TextStructure.FindMessageStructureRequestDescriptor<TDocument> ColumnNames(params string[]? values)
 	{
-		Instance.ColumnNames = [.. values];
+		Instance.ColumnNames = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -496,6 +497,7 @@ public readonly partial struct FindMessageStructureRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TextStructure.FindMessageStructureRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

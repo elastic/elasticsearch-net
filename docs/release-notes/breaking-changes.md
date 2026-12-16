@@ -25,6 +25,12 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 
 - [1. `WaitForActiveShards` is a URL parameter](#1-wait-for-active-shards)
 - [2. Removed `Q(string, IStringable)` overload of request types](#2-query-string-overload)
+- [3. `ChoiceDecisionQuestionDescriptor.Choices` takes a builder of nullable strings](#3-choices-builder)
+- [4. Removed `RetentionPolicy()` and `ChunkingSettings()` setters](#4-removed-parameterless-setters)
+- [5. A `null` converted into a named union leaves the field out](#5-named-union-null)
+- [6. `IndexSettings.AutoExpandReplicas` is a `ValueOrNull<string>?`](#6-auto-expand-replicas)
+- [7. `GrantApiKey.RoleDescriptors` is one map of role descriptors](#7-grant-api-key-role-descriptors)
+- [8. The search failures of the by-query responses are `PaginatedSearchFailure`](#8-paginated-search-failure)
 
 ### Breaking changes
 
@@ -43,6 +49,99 @@ The parameterless `GetString()` is removed. Use `Value`, which holds the same te
 **Impact**: Low.
 
 The protected method `Q(string, IStringable)` of the request base class `Request<TParameters>` is removed. A class that derives from a request type and calls it binds to `Q(string, object?)` after a recompile. A `WaitForActiveShards` argument needs no change, because the transport formats it through `IUrlParameter` and the query value stays the same. For an argument of a type of your own that implements `IStringable`, the transport formats the value without a call to `IStringable.GetString()`, so pass `value.GetString()` to keep the query value. A derived class compiled against an earlier version of the client fails with a `MissingMethodException` until it is recompiled.
+
+#### 3. `ChoiceDecisionQuestionDescriptor.Choices` takes a builder of nullable strings [3-choices-builder]
+
+**Impact**: Low.
+
+The setter `ChoiceDecisionQuestionDescriptor.Choices(Action<...>)` takes a `FluentDictionaryOfStringNullableString`,
+which builds the `IDictionary<string, string?>` of `ChoiceDecisionQuestion.Choices`. Code that names
+`FluentDictionaryOfStringString` there no longer compiles, and code compiled against an earlier version of the client
+fails with a `MissingMethodException` at that call until it is recompiled. A call with a lambda compiles without a
+change.
+
+#### 4. Removed `RetentionPolicy()` and `ChunkingSettings()` setters [4-removed-parameterless-setters]
+
+**Impact**: Low.
+
+`UpdateTransformRequestDescriptor` and `UpdateTransformRequestDescriptor<TDocument>` lose the setter with no parameter
+`RetentionPolicy()`, and `SemanticTextPropertyDescriptor` and `SemanticTextPropertyDescriptor<TDocument>` lose
+`ChunkingSettings()`. Each call of `RetentionPolicy()` threw a `NullReferenceException`. `ChunkingSettings()` built
+chunking settings with the required members `MaxChunkSize` and `Strategy` unset, a mapping that Elasticsearch rejects
+with status 400.
+
+The action parameter of `RetentionPolicy(Action<...>)` and of `ChunkingSettings(Action<...>)` no longer accepts `null`.
+In a project with nullable annotations a nullable action gets the warning CS8604, and a `null` action throws a
+`NullReferenceException`. Pass an action that sets the members of the retention policy or of the chunking settings. Code
+compiled against an earlier version of the client fails with a `MissingMethodException` at a call of a removed setter
+until it is recompiled.
+
+#### 5. A `null` converted into a named union leaves the field out [5-named-union-null]
+
+**Impact**: Low.
+
+A property typed as a named union, such as `ByteSize`, `Fuzziness`, `GeoLocation`, `MinimumShouldMatch` or
+`BucketsPath`, takes a value of one of its types through an implicit conversion. A `null` of such a type, such as a
+`string` variable that is `null`, now converts to `null`, so the property stays unset and the request leaves the field
+out. Earlier versions of the client sent the JSON `null`. An index settings update resets a setting whose value is the
+JSON `null` to its default, so code that reset a setting this way, such as `Translog.FlushThresholdSize = size` with a
+`null` `size`, now leaves the setting as it is. Construct the union to send the `null`:
+`FlushThresholdSize = new ByteSize((string)null!)`. In a project with nullable annotations the conversions take a
+nullable value: assigning a `string?` to a nullable property no longer gets the warning CS8604, and assigning the
+result to a variable that is not nullable gets CS8600.
+
+#### 6. `IndexSettings.AutoExpandReplicas` is a `ValueOrNull<string>?` [6-auto-expand-replicas]
+
+**Impact**: Low.
+
+The property `IndexSettings.AutoExpandReplicas` is a `ValueOrNull<string>?`, which tells the JSON `null`
+(`ValueOrNull.Null`) apart from an unset property. A settings update that sends `ValueOrNull.Null` resets the setting to
+its default. A JSON `null` for the field reads as `ValueOrNull.Null`, where it read as an unset property. An assignment
+of a `string`, of a `string?` variable and of `null` compiles without a change and means what it meant. So do a read
+into a `string?`, `==` and `!=` with a `string`, a test for `null` and a string interpolation.
+
+These uses change:
+
+- A member access through the property fails with CS1061, as in `settings.AutoExpandReplicas?.Length`. Convert to
+  `string?` first, or read `.Value`.
+- A pattern on the property fails: `is string s` with CS8121 and `is "0-1"` with CS9135.
+- A conditional expression between the property and a `string` fails with CS0172 where it has no target type.
+- `Equals` with a `string` compiles and gives `false`, where it gave `true`. Compare with `==`.
+- A boxed value is the wrapper, so after `object o = settings.AutoExpandReplicas`, `o is string` is `false`.
+- The operator `??` with a `string` on its right side gives a `ValueOrNull<string>`, so a `var` declaration takes the
+  type of the wrapper.
+
+`IndexSettingsDescriptor` and `IndexSettingsDescriptor<TDocument>` keep `AutoExpandReplicas(string?)` and gain
+`AutoExpandReplicas(ValueOrNull<string>?)`. With `LangVersion` 12 or lower, `.AutoExpandReplicas(null)` and
+`.AutoExpandReplicas(default)` fail with CS0121, because the compiler ignores the overload priority of the new setter. A
+`string` variable that is `null` compiles. Code compiled against an earlier version of the client fails with a
+`MissingMethodException` at a read or a write of the property until it is recompiled.
+
+#### 7. `GrantApiKey.RoleDescriptors` is one map of role descriptors [7-grant-api-key-role-descriptors]
+
+**Impact**: Low.
+
+`GrantApiKey.RoleDescriptors` is an `IDictionary<string, RoleDescriptor>?`, where it was a list of such maps.
+Elasticsearch accepts one object keyed by the role name and rejects an array with status 400, so a request that set the
+list failed before. Code that assigns a list of maps no longer compiles. In `GrantApiKeyDescriptor` and
+`GrantApiKeyDescriptor<TDocument>`, the setter `RoleDescriptors(...)` takes one map or one action that builds it, and
+the `params` setters of maps and of actions are gone. `AddRoleDescriptor(...)` adds one entry. Code compiled against an
+earlier version of the client fails with a `MissingMethodException` at a read or a write of the property until it is
+recompiled.
+
+#### 8. The search failures of the by-query responses are `PaginatedSearchFailure` [8-paginated-search-failure]
+
+**Impact**: Low.
+
+`Failures` of `DeleteByQueryResponse`, `ReindexResponse`, `UpdateByQueryResponse` and `ReindexTaskResult` is an
+`IReadOnlyCollection<Union<BulkIndexByScrollFailure, PaginatedSearchFailure>>?`, where its second arm was
+`ShardFailure`. Elasticsearch writes the `status` of these search failures as a number, which `ShardFailure.Status`, a
+`string?`, could not read, so the client threw on each such response that held a search failure.
+`PaginatedSearchFailure` has the required members `Reason` and `Status`, an `int`, and the optional members `Index`,
+`Node` and `Shard`. It has no `Primary`.
+
+Code that reads the second arm as a `ShardFailure` no longer compiles. Code compiled against an earlier version of the
+client fails with a `MissingMethodException` at a read of `Failures` until it is recompiled.
 
 ## 9.6.0 [elasticsearch-net-client-960-breaking-changes]
 

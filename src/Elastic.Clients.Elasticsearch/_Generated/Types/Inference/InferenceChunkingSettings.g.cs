@@ -114,9 +114,9 @@ public readonly partial struct InferenceChunkingSettingsDescriptor
 	}
 
 	/// <include file="InferenceChunkingSettings.g.xml" path="doc/member[@key='inference._types.InferenceChunkingSettings#separators']/*"/>
-	public Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettingsDescriptor Separators(params string[] values)
+	public Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettingsDescriptor Separators(params string[]? values)
 	{
-		Instance.Separators = [.. values];
+		Instance.Separators = values is null ? null : [.. values];
 		return this;
 	}
 

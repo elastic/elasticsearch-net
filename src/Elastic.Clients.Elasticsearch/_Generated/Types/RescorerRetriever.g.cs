@@ -79,6 +79,7 @@ public readonly partial struct RescorerRetrieverDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.RescorerRetriever(Elastic.Clients.Elasticsearch.RescorerRetrieverDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="RescorerRetriever.g.xml" path="doc/member[@key='_types.RescorerRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RescorerRetrieverDescriptor<TDocument> Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -86,9 +87,10 @@ public readonly partial struct RescorerRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="RescorerRetriever.g.xml" path="doc/member[@key='_types.RescorerRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.RescorerRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.RescorerRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -187,6 +189,7 @@ public readonly partial struct RescorerRetrieverDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.RescorerRetriever(Elastic.Clients.Elasticsearch.RescorerRetrieverDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="RescorerRetriever.g.xml" path="doc/member[@key='_types.RescorerRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RescorerRetrieverDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -194,9 +197,10 @@ public readonly partial struct RescorerRetrieverDescriptor
 	}
 
 	/// <include file="RescorerRetriever.g.xml" path="doc/member[@key='_types.RescorerRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.RescorerRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.RescorerRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 

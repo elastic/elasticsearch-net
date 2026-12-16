@@ -65,6 +65,7 @@ public readonly partial struct HintDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.Hint(Elastic.Clients.Elasticsearch.Security.HintDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="Hint.g.xml" path="doc/member[@key='security.suggest_user_profiles.Hint#labels']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.HintDescriptor Labels(System.Collections.Generic.IDictionary<string, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Labels = value;
@@ -107,9 +108,9 @@ public readonly partial struct HintDescriptor
 	}
 
 	/// <include file="Hint.g.xml" path="doc/member[@key='security.suggest_user_profiles.Hint#uids']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.HintDescriptor Uids(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.HintDescriptor Uids(params string[]? values)
 	{
-		Instance.Uids = [.. values];
+		Instance.Uids = values is null ? null : [.. values];
 		return this;
 	}
 

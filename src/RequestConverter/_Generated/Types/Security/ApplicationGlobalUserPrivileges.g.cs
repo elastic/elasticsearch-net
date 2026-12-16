@@ -31,7 +31,7 @@ public partial class ApplicationGlobalUserPrivileges : RequestConverter.ICodeFor
 		{
 			if (Manage is not null)
 			{
-				writer.WriteFluentDescriptorCall("Manage", (w) => { Manage.FormatCode(w); }, (w) => { Manage.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Manage", (w) => { Manage.FormatCode(w); }, true);
 			}
 		}
 		else

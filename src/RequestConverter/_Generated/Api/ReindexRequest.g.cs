@@ -183,7 +183,7 @@ public partial class ReindexRequest : RequestConverter.IClientCallFormattable
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("Dest", (w) => { Dest.FormatCode(w); }, (w) => { Dest.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Dest", (w) => { Dest.FormatCode(w); }, true);
 		}
 
 		if (MaxDocs is not null)
@@ -197,7 +197,7 @@ public partial class ReindexRequest : RequestConverter.IClientCallFormattable
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("Source", (w) => { Source.FormatCode(w); }, (w) => { Source.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Source", (w) => { Source.FormatCode(w); }, true);
 		}
 	}
 }

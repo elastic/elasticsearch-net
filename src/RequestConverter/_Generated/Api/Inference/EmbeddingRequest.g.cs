@@ -77,7 +77,7 @@ public partial class EmbeddingRequest : RequestConverter.IClientCallFormattable
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("Embedding", (w) => { Embedding.FormatCode(w); }, (w) => { Embedding.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Embedding", (w) => { Embedding.FormatCode(w); }, true);
 		}
 	}
 }

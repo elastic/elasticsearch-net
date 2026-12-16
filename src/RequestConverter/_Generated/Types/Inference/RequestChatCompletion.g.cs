@@ -40,7 +40,7 @@ public partial class RequestChatCompletion : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorParams("Messages", Messages, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Inference.Message>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Messages", Messages, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Inference.Message>"); w.Write("()"); });
 			}
 
 			if (Model is not null)
@@ -75,7 +75,7 @@ public partial class RequestChatCompletion : RequestConverter.ICodeFormattable
 
 			if (Tools is not null)
 			{
-				writer.WriteFluentDescriptorParams("Tools", Tools, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Inference.CompletionTool>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Tools", Tools, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Inference.CompletionTool>"); w.Write("()"); });
 			}
 
 			if (TopP is not null)

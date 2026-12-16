@@ -85,14 +85,14 @@ public readonly partial struct ChoiceDecisionQuestionDescriptor
 	/// <include file="ChoiceDecisionQuestion.g.xml" path="doc/member[@key='inference.decision.ChoiceDecisionQuestion#choices']/*"/>
 	public Elastic.Clients.Elasticsearch.Inference.ChoiceDecisionQuestionDescriptor Choices()
 	{
-		Instance.Choices = Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringString.Build(null);
+		Instance.Choices = Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringNullableString.Build(null);
 		return this;
 	}
 
 	/// <include file="ChoiceDecisionQuestion.g.xml" path="doc/member[@key='inference.decision.ChoiceDecisionQuestion#choices']/*"/>
-	public Elastic.Clients.Elasticsearch.Inference.ChoiceDecisionQuestionDescriptor Choices(System.Action<Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringString>? action)
+	public Elastic.Clients.Elasticsearch.Inference.ChoiceDecisionQuestionDescriptor Choices(System.Action<Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringNullableString>? action)
 	{
-		Instance.Choices = Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringString.Build(action);
+		Instance.Choices = Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringNullableString.Build(action);
 		return this;
 	}
 

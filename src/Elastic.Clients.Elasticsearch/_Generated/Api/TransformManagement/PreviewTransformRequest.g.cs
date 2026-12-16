@@ -139,6 +139,7 @@ public readonly partial struct PreviewTransformRequestDescriptor
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#dest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor Dest(Elastic.Clients.Elasticsearch.TransformManagement.Destination? value)
 	{
 		Instance.Dest = value;
@@ -167,6 +168,7 @@ public readonly partial struct PreviewTransformRequestDescriptor
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#latest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor Latest(Elastic.Clients.Elasticsearch.TransformManagement.Latest? value)
 	{
 		Instance.Latest = value;
@@ -188,6 +190,7 @@ public readonly partial struct PreviewTransformRequestDescriptor
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#pivot']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor Pivot(Elastic.Clients.Elasticsearch.TransformManagement.Pivot? value)
 	{
 		Instance.Pivot = value;
@@ -216,6 +219,7 @@ public readonly partial struct PreviewTransformRequestDescriptor
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#retention_policy']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor RetentionPolicy(Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicy? value)
 	{
 		Instance.RetentionPolicy = value;
@@ -237,6 +241,7 @@ public readonly partial struct PreviewTransformRequestDescriptor
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor Settings(Elastic.Clients.Elasticsearch.TransformManagement.Settings? value)
 	{
 		Instance.Settings = value;
@@ -258,6 +263,7 @@ public readonly partial struct PreviewTransformRequestDescriptor
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor Source(Elastic.Clients.Elasticsearch.TransformManagement.Source? value)
 	{
 		Instance.Source = value;
@@ -279,6 +285,7 @@ public readonly partial struct PreviewTransformRequestDescriptor
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#sync']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor Sync(Elastic.Clients.Elasticsearch.TransformManagement.Sync? value)
 	{
 		Instance.Sync = value;
@@ -347,6 +354,7 @@ public readonly partial struct PreviewTransformRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -407,6 +415,7 @@ public readonly partial struct PreviewTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#dest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor<TDocument> Dest(Elastic.Clients.Elasticsearch.TransformManagement.Destination? value)
 	{
 		Instance.Dest = value;
@@ -435,6 +444,7 @@ public readonly partial struct PreviewTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#latest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor<TDocument> Latest(Elastic.Clients.Elasticsearch.TransformManagement.Latest? value)
 	{
 		Instance.Latest = value;
@@ -449,6 +459,7 @@ public readonly partial struct PreviewTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#pivot']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor<TDocument> Pivot(Elastic.Clients.Elasticsearch.TransformManagement.Pivot? value)
 	{
 		Instance.Pivot = value;
@@ -470,6 +481,7 @@ public readonly partial struct PreviewTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#retention_policy']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor<TDocument> RetentionPolicy(Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicy? value)
 	{
 		Instance.RetentionPolicy = value;
@@ -484,6 +496,7 @@ public readonly partial struct PreviewTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor<TDocument> Settings(Elastic.Clients.Elasticsearch.TransformManagement.Settings? value)
 	{
 		Instance.Settings = value;
@@ -505,6 +518,7 @@ public readonly partial struct PreviewTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.TransformManagement.Source? value)
 	{
 		Instance.Source = value;
@@ -519,6 +533,7 @@ public readonly partial struct PreviewTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PreviewTransformRequest.g.xml" path="doc/member[@key='transform.preview_transform.Request#sync']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor<TDocument> Sync(Elastic.Clients.Elasticsearch.TransformManagement.Sync? value)
 	{
 		Instance.Sync = value;
@@ -580,6 +595,7 @@ public readonly partial struct PreviewTransformRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PreviewTransformRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

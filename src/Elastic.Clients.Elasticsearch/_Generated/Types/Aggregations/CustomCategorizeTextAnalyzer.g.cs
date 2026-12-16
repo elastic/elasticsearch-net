@@ -68,9 +68,9 @@ public readonly partial struct CustomCategorizeTextAnalyzerDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor CharFilter(params string[] values)
+	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor CharFilter(params string[]? values)
 	{
-		Instance.CharFilter = [.. values];
+		Instance.CharFilter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -80,9 +80,9 @@ public readonly partial struct CustomCategorizeTextAnalyzerDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor Filter(params string[] values)
+	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor Filter(params string[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 

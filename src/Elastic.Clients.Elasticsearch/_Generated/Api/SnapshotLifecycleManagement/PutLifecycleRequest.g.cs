@@ -135,6 +135,7 @@ public readonly partial struct PutLifecycleRequestDescriptor
 	}
 
 	/// <include file="PutLifecycleRequest.g.xml" path="doc/member[@key='slm.put_lifecycle.Request#config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SnapshotLifecycleManagement.PutLifecycleRequestDescriptor Config(Elastic.Clients.Elasticsearch.SnapshotLifecycleManagement.SlmConfiguration? value)
 	{
 		Instance.Config = value;
@@ -170,6 +171,7 @@ public readonly partial struct PutLifecycleRequestDescriptor
 	}
 
 	/// <include file="PutLifecycleRequest.g.xml" path="doc/member[@key='slm.put_lifecycle.Request#retention']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SnapshotLifecycleManagement.PutLifecycleRequestDescriptor Retention(Elastic.Clients.Elasticsearch.SnapshotLifecycleManagement.Retention? value)
 	{
 		Instance.Retention = value;
@@ -233,6 +235,7 @@ public readonly partial struct PutLifecycleRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SnapshotLifecycleManagement.PutLifecycleRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

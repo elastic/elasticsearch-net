@@ -81,6 +81,7 @@ public readonly partial struct DropProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="DropProcessor.g.xml" path="doc/member[@key='ingest._types.DropProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DropProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -109,6 +110,7 @@ public readonly partial struct DropProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="DropProcessor.g.xml" path="doc/member[@key='ingest._types.DropProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DropProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -116,9 +118,10 @@ public readonly partial struct DropProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="DropProcessor.g.xml" path="doc/member[@key='ingest._types.DropProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.DropProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.DropProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -184,6 +187,7 @@ public readonly partial struct DropProcessorDescriptor
 	}
 
 	/// <include file="DropProcessor.g.xml" path="doc/member[@key='ingest._types.DropProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DropProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -212,6 +216,7 @@ public readonly partial struct DropProcessorDescriptor
 	}
 
 	/// <include file="DropProcessor.g.xml" path="doc/member[@key='ingest._types.DropProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DropProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -219,9 +224,10 @@ public readonly partial struct DropProcessorDescriptor
 	}
 
 	/// <include file="DropProcessor.g.xml" path="doc/member[@key='ingest._types.DropProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.DropProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.DropProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

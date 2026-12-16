@@ -70,7 +70,7 @@ public partial class DataframeAnalysisClassification : RequestConverter.ICodeFor
 
 			if (FeatureProcessors is not null)
 			{
-				writer.WriteFluentDescriptorParams("FeatureProcessors", FeatureProcessors, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisFeatureProcessor>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("FeatureProcessors", FeatureProcessors, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisFeatureProcessor>"); w.Write("()"); });
 			}
 
 			if (Gamma is not null)

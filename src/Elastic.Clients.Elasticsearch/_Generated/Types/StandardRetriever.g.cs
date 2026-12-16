@@ -83,6 +83,7 @@ public readonly partial struct StandardRetrieverDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.StandardRetriever(Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#collapse']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor<TDocument> Collapse(Elastic.Clients.Elasticsearch.Core.Search.FieldCollapse? value)
 	{
 		Instance.Collapse = value;
@@ -97,6 +98,7 @@ public readonly partial struct StandardRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor<TDocument> Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -104,9 +106,10 @@ public readonly partial struct StandardRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -138,6 +141,7 @@ public readonly partial struct StandardRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -159,13 +163,14 @@ public readonly partial struct StandardRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#search_after']/*"/>
-	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor<TDocument> SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[] values)
+	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor<TDocument> SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[]? values)
 	{
-		Instance.SearchAfter = [.. values];
+		Instance.SearchAfter = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -173,9 +178,10 @@ public readonly partial struct StandardRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -234,6 +240,7 @@ public readonly partial struct StandardRetrieverDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.StandardRetriever(Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#collapse']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor Collapse(Elastic.Clients.Elasticsearch.Core.Search.FieldCollapse? value)
 	{
 		Instance.Collapse = value;
@@ -255,6 +262,7 @@ public readonly partial struct StandardRetrieverDescriptor
 	}
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -262,9 +270,10 @@ public readonly partial struct StandardRetrieverDescriptor
 	}
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -309,6 +318,7 @@ public readonly partial struct StandardRetrieverDescriptor
 	}
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -337,13 +347,14 @@ public readonly partial struct StandardRetrieverDescriptor
 	}
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#search_after']/*"/>
-	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[] values)
+	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[]? values)
 	{
-		Instance.SearchAfter = [.. values];
+		Instance.SearchAfter = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -351,9 +362,10 @@ public readonly partial struct StandardRetrieverDescriptor
 	}
 
 	/// <include file="StandardRetriever.g.xml" path="doc/member[@key='_types.StandardRetriever#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.StandardRetrieverDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 

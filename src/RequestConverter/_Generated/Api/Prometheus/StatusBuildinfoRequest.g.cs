@@ -33,6 +33,7 @@ public partial class StatusBuildinfoRequest : RequestConverter.IClientCallFormat
 			{
 				writer.Write("new ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Prometheus.StatusBuildinfoRequestDescriptor<TDocument>");
+				writer.ChainDescriptorHasDocumentType = true;
 			}
 			else
 			{
@@ -65,6 +66,11 @@ public partial class StatusBuildinfoRequest : RequestConverter.IClientCallFormat
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
+		if (Index is null && writer.ChainDescriptorHasDocumentType)
+		{
+			writer.WriteFluentCall("Index", (w) => { w.Write("null"); });
+		}
+
 		if (Index is not null)
 		{
 			writer.WriteFluentCall("Index", (w) => { Index.FormatCode(w); });

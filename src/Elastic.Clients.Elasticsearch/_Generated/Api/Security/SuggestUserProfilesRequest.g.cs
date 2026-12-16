@@ -93,13 +93,14 @@ public readonly partial struct SuggestUserProfilesRequestDescriptor
 	}
 
 	/// <include file="SuggestUserProfilesRequest.g.xml" path="doc/member[@key='security.suggest_user_profiles.Request#data']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.SuggestUserProfilesRequestDescriptor Data(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.SuggestUserProfilesRequestDescriptor Data(params string[]? values)
 	{
-		Instance.Data = [.. values];
+		Instance.Data = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="SuggestUserProfilesRequest.g.xml" path="doc/member[@key='security.suggest_user_profiles.Request#hint']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.SuggestUserProfilesRequestDescriptor Hint(Elastic.Clients.Elasticsearch.Security.Hint? value)
 	{
 		Instance.Hint = value;
@@ -182,6 +183,7 @@ public readonly partial struct SuggestUserProfilesRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.SuggestUserProfilesRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

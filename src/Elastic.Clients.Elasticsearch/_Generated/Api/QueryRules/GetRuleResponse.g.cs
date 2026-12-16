@@ -42,6 +42,8 @@ public sealed partial class GetRuleResponse : Elastic.Transport.Products.Elastic
 
 	/// <include file="GetRuleResponse.g.xml" path="doc/member[@key='query_rules.get_rule.Response#criteria']/*"/>
 	public required System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryRules.QueryRuleCriteria> Criteria { get; set; }
+
+	/// <include file="GetRuleResponse.g.xml" path="doc/member[@key='query_rules.get_rule.Response#priority']/*"/>
 	public int? Priority { get; set; }
 
 	/// <include file="GetRuleResponse.g.xml" path="doc/member[@key='query_rules.get_rule.Response#rule_id']/*"/>

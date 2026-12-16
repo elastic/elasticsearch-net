@@ -31,7 +31,7 @@ public partial class WriteProfileGlobalUserPrivileges : RequestConverter.ICodeFo
 		{
 			if (Write is not null)
 			{
-				writer.WriteFluentDescriptorCall("Write", (w) => { Write.FormatCode(w); }, (w) => { Write.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Write", (w) => { Write.FormatCode(w); }, true);
 			}
 		}
 		else

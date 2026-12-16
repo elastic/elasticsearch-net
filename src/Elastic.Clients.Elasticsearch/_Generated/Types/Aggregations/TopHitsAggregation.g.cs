@@ -105,6 +105,7 @@ public readonly partial struct TopHitsAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregation(Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#docvalue_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> DocvalueFields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.DocvalueFields = value;
@@ -112,9 +113,10 @@ public readonly partial struct TopHitsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#docvalue_fields']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.DocvalueFields = [.. values];
+		Instance.DocvalueFields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -153,6 +155,7 @@ public readonly partial struct TopHitsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> Fields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.Fields = value;
@@ -160,9 +163,10 @@ public readonly partial struct TopHitsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#fields']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.Fields = [.. values];
+		Instance.Fields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -187,6 +191,7 @@ public readonly partial struct TopHitsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#highlight']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> Highlight(Elastic.Clients.Elasticsearch.Core.Search.Highlight? value)
 	{
 		Instance.Highlight = value;
@@ -207,6 +212,7 @@ public readonly partial struct TopHitsAggregationDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -226,6 +232,7 @@ public readonly partial struct TopHitsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -275,6 +282,7 @@ public readonly partial struct TopHitsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -282,9 +290,10 @@ public readonly partial struct TopHitsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -302,6 +311,7 @@ public readonly partial struct TopHitsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;
@@ -378,6 +388,7 @@ public readonly partial struct TopHitsAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregation(Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#docvalue_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor DocvalueFields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.DocvalueFields = value;
@@ -385,9 +396,10 @@ public readonly partial struct TopHitsAggregationDescriptor
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#docvalue_fields']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.DocvalueFields = [.. values];
+		Instance.DocvalueFields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -439,6 +451,7 @@ public readonly partial struct TopHitsAggregationDescriptor
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor Fields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.Fields = value;
@@ -446,9 +459,10 @@ public readonly partial struct TopHitsAggregationDescriptor
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#fields']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.Fields = [.. values];
+		Instance.Fields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -486,6 +500,7 @@ public readonly partial struct TopHitsAggregationDescriptor
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#highlight']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor Highlight(Elastic.Clients.Elasticsearch.Core.Search.Highlight? value)
 	{
 		Instance.Highlight = value;
@@ -513,6 +528,7 @@ public readonly partial struct TopHitsAggregationDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -532,6 +548,7 @@ public readonly partial struct TopHitsAggregationDescriptor
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -581,6 +598,7 @@ public readonly partial struct TopHitsAggregationDescriptor
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -588,9 +606,10 @@ public readonly partial struct TopHitsAggregationDescriptor
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -621,6 +640,7 @@ public readonly partial struct TopHitsAggregationDescriptor
 	}
 
 	/// <include file="TopHitsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopHitsAggregation#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopHitsAggregationDescriptor Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;

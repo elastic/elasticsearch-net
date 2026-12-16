@@ -96,6 +96,7 @@ public readonly partial struct PreviewDataFrameAnalyticsRequestDescriptor
 	}
 
 	/// <include file="PreviewDataFrameAnalyticsRequest.g.xml" path="doc/member[@key='ml.preview_data_frame_analytics.Request#config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreviewDataFrameAnalyticsRequestDescriptor Config(Elastic.Clients.Elasticsearch.MachineLearning.DataframePreviewConfig? value)
 	{
 		Instance.Config = value;
@@ -164,6 +165,7 @@ public readonly partial struct PreviewDataFrameAnalyticsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreviewDataFrameAnalyticsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -210,6 +212,7 @@ public readonly partial struct PreviewDataFrameAnalyticsRequestDescriptor<TDocum
 	}
 
 	/// <include file="PreviewDataFrameAnalyticsRequest.g.xml" path="doc/member[@key='ml.preview_data_frame_analytics.Request#config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreviewDataFrameAnalyticsRequestDescriptor<TDocument> Config(Elastic.Clients.Elasticsearch.MachineLearning.DataframePreviewConfig? value)
 	{
 		Instance.Config = value;
@@ -271,6 +274,7 @@ public readonly partial struct PreviewDataFrameAnalyticsRequestDescriptor<TDocum
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreviewDataFrameAnalyticsRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

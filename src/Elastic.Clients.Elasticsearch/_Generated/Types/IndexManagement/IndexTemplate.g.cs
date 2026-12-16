@@ -141,6 +141,7 @@ public readonly partial struct IndexTemplateDescriptor<TDocument>
 	}
 
 	/// <include file="IndexTemplate.g.xml" path="doc/member[@key='indices._types.IndexTemplate#data_stream']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateDescriptor<TDocument> DataStream(Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateDataStreamConfiguration? value)
 	{
 		Instance.DataStream = value;
@@ -183,6 +184,7 @@ public readonly partial struct IndexTemplateDescriptor<TDocument>
 	}
 
 	/// <include file="IndexTemplate.g.xml" path="doc/member[@key='indices._types.IndexTemplate#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -232,6 +234,7 @@ public readonly partial struct IndexTemplateDescriptor<TDocument>
 	}
 
 	/// <include file="IndexTemplate.g.xml" path="doc/member[@key='indices._types.IndexTemplate#template']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateDescriptor<TDocument> Template(Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummary? value)
 	{
 		Instance.Template = value;
@@ -323,6 +326,7 @@ public readonly partial struct IndexTemplateDescriptor
 	}
 
 	/// <include file="IndexTemplate.g.xml" path="doc/member[@key='indices._types.IndexTemplate#data_stream']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateDescriptor DataStream(Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateDataStreamConfiguration? value)
 	{
 		Instance.DataStream = value;
@@ -365,6 +369,7 @@ public readonly partial struct IndexTemplateDescriptor
 	}
 
 	/// <include file="IndexTemplate.g.xml" path="doc/member[@key='indices._types.IndexTemplate#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateDescriptor Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -414,6 +419,7 @@ public readonly partial struct IndexTemplateDescriptor
 	}
 
 	/// <include file="IndexTemplate.g.xml" path="doc/member[@key='indices._types.IndexTemplate#template']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateDescriptor Template(Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateSummary? value)
 	{
 		Instance.Template = value;

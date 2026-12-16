@@ -104,6 +104,7 @@ public readonly partial struct AzureAiStudioServiceSettingsDescriptor
 	}
 
 	/// <include file="AzureAiStudioServiceSettings.g.xml" path="doc/member[@key='inference._types.AzureAiStudioServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.AzureAiStudioServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

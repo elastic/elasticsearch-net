@@ -129,7 +129,7 @@ public partial class PutLifecycleRequest : RequestConverter.IClientCallFormattab
 
 		if (Retention is not null)
 		{
-			writer.WriteFluentDescriptorCall("Retention", (w) => { Retention.FormatCode(w); }, (w) => { Retention.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Retention", (w) => { Retention.FormatCode(w); }, true);
 		}
 
 		if (Schedule is not null)

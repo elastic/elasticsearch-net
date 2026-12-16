@@ -81,7 +81,7 @@ public partial class PutTemplateRequest : RequestConverter.IClientCallFormattabl
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.IndexManagement.Alias");
 				writer.Write(">()");
-				writer.WriteBlockList(Aliases, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(Aliases, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			if (IndexPatterns is not null)
@@ -148,7 +148,7 @@ public partial class PutTemplateRequest : RequestConverter.IClientCallFormattabl
 
 		if (Aliases is not null)
 		{
-			writer.WriteFluentDescriptorCall("Aliases", (w) => { w.WriteFluentDictionaryAdds("Add", Aliases, (w, kvp) => { kvp.Key.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+			writer.WriteFluentDescriptorCall("Aliases", (w) => { w.WriteFluentDictionaryAdds("Add", Aliases, (w, kvp) => { kvp.Key.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 		}
 
 		if (IndexPatterns is not null)

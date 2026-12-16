@@ -90,6 +90,7 @@ public readonly partial struct IntervalsMatchDescriptor<TDocument>
 	}
 
 	/// <include file="IntervalsMatch.g.xml" path="doc/member[@key='_types.query_dsl.IntervalsMatch#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsMatchDescriptor<TDocument> Filter(Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilter? value)
 	{
 		Instance.Filter = value;
@@ -175,6 +176,7 @@ public readonly partial struct IntervalsMatchDescriptor
 	}
 
 	/// <include file="IntervalsMatch.g.xml" path="doc/member[@key='_types.query_dsl.IntervalsMatch#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsMatchDescriptor Filter(Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilter? value)
 	{
 		Instance.Filter = value;

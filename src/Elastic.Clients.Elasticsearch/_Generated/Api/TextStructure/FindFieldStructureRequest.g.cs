@@ -170,9 +170,9 @@ public readonly partial struct FindFieldStructureRequestDescriptor
 	}
 
 	/// <include file="FindFieldStructureRequest.g.xml" path="doc/member[@key='text_structure.find_field_structure.Request#column_names']/*"/>
-	public Elastic.Clients.Elasticsearch.TextStructure.FindFieldStructureRequestDescriptor ColumnNames(params string[] values)
+	public Elastic.Clients.Elasticsearch.TextStructure.FindFieldStructureRequestDescriptor ColumnNames(params string[]? values)
 	{
-		Instance.ColumnNames = [.. values];
+		Instance.ColumnNames = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -336,6 +336,7 @@ public readonly partial struct FindFieldStructureRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TextStructure.FindFieldStructureRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -377,9 +378,9 @@ public readonly partial struct FindFieldStructureRequestDescriptor<TDocument>
 	}
 
 	/// <include file="FindFieldStructureRequest.g.xml" path="doc/member[@key='text_structure.find_field_structure.Request#column_names']/*"/>
-	public Elastic.Clients.Elasticsearch.TextStructure.FindFieldStructureRequestDescriptor<TDocument> ColumnNames(params string[] values)
+	public Elastic.Clients.Elasticsearch.TextStructure.FindFieldStructureRequestDescriptor<TDocument> ColumnNames(params string[]? values)
 	{
-		Instance.ColumnNames = [.. values];
+		Instance.ColumnNames = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -543,6 +544,7 @@ public readonly partial struct FindFieldStructureRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TextStructure.FindFieldStructureRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

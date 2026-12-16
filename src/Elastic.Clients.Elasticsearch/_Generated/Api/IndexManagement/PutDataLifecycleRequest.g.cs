@@ -131,9 +131,9 @@ public readonly partial struct PutDataLifecycleRequestDescriptor
 	}
 
 	/// <include file="PutDataLifecycleRequest.g.xml" path="doc/member[@key='indices.put_data_lifecycle.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutDataLifecycleRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutDataLifecycleRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -159,6 +159,7 @@ public readonly partial struct PutDataLifecycleRequestDescriptor
 	}
 
 	/// <include file="PutDataLifecycleRequest.g.xml" path="doc/member[@key='indices.put_data_lifecycle.Request#downsampling']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutDataLifecycleRequestDescriptor Downsampling(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound>? value)
 	{
 		Instance.Downsampling = value;
@@ -166,9 +167,10 @@ public readonly partial struct PutDataLifecycleRequestDescriptor
 	}
 
 	/// <include file="PutDataLifecycleRequest.g.xml" path="doc/member[@key='indices.put_data_lifecycle.Request#downsampling']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutDataLifecycleRequestDescriptor Downsampling(params Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutDataLifecycleRequestDescriptor Downsampling(params Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound[]? values)
 	{
-		Instance.Downsampling = [.. values];
+		Instance.Downsampling = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -242,6 +244,7 @@ public readonly partial struct PutDataLifecycleRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutDataLifecycleRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

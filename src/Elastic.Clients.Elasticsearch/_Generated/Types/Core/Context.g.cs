@@ -36,8 +36,10 @@ public sealed partial class Context : Elastic.Clients.Elasticsearch.Union<string
 	{
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.Context(string value) => new Elastic.Clients.Elasticsearch.Core.Search.Context(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.Context(Elastic.Clients.Elasticsearch.GeoLocation value) => new Elastic.Clients.Elasticsearch.Core.Search.Context(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.Context?(string? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Core.Search.Context(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.Context?(Elastic.Clients.Elasticsearch.GeoLocation? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Core.Search.Context(value);
 }
 
 public readonly partial struct ContextFactory

@@ -138,6 +138,7 @@ public readonly partial struct CreateCrossClusterApiKeyRequestDescriptor
 	}
 
 	/// <include file="CreateCrossClusterApiKeyRequest.g.xml" path="doc/member[@key='security.create_cross_cluster_api_key.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.CreateCrossClusterApiKeyRequestDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -215,6 +216,7 @@ public readonly partial struct CreateCrossClusterApiKeyRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.CreateCrossClusterApiKeyRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -284,6 +286,7 @@ public readonly partial struct CreateCrossClusterApiKeyRequestDescriptor<TDocume
 	}
 
 	/// <include file="CreateCrossClusterApiKeyRequest.g.xml" path="doc/member[@key='security.create_cross_cluster_api_key.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.CreateCrossClusterApiKeyRequestDescriptor<TDocument> Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -361,6 +364,7 @@ public readonly partial struct CreateCrossClusterApiKeyRequestDescriptor<TDocume
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.CreateCrossClusterApiKeyRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

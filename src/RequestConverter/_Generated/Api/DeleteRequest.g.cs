@@ -23,79 +23,164 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch;
 
-public partial class DeleteRequest : RequestConverter.ICodeFormattable
+public partial class DeleteRequest : RequestConverter.IClientCallFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		using var _objectInitializer = writer.ForceObjectInitializer();
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.DeleteRequest", false);
+		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
-			initializer.Property("Id");
-			Id.FormatCode(writer);
-		}
+			if (writer.Options.UseStronglyTypedDocument)
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.DeleteRequestDescriptor<TDocument>");
+			}
+			else
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.DeleteRequestDescriptor");
+			}
 
+			writer.Write("(");
+			FormatDescriptorHeadArguments(writer);
+			writer.Write(")");
+			FormatDescriptorChain(writer);
+		}
+		else
 		{
-			initializer.Property("Index");
+			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.DeleteRequest", false);
+			{
+				initializer.Property("Id");
+				Id.FormatCode(writer);
+			}
+
+			{
+				initializer.Property("Index");
+				Index.FormatCode(writer);
+			}
+
+			if (RouteSlice is not null)
+			{
+				initializer.Property("RouteSlice");
+				writer.WriteString(RouteSlice);
+			}
+
+			if (IfPrimaryTerm is not null)
+			{
+				initializer.Property("IfPrimaryTerm");
+				writer.WriteValue(IfPrimaryTerm.Value);
+				writer.Write("L");
+			}
+
+			if (IfSeqNo is not null)
+			{
+				initializer.Property("IfSeqNo");
+				writer.WriteValue(IfSeqNo.Value);
+				writer.Write("L");
+			}
+
+			if (Refresh is not null)
+			{
+				initializer.Property("Refresh");
+				Elastic.Clients.Elasticsearch.RefreshCodeFormatter.FormatCode(Refresh.Value, writer);
+			}
+
+			if (Routing is not null)
+			{
+				initializer.Property("Routing");
+				Routing.FormatCode(writer);
+			}
+
+			if (Timeout is not null)
+			{
+				initializer.Property("Timeout");
+				Timeout.FormatCode(writer);
+			}
+
+			if (Version is not null)
+			{
+				initializer.Property("Version");
+				writer.WriteValue(Version.Value);
+				writer.Write("L");
+			}
+
+			if (VersionType is not null)
+			{
+				initializer.Property("VersionType");
+				Elastic.Clients.Elasticsearch.VersionTypeCodeFormatter.FormatCode(VersionType.Value, writer);
+			}
+
+			if (WaitForActiveShards is not null)
+			{
+				initializer.Property("WaitForActiveShards");
+				WaitForActiveShards.FormatCode(writer);
+			}
+
+			initializer.Dispose();
+		}
+	}
+
+	public void FormatDescriptorHeadArguments(RequestConverter.CodeWriter writer)
+	{
+		writer.WriteInlineArgumentLabel("index");
+		{
+			using var _oi = writer.ForceObjectInitializer();
 			Index.FormatCode(writer);
 		}
 
+		writer.Write(", ");
+		writer.WriteInlineArgumentLabel("id");
+		{
+			using var _oi = writer.ForceObjectInitializer();
+			Id.FormatCode(writer);
+		}
+	}
+
+	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
+	{
+		using var _chainIndent = writer.Indent();
 		if (RouteSlice is not null)
 		{
-			initializer.Property("RouteSlice");
-			writer.WriteString(RouteSlice);
+			writer.WriteFluentCall("RouteSlice", (w) => { w.WriteString(RouteSlice); });
 		}
 
 		if (IfPrimaryTerm is not null)
 		{
-			initializer.Property("IfPrimaryTerm");
-			writer.WriteValue(IfPrimaryTerm.Value);
-			writer.Write("L");
+			writer.WriteFluentCall("IfPrimaryTerm", (w) => { w.WriteValue(IfPrimaryTerm.Value); w.Write("L"); });
 		}
 
 		if (IfSeqNo is not null)
 		{
-			initializer.Property("IfSeqNo");
-			writer.WriteValue(IfSeqNo.Value);
-			writer.Write("L");
+			writer.WriteFluentCall("IfSeqNo", (w) => { w.WriteValue(IfSeqNo.Value); w.Write("L"); });
 		}
 
 		if (Refresh is not null)
 		{
-			initializer.Property("Refresh");
-			Elastic.Clients.Elasticsearch.RefreshCodeFormatter.FormatCode(Refresh.Value, writer);
+			writer.WriteFluentCall("Refresh", (w) => { Elastic.Clients.Elasticsearch.RefreshCodeFormatter.FormatCode(Refresh.Value, w); });
 		}
 
 		if (Routing is not null)
 		{
-			initializer.Property("Routing");
-			Routing.FormatCode(writer);
+			writer.WriteFluentCall("Routing", (w) => { Routing.FormatCode(w); });
 		}
 
 		if (Timeout is not null)
 		{
-			initializer.Property("Timeout");
-			Timeout.FormatCode(writer);
+			writer.WriteFluentCall("Timeout", (w) => { Timeout.FormatCode(w); });
 		}
 
 		if (Version is not null)
 		{
-			initializer.Property("Version");
-			writer.WriteValue(Version.Value);
-			writer.Write("L");
+			writer.WriteFluentCall("Version", (w) => { w.WriteValue(Version.Value); w.Write("L"); });
 		}
 
 		if (VersionType is not null)
 		{
-			initializer.Property("VersionType");
-			Elastic.Clients.Elasticsearch.VersionTypeCodeFormatter.FormatCode(VersionType.Value, writer);
+			writer.WriteFluentCall("VersionType", (w) => { Elastic.Clients.Elasticsearch.VersionTypeCodeFormatter.FormatCode(VersionType.Value, w); });
 		}
 
 		if (WaitForActiveShards is not null)
 		{
-			initializer.Property("WaitForActiveShards");
-			WaitForActiveShards.FormatCode(writer);
+			writer.WriteFluentCall("WaitForActiveShards", (w) => { WaitForActiveShards.FormatCode(w); });
 		}
-
-		initializer.Dispose();
 	}
 }

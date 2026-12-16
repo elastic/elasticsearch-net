@@ -102,6 +102,7 @@ public readonly partial struct DateRangeAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="DateRangeAggregation.g.xml" path="doc/member[@key='_types.aggregations.DateRangeAggregation#ranges']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateRangeAggregationDescriptor<TDocument> Ranges(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Aggregations.DateRangeExpression>? value)
 	{
 		Instance.Ranges = value;
@@ -109,9 +110,10 @@ public readonly partial struct DateRangeAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="DateRangeAggregation.g.xml" path="doc/member[@key='_types.aggregations.DateRangeAggregation#ranges']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.DateRangeAggregationDescriptor<TDocument> Ranges(params Elastic.Clients.Elasticsearch.Aggregations.DateRangeExpression[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.DateRangeAggregationDescriptor<TDocument> Ranges(params Elastic.Clients.Elasticsearch.Aggregations.DateRangeExpression[]? values)
 	{
-		Instance.Ranges = [.. values];
+		Instance.Ranges = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -198,6 +200,7 @@ public readonly partial struct DateRangeAggregationDescriptor
 	}
 
 	/// <include file="DateRangeAggregation.g.xml" path="doc/member[@key='_types.aggregations.DateRangeAggregation#ranges']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateRangeAggregationDescriptor Ranges(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Aggregations.DateRangeExpression>? value)
 	{
 		Instance.Ranges = value;
@@ -205,9 +208,10 @@ public readonly partial struct DateRangeAggregationDescriptor
 	}
 
 	/// <include file="DateRangeAggregation.g.xml" path="doc/member[@key='_types.aggregations.DateRangeAggregation#ranges']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.DateRangeAggregationDescriptor Ranges(params Elastic.Clients.Elasticsearch.Aggregations.DateRangeExpression[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.DateRangeAggregationDescriptor Ranges(params Elastic.Clients.Elasticsearch.Aggregations.DateRangeExpression[]? values)
 	{
-		Instance.Ranges = [.. values];
+		Instance.Ranges = values is null ? null : [.. values];
 		return this;
 	}
 

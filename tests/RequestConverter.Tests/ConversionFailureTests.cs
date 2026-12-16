@@ -79,6 +79,19 @@ public sealed class ConversionFailureTests
 		Assert.Throws<InvalidBodyException>(() => Convert("eql.search", null));
 
 	[Fact]
+	public void Missing_body_of_bulk_throws_invalid_body() =>
+		Assert.Throws<InvalidBodyException>(() => Convert("bulk", null));
+
+	// Each body property of update is optional, so the body flag of the endpoint alone requires the body.
+	[Fact]
+	public void Missing_body_with_optional_properties_alone_throws_invalid_body()
+	{
+		var pathParameters = new Dictionary<string, string> { ["id"] = "1", ["index"] = "my-index" };
+
+		Assert.Throws<InvalidBodyException>(() => Convert("update", null, pathParameters: pathParameters));
+	}
+
+	[Fact]
 	public void Unparsable_query_parameter_throws_invalid_parameter_that_names_it()
 	{
 		var queryParameters = new Dictionary<string, string> { ["typed_keys"] = "not a boolean" };
@@ -105,5 +118,14 @@ public sealed class ConversionFailureTests
 		var pathParameters = new Dictionary<string, string> { ["index"] = "my-index" };
 
 		Assert.Throws<InvalidBodyException>(() => Convert("search", "null", pathParameters: pathParameters));
+	}
+
+	[Fact]
+	public void Named_union_value_that_matches_no_arm_throws_invalid_body_with_its_location()
+	{
+		var e = Assert.Throws<InvalidBodyException>(() => Convert("search", """{"track_total_hits":"all"}"""));
+
+		// The reader stands behind the offending string: 20 bytes for {"track_total_hits": and 5 bytes for the value.
+		Assert.Equal(25, e.BytePositionInLine);
 	}
 }

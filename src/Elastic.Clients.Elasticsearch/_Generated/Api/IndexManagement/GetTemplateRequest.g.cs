@@ -118,8 +118,8 @@ public readonly partial struct GetTemplateRequestDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '9.0.0'. This parameter is a no-op and templates are always retrieved locally.")]
 	/// <include file="GetTemplateRequest.g.xml" path="doc/member[@key='indices.get_template.Request#local']/*"/>
+	[System.Obsolete("Deprecated in '9.0.0'. This parameter is a no-op and templates are always retrieved locally.")]
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetTemplateRequestDescriptor Local(bool? value = true)
 	{
 		Instance.Local = value;
@@ -181,6 +181,7 @@ public readonly partial struct GetTemplateRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetTemplateRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

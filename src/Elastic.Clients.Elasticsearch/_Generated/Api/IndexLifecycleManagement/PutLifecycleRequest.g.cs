@@ -123,6 +123,7 @@ public readonly partial struct PutLifecycleRequestDescriptor
 	}
 
 	/// <include file="PutLifecycleRequest.g.xml" path="doc/member[@key='ilm.put_lifecycle.Request#policy']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PutLifecycleRequestDescriptor Policy(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.IlmPolicy? value)
 	{
 		Instance.Policy = value;
@@ -179,6 +180,7 @@ public readonly partial struct PutLifecycleRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PutLifecycleRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

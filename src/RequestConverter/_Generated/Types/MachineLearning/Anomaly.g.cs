@@ -114,6 +114,13 @@ public partial class Anomaly : RequestConverter.ICodeFormattable
 			writer.WriteString(JobId);
 		}
 
+		if (MultiBucketImpact is not null)
+		{
+			initializer.Property("MultiBucketImpact");
+			writer.WriteValue(MultiBucketImpact.Value);
+			writer.Write("d");
+		}
+
 		if (OverFieldName is not null)
 		{
 			initializer.Property("OverFieldName");

@@ -125,8 +125,8 @@ public readonly partial struct DenseVectorIndexOptionsDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '9.5.0'.")]
 	/// <include file="DenseVectorIndexOptions.g.xml" path="doc/member[@key='_types.mapping.DenseVectorIndexOptions#confidence_interval']/*"/>
+	[System.Obsolete("Deprecated in '9.5.0'.")]
 	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptionsDescriptor ConfidenceInterval(float? value)
 	{
 		Instance.ConfidenceInterval = value;
@@ -183,6 +183,7 @@ public readonly partial struct DenseVectorIndexOptionsDescriptor
 	}
 
 	/// <include file="DenseVectorIndexOptions.g.xml" path="doc/member[@key='_types.mapping.DenseVectorIndexOptions#rescore_vector']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptionsDescriptor RescoreVector(Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptionsRescoreVector? value)
 	{
 		Instance.RescoreVector = value;

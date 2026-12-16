@@ -103,6 +103,7 @@ public readonly partial struct DateHistogramAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="DateHistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.DateHistogramAggregation#extended_bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateHistogramAggregationDescriptor<TDocument> ExtendedBounds(Elastic.Clients.Elasticsearch.Aggregations.ExtendedBounds<Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath>? value)
 	{
 		Instance.ExtendedBounds = value;
@@ -152,6 +153,7 @@ public readonly partial struct DateHistogramAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="DateHistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.DateHistogramAggregation#hard_bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateHistogramAggregationDescriptor<TDocument> HardBounds(Elastic.Clients.Elasticsearch.Aggregations.ExtendedBounds<Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath>? value)
 	{
 		Instance.HardBounds = value;
@@ -201,6 +203,7 @@ public readonly partial struct DateHistogramAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="DateHistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.DateHistogramAggregation#order']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateHistogramAggregationDescriptor<TDocument> Order(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.SortOrder>>? value)
 	{
 		Instance.Order = value;
@@ -235,6 +238,7 @@ public readonly partial struct DateHistogramAggregationDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateHistogramAggregationDescriptor<TDocument> Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;
@@ -260,6 +264,7 @@ public readonly partial struct DateHistogramAggregationDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateHistogramAggregationDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -327,6 +332,7 @@ public readonly partial struct DateHistogramAggregationDescriptor
 	}
 
 	/// <include file="DateHistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.DateHistogramAggregation#extended_bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateHistogramAggregationDescriptor ExtendedBounds(Elastic.Clients.Elasticsearch.Aggregations.ExtendedBounds<Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath>? value)
 	{
 		Instance.ExtendedBounds = value;
@@ -376,6 +382,7 @@ public readonly partial struct DateHistogramAggregationDescriptor
 	}
 
 	/// <include file="DateHistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.DateHistogramAggregation#hard_bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateHistogramAggregationDescriptor HardBounds(Elastic.Clients.Elasticsearch.Aggregations.ExtendedBounds<Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath>? value)
 	{
 		Instance.HardBounds = value;
@@ -425,6 +432,7 @@ public readonly partial struct DateHistogramAggregationDescriptor
 	}
 
 	/// <include file="DateHistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.DateHistogramAggregation#order']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateHistogramAggregationDescriptor Order(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.SortOrder>>? value)
 	{
 		Instance.Order = value;
@@ -466,6 +474,7 @@ public readonly partial struct DateHistogramAggregationDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateHistogramAggregationDescriptor Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;
@@ -491,6 +500,7 @@ public readonly partial struct DateHistogramAggregationDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateHistogramAggregationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

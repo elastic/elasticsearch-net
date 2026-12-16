@@ -98,6 +98,7 @@ public readonly partial struct VoyageAiServiceSettingsDescriptor
 	}
 
 	/// <include file="VoyageAIServiceSettings.g.xml" path="doc/member[@key='inference._types.VoyageAIServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.VoyageAiServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

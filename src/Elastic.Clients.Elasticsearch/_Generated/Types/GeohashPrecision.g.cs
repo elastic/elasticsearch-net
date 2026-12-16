@@ -37,7 +37,8 @@ public sealed partial class GeohashPrecision : Elastic.Clients.Elasticsearch.Uni
 	}
 
 	public static implicit operator Elastic.Clients.Elasticsearch.GeohashPrecision(int value) => new Elastic.Clients.Elasticsearch.GeohashPrecision(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.GeohashPrecision(string value) => new Elastic.Clients.Elasticsearch.GeohashPrecision(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.GeohashPrecision?(string? value) => value is null ? null : new Elastic.Clients.Elasticsearch.GeohashPrecision(value);
 }
 
 public readonly partial struct GeohashPrecisionFactory

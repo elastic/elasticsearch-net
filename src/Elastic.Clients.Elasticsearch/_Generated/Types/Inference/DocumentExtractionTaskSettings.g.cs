@@ -74,6 +74,7 @@ public readonly partial struct DocumentExtractionTaskSettingsDescriptor
 	}
 
 	/// <include file="DocumentExtractionTaskSettings.g.xml" path="doc/member[@key='inference.document_extraction.DocumentExtractionTaskSettings#parameters']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.DocumentExtractionTaskSettingsDescriptor Parameters(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Parameters = value;

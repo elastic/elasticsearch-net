@@ -81,7 +81,7 @@ public partial class TermsAggregation : RequestConverter.ICodeFormattable
 
 			if (Order is not null)
 			{
-				writer.WriteFluentCall("Order", (w) => { w.WriteInlineList(Order, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field,Elastic.Clients.Elasticsearch.SortOrder>"); item.Key.FormatCode(w); w.Write(", "); Elastic.Clients.Elasticsearch.SortOrderCodeFormatter.FormatCode(item.Value, w); w.Write(")"); }); });
+				writer.WriteFluentCall("Order", (w) => { w.WriteInlineList(Order, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field,Elastic.Clients.Elasticsearch.SortOrder>"); item.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(item.Value, (w, v) => { Elastic.Clients.Elasticsearch.SortOrderCodeFormatter.FormatCode(v, w); }); w.Write(")"); }); });
 			}
 
 			if (Script is not null)
@@ -180,7 +180,7 @@ public partial class TermsAggregation : RequestConverter.ICodeFormattable
 			if (Order is not null)
 			{
 				initializer.Property("Order");
-				writer.WriteInlineList(Order, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field,Elastic.Clients.Elasticsearch.SortOrder>"); item.Key.FormatCode(w); w.Write(", "); Elastic.Clients.Elasticsearch.SortOrderCodeFormatter.FormatCode(item.Value, w); w.Write(")"); });
+				writer.WriteInlineList(Order, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field,Elastic.Clients.Elasticsearch.SortOrder>"); item.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(item.Value, (w, v) => { Elastic.Clients.Elasticsearch.SortOrderCodeFormatter.FormatCode(v, w); }); w.Write(")"); });
 			}
 
 			if (Script is not null)

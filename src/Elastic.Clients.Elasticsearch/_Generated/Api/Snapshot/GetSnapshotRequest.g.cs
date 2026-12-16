@@ -279,9 +279,9 @@ public readonly partial struct GetSnapshotRequestDescriptor
 	}
 
 	/// <include file="GetSnapshotRequest.g.xml" path="doc/member[@key='snapshot.get.Request#state']/*"/>
-	public Elastic.Clients.Elasticsearch.Snapshot.GetSnapshotRequestDescriptor State(params Elastic.Clients.Elasticsearch.Snapshot.SnapshotState[] values)
+	public Elastic.Clients.Elasticsearch.Snapshot.GetSnapshotRequestDescriptor State(params Elastic.Clients.Elasticsearch.Snapshot.SnapshotState[]? values)
 	{
-		Instance.State = [.. values];
+		Instance.State = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -335,6 +335,7 @@ public readonly partial struct GetSnapshotRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.GetSnapshotRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

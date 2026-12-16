@@ -85,6 +85,7 @@ public readonly partial struct KnnEvalSettingsDescriptor
 	}
 
 	/// <include file="KnnEvalSettings.g.xml" path="doc/member[@key='_global.knn_eval.KnnEvalSettings#rescore_vector']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.KnnEval.KnnEvalSettingsDescriptor RescoreVector(Elastic.Clients.Elasticsearch.RescoreVector? value)
 	{
 		Instance.RescoreVector = value;

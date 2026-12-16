@@ -37,7 +37,8 @@ public sealed partial class ByteSize : Elastic.Clients.Elasticsearch.Union<long,
 	}
 
 	public static implicit operator Elastic.Clients.Elasticsearch.ByteSize(long value) => new Elastic.Clients.Elasticsearch.ByteSize(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.ByteSize(string value) => new Elastic.Clients.Elasticsearch.ByteSize(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.ByteSize?(string? value) => value is null ? null : new Elastic.Clients.Elasticsearch.ByteSize(value);
 }
 
 public readonly partial struct ByteSizeFactory
