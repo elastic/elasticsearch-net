@@ -194,7 +194,7 @@ internal static partial class RequestFactory
 
 	private static Elastic.Clients.Elasticsearch.Requests.Request CreateRollupRollupSearch(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Rollup.RollupSearchRequest>(serializer, body, "rollup.rollup_search");
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Rollup.RollupSearchRequest>(serializer, body, "rollup.rollup_search");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
