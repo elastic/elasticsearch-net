@@ -136,6 +136,7 @@ public readonly partial struct MigrateReindexRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.MigrateReindexRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

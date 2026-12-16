@@ -25,7 +25,7 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateXpackInfo(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateXpackInfo(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Xpack.XpackInfoRequest>(serializer, body, "xpack.info");
 		if (queryParameters is not null)
@@ -80,7 +80,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateXpackUsage(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateXpackUsage(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Xpack.XpackUsageRequest>(serializer, body, "xpack.usage");
 		if (queryParameters is not null)

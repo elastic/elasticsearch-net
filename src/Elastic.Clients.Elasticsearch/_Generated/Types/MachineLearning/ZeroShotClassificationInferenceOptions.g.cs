@@ -113,9 +113,9 @@ public readonly partial struct ZeroShotClassificationInferenceOptionsDescriptor
 	}
 
 	/// <include file="ZeroShotClassificationInferenceOptions.g.xml" path="doc/member[@key='ml._types.ZeroShotClassificationInferenceOptions#labels']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.ZeroShotClassificationInferenceOptionsDescriptor Labels(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.ZeroShotClassificationInferenceOptionsDescriptor Labels(params string[]? values)
 	{
-		Instance.Labels = [.. values];
+		Instance.Labels = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -134,6 +134,7 @@ public readonly partial struct ZeroShotClassificationInferenceOptionsDescriptor
 	}
 
 	/// <include file="ZeroShotClassificationInferenceOptions.g.xml" path="doc/member[@key='ml._types.ZeroShotClassificationInferenceOptions#tokenization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.ZeroShotClassificationInferenceOptionsDescriptor Tokenization(Elastic.Clients.Elasticsearch.MachineLearning.TokenizationConfig? value)
 	{
 		Instance.Tokenization = value;

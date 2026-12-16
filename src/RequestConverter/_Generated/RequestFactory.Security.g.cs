@@ -25,19 +25,19 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityActivateUserProfile(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityActivateUserProfile(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.ActivateUserProfileRequest>(serializer, body, "security.activate_user_profile");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityAuthenticate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityAuthenticate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.AuthenticateRequest>(serializer, body, "security.authenticate");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityBulkDeleteRole(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityBulkDeleteRole(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.BulkDeleteRoleRequest>(serializer, body, "security.bulk_delete_role");
 		if (queryParameters is not null)
@@ -72,7 +72,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityBulkPutRole(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityBulkPutRole(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.BulkPutRoleRequest>(serializer, body, "security.bulk_put_role");
 		if (queryParameters is not null)
@@ -107,15 +107,15 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityBulkUpdateApiKeys(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityBulkUpdateApiKeys(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.BulkUpdateApiKeysRequest>(serializer, body, "security.bulk_update_api_keys");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityChangePassword(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityChangePassword(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.ChangePasswordRequest>(serializer, body, "security.change_password");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.ChangePasswordRequest>(serializer, body, "security.change_password");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
@@ -176,7 +176,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityClearApiKeyCache(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityClearApiKeyCache(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.ClearApiKeyCacheRequest>(serializer, body, "security.clear_api_key_cache");
 		if (pathParameters is not null)
@@ -209,7 +209,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityClearCachedPrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityClearCachedPrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.ClearCachedPrivilegesRequest>(serializer, body, "security.clear_cached_privileges");
 		if (pathParameters is not null)
@@ -242,7 +242,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityClearCachedRealms(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityClearCachedRealms(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.ClearCachedRealmsRequest>(serializer, body, "security.clear_cached_realms");
 		if (pathParameters is not null)
@@ -312,7 +312,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityClearCachedRoles(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityClearCachedRoles(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.ClearCachedRolesRequest>(serializer, body, "security.clear_cached_roles");
 		if (pathParameters is not null)
@@ -345,7 +345,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityClearCachedServiceTokens(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityClearCachedServiceTokens(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.ClearCachedServiceTokensRequest>(serializer, body, "security.clear_cached_service_tokens");
 		if (pathParameters is not null)
@@ -390,9 +390,9 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityCreateApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityCreateApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.CreateApiKeyRequest>(serializer, body, "security.create_api_key");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.CreateApiKeyRequest>(serializer, body, "security.create_api_key");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
@@ -425,13 +425,13 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityCreateCrossClusterApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityCreateCrossClusterApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.CreateCrossClusterApiKeyRequest>(serializer, body, "security.create_cross_cluster_api_key");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityCreateServiceToken(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityCreateServiceToken(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.CreateServiceTokenRequest>(serializer, body, "security.create_service_token");
 		if (pathParameters is not null)
@@ -506,13 +506,13 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDelegatePki(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDelegatePki(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.DelegatePkiRequest>(serializer, body, "security.delegate_pki");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDeletePrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDeletePrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.DeletePrivilegesRequest>(serializer, body, "security.delete_privileges");
 		if (pathParameters is not null)
@@ -580,7 +580,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDeleteRole(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDeleteRole(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.DeleteRoleRequest>(serializer, body, "security.delete_role");
 		if (pathParameters is not null)
@@ -642,7 +642,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDeleteRoleMapping(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDeleteRoleMapping(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.DeleteRoleMappingRequest>(serializer, body, "security.delete_role_mapping");
 		if (pathParameters is not null)
@@ -704,7 +704,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDeleteServiceToken(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDeleteServiceToken(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.DeleteServiceTokenRequest>(serializer, body, "security.delete_service_token");
 		if (pathParameters is not null)
@@ -778,7 +778,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDeleteUser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDeleteUser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.DeleteUserRequest>(serializer, body, "security.delete_user");
 		if (pathParameters is not null)
@@ -840,7 +840,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDisableUser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDisableUser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.DisableUserRequest>(serializer, body, "security.disable_user");
 		if (pathParameters is not null)
@@ -902,7 +902,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDisableUserProfile(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityDisableUserProfile(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.DisableUserProfileRequest>(serializer, body, "security.disable_user_profile");
 		if (pathParameters is not null)
@@ -964,7 +964,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityEnableUser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityEnableUser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.EnableUserRequest>(serializer, body, "security.enable_user");
 		if (pathParameters is not null)
@@ -1026,7 +1026,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityEnableUserProfile(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityEnableUserProfile(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.EnableUserProfileRequest>(serializer, body, "security.enable_user_profile");
 		if (pathParameters is not null)
@@ -1088,19 +1088,19 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityEnrollKibana(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityEnrollKibana(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.EnrollKibanaRequest>(serializer, body, "security.enroll_kibana");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityEnrollNode(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityEnrollNode(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.EnrollNodeRequest>(serializer, body, "security.enroll_node");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.GetApiKeyRequest>(serializer, body, "security.get_api_key");
 		if (queryParameters is not null)
@@ -1184,13 +1184,13 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetBuiltinPrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetBuiltinPrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.GetBuiltinPrivilegesRequest>(serializer, body, "security.get_builtin_privileges");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetPrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetPrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.GetPrivilegesRequest>(serializer, body, "security.get_privileges");
 		if (pathParameters is not null)
@@ -1231,7 +1231,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetRole(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetRole(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.GetRoleRequest>(serializer, body, "security.get_role");
 		if (pathParameters is not null)
@@ -1265,7 +1265,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetRoleMapping(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetRoleMapping(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.GetRoleMappingRequest>(serializer, body, "security.get_role_mapping");
 		if (pathParameters is not null)
@@ -1299,7 +1299,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetServiceAccounts(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetServiceAccounts(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.GetServiceAccountsRequest>(serializer, body, "security.get_service_accounts");
 		if (pathParameters is not null)
@@ -1340,7 +1340,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetServiceCredentials(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetServiceCredentials(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.GetServiceCredentialsRequest>(serializer, body, "security.get_service_credentials");
 		if (pathParameters is not null)
@@ -1379,7 +1379,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.GetSecuritySettingsRequest>(serializer, body, "security.get_settings");
 		if (queryParameters is not null)
@@ -1414,13 +1414,13 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetToken(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetToken(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.GetTokenRequest>(serializer, body, "security.get_token");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.GetTokenRequest>(serializer, body, "security.get_token");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetUser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetUser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.GetUserRequest>(serializer, body, "security.get_user");
 		if (pathParameters is not null)
@@ -1491,13 +1491,13 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetUserPrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetUserPrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.GetUserPrivilegesRequest>(serializer, body, "security.get_user_privileges");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetUserProfile(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGetUserProfile(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.GetUserProfileRequest>(serializer, body, "security.get_user_profile");
 		if (pathParameters is not null)
@@ -1572,7 +1572,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGrantApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityGrantApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.GrantApiKeyRequest>(serializer, body, "security.grant_api_key");
 		if (queryParameters is not null)
@@ -1607,9 +1607,9 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityHasPrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityHasPrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.HasPrivilegesRequest>(serializer, body, "security.has_privileges");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.HasPrivilegesRequest>(serializer, body, "security.has_privileges");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
@@ -1641,43 +1641,43 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityHasPrivilegesUserProfile(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityHasPrivilegesUserProfile(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.HasPrivilegesUserProfileRequest>(serializer, body, "security.has_privileges_user_profile");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityInvalidateApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityInvalidateApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.InvalidateApiKeyRequest>(serializer, body, "security.invalidate_api_key");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.InvalidateApiKeyRequest>(serializer, body, "security.invalidate_api_key");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityInvalidateToken(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityInvalidateToken(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.InvalidateTokenRequest>(serializer, body, "security.invalidate_token");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.InvalidateTokenRequest>(serializer, body, "security.invalidate_token");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityOidcAuthenticate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityOidcAuthenticate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.OidcAuthenticateRequest>(serializer, body, "security.oidc_authenticate");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityOidcLogout(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityOidcLogout(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.OidcLogoutRequest>(serializer, body, "security.oidc_logout");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityOidcPrepareAuthentication(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityOidcPrepareAuthentication(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.OidcPrepareAuthenticationRequest>(serializer, body, "security.oidc_prepare_authentication");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.OidcPrepareAuthenticationRequest>(serializer, body, "security.oidc_prepare_authentication");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityPutPrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityPutPrivileges(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.PutPrivilegesRequest>(serializer, body, "security.put_privileges");
 		if (queryParameters is not null)
@@ -1712,9 +1712,9 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityPutRole(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityPutRole(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.PutRoleRequest>(serializer, body, "security.put_role");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.PutRoleRequest>(serializer, body, "security.put_role");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
@@ -1774,9 +1774,9 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityPutRoleMapping(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityPutRoleMapping(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequest>(serializer, body, "security.put_role_mapping");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.PutRoleMappingRequest>(serializer, body, "security.put_role_mapping");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
@@ -1836,9 +1836,9 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityPutUser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityPutUser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.PutUserRequest>(serializer, body, "security.put_user");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.PutUserRequest>(serializer, body, "security.put_user");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)
@@ -1898,7 +1898,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityQueryApiKeys(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityQueryApiKeys(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequest>(serializer, body, "security.query_api_keys");
 		if (queryParameters is not null)
@@ -1947,13 +1947,13 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityQueryRole(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityQueryRole(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.QueryRoleRequest>(serializer, body, "security.query_role");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityQueryUser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityQueryUser(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.QueryUserRequest>(serializer, body, "security.query_user");
 		if (queryParameters is not null)
@@ -1988,37 +1988,37 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySamlAuthenticate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySamlAuthenticate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.SamlAuthenticateRequest>(serializer, body, "security.saml_authenticate");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySamlCompleteLogout(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySamlCompleteLogout(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.SamlCompleteLogoutRequest>(serializer, body, "security.saml_complete_logout");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySamlInvalidate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySamlInvalidate(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.SamlInvalidateRequest>(serializer, body, "security.saml_invalidate");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySamlLogout(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySamlLogout(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.SamlLogoutRequest>(serializer, body, "security.saml_logout");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySamlPrepareAuthentication(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySamlPrepareAuthentication(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.SamlPrepareAuthenticationRequest>(serializer, body, "security.saml_prepare_authentication");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.SamlPrepareAuthenticationRequest>(serializer, body, "security.saml_prepare_authentication");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySamlServiceProviderMetadata(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySamlServiceProviderMetadata(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.SamlServiceProviderMetadataRequest>(serializer, body, "security.saml_service_provider_metadata");
 		if (pathParameters is not null)
@@ -2051,13 +2051,13 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySuggestUserProfiles(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecuritySuggestUserProfiles(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.SuggestUserProfilesRequest>(serializer, body, "security.suggest_user_profiles");
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityUpdateApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityUpdateApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.UpdateApiKeyRequest>(serializer, body, "security.update_api_key");
 		if (pathParameters is not null)
@@ -2090,7 +2090,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityUpdateCrossClusterApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityUpdateCrossClusterApiKey(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.UpdateCrossClusterApiKeyRequest>(serializer, body, "security.update_cross_cluster_api_key");
 		if (pathParameters is not null)
@@ -2123,9 +2123,9 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityUpdateSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityUpdateSettings(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.UpdateSettingsRequest>(serializer, body, "security.update_settings");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.UpdateSettingsRequest>(serializer, body, "security.update_settings");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
@@ -2165,9 +2165,9 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityUpdateUserProfileData(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateSecurityUpdateUserProfileData(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Security.UpdateUserProfileDataRequest>(serializer, body, "security.update_user_profile_data");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Security.UpdateUserProfileDataRequest>(serializer, body, "security.update_user_profile_data");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)

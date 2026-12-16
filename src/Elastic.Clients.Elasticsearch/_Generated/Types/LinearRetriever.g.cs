@@ -81,13 +81,14 @@ public readonly partial struct LinearRetrieverDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor<TDocument> Fields(params string[] values)
+	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor<TDocument> Fields(params string[]? values)
 	{
-		Instance.Fields = [.. values];
+		Instance.Fields = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="LinearRetriever.g.xml" path="doc/member[@key='_types.LinearRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor<TDocument> Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -95,9 +96,10 @@ public readonly partial struct LinearRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="LinearRetriever.g.xml" path="doc/member[@key='_types.LinearRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -147,6 +149,7 @@ public readonly partial struct LinearRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="LinearRetriever.g.xml" path="doc/member[@key='_types.LinearRetriever#retrievers']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor<TDocument> Retrievers(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.InnerRetriever>? value)
 	{
 		Instance.Retrievers = value;
@@ -154,9 +157,10 @@ public readonly partial struct LinearRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="LinearRetriever.g.xml" path="doc/member[@key='_types.LinearRetriever#retrievers']/*"/>
-	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor<TDocument> Retrievers(params Elastic.Clients.Elasticsearch.InnerRetriever[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor<TDocument> Retrievers(params Elastic.Clients.Elasticsearch.InnerRetriever[]? values)
 	{
-		Instance.Retrievers = [.. values];
+		Instance.Retrievers = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -213,13 +217,14 @@ public readonly partial struct LinearRetrieverDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor Fields(params string[] values)
+	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor Fields(params string[]? values)
 	{
-		Instance.Fields = [.. values];
+		Instance.Fields = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="LinearRetriever.g.xml" path="doc/member[@key='_types.LinearRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -227,9 +232,10 @@ public readonly partial struct LinearRetrieverDescriptor
 	}
 
 	/// <include file="LinearRetriever.g.xml" path="doc/member[@key='_types.LinearRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -292,6 +298,7 @@ public readonly partial struct LinearRetrieverDescriptor
 	}
 
 	/// <include file="LinearRetriever.g.xml" path="doc/member[@key='_types.LinearRetriever#retrievers']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor Retrievers(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.InnerRetriever>? value)
 	{
 		Instance.Retrievers = value;
@@ -299,9 +306,10 @@ public readonly partial struct LinearRetrieverDescriptor
 	}
 
 	/// <include file="LinearRetriever.g.xml" path="doc/member[@key='_types.LinearRetriever#retrievers']/*"/>
-	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor Retrievers(params Elastic.Clients.Elasticsearch.InnerRetriever[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.LinearRetrieverDescriptor Retrievers(params Elastic.Clients.Elasticsearch.InnerRetriever[]? values)
 	{
-		Instance.Retrievers = [.. values];
+		Instance.Retrievers = values is null ? null : [.. values];
 		return this;
 	}
 

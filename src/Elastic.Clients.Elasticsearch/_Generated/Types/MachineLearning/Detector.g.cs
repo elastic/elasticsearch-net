@@ -103,6 +103,7 @@ public readonly partial struct DetectorDescriptor<TDocument>
 	}
 
 	/// <include file="Detector.g.xml" path="doc/member[@key='ml._types.Detector#custom_rules']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DetectorDescriptor<TDocument> CustomRules(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.MachineLearning.DetectionRule>? value)
 	{
 		Instance.CustomRules = value;
@@ -110,9 +111,10 @@ public readonly partial struct DetectorDescriptor<TDocument>
 	}
 
 	/// <include file="Detector.g.xml" path="doc/member[@key='ml._types.Detector#custom_rules']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.DetectorDescriptor<TDocument> CustomRules(params Elastic.Clients.Elasticsearch.MachineLearning.DetectionRule[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.DetectorDescriptor<TDocument> CustomRules(params Elastic.Clients.Elasticsearch.MachineLearning.DetectionRule[]? values)
 	{
-		Instance.CustomRules = [.. values];
+		Instance.CustomRules = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -255,6 +257,7 @@ public readonly partial struct DetectorDescriptor
 	}
 
 	/// <include file="Detector.g.xml" path="doc/member[@key='ml._types.Detector#custom_rules']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DetectorDescriptor CustomRules(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.MachineLearning.DetectionRule>? value)
 	{
 		Instance.CustomRules = value;
@@ -262,9 +265,10 @@ public readonly partial struct DetectorDescriptor
 	}
 
 	/// <include file="Detector.g.xml" path="doc/member[@key='ml._types.Detector#custom_rules']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.DetectorDescriptor CustomRules(params Elastic.Clients.Elasticsearch.MachineLearning.DetectionRule[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.DetectorDescriptor CustomRules(params Elastic.Clients.Elasticsearch.MachineLearning.DetectionRule[]? values)
 	{
-		Instance.CustomRules = [.. values];
+		Instance.CustomRules = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -29,2287 +29,2287 @@ internal static class ClientMethods
 	{
 		{
 			"async_search.delete",
-			new ClientCallInfo("AsyncSearch", "Delete", 0, 0)
+			new ClientCallInfo("AsyncSearch", "Delete", 0, 0, 0, false)
 		}
 ,
 		{
 			"async_search.get",
-			new ClientCallInfo("AsyncSearch", "Get", 1, 1)
+			new ClientCallInfo("AsyncSearch", "Get", 1, 1, 0, false)
 		}
 ,
 		{
 			"async_search.status",
-			new ClientCallInfo("AsyncSearch", "Status", 0, 0)
+			new ClientCallInfo("AsyncSearch", "Status", 0, 0, 0, false)
 		}
 ,
 		{
 			"async_search.submit",
-			new ClientCallInfo("AsyncSearch", "Submit", 1, 1)
+			new ClientCallInfo("AsyncSearch", "Submit", 1, 1, 0, true)
 		}
 ,
 		{
 			"bulk",
-			new ClientCallInfo("", "Bulk", 0, 0)
+			new ClientCallInfo("", "Bulk", 0, 0, 1, false)
 		}
 ,
 		{
 			"capabilities",
-			new ClientCallInfo("", "Capabilities", 0, 0)
+			new ClientCallInfo("", "Capabilities", 0, 0, 0, false)
 		}
 ,
 		{
 			"ccr.delete_auto_follow_pattern",
-			new ClientCallInfo("CrossClusterReplication", "DeleteAutoFollowPattern", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "DeleteAutoFollowPattern", 0, 0, 0, false)
 		}
 ,
 		{
 			"ccr.follow",
-			new ClientCallInfo("CrossClusterReplication", "Follow", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "Follow", 0, 0, 1, false)
 		}
 ,
 		{
 			"ccr.follow_info",
-			new ClientCallInfo("CrossClusterReplication", "FollowInfo", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "FollowInfo", 0, 0, 1, false)
 		}
 ,
 		{
 			"ccr.follow_stats",
-			new ClientCallInfo("CrossClusterReplication", "FollowStats", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "FollowStats", 0, 0, 1, false)
 		}
 ,
 		{
 			"ccr.forget_follower",
-			new ClientCallInfo("CrossClusterReplication", "ForgetFollower", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "ForgetFollower", 0, 0, 1, false)
 		}
 ,
 		{
 			"ccr.get_auto_follow_pattern",
-			new ClientCallInfo("CrossClusterReplication", "GetAutoFollowPattern", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "GetAutoFollowPattern", 0, 0, 0, false)
 		}
 ,
 		{
 			"ccr.pause_auto_follow_pattern",
-			new ClientCallInfo("CrossClusterReplication", "PauseAutoFollowPattern", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "PauseAutoFollowPattern", 0, 0, 0, false)
 		}
 ,
 		{
 			"ccr.pause_follow",
-			new ClientCallInfo("CrossClusterReplication", "PauseFollow", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "PauseFollow", 0, 0, 1, false)
 		}
 ,
 		{
 			"ccr.put_auto_follow_pattern",
-			new ClientCallInfo("CrossClusterReplication", "PutAutoFollowPattern", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "PutAutoFollowPattern", 0, 0, 0, false)
 		}
 ,
 		{
 			"ccr.resume_auto_follow_pattern",
-			new ClientCallInfo("CrossClusterReplication", "ResumeAutoFollowPattern", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "ResumeAutoFollowPattern", 0, 0, 0, false)
 		}
 ,
 		{
 			"ccr.resume_follow",
-			new ClientCallInfo("CrossClusterReplication", "ResumeFollow", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "ResumeFollow", 0, 0, 1, false)
 		}
 ,
 		{
 			"ccr.stats",
-			new ClientCallInfo("CrossClusterReplication", "Stats", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "Stats", 0, 0, 0, false)
 		}
 ,
 		{
 			"ccr.unfollow",
-			new ClientCallInfo("CrossClusterReplication", "Unfollow", 0, 0)
+			new ClientCallInfo("CrossClusterReplication", "Unfollow", 0, 0, 1, false)
 		}
 ,
 		{
 			"clear_scroll",
-			new ClientCallInfo("", "ClearScroll", 0, 0)
+			new ClientCallInfo("", "ClearScroll", 0, 0, 0, false)
 		}
 ,
 		{
 			"close_point_in_time",
-			new ClientCallInfo("", "ClosePointInTime", 0, 0)
+			new ClientCallInfo("", "ClosePointInTime", 0, 0, 0, false)
 		}
 ,
 		{
 			"cluster.allocation_explain",
-			new ClientCallInfo("Cluster", "AllocationExplain", 0, 0)
+			new ClientCallInfo("Cluster", "AllocationExplain", 0, 0, 0, false)
 		}
 ,
 		{
 			"cluster.delete_component_template",
-			new ClientCallInfo("Cluster", "DeleteComponentTemplate", 0, 0)
+			new ClientCallInfo("Cluster", "DeleteComponentTemplate", 0, 0, 0, false)
 		}
 ,
 		{
 			"cluster.delete_voting_config_exclusions",
-			new ClientCallInfo("Cluster", "DeleteVotingConfigExclusions", 0, 0)
+			new ClientCallInfo("Cluster", "DeleteVotingConfigExclusions", 0, 0, 0, false)
 		}
 ,
 		{
 			"cluster.exists_component_template",
-			new ClientCallInfo("Cluster", "ExistsComponentTemplate", 0, 0)
+			new ClientCallInfo("Cluster", "ExistsComponentTemplate", 0, 0, 0, false)
 		}
 ,
 		{
 			"cluster.get_component_template",
-			new ClientCallInfo("Cluster", "GetComponentTemplate", 0, 0)
+			new ClientCallInfo("Cluster", "GetComponentTemplate", 0, 0, 0, false)
 		}
 ,
 		{
 			"cluster.get_settings",
-			new ClientCallInfo("Cluster", "GetSettings", 0, 0)
+			new ClientCallInfo("Cluster", "GetSettings", 0, 0, 0, false)
 		}
 ,
 		{
 			"cluster.health",
-			new ClientCallInfo("Cluster", "Health", 0, 0)
+			new ClientCallInfo("Cluster", "Health", 0, 0, 1, false)
 		}
 ,
 		{
 			"cluster.info",
-			new ClientCallInfo("Cluster", "Info", 0, 0)
+			new ClientCallInfo("Cluster", "Info", 0, 0, 0, false)
 		}
 ,
 		{
 			"cluster.pending_tasks",
-			new ClientCallInfo("Cluster", "PendingTasks", 0, 0)
+			new ClientCallInfo("Cluster", "PendingTasks", 0, 0, 0, false)
 		}
 ,
 		{
 			"cluster.post_voting_config_exclusions",
-			new ClientCallInfo("Cluster", "PostVotingConfigExclusions", 0, 0)
+			new ClientCallInfo("Cluster", "PostVotingConfigExclusions", 0, 0, 0, false)
 		}
 ,
 		{
 			"cluster.put_component_template",
-			new ClientCallInfo("Cluster", "PutComponentTemplate", 0, 0)
+			new ClientCallInfo("Cluster", "PutComponentTemplate", 0, 0, 1, false)
 		}
 ,
 		{
 			"cluster.put_settings",
-			new ClientCallInfo("Cluster", "PutSettings", 0, 0)
+			new ClientCallInfo("Cluster", "PutSettings", 0, 0, 0, false)
 		}
 ,
 		{
 			"cluster.remote_info",
-			new ClientCallInfo("Cluster", "RemoteInfo", 0, 0)
+			new ClientCallInfo("Cluster", "RemoteInfo", 0, 0, 0, false)
 		}
 ,
 		{
 			"cluster.stats",
-			new ClientCallInfo("Cluster", "Stats", 0, 0)
+			new ClientCallInfo("Cluster", "Stats", 0, 0, 0, false)
 		}
 ,
 		{
 			"count",
-			new ClientCallInfo("", "Count", 0, 0)
+			new ClientCallInfo("", "Count", 0, 0, 1, false)
 		}
 ,
 		{
 			"create",
-			new ClientCallInfo("", "Create", 0, 1)
+			new ClientCallInfo("", "Create", 0, 1, 0, true)
 		}
 ,
 		{
 			"dangling_indices.delete_dangling_index",
-			new ClientCallInfo("DanglingIndices", "DeleteDanglingIndex", 0, 0)
+			new ClientCallInfo("DanglingIndices", "DeleteDanglingIndex", 0, 0, 0, false)
 		}
 ,
 		{
 			"dangling_indices.import_dangling_index",
-			new ClientCallInfo("DanglingIndices", "ImportDanglingIndex", 0, 0)
+			new ClientCallInfo("DanglingIndices", "ImportDanglingIndex", 0, 0, 0, false)
 		}
 ,
 		{
 			"dangling_indices.list_dangling_indices",
-			new ClientCallInfo("DanglingIndices", "ListDanglingIndices", 0, 0)
+			new ClientCallInfo("DanglingIndices", "ListDanglingIndices", 0, 0, 0, false)
 		}
 ,
 		{
 			"delete",
-			new ClientCallInfo("", "Delete", 0, 0)
+			new ClientCallInfo("", "Delete", 0, 0, 1, false)
 		}
 ,
 		{
 			"delete_by_query",
-			new ClientCallInfo("", "DeleteByQuery", 0, 0)
+			new ClientCallInfo("", "DeleteByQuery", 0, 0, 1, false)
 		}
 ,
 		{
 			"delete_by_query_rethrottle",
-			new ClientCallInfo("", "DeleteByQueryRethrottle", 0, 0)
+			new ClientCallInfo("", "DeleteByQueryRethrottle", 0, 0, 0, false)
 		}
 ,
 		{
 			"delete_script",
-			new ClientCallInfo("", "DeleteScript", 0, 0)
+			new ClientCallInfo("", "DeleteScript", 0, 0, 0, false)
 		}
 ,
 		{
 			"enrich.delete_policy",
-			new ClientCallInfo("Enrich", "DeletePolicy", 0, 0)
+			new ClientCallInfo("Enrich", "DeletePolicy", 0, 0, 0, false)
 		}
 ,
 		{
 			"enrich.execute_policy",
-			new ClientCallInfo("Enrich", "ExecutePolicy", 0, 0)
+			new ClientCallInfo("Enrich", "ExecutePolicy", 0, 0, 0, false)
 		}
 ,
 		{
 			"enrich.get_policy",
-			new ClientCallInfo("Enrich", "GetPolicy", 0, 0)
+			new ClientCallInfo("Enrich", "GetPolicy", 0, 0, 0, false)
 		}
 ,
 		{
 			"enrich.put_policy",
-			new ClientCallInfo("Enrich", "PutPolicy", 0, 0)
+			new ClientCallInfo("Enrich", "PutPolicy", 0, 0, 1, false)
 		}
 ,
 		{
 			"enrich.stats",
-			new ClientCallInfo("Enrich", "Stats", 0, 0)
+			new ClientCallInfo("Enrich", "Stats", 0, 0, 0, false)
 		}
 ,
 		{
 			"eql.delete",
-			new ClientCallInfo("Eql", "Delete", 0, 0)
+			new ClientCallInfo("Eql", "Delete", 0, 0, 0, false)
 		}
 ,
 		{
 			"eql.get",
-			new ClientCallInfo("Eql", "Get", 1, 1)
+			new ClientCallInfo("Eql", "Get", 1, 1, 0, false)
 		}
 ,
 		{
 			"eql.get_status",
-			new ClientCallInfo("Eql", "GetStatus", 0, 0)
+			new ClientCallInfo("Eql", "GetStatus", 0, 0, 0, false)
 		}
 ,
 		{
 			"eql.search",
-			new ClientCallInfo("Eql", "Search", 1, 2)
+			new ClientCallInfo("Eql", "Search", 1, 2, 0, true)
 		}
 ,
 		{
 			"esql.async_query",
-			new ClientCallInfo("Esql", "AsyncQuery", 0, 0)
+			new ClientCallInfo("Esql", "AsyncQuery", 0, 0, 1, false)
 		}
 ,
 		{
 			"esql.async_query_delete",
-			new ClientCallInfo("Esql", "AsyncQueryDelete", 0, 0)
+			new ClientCallInfo("Esql", "AsyncQueryDelete", 0, 0, 0, false)
 		}
 ,
 		{
 			"esql.async_query_get",
-			new ClientCallInfo("Esql", "AsyncQueryGet", 0, 0)
+			new ClientCallInfo("Esql", "AsyncQueryGet", 0, 0, 0, false)
 		}
 ,
 		{
 			"esql.async_query_stop",
-			new ClientCallInfo("Esql", "AsyncQueryStop", 0, 0)
+			new ClientCallInfo("Esql", "AsyncQueryStop", 0, 0, 0, false)
 		}
 ,
 		{
 			"esql.query",
-			new ClientCallInfo("Esql", "Query", 0, 0)
+			new ClientCallInfo("Esql", "Query", 0, 0, 1, false)
 		}
 ,
 		{
 			"exists",
-			new ClientCallInfo("", "Exists", 0, 0)
+			new ClientCallInfo("", "Exists", 0, 0, 1, false)
 		}
 ,
 		{
 			"exists_source",
-			new ClientCallInfo("", "ExistsSource", 0, 0)
+			new ClientCallInfo("", "ExistsSource", 0, 0, 1, false)
 		}
 ,
 		{
 			"explain",
-			new ClientCallInfo("", "Explain", 1, 1)
+			new ClientCallInfo("", "Explain", 1, 1, 0, true)
 		}
 ,
 		{
 			"features.get_features",
-			new ClientCallInfo("Features", "GetFeatures", 0, 0)
+			new ClientCallInfo("Features", "GetFeatures", 0, 0, 0, false)
 		}
 ,
 		{
 			"features.reset_features",
-			new ClientCallInfo("Features", "ResetFeatures", 0, 0)
+			new ClientCallInfo("Features", "ResetFeatures", 0, 0, 0, false)
 		}
 ,
 		{
 			"field_caps",
-			new ClientCallInfo("", "FieldCaps", 0, 0)
+			new ClientCallInfo("", "FieldCaps", 0, 0, 1, false)
 		}
 ,
 		{
 			"get",
-			new ClientCallInfo("", "Get", 1, 1)
+			new ClientCallInfo("", "Get", 1, 1, 0, true)
 		}
 ,
 		{
 			"get_script",
-			new ClientCallInfo("", "GetScript", 0, 0)
+			new ClientCallInfo("", "GetScript", 0, 0, 0, false)
 		}
 ,
 		{
 			"get_script_context",
-			new ClientCallInfo("", "GetScriptContext", 0, 0)
+			new ClientCallInfo("", "GetScriptContext", 0, 0, 0, false)
 		}
 ,
 		{
 			"get_script_languages",
-			new ClientCallInfo("", "GetScriptLanguages", 0, 0)
+			new ClientCallInfo("", "GetScriptLanguages", 0, 0, 0, false)
 		}
 ,
 		{
 			"get_source",
-			new ClientCallInfo("", "GetSource", 1, 1)
+			new ClientCallInfo("", "GetSource", 1, 1, 0, true)
 		}
 ,
 		{
 			"graph.explore",
-			new ClientCallInfo("Graph", "Explore", 0, 0)
+			new ClientCallInfo("Graph", "Explore", 0, 0, 1, false)
 		}
 ,
 		{
 			"health_report",
-			new ClientCallInfo("", "HealthReport", 0, 0)
+			new ClientCallInfo("", "HealthReport", 0, 0, 0, false)
 		}
 ,
 		{
 			"ilm.delete_lifecycle",
-			new ClientCallInfo("IndexLifecycleManagement", "DeleteLifecycle", 0, 0)
+			new ClientCallInfo("IndexLifecycleManagement", "DeleteLifecycle", 0, 0, 0, false)
 		}
 ,
 		{
 			"ilm.explain_lifecycle",
-			new ClientCallInfo("IndexLifecycleManagement", "ExplainLifecycle", 0, 0)
+			new ClientCallInfo("IndexLifecycleManagement", "ExplainLifecycle", 0, 0, 1, false)
 		}
 ,
 		{
 			"ilm.get_lifecycle",
-			new ClientCallInfo("IndexLifecycleManagement", "GetLifecycle", 0, 0)
+			new ClientCallInfo("IndexLifecycleManagement", "GetLifecycle", 0, 0, 0, false)
 		}
 ,
 		{
 			"ilm.get_status",
-			new ClientCallInfo("IndexLifecycleManagement", "GetStatus", 0, 0)
+			new ClientCallInfo("IndexLifecycleManagement", "GetStatus", 0, 0, 0, false)
 		}
 ,
 		{
 			"ilm.migrate_to_data_tiers",
-			new ClientCallInfo("IndexLifecycleManagement", "MigrateToDataTiers", 0, 0)
+			new ClientCallInfo("IndexLifecycleManagement", "MigrateToDataTiers", 0, 0, 0, false)
 		}
 ,
 		{
 			"ilm.move_to_step",
-			new ClientCallInfo("IndexLifecycleManagement", "MoveToStep", 0, 0)
+			new ClientCallInfo("IndexLifecycleManagement", "MoveToStep", 0, 0, 1, false)
 		}
 ,
 		{
 			"ilm.put_lifecycle",
-			new ClientCallInfo("IndexLifecycleManagement", "PutLifecycle", 0, 0)
+			new ClientCallInfo("IndexLifecycleManagement", "PutLifecycle", 0, 0, 0, false)
 		}
 ,
 		{
 			"ilm.remove_policy",
-			new ClientCallInfo("IndexLifecycleManagement", "RemovePolicy", 0, 0)
+			new ClientCallInfo("IndexLifecycleManagement", "RemovePolicy", 0, 0, 1, false)
 		}
 ,
 		{
 			"ilm.retry",
-			new ClientCallInfo("IndexLifecycleManagement", "Retry", 0, 0)
+			new ClientCallInfo("IndexLifecycleManagement", "Retry", 0, 0, 1, false)
 		}
 ,
 		{
 			"ilm.start",
-			new ClientCallInfo("IndexLifecycleManagement", "Start", 0, 0)
+			new ClientCallInfo("IndexLifecycleManagement", "Start", 0, 0, 0, false)
 		}
 ,
 		{
 			"ilm.stop",
-			new ClientCallInfo("IndexLifecycleManagement", "Stop", 0, 0)
+			new ClientCallInfo("IndexLifecycleManagement", "Stop", 0, 0, 0, false)
 		}
 ,
 		{
 			"index",
-			new ClientCallInfo("", "Index", 0, 1)
+			new ClientCallInfo("", "Index", 0, 1, 0, true)
 		}
 ,
 		{
 			"indices.add_block",
-			new ClientCallInfo("Indices", "AddBlock", 0, 0)
+			new ClientCallInfo("Indices", "AddBlock", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.analyze",
-			new ClientCallInfo("Indices", "Analyze", 0, 0)
+			new ClientCallInfo("Indices", "Analyze", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.cancel_migrate_reindex",
-			new ClientCallInfo("Indices", "CancelMigrateReindex", 0, 0)
+			new ClientCallInfo("Indices", "CancelMigrateReindex", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.clear_cache",
-			new ClientCallInfo("Indices", "ClearCache", 0, 0)
+			new ClientCallInfo("Indices", "ClearCache", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.clone",
-			new ClientCallInfo("Indices", "Clone", 0, 0)
+			new ClientCallInfo("Indices", "Clone", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.close",
-			new ClientCallInfo("Indices", "Close", 0, 0)
+			new ClientCallInfo("Indices", "Close", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.create",
-			new ClientCallInfo("Indices", "Create", 0, 0)
+			new ClientCallInfo("Indices", "Create", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.create_data_stream",
-			new ClientCallInfo("Indices", "CreateDataStream", 0, 0)
+			new ClientCallInfo("Indices", "CreateDataStream", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.create_from",
-			new ClientCallInfo("Indices", "CreateFrom", 0, 0)
+			new ClientCallInfo("Indices", "CreateFrom", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.data_streams_stats",
-			new ClientCallInfo("Indices", "DataStreamsStats", 0, 0)
+			new ClientCallInfo("Indices", "DataStreamsStats", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.delete",
-			new ClientCallInfo("Indices", "Delete", 0, 0)
+			new ClientCallInfo("Indices", "Delete", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.delete_alias",
-			new ClientCallInfo("Indices", "DeleteAlias", 0, 0)
+			new ClientCallInfo("Indices", "DeleteAlias", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.delete_data_lifecycle",
-			new ClientCallInfo("Indices", "DeleteDataLifecycle", 0, 0)
+			new ClientCallInfo("Indices", "DeleteDataLifecycle", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.delete_data_stream",
-			new ClientCallInfo("Indices", "DeleteDataStream", 0, 0)
+			new ClientCallInfo("Indices", "DeleteDataStream", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.delete_data_stream_options",
-			new ClientCallInfo("Indices", "DeleteDataStreamOptions", 0, 0)
+			new ClientCallInfo("Indices", "DeleteDataStreamOptions", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.delete_index_template",
-			new ClientCallInfo("Indices", "DeleteIndexTemplate", 0, 0)
+			new ClientCallInfo("Indices", "DeleteIndexTemplate", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.delete_template",
-			new ClientCallInfo("Indices", "DeleteTemplate", 0, 0)
+			new ClientCallInfo("Indices", "DeleteTemplate", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.disk_usage",
-			new ClientCallInfo("Indices", "DiskUsage", 0, 0)
+			new ClientCallInfo("Indices", "DiskUsage", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.downsample",
-			new ClientCallInfo("Indices", "Downsample", 0, 0)
+			new ClientCallInfo("Indices", "Downsample", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.exists",
-			new ClientCallInfo("Indices", "Exists", 0, 0)
+			new ClientCallInfo("Indices", "Exists", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.exists_alias",
-			new ClientCallInfo("Indices", "ExistsAlias", 0, -1)
+			new ClientCallInfo("Indices", "ExistsAlias", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.exists_index_template",
-			new ClientCallInfo("Indices", "ExistsIndexTemplate", 0, 0)
+			new ClientCallInfo("Indices", "ExistsIndexTemplate", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.exists_template",
-			new ClientCallInfo("Indices", "ExistsTemplate", 0, 0)
+			new ClientCallInfo("Indices", "ExistsTemplate", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.explain_data_lifecycle",
-			new ClientCallInfo("Indices", "ExplainDataLifecycle", 0, 0)
+			new ClientCallInfo("Indices", "ExplainDataLifecycle", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.field_usage_stats",
-			new ClientCallInfo("Indices", "FieldUsageStats", 0, 0)
+			new ClientCallInfo("Indices", "FieldUsageStats", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.flush",
-			new ClientCallInfo("Indices", "Flush", 0, 0)
+			new ClientCallInfo("Indices", "Flush", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.forcemerge",
-			new ClientCallInfo("Indices", "Forcemerge", 0, 0)
+			new ClientCallInfo("Indices", "Forcemerge", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.get",
-			new ClientCallInfo("Indices", "Get", 0, 0)
+			new ClientCallInfo("Indices", "Get", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.get_alias",
-			new ClientCallInfo("Indices", "GetAlias", 0, 0)
+			new ClientCallInfo("Indices", "GetAlias", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.get_data_lifecycle",
-			new ClientCallInfo("Indices", "GetDataLifecycle", 0, 0)
+			new ClientCallInfo("Indices", "GetDataLifecycle", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.get_data_lifecycle_stats",
-			new ClientCallInfo("Indices", "GetDataLifecycleStats", 0, 0)
+			new ClientCallInfo("Indices", "GetDataLifecycleStats", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.get_data_stream",
-			new ClientCallInfo("Indices", "GetDataStream", 0, 0)
+			new ClientCallInfo("Indices", "GetDataStream", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.get_data_stream_options",
-			new ClientCallInfo("Indices", "GetDataStreamOptions", 0, 0)
+			new ClientCallInfo("Indices", "GetDataStreamOptions", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.get_data_stream_settings",
-			new ClientCallInfo("Indices", "GetDataStreamSettings", 0, 0)
+			new ClientCallInfo("Indices", "GetDataStreamSettings", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.get_field_mapping",
-			new ClientCallInfo("Indices", "GetFieldMapping", 0, -1)
+			new ClientCallInfo("Indices", "GetFieldMapping", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.get_index_template",
-			new ClientCallInfo("Indices", "GetIndexTemplate", 0, 0)
+			new ClientCallInfo("Indices", "GetIndexTemplate", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.get_mapping",
-			new ClientCallInfo("Indices", "GetMapping", 0, 0)
+			new ClientCallInfo("Indices", "GetMapping", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.get_migrate_reindex_status",
-			new ClientCallInfo("Indices", "GetMigrateReindexStatus", 0, 0)
+			new ClientCallInfo("Indices", "GetMigrateReindexStatus", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.get_settings",
-			new ClientCallInfo("Indices", "GetSettings", 0, 0)
+			new ClientCallInfo("Indices", "GetSettings", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.get_template",
-			new ClientCallInfo("Indices", "GetTemplate", 0, 0)
+			new ClientCallInfo("Indices", "GetTemplate", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.migrate_reindex",
-			new ClientCallInfo("Indices", "MigrateReindex", 0, 0)
+			new ClientCallInfo("Indices", "MigrateReindex", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.migrate_to_data_stream",
-			new ClientCallInfo("Indices", "MigrateToDataStream", 0, 0)
+			new ClientCallInfo("Indices", "MigrateToDataStream", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.modify_data_stream",
-			new ClientCallInfo("Indices", "ModifyDataStream", 0, 0)
+			new ClientCallInfo("Indices", "ModifyDataStream", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.open",
-			new ClientCallInfo("Indices", "Open", 0, 0)
+			new ClientCallInfo("Indices", "Open", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.promote_data_stream",
-			new ClientCallInfo("Indices", "PromoteDataStream", 0, 0)
+			new ClientCallInfo("Indices", "PromoteDataStream", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.put_alias",
-			new ClientCallInfo("Indices", "PutAlias", 0, 0)
+			new ClientCallInfo("Indices", "PutAlias", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.put_data_lifecycle",
-			new ClientCallInfo("Indices", "PutDataLifecycle", 0, 0)
+			new ClientCallInfo("Indices", "PutDataLifecycle", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.put_data_stream_options",
-			new ClientCallInfo("Indices", "PutDataStreamOptions", 0, 0)
+			new ClientCallInfo("Indices", "PutDataStreamOptions", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.put_data_stream_settings",
-			new ClientCallInfo("Indices", "PutDataStreamSettings", 0, 0)
+			new ClientCallInfo("Indices", "PutDataStreamSettings", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.put_index_template",
-			new ClientCallInfo("Indices", "PutIndexTemplate", 0, 0)
+			new ClientCallInfo("Indices", "PutIndexTemplate", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.put_mapping",
-			new ClientCallInfo("Indices", "PutMapping", 0, 0)
+			new ClientCallInfo("Indices", "PutMapping", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.put_settings",
-			new ClientCallInfo("Indices", "PutSettings", 0, 0)
+			new ClientCallInfo("Indices", "PutSettings", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.put_template",
-			new ClientCallInfo("Indices", "PutTemplate", 0, 0)
+			new ClientCallInfo("Indices", "PutTemplate", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.recovery",
-			new ClientCallInfo("Indices", "Recovery", 0, 0)
+			new ClientCallInfo("Indices", "Recovery", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.refresh",
-			new ClientCallInfo("Indices", "Refresh", 0, 0)
+			new ClientCallInfo("Indices", "Refresh", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.reload_search_analyzers",
-			new ClientCallInfo("Indices", "ReloadSearchAnalyzers", 0, 0)
+			new ClientCallInfo("Indices", "ReloadSearchAnalyzers", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.resolve_cluster",
-			new ClientCallInfo("Indices", "ResolveCluster", 0, 0)
+			new ClientCallInfo("Indices", "ResolveCluster", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.resolve_index",
-			new ClientCallInfo("Indices", "ResolveIndex", 0, 0)
+			new ClientCallInfo("Indices", "ResolveIndex", 0, 0, 0, false)
 		}
 ,
 		{
 			"indices.rollover",
-			new ClientCallInfo("Indices", "Rollover", 0, -1)
+			new ClientCallInfo("Indices", "Rollover", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.segments",
-			new ClientCallInfo("Indices", "Segments", 0, 0)
+			new ClientCallInfo("Indices", "Segments", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.shard_stores",
-			new ClientCallInfo("Indices", "ShardStores", 0, 0)
+			new ClientCallInfo("Indices", "ShardStores", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.shrink",
-			new ClientCallInfo("Indices", "Shrink", 0, 0)
+			new ClientCallInfo("Indices", "Shrink", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.simulate_index_template",
-			new ClientCallInfo("Indices", "SimulateIndexTemplate", 0, 0)
+			new ClientCallInfo("Indices", "SimulateIndexTemplate", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.simulate_template",
-			new ClientCallInfo("Indices", "SimulateTemplate", 0, 0)
+			new ClientCallInfo("Indices", "SimulateTemplate", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.split",
-			new ClientCallInfo("Indices", "Split", 0, 0)
+			new ClientCallInfo("Indices", "Split", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.stats",
-			new ClientCallInfo("Indices", "Stats", 0, 0)
+			new ClientCallInfo("Indices", "Stats", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.update_aliases",
-			new ClientCallInfo("Indices", "UpdateAliases", 0, 0)
+			new ClientCallInfo("Indices", "UpdateAliases", 0, 0, 1, false)
 		}
 ,
 		{
 			"indices.validate_query",
-			new ClientCallInfo("Indices", "ValidateQuery", 0, 0)
+			new ClientCallInfo("Indices", "ValidateQuery", 0, 0, 1, false)
 		}
 ,
 		{
 			"inference.chat_completion_unified",
-			new ClientCallInfo("Inference", "ChatCompletionUnified", 0, 0)
+			new ClientCallInfo("Inference", "ChatCompletionUnified", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.completion",
-			new ClientCallInfo("Inference", "Completion", 0, 0)
+			new ClientCallInfo("Inference", "Completion", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.delete",
-			new ClientCallInfo("Inference", "Delete", 0, -1)
+			new ClientCallInfo("Inference", "Delete", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.get",
-			new ClientCallInfo("Inference", "Get", 0, 0)
+			new ClientCallInfo("Inference", "Get", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.inference",
-			new ClientCallInfo("Inference", "Inference", 0, -1)
+			new ClientCallInfo("Inference", "Inference", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put",
-			new ClientCallInfo("Inference", "Put", 0, -1)
+			new ClientCallInfo("Inference", "Put", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_alibabacloud",
-			new ClientCallInfo("Inference", "PutAlibabacloud", 0, 0)
+			new ClientCallInfo("Inference", "PutAlibabacloud", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_amazonbedrock",
-			new ClientCallInfo("Inference", "PutAmazonbedrock", 0, 0)
+			new ClientCallInfo("Inference", "PutAmazonbedrock", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_amazonsagemaker",
-			new ClientCallInfo("Inference", "PutAmazonsagemaker", 0, 0)
+			new ClientCallInfo("Inference", "PutAmazonsagemaker", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_anthropic",
-			new ClientCallInfo("Inference", "PutAnthropic", 0, 0)
+			new ClientCallInfo("Inference", "PutAnthropic", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_azureaistudio",
-			new ClientCallInfo("Inference", "PutAzureaistudio", 0, 0)
+			new ClientCallInfo("Inference", "PutAzureaistudio", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_azureopenai",
-			new ClientCallInfo("Inference", "PutAzureopenai", 0, 0)
+			new ClientCallInfo("Inference", "PutAzureopenai", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_cohere",
-			new ClientCallInfo("Inference", "PutCohere", 0, 0)
+			new ClientCallInfo("Inference", "PutCohere", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_custom",
-			new ClientCallInfo("Inference", "PutCustom", 0, 0)
+			new ClientCallInfo("Inference", "PutCustom", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_deepseek",
-			new ClientCallInfo("Inference", "PutDeepseek", 0, 0)
+			new ClientCallInfo("Inference", "PutDeepseek", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_elasticsearch",
-			new ClientCallInfo("Inference", "PutElasticsearch", 0, 0)
+			new ClientCallInfo("Inference", "PutElasticsearch", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_elser",
-			new ClientCallInfo("Inference", "PutElser", 0, 0)
+			new ClientCallInfo("Inference", "PutElser", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_googleaistudio",
-			new ClientCallInfo("Inference", "PutGoogleaistudio", 0, 0)
+			new ClientCallInfo("Inference", "PutGoogleaistudio", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_googlevertexai",
-			new ClientCallInfo("Inference", "PutGooglevertexai", 0, 0)
+			new ClientCallInfo("Inference", "PutGooglevertexai", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_hugging_face",
-			new ClientCallInfo("Inference", "PutHuggingFace", 0, 0)
+			new ClientCallInfo("Inference", "PutHuggingFace", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_jinaai",
-			new ClientCallInfo("Inference", "PutJinaai", 0, 0)
+			new ClientCallInfo("Inference", "PutJinaai", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_mistral",
-			new ClientCallInfo("Inference", "PutMistral", 0, 0)
+			new ClientCallInfo("Inference", "PutMistral", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_openai",
-			new ClientCallInfo("Inference", "PutOpenai", 0, 0)
+			new ClientCallInfo("Inference", "PutOpenai", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_voyageai",
-			new ClientCallInfo("Inference", "PutVoyageai", 0, 0)
+			new ClientCallInfo("Inference", "PutVoyageai", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.put_watsonx",
-			new ClientCallInfo("Inference", "PutWatsonx", 0, 0)
+			new ClientCallInfo("Inference", "PutWatsonx", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.rerank",
-			new ClientCallInfo("Inference", "Rerank", 0, 0)
+			new ClientCallInfo("Inference", "Rerank", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.sparse_embedding",
-			new ClientCallInfo("Inference", "SparseEmbedding", 0, 0)
+			new ClientCallInfo("Inference", "SparseEmbedding", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.stream_completion",
-			new ClientCallInfo("Inference", "StreamCompletion", 0, 0)
+			new ClientCallInfo("Inference", "StreamCompletion", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.text_embedding",
-			new ClientCallInfo("Inference", "TextEmbedding", 0, 0)
+			new ClientCallInfo("Inference", "TextEmbedding", 0, 0, 0, false)
 		}
 ,
 		{
 			"inference.update",
-			new ClientCallInfo("Inference", "Update", 0, -1)
+			new ClientCallInfo("Inference", "Update", 0, 0, 0, false)
 		}
 ,
 		{
 			"info",
-			new ClientCallInfo("", "Info", 0, 0)
+			new ClientCallInfo("", "Info", 0, 0, 0, false)
 		}
 ,
 		{
 			"ingest.delete_geoip_database",
-			new ClientCallInfo("Ingest", "DeleteGeoipDatabase", 0, 0)
+			new ClientCallInfo("Ingest", "DeleteGeoipDatabase", 0, 0, 0, false)
 		}
 ,
 		{
 			"ingest.delete_ip_location_database",
-			new ClientCallInfo("Ingest", "DeleteIpLocationDatabase", 0, 0)
+			new ClientCallInfo("Ingest", "DeleteIpLocationDatabase", 0, 0, 0, false)
 		}
 ,
 		{
 			"ingest.delete_pipeline",
-			new ClientCallInfo("Ingest", "DeletePipeline", 0, 0)
+			new ClientCallInfo("Ingest", "DeletePipeline", 0, 0, 0, false)
 		}
 ,
 		{
 			"ingest.geo_ip_stats",
-			new ClientCallInfo("Ingest", "GeoIpStats", 0, 0)
+			new ClientCallInfo("Ingest", "GeoIpStats", 0, 0, 0, false)
 		}
 ,
 		{
 			"ingest.get_geoip_database",
-			new ClientCallInfo("Ingest", "GetGeoipDatabase", 0, 0)
+			new ClientCallInfo("Ingest", "GetGeoipDatabase", 0, 0, 0, false)
 		}
 ,
 		{
 			"ingest.get_ip_location_database",
-			new ClientCallInfo("Ingest", "GetIpLocationDatabase", 0, 0)
+			new ClientCallInfo("Ingest", "GetIpLocationDatabase", 0, 0, 0, false)
 		}
 ,
 		{
 			"ingest.get_pipeline",
-			new ClientCallInfo("Ingest", "GetPipeline", 0, 0)
+			new ClientCallInfo("Ingest", "GetPipeline", 0, 0, 0, false)
 		}
 ,
 		{
 			"ingest.processor_grok",
-			new ClientCallInfo("Ingest", "ProcessorGrok", 0, 0)
+			new ClientCallInfo("Ingest", "ProcessorGrok", 0, 0, 0, false)
 		}
 ,
 		{
 			"ingest.put_geoip_database",
-			new ClientCallInfo("Ingest", "PutGeoipDatabase", 0, 0)
+			new ClientCallInfo("Ingest", "PutGeoipDatabase", 0, 0, 0, false)
 		}
 ,
 		{
 			"ingest.put_ip_location_database",
-			new ClientCallInfo("Ingest", "PutIpLocationDatabase", 0, 0)
+			new ClientCallInfo("Ingest", "PutIpLocationDatabase", 0, 0, 0, false)
 		}
 ,
 		{
 			"ingest.put_pipeline",
-			new ClientCallInfo("Ingest", "PutPipeline", 0, 0)
+			new ClientCallInfo("Ingest", "PutPipeline", 0, 0, 1, false)
 		}
 ,
 		{
 			"ingest.simulate",
-			new ClientCallInfo("Ingest", "Simulate", 0, 0)
+			new ClientCallInfo("Ingest", "Simulate", 0, 0, 1, false)
 		}
 ,
 		{
 			"license.delete",
-			new ClientCallInfo("LicenseManagement", "Delete", 0, 0)
+			new ClientCallInfo("LicenseManagement", "Delete", 0, 0, 0, false)
 		}
 ,
 		{
 			"license.get",
-			new ClientCallInfo("LicenseManagement", "Get", 0, 0)
+			new ClientCallInfo("LicenseManagement", "Get", 0, 0, 0, false)
 		}
 ,
 		{
 			"license.get_basic_status",
-			new ClientCallInfo("LicenseManagement", "GetBasicStatus", 0, 0)
+			new ClientCallInfo("LicenseManagement", "GetBasicStatus", 0, 0, 0, false)
 		}
 ,
 		{
 			"license.get_trial_status",
-			new ClientCallInfo("LicenseManagement", "GetTrialStatus", 0, 0)
+			new ClientCallInfo("LicenseManagement", "GetTrialStatus", 0, 0, 0, false)
 		}
 ,
 		{
 			"license.post",
-			new ClientCallInfo("LicenseManagement", "Post", 0, 0)
+			new ClientCallInfo("LicenseManagement", "Post", 0, 0, 0, false)
 		}
 ,
 		{
 			"license.post_start_basic",
-			new ClientCallInfo("LicenseManagement", "PostStartBasic", 0, 0)
+			new ClientCallInfo("LicenseManagement", "PostStartBasic", 0, 0, 0, false)
 		}
 ,
 		{
 			"license.post_start_trial",
-			new ClientCallInfo("LicenseManagement", "PostStartTrial", 0, 0)
+			new ClientCallInfo("LicenseManagement", "PostStartTrial", 0, 0, 0, false)
 		}
 ,
 		{
 			"mget",
-			new ClientCallInfo("", "MultiGet", 1, 1)
+			new ClientCallInfo("", "MultiGet", 1, 1, 0, true)
 		}
 ,
 		{
 			"ml.clear_trained_model_deployment_cache",
-			new ClientCallInfo("MachineLearning", "ClearTrainedModelDeploymentCache", 0, 0)
+			new ClientCallInfo("MachineLearning", "ClearTrainedModelDeploymentCache", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.close_job",
-			new ClientCallInfo("MachineLearning", "CloseJob", 0, 0)
+			new ClientCallInfo("MachineLearning", "CloseJob", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.delete_calendar",
-			new ClientCallInfo("MachineLearning", "DeleteCalendar", 0, 0)
+			new ClientCallInfo("MachineLearning", "DeleteCalendar", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.delete_calendar_event",
-			new ClientCallInfo("MachineLearning", "DeleteCalendarEvent", 0, 0)
+			new ClientCallInfo("MachineLearning", "DeleteCalendarEvent", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.delete_calendar_job",
-			new ClientCallInfo("MachineLearning", "DeleteCalendarJob", 0, 0)
+			new ClientCallInfo("MachineLearning", "DeleteCalendarJob", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.delete_data_frame_analytics",
-			new ClientCallInfo("MachineLearning", "DeleteDataFrameAnalytics", 0, 0)
+			new ClientCallInfo("MachineLearning", "DeleteDataFrameAnalytics", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.delete_datafeed",
-			new ClientCallInfo("MachineLearning", "DeleteDatafeed", 0, 0)
+			new ClientCallInfo("MachineLearning", "DeleteDatafeed", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.delete_expired_data",
-			new ClientCallInfo("MachineLearning", "DeleteExpiredData", 0, 0)
+			new ClientCallInfo("MachineLearning", "DeleteExpiredData", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.delete_filter",
-			new ClientCallInfo("MachineLearning", "DeleteFilter", 0, 0)
+			new ClientCallInfo("MachineLearning", "DeleteFilter", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.delete_forecast",
-			new ClientCallInfo("MachineLearning", "DeleteForecast", 0, -1)
+			new ClientCallInfo("MachineLearning", "DeleteForecast", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.delete_job",
-			new ClientCallInfo("MachineLearning", "DeleteJob", 0, 0)
+			new ClientCallInfo("MachineLearning", "DeleteJob", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.delete_model_snapshot",
-			new ClientCallInfo("MachineLearning", "DeleteModelSnapshot", 0, 0)
+			new ClientCallInfo("MachineLearning", "DeleteModelSnapshot", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.delete_trained_model",
-			new ClientCallInfo("MachineLearning", "DeleteTrainedModel", 0, 0)
+			new ClientCallInfo("MachineLearning", "DeleteTrainedModel", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.delete_trained_model_alias",
-			new ClientCallInfo("MachineLearning", "DeleteTrainedModelAlias", 0, 0)
+			new ClientCallInfo("MachineLearning", "DeleteTrainedModelAlias", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.estimate_model_memory",
-			new ClientCallInfo("MachineLearning", "EstimateModelMemory", 0, 0)
+			new ClientCallInfo("MachineLearning", "EstimateModelMemory", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.evaluate_data_frame",
-			new ClientCallInfo("MachineLearning", "EvaluateDataFrame", 0, 0)
+			new ClientCallInfo("MachineLearning", "EvaluateDataFrame", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.explain_data_frame_analytics",
-			new ClientCallInfo("MachineLearning", "ExplainDataFrameAnalytics", 0, 0)
+			new ClientCallInfo("MachineLearning", "ExplainDataFrameAnalytics", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.flush_job",
-			new ClientCallInfo("MachineLearning", "FlushJob", 0, 0)
+			new ClientCallInfo("MachineLearning", "FlushJob", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.forecast",
-			new ClientCallInfo("MachineLearning", "Forecast", 0, 0)
+			new ClientCallInfo("MachineLearning", "Forecast", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_buckets",
-			new ClientCallInfo("MachineLearning", "GetBuckets", 0, -1)
+			new ClientCallInfo("MachineLearning", "GetBuckets", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.get_calendar_events",
-			new ClientCallInfo("MachineLearning", "GetCalendarEvents", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetCalendarEvents", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_calendars",
-			new ClientCallInfo("MachineLearning", "GetCalendars", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetCalendars", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_categories",
-			new ClientCallInfo("MachineLearning", "GetCategories", 0, -1)
+			new ClientCallInfo("MachineLearning", "GetCategories", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_data_frame_analytics",
-			new ClientCallInfo("MachineLearning", "GetDataFrameAnalytics", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetDataFrameAnalytics", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_data_frame_analytics_stats",
-			new ClientCallInfo("MachineLearning", "GetDataFrameAnalyticsStats", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetDataFrameAnalyticsStats", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_datafeed_stats",
-			new ClientCallInfo("MachineLearning", "GetDatafeedStats", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetDatafeedStats", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_datafeeds",
-			new ClientCallInfo("MachineLearning", "GetDatafeeds", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetDatafeeds", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_filters",
-			new ClientCallInfo("MachineLearning", "GetFilters", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetFilters", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_influencers",
-			new ClientCallInfo("MachineLearning", "GetInfluencers", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetInfluencers", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.get_job_stats",
-			new ClientCallInfo("MachineLearning", "GetJobStats", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetJobStats", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_jobs",
-			new ClientCallInfo("MachineLearning", "GetJobs", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetJobs", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_memory_stats",
-			new ClientCallInfo("MachineLearning", "GetMemoryStats", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetMemoryStats", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_model_snapshot_upgrade_stats",
-			new ClientCallInfo("MachineLearning", "GetModelSnapshotUpgradeStats", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetModelSnapshotUpgradeStats", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_model_snapshots",
-			new ClientCallInfo("MachineLearning", "GetModelSnapshots", 0, -1)
+			new ClientCallInfo("MachineLearning", "GetModelSnapshots", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.get_overall_buckets",
-			new ClientCallInfo("MachineLearning", "GetOverallBuckets", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetOverallBuckets", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_records",
-			new ClientCallInfo("MachineLearning", "GetRecords", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetRecords", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.get_trained_models",
-			new ClientCallInfo("MachineLearning", "GetTrainedModels", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetTrainedModels", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.get_trained_models_stats",
-			new ClientCallInfo("MachineLearning", "GetTrainedModelsStats", 0, 0)
+			new ClientCallInfo("MachineLearning", "GetTrainedModelsStats", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.infer_trained_model",
-			new ClientCallInfo("MachineLearning", "InferTrainedModel", 0, 0)
+			new ClientCallInfo("MachineLearning", "InferTrainedModel", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.info",
-			new ClientCallInfo("MachineLearning", "Info", 0, 0)
+			new ClientCallInfo("MachineLearning", "Info", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.open_job",
-			new ClientCallInfo("MachineLearning", "OpenJob", 0, 0)
+			new ClientCallInfo("MachineLearning", "OpenJob", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.post_calendar_events",
-			new ClientCallInfo("MachineLearning", "PostCalendarEvents", 0, 0)
+			new ClientCallInfo("MachineLearning", "PostCalendarEvents", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.preview_data_frame_analytics",
-			new ClientCallInfo("MachineLearning", "PreviewDataFrameAnalytics", 0, 0)
+			new ClientCallInfo("MachineLearning", "PreviewDataFrameAnalytics", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.preview_datafeed",
-			new ClientCallInfo("MachineLearning", "PreviewDatafeed", 1, 1)
+			new ClientCallInfo("MachineLearning", "PreviewDatafeed", 1, 1, 0, true)
 		}
 ,
 		{
 			"ml.put_calendar",
-			new ClientCallInfo("MachineLearning", "PutCalendar", 0, 0)
+			new ClientCallInfo("MachineLearning", "PutCalendar", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.put_calendar_job",
-			new ClientCallInfo("MachineLearning", "PutCalendarJob", 0, 0)
+			new ClientCallInfo("MachineLearning", "PutCalendarJob", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.put_data_frame_analytics",
-			new ClientCallInfo("MachineLearning", "PutDataFrameAnalytics", 0, 0)
+			new ClientCallInfo("MachineLearning", "PutDataFrameAnalytics", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.put_datafeed",
-			new ClientCallInfo("MachineLearning", "PutDatafeed", 0, 0)
+			new ClientCallInfo("MachineLearning", "PutDatafeed", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.put_filter",
-			new ClientCallInfo("MachineLearning", "PutFilter", 0, 0)
+			new ClientCallInfo("MachineLearning", "PutFilter", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.put_job",
-			new ClientCallInfo("MachineLearning", "PutJob", 0, 0)
+			new ClientCallInfo("MachineLearning", "PutJob", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.put_trained_model",
-			new ClientCallInfo("MachineLearning", "PutTrainedModel", 0, 0)
+			new ClientCallInfo("MachineLearning", "PutTrainedModel", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.put_trained_model_alias",
-			new ClientCallInfo("MachineLearning", "PutTrainedModelAlias", 0, 0)
+			new ClientCallInfo("MachineLearning", "PutTrainedModelAlias", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.put_trained_model_definition_part",
-			new ClientCallInfo("MachineLearning", "PutTrainedModelDefinitionPart", 0, 0)
+			new ClientCallInfo("MachineLearning", "PutTrainedModelDefinitionPart", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.put_trained_model_vocabulary",
-			new ClientCallInfo("MachineLearning", "PutTrainedModelVocabulary", 0, 0)
+			new ClientCallInfo("MachineLearning", "PutTrainedModelVocabulary", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.reset_job",
-			new ClientCallInfo("MachineLearning", "ResetJob", 0, 0)
+			new ClientCallInfo("MachineLearning", "ResetJob", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.revert_model_snapshot",
-			new ClientCallInfo("MachineLearning", "RevertModelSnapshot", 0, 0)
+			new ClientCallInfo("MachineLearning", "RevertModelSnapshot", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.set_upgrade_mode",
-			new ClientCallInfo("MachineLearning", "SetUpgradeMode", 0, 0)
+			new ClientCallInfo("MachineLearning", "SetUpgradeMode", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.start_data_frame_analytics",
-			new ClientCallInfo("MachineLearning", "StartDataFrameAnalytics", 0, 0)
+			new ClientCallInfo("MachineLearning", "StartDataFrameAnalytics", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.start_datafeed",
-			new ClientCallInfo("MachineLearning", "StartDatafeed", 0, 0)
+			new ClientCallInfo("MachineLearning", "StartDatafeed", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.start_trained_model_deployment",
-			new ClientCallInfo("MachineLearning", "StartTrainedModelDeployment", 0, 0)
+			new ClientCallInfo("MachineLearning", "StartTrainedModelDeployment", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.stop_data_frame_analytics",
-			new ClientCallInfo("MachineLearning", "StopDataFrameAnalytics", 0, 0)
+			new ClientCallInfo("MachineLearning", "StopDataFrameAnalytics", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.stop_datafeed",
-			new ClientCallInfo("MachineLearning", "StopDatafeed", 0, 0)
+			new ClientCallInfo("MachineLearning", "StopDatafeed", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.stop_trained_model_deployment",
-			new ClientCallInfo("MachineLearning", "StopTrainedModelDeployment", 0, 0)
+			new ClientCallInfo("MachineLearning", "StopTrainedModelDeployment", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.update_data_frame_analytics",
-			new ClientCallInfo("MachineLearning", "UpdateDataFrameAnalytics", 0, 0)
+			new ClientCallInfo("MachineLearning", "UpdateDataFrameAnalytics", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.update_datafeed",
-			new ClientCallInfo("MachineLearning", "UpdateDatafeed", 0, 0)
+			new ClientCallInfo("MachineLearning", "UpdateDatafeed", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.update_filter",
-			new ClientCallInfo("MachineLearning", "UpdateFilter", 0, 0)
+			new ClientCallInfo("MachineLearning", "UpdateFilter", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.update_job",
-			new ClientCallInfo("MachineLearning", "UpdateJob", 0, 0)
+			new ClientCallInfo("MachineLearning", "UpdateJob", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.update_model_snapshot",
-			new ClientCallInfo("MachineLearning", "UpdateModelSnapshot", 0, 0)
+			new ClientCallInfo("MachineLearning", "UpdateModelSnapshot", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.update_trained_model_deployment",
-			new ClientCallInfo("MachineLearning", "UpdateTrainedModelDeployment", 0, 0)
+			new ClientCallInfo("MachineLearning", "UpdateTrainedModelDeployment", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.upgrade_job_snapshot",
-			new ClientCallInfo("MachineLearning", "UpgradeJobSnapshot", 0, 0)
+			new ClientCallInfo("MachineLearning", "UpgradeJobSnapshot", 0, 0, 0, false)
 		}
 ,
 		{
 			"ml.validate",
-			new ClientCallInfo("MachineLearning", "Validate", 0, 0)
+			new ClientCallInfo("MachineLearning", "Validate", 0, 0, 1, false)
 		}
 ,
 		{
 			"ml.validate_detector",
-			new ClientCallInfo("MachineLearning", "ValidateDetector", 0, 0)
+			new ClientCallInfo("MachineLearning", "ValidateDetector", 0, 0, 1, false)
 		}
 ,
 		{
 			"msearch",
-			new ClientCallInfo("", "MultiSearch", 1, 1)
+			new ClientCallInfo("", "MultiSearch", 1, 1, 0, true)
 		}
 ,
 		{
 			"msearch_template",
-			new ClientCallInfo("", "MultiSearchTemplate", 1, 1)
+			new ClientCallInfo("", "MultiSearchTemplate", 1, 1, 0, true)
 		}
 ,
 		{
 			"mtermvectors",
-			new ClientCallInfo("", "Mtermvectors", 0, 0)
+			new ClientCallInfo("", "Mtermvectors", 0, 0, 1, false)
 		}
 ,
 		{
 			"nodes.clear_repositories_metering_archive",
-			new ClientCallInfo("Nodes", "ClearRepositoriesMeteringArchive", 0, 0)
+			new ClientCallInfo("Nodes", "ClearRepositoriesMeteringArchive", 0, 0, 0, false)
 		}
 ,
 		{
 			"nodes.get_repositories_metering_info",
-			new ClientCallInfo("Nodes", "GetRepositoriesMeteringInfo", 0, 0)
+			new ClientCallInfo("Nodes", "GetRepositoriesMeteringInfo", 0, 0, 0, false)
 		}
 ,
 		{
 			"nodes.hot_threads",
-			new ClientCallInfo("Nodes", "HotThreads", 0, 0)
+			new ClientCallInfo("Nodes", "HotThreads", 0, 0, 0, false)
 		}
 ,
 		{
 			"nodes.info",
-			new ClientCallInfo("Nodes", "Info", 0, 0)
+			new ClientCallInfo("Nodes", "Info", 0, 0, 0, false)
 		}
 ,
 		{
 			"nodes.reload_secure_settings",
-			new ClientCallInfo("Nodes", "ReloadSecureSettings", 0, 0)
+			new ClientCallInfo("Nodes", "ReloadSecureSettings", 0, 0, 0, false)
 		}
 ,
 		{
 			"nodes.stats",
-			new ClientCallInfo("Nodes", "Stats", 0, 0)
+			new ClientCallInfo("Nodes", "Stats", 0, 0, 1, false)
 		}
 ,
 		{
 			"nodes.usage",
-			new ClientCallInfo("Nodes", "Usage", 0, 0)
+			new ClientCallInfo("Nodes", "Usage", 0, 0, 0, false)
 		}
 ,
 		{
 			"open_point_in_time",
-			new ClientCallInfo("", "OpenPointInTime", 0, 0)
+			new ClientCallInfo("", "OpenPointInTime", 0, 0, 1, false)
 		}
 ,
 		{
 			"ping",
-			new ClientCallInfo("", "Ping", 0, 0)
+			new ClientCallInfo("", "Ping", 0, 0, 0, false)
 		}
 ,
 		{
 			"put_script",
-			new ClientCallInfo("", "PutScript", 0, -1)
+			new ClientCallInfo("", "PutScript", 0, 0, 0, false)
 		}
 ,
 		{
 			"query_rules.delete_rule",
-			new ClientCallInfo("QueryRules", "DeleteRule", 0, 0)
+			new ClientCallInfo("QueryRules", "DeleteRule", 0, 0, 0, false)
 		}
 ,
 		{
 			"query_rules.delete_ruleset",
-			new ClientCallInfo("QueryRules", "DeleteRuleset", 0, 0)
+			new ClientCallInfo("QueryRules", "DeleteRuleset", 0, 0, 0, false)
 		}
 ,
 		{
 			"query_rules.get_rule",
-			new ClientCallInfo("QueryRules", "GetRule", 0, 0)
+			new ClientCallInfo("QueryRules", "GetRule", 0, 0, 0, false)
 		}
 ,
 		{
 			"query_rules.get_ruleset",
-			new ClientCallInfo("QueryRules", "GetRuleset", 0, 0)
+			new ClientCallInfo("QueryRules", "GetRuleset", 0, 0, 0, false)
 		}
 ,
 		{
 			"query_rules.list_rulesets",
-			new ClientCallInfo("QueryRules", "ListRulesets", 0, 0)
+			new ClientCallInfo("QueryRules", "ListRulesets", 0, 0, 0, false)
 		}
 ,
 		{
 			"query_rules.put_rule",
-			new ClientCallInfo("QueryRules", "PutRule", 0, 0)
+			new ClientCallInfo("QueryRules", "PutRule", 0, 0, 0, false)
 		}
 ,
 		{
 			"query_rules.put_ruleset",
-			new ClientCallInfo("QueryRules", "PutRuleset", 0, 0)
+			new ClientCallInfo("QueryRules", "PutRuleset", 0, 0, 0, false)
 		}
 ,
 		{
 			"query_rules.test",
-			new ClientCallInfo("QueryRules", "Test", 0, 0)
+			new ClientCallInfo("QueryRules", "Test", 0, 0, 0, false)
 		}
 ,
 		{
 			"rank_eval",
-			new ClientCallInfo("", "RankEval", 0, 0)
+			new ClientCallInfo("", "RankEval", 0, 0, 1, false)
 		}
 ,
 		{
 			"reindex",
-			new ClientCallInfo("", "Reindex", 0, 0)
+			new ClientCallInfo("", "Reindex", 0, 0, 1, false)
 		}
 ,
 		{
 			"reindex_rethrottle",
-			new ClientCallInfo("", "ReindexRethrottle", 0, 0)
+			new ClientCallInfo("", "ReindexRethrottle", 0, 0, 0, false)
 		}
 ,
 		{
 			"render_search_template",
-			new ClientCallInfo("", "RenderSearchTemplate", 0, 0)
+			new ClientCallInfo("", "RenderSearchTemplate", 0, 0, 0, false)
 		}
 ,
 		{
 			"rollup.delete_job",
-			new ClientCallInfo("Rollup", "DeleteJob", 0, 0)
+			new ClientCallInfo("Rollup", "DeleteJob", 0, 0, 0, false)
 		}
 ,
 		{
 			"rollup.get_jobs",
-			new ClientCallInfo("Rollup", "GetJobs", 0, 0)
+			new ClientCallInfo("Rollup", "GetJobs", 0, 0, 0, false)
 		}
 ,
 		{
 			"rollup.get_rollup_caps",
-			new ClientCallInfo("Rollup", "GetRollupCaps", 0, 0)
+			new ClientCallInfo("Rollup", "GetRollupCaps", 0, 0, 0, false)
 		}
 ,
 		{
 			"rollup.get_rollup_index_caps",
-			new ClientCallInfo("Rollup", "GetRollupIndexCaps", 0, 0)
+			new ClientCallInfo("Rollup", "GetRollupIndexCaps", 0, 0, 0, false)
 		}
 ,
 		{
 			"rollup.put_job",
-			new ClientCallInfo("Rollup", "PutJob", 0, 0)
+			new ClientCallInfo("Rollup", "PutJob", 0, 0, 1, false)
 		}
 ,
 		{
 			"rollup.rollup_search",
-			new ClientCallInfo("Rollup", "RollupSearch", 1, 1)
+			new ClientCallInfo("Rollup", "RollupSearch", 1, 1, 0, true)
 		}
 ,
 		{
 			"rollup.start_job",
-			new ClientCallInfo("Rollup", "StartJob", 0, 0)
+			new ClientCallInfo("Rollup", "StartJob", 0, 0, 0, false)
 		}
 ,
 		{
 			"rollup.stop_job",
-			new ClientCallInfo("Rollup", "StopJob", 0, 0)
+			new ClientCallInfo("Rollup", "StopJob", 0, 0, 0, false)
 		}
 ,
 		{
 			"scripts_painless_execute",
-			new ClientCallInfo("", "ScriptsPainlessExecute", 1, 2)
+			new ClientCallInfo("", "ScriptsPainlessExecute", 1, 2, 0, true)
 		}
 ,
 		{
 			"scroll",
-			new ClientCallInfo("", "Scroll", 1, 1)
+			new ClientCallInfo("", "Scroll", 1, 1, 0, false)
 		}
 ,
 		{
 			"search",
-			new ClientCallInfo("", "Search", 1, 1)
+			new ClientCallInfo("", "Search", 1, 1, 0, true)
 		}
 ,
 		{
 			"search_application.delete",
-			new ClientCallInfo("SearchApplication", "Delete", 0, 0)
+			new ClientCallInfo("SearchApplication", "Delete", 0, 0, 0, false)
 		}
 ,
 		{
 			"search_application.delete_behavioral_analytics",
-			new ClientCallInfo("SearchApplication", "DeleteBehavioralAnalytics", 0, 0)
+			new ClientCallInfo("SearchApplication", "DeleteBehavioralAnalytics", 0, 0, 0, false)
 		}
 ,
 		{
 			"search_application.get",
-			new ClientCallInfo("SearchApplication", "Get", 0, 0)
+			new ClientCallInfo("SearchApplication", "Get", 0, 0, 0, false)
 		}
 ,
 		{
 			"search_application.get_behavioral_analytics",
-			new ClientCallInfo("SearchApplication", "GetBehavioralAnalytics", 0, 0)
+			new ClientCallInfo("SearchApplication", "GetBehavioralAnalytics", 0, 0, 0, false)
 		}
 ,
 		{
 			"search_application.list",
-			new ClientCallInfo("SearchApplication", "List", 0, 0)
+			new ClientCallInfo("SearchApplication", "List", 0, 0, 0, false)
 		}
 ,
 		{
 			"search_application.post_behavioral_analytics_event",
-			new ClientCallInfo("SearchApplication", "PostBehavioralAnalyticsEvent", 0, 0)
+			new ClientCallInfo("SearchApplication", "PostBehavioralAnalyticsEvent", 0, 0, 0, false)
 		}
 ,
 		{
 			"search_application.put",
-			new ClientCallInfo("SearchApplication", "Put", 0, 0)
+			new ClientCallInfo("SearchApplication", "Put", 0, 0, 0, false)
 		}
 ,
 		{
 			"search_application.put_behavioral_analytics",
-			new ClientCallInfo("SearchApplication", "PutBehavioralAnalytics", 0, 0)
+			new ClientCallInfo("SearchApplication", "PutBehavioralAnalytics", 0, 0, 0, false)
 		}
 ,
 		{
 			"search_application.render_query",
-			new ClientCallInfo("SearchApplication", "RenderQuery", 0, 0)
+			new ClientCallInfo("SearchApplication", "RenderQuery", 0, 0, 0, false)
 		}
 ,
 		{
 			"search_application.search",
-			new ClientCallInfo("SearchApplication", "Search", 1, 1)
+			new ClientCallInfo("SearchApplication", "Search", 1, 1, 0, false)
 		}
 ,
 		{
 			"search_mvt",
-			new ClientCallInfo("", "SearchMvt", 0, 0)
+			new ClientCallInfo("", "SearchMvt", 0, 0, 1, false)
 		}
 ,
 		{
 			"search_shards",
-			new ClientCallInfo("", "SearchShards", 0, 0)
+			new ClientCallInfo("", "SearchShards", 0, 0, 1, false)
 		}
 ,
 		{
 			"search_template",
-			new ClientCallInfo("", "SearchTemplate", 1, 1)
+			new ClientCallInfo("", "SearchTemplate", 1, 1, 0, true)
 		}
 ,
 		{
 			"searchable_snapshots.cache_stats",
-			new ClientCallInfo("SearchableSnapshots", "CacheStats", 0, 0)
+			new ClientCallInfo("SearchableSnapshots", "CacheStats", 0, 0, 0, false)
 		}
 ,
 		{
 			"searchable_snapshots.clear_cache",
-			new ClientCallInfo("SearchableSnapshots", "ClearCache", 0, 0)
+			new ClientCallInfo("SearchableSnapshots", "ClearCache", 0, 0, 1, false)
 		}
 ,
 		{
 			"searchable_snapshots.mount",
-			new ClientCallInfo("SearchableSnapshots", "Mount", 0, 0)
+			new ClientCallInfo("SearchableSnapshots", "Mount", 0, 0, 0, false)
 		}
 ,
 		{
 			"searchable_snapshots.stats",
-			new ClientCallInfo("SearchableSnapshots", "Stats", 0, 0)
+			new ClientCallInfo("SearchableSnapshots", "Stats", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.activate_user_profile",
-			new ClientCallInfo("Security", "ActivateUserProfile", 0, 0)
+			new ClientCallInfo("Security", "ActivateUserProfile", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.authenticate",
-			new ClientCallInfo("Security", "Authenticate", 0, 0)
+			new ClientCallInfo("Security", "Authenticate", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.bulk_delete_role",
-			new ClientCallInfo("Security", "BulkDeleteRole", 0, 0)
+			new ClientCallInfo("Security", "BulkDeleteRole", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.bulk_put_role",
-			new ClientCallInfo("Security", "BulkPutRole", 0, 0)
+			new ClientCallInfo("Security", "BulkPutRole", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.bulk_update_api_keys",
-			new ClientCallInfo("Security", "BulkUpdateApiKeys", 0, 0)
+			new ClientCallInfo("Security", "BulkUpdateApiKeys", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.change_password",
-			new ClientCallInfo("Security", "ChangePassword", 0, 0)
+			new ClientCallInfo("Security", "ChangePassword", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.clear_api_key_cache",
-			new ClientCallInfo("Security", "ClearApiKeyCache", 0, 0)
+			new ClientCallInfo("Security", "ClearApiKeyCache", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.clear_cached_privileges",
-			new ClientCallInfo("Security", "ClearCachedPrivileges", 0, 0)
+			new ClientCallInfo("Security", "ClearCachedPrivileges", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.clear_cached_realms",
-			new ClientCallInfo("Security", "ClearCachedRealms", 0, 0)
+			new ClientCallInfo("Security", "ClearCachedRealms", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.clear_cached_roles",
-			new ClientCallInfo("Security", "ClearCachedRoles", 0, 0)
+			new ClientCallInfo("Security", "ClearCachedRoles", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.clear_cached_service_tokens",
-			new ClientCallInfo("Security", "ClearCachedServiceTokens", 0, 0)
+			new ClientCallInfo("Security", "ClearCachedServiceTokens", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.create_api_key",
-			new ClientCallInfo("Security", "CreateApiKey", 0, 0)
+			new ClientCallInfo("Security", "CreateApiKey", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.create_cross_cluster_api_key",
-			new ClientCallInfo("Security", "CreateCrossClusterApiKey", 0, 0)
+			new ClientCallInfo("Security", "CreateCrossClusterApiKey", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.create_service_token",
-			new ClientCallInfo("Security", "CreateServiceToken", 0, -1)
+			new ClientCallInfo("Security", "CreateServiceToken", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.delegate_pki",
-			new ClientCallInfo("Security", "DelegatePki", 0, 0)
+			new ClientCallInfo("Security", "DelegatePki", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.delete_privileges",
-			new ClientCallInfo("Security", "DeletePrivileges", 0, 0)
+			new ClientCallInfo("Security", "DeletePrivileges", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.delete_role",
-			new ClientCallInfo("Security", "DeleteRole", 0, 0)
+			new ClientCallInfo("Security", "DeleteRole", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.delete_role_mapping",
-			new ClientCallInfo("Security", "DeleteRoleMapping", 0, 0)
+			new ClientCallInfo("Security", "DeleteRoleMapping", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.delete_service_token",
-			new ClientCallInfo("Security", "DeleteServiceToken", 0, 0)
+			new ClientCallInfo("Security", "DeleteServiceToken", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.delete_user",
-			new ClientCallInfo("Security", "DeleteUser", 0, 0)
+			new ClientCallInfo("Security", "DeleteUser", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.disable_user",
-			new ClientCallInfo("Security", "DisableUser", 0, 0)
+			new ClientCallInfo("Security", "DisableUser", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.disable_user_profile",
-			new ClientCallInfo("Security", "DisableUserProfile", 0, 0)
+			new ClientCallInfo("Security", "DisableUserProfile", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.enable_user",
-			new ClientCallInfo("Security", "EnableUser", 0, 0)
+			new ClientCallInfo("Security", "EnableUser", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.enable_user_profile",
-			new ClientCallInfo("Security", "EnableUserProfile", 0, 0)
+			new ClientCallInfo("Security", "EnableUserProfile", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.enroll_kibana",
-			new ClientCallInfo("Security", "EnrollKibana", 0, 0)
+			new ClientCallInfo("Security", "EnrollKibana", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.enroll_node",
-			new ClientCallInfo("Security", "EnrollNode", 0, 0)
+			new ClientCallInfo("Security", "EnrollNode", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.get_api_key",
-			new ClientCallInfo("Security", "GetApiKey", 0, 0)
+			new ClientCallInfo("Security", "GetApiKey", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.get_builtin_privileges",
-			new ClientCallInfo("Security", "GetBuiltinPrivileges", 0, 0)
+			new ClientCallInfo("Security", "GetBuiltinPrivileges", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.get_privileges",
-			new ClientCallInfo("Security", "GetPrivileges", 0, 0)
+			new ClientCallInfo("Security", "GetPrivileges", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.get_role",
-			new ClientCallInfo("Security", "GetRole", 0, 0)
+			new ClientCallInfo("Security", "GetRole", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.get_role_mapping",
-			new ClientCallInfo("Security", "GetRoleMapping", 0, 0)
+			new ClientCallInfo("Security", "GetRoleMapping", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.get_service_accounts",
-			new ClientCallInfo("Security", "GetServiceAccounts", 0, 0)
+			new ClientCallInfo("Security", "GetServiceAccounts", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.get_service_credentials",
-			new ClientCallInfo("Security", "GetServiceCredentials", 0, 0)
+			new ClientCallInfo("Security", "GetServiceCredentials", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.get_settings",
-			new ClientCallInfo("Security", "GetSettings", 0, 0)
+			new ClientCallInfo("Security", "GetSettings", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.get_token",
-			new ClientCallInfo("Security", "GetToken", 0, 0)
+			new ClientCallInfo("Security", "GetToken", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.get_user",
-			new ClientCallInfo("Security", "GetUser", 0, 0)
+			new ClientCallInfo("Security", "GetUser", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.get_user_privileges",
-			new ClientCallInfo("Security", "GetUserPrivileges", 0, 0)
+			new ClientCallInfo("Security", "GetUserPrivileges", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.get_user_profile",
-			new ClientCallInfo("Security", "GetUserProfile", 0, 0)
+			new ClientCallInfo("Security", "GetUserProfile", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.grant_api_key",
-			new ClientCallInfo("Security", "GrantApiKey", 0, 0)
+			new ClientCallInfo("Security", "GrantApiKey", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.has_privileges",
-			new ClientCallInfo("Security", "HasPrivileges", 0, 0)
+			new ClientCallInfo("Security", "HasPrivileges", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.has_privileges_user_profile",
-			new ClientCallInfo("Security", "HasPrivilegesUserProfile", 0, 0)
+			new ClientCallInfo("Security", "HasPrivilegesUserProfile", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.invalidate_api_key",
-			new ClientCallInfo("Security", "InvalidateApiKey", 0, 0)
+			new ClientCallInfo("Security", "InvalidateApiKey", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.invalidate_token",
-			new ClientCallInfo("Security", "InvalidateToken", 0, 0)
+			new ClientCallInfo("Security", "InvalidateToken", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.oidc_authenticate",
-			new ClientCallInfo("Security", "OidcAuthenticate", 0, 0)
+			new ClientCallInfo("Security", "OidcAuthenticate", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.oidc_logout",
-			new ClientCallInfo("Security", "OidcLogout", 0, 0)
+			new ClientCallInfo("Security", "OidcLogout", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.oidc_prepare_authentication",
-			new ClientCallInfo("Security", "OidcPrepareAuthentication", 0, 0)
+			new ClientCallInfo("Security", "OidcPrepareAuthentication", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.put_privileges",
-			new ClientCallInfo("Security", "PutPrivileges", 0, 0)
+			new ClientCallInfo("Security", "PutPrivileges", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.put_role",
-			new ClientCallInfo("Security", "PutRole", 0, 0)
+			new ClientCallInfo("Security", "PutRole", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.put_role_mapping",
-			new ClientCallInfo("Security", "PutRoleMapping", 0, 0)
+			new ClientCallInfo("Security", "PutRoleMapping", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.put_user",
-			new ClientCallInfo("Security", "PutUser", 0, 0)
+			new ClientCallInfo("Security", "PutUser", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.query_api_keys",
-			new ClientCallInfo("Security", "QueryApiKeys", 0, 0)
+			new ClientCallInfo("Security", "QueryApiKeys", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.query_role",
-			new ClientCallInfo("Security", "QueryRole", 0, 0)
+			new ClientCallInfo("Security", "QueryRole", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.query_user",
-			new ClientCallInfo("Security", "QueryUser", 0, 0)
+			new ClientCallInfo("Security", "QueryUser", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.saml_authenticate",
-			new ClientCallInfo("Security", "SamlAuthenticate", 0, 0)
+			new ClientCallInfo("Security", "SamlAuthenticate", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.saml_complete_logout",
-			new ClientCallInfo("Security", "SamlCompleteLogout", 0, 0)
+			new ClientCallInfo("Security", "SamlCompleteLogout", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.saml_invalidate",
-			new ClientCallInfo("Security", "SamlInvalidate", 0, 0)
+			new ClientCallInfo("Security", "SamlInvalidate", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.saml_logout",
-			new ClientCallInfo("Security", "SamlLogout", 0, 0)
+			new ClientCallInfo("Security", "SamlLogout", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.saml_prepare_authentication",
-			new ClientCallInfo("Security", "SamlPrepareAuthentication", 0, 0)
+			new ClientCallInfo("Security", "SamlPrepareAuthentication", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.saml_service_provider_metadata",
-			new ClientCallInfo("Security", "SamlServiceProviderMetadata", 0, 0)
+			new ClientCallInfo("Security", "SamlServiceProviderMetadata", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.suggest_user_profiles",
-			new ClientCallInfo("Security", "SuggestUserProfiles", 0, 0)
+			new ClientCallInfo("Security", "SuggestUserProfiles", 0, 0, 0, false)
 		}
 ,
 		{
 			"security.update_api_key",
-			new ClientCallInfo("Security", "UpdateApiKey", 0, 0)
+			new ClientCallInfo("Security", "UpdateApiKey", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.update_cross_cluster_api_key",
-			new ClientCallInfo("Security", "UpdateCrossClusterApiKey", 0, 0)
+			new ClientCallInfo("Security", "UpdateCrossClusterApiKey", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.update_settings",
-			new ClientCallInfo("Security", "UpdateSettings", 0, 0)
+			new ClientCallInfo("Security", "UpdateSettings", 0, 0, 1, false)
 		}
 ,
 		{
 			"security.update_user_profile_data",
-			new ClientCallInfo("Security", "UpdateUserProfileData", 0, 0)
+			new ClientCallInfo("Security", "UpdateUserProfileData", 0, 0, 0, false)
 		}
 ,
 		{
 			"simulate.ingest",
-			new ClientCallInfo("Simulate", "Ingest", 0, 0)
+			new ClientCallInfo("Simulate", "Ingest", 0, 0, 1, false)
 		}
 ,
 		{
 			"slm.delete_lifecycle",
-			new ClientCallInfo("SnapshotLifecycleManagement", "DeleteLifecycle", 0, 0)
+			new ClientCallInfo("SnapshotLifecycleManagement", "DeleteLifecycle", 0, 0, 0, false)
 		}
 ,
 		{
 			"slm.execute_lifecycle",
-			new ClientCallInfo("SnapshotLifecycleManagement", "ExecuteLifecycle", 0, 0)
+			new ClientCallInfo("SnapshotLifecycleManagement", "ExecuteLifecycle", 0, 0, 0, false)
 		}
 ,
 		{
 			"slm.execute_retention",
-			new ClientCallInfo("SnapshotLifecycleManagement", "ExecuteRetention", 0, 0)
+			new ClientCallInfo("SnapshotLifecycleManagement", "ExecuteRetention", 0, 0, 0, false)
 		}
 ,
 		{
 			"slm.get_lifecycle",
-			new ClientCallInfo("SnapshotLifecycleManagement", "GetLifecycle", 0, 0)
+			new ClientCallInfo("SnapshotLifecycleManagement", "GetLifecycle", 0, 0, 0, false)
 		}
 ,
 		{
 			"slm.get_stats",
-			new ClientCallInfo("SnapshotLifecycleManagement", "GetStats", 0, 0)
+			new ClientCallInfo("SnapshotLifecycleManagement", "GetStats", 0, 0, 0, false)
 		}
 ,
 		{
 			"slm.get_status",
-			new ClientCallInfo("SnapshotLifecycleManagement", "GetStatus", 0, 0)
+			new ClientCallInfo("SnapshotLifecycleManagement", "GetStatus", 0, 0, 0, false)
 		}
 ,
 		{
 			"slm.put_lifecycle",
-			new ClientCallInfo("SnapshotLifecycleManagement", "PutLifecycle", 0, 0)
+			new ClientCallInfo("SnapshotLifecycleManagement", "PutLifecycle", 0, 0, 0, false)
 		}
 ,
 		{
 			"slm.start",
-			new ClientCallInfo("SnapshotLifecycleManagement", "Start", 0, 0)
+			new ClientCallInfo("SnapshotLifecycleManagement", "Start", 0, 0, 0, false)
 		}
 ,
 		{
 			"slm.stop",
-			new ClientCallInfo("SnapshotLifecycleManagement", "Stop", 0, 0)
+			new ClientCallInfo("SnapshotLifecycleManagement", "Stop", 0, 0, 0, false)
 		}
 ,
 		{
 			"snapshot.cleanup_repository",
-			new ClientCallInfo("Snapshot", "CleanupRepository", 0, 0)
+			new ClientCallInfo("Snapshot", "CleanupRepository", 0, 0, 0, false)
 		}
 ,
 		{
 			"snapshot.clone",
-			new ClientCallInfo("Snapshot", "Clone", 0, 0)
+			new ClientCallInfo("Snapshot", "Clone", 0, 0, 0, false)
 		}
 ,
 		{
 			"snapshot.create",
-			new ClientCallInfo("Snapshot", "Create", 0, 0)
+			new ClientCallInfo("Snapshot", "Create", 0, 0, 0, false)
 		}
 ,
 		{
 			"snapshot.create_repository",
-			new ClientCallInfo("Snapshot", "CreateRepository", 0, 0)
+			new ClientCallInfo("Snapshot", "CreateRepository", 0, 0, 0, false)
 		}
 ,
 		{
 			"snapshot.delete",
-			new ClientCallInfo("Snapshot", "Delete", 0, 0)
+			new ClientCallInfo("Snapshot", "Delete", 0, 0, 0, false)
 		}
 ,
 		{
 			"snapshot.delete_repository",
-			new ClientCallInfo("Snapshot", "DeleteRepository", 0, 0)
+			new ClientCallInfo("Snapshot", "DeleteRepository", 0, 0, 0, false)
 		}
 ,
 		{
 			"snapshot.get",
-			new ClientCallInfo("Snapshot", "Get", 0, 0)
+			new ClientCallInfo("Snapshot", "Get", 0, 0, 0, false)
 		}
 ,
 		{
 			"snapshot.get_repository",
-			new ClientCallInfo("Snapshot", "GetRepository", 0, 0)
+			new ClientCallInfo("Snapshot", "GetRepository", 0, 0, 0, false)
 		}
 ,
 		{
 			"snapshot.repository_analyze",
-			new ClientCallInfo("Snapshot", "RepositoryAnalyze", 0, 0)
+			new ClientCallInfo("Snapshot", "RepositoryAnalyze", 0, 0, 0, false)
 		}
 ,
 		{
 			"snapshot.repository_verify_integrity",
-			new ClientCallInfo("Snapshot", "RepositoryVerifyIntegrity", 0, 0)
+			new ClientCallInfo("Snapshot", "RepositoryVerifyIntegrity", 0, 0, 0, false)
 		}
 ,
 		{
 			"snapshot.restore",
-			new ClientCallInfo("Snapshot", "Restore", 0, 0)
+			new ClientCallInfo("Snapshot", "Restore", 0, 0, 1, false)
 		}
 ,
 		{
 			"snapshot.status",
-			new ClientCallInfo("Snapshot", "Status", 0, 0)
+			new ClientCallInfo("Snapshot", "Status", 0, 0, 0, false)
 		}
 ,
 		{
 			"snapshot.verify_repository",
-			new ClientCallInfo("Snapshot", "VerifyRepository", 0, 0)
+			new ClientCallInfo("Snapshot", "VerifyRepository", 0, 0, 0, false)
 		}
 ,
 		{
 			"sql.clear_cursor",
-			new ClientCallInfo("Sql", "ClearCursor", 0, 0)
+			new ClientCallInfo("Sql", "ClearCursor", 0, 0, 0, false)
 		}
 ,
 		{
 			"sql.delete_async",
-			new ClientCallInfo("Sql", "DeleteAsync", 0, 0)
+			new ClientCallInfo("Sql", "DeleteAsync", 0, 0, 0, false)
 		}
 ,
 		{
 			"sql.get_async",
-			new ClientCallInfo("Sql", "GetAsync", 0, 0)
+			new ClientCallInfo("Sql", "GetAsync", 0, 0, 0, false)
 		}
 ,
 		{
 			"sql.get_async_status",
-			new ClientCallInfo("Sql", "GetAsyncStatus", 0, 0)
+			new ClientCallInfo("Sql", "GetAsyncStatus", 0, 0, 0, false)
 		}
 ,
 		{
 			"sql.query",
-			new ClientCallInfo("Sql", "Query", 0, 0)
+			new ClientCallInfo("Sql", "Query", 0, 0, 1, false)
 		}
 ,
 		{
 			"sql.translate",
-			new ClientCallInfo("Sql", "Translate", 0, 0)
+			new ClientCallInfo("Sql", "Translate", 0, 0, 1, false)
 		}
 ,
 		{
 			"ssl.certificates",
-			new ClientCallInfo("Certificates", "Certificates", 0, 0)
+			new ClientCallInfo("Certificates", "Certificates", 0, 0, 0, false)
 		}
 ,
 		{
 			"streams.logs_disable",
-			new ClientCallInfo("Streams", "LogsDisable", 0, 0)
+			new ClientCallInfo("Streams", "LogsDisable", 0, 0, 0, false)
 		}
 ,
 		{
 			"streams.logs_enable",
-			new ClientCallInfo("Streams", "LogsEnable", 0, 0)
+			new ClientCallInfo("Streams", "LogsEnable", 0, 0, 0, false)
 		}
 ,
 		{
 			"streams.status",
-			new ClientCallInfo("Streams", "Status", 0, 0)
+			new ClientCallInfo("Streams", "Status", 0, 0, 0, false)
 		}
 ,
 		{
 			"synonyms.delete_synonym",
-			new ClientCallInfo("Synonyms", "DeleteSynonym", 0, 0)
+			new ClientCallInfo("Synonyms", "DeleteSynonym", 0, 0, 0, false)
 		}
 ,
 		{
 			"synonyms.delete_synonym_rule",
-			new ClientCallInfo("Synonyms", "DeleteSynonymRule", 0, 0)
+			new ClientCallInfo("Synonyms", "DeleteSynonymRule", 0, 0, 0, false)
 		}
 ,
 		{
 			"synonyms.get_synonym",
-			new ClientCallInfo("Synonyms", "GetSynonym", 0, 0)
+			new ClientCallInfo("Synonyms", "GetSynonym", 0, 0, 0, false)
 		}
 ,
 		{
 			"synonyms.get_synonym_rule",
-			new ClientCallInfo("Synonyms", "GetSynonymRule", 0, 0)
+			new ClientCallInfo("Synonyms", "GetSynonymRule", 0, 0, 0, false)
 		}
 ,
 		{
 			"synonyms.get_synonyms_sets",
-			new ClientCallInfo("Synonyms", "GetSynonymsSets", 0, 0)
+			new ClientCallInfo("Synonyms", "GetSynonymsSets", 0, 0, 0, false)
 		}
 ,
 		{
 			"synonyms.put_synonym",
-			new ClientCallInfo("Synonyms", "PutSynonym", 0, 0)
+			new ClientCallInfo("Synonyms", "PutSynonym", 0, 0, 0, false)
 		}
 ,
 		{
 			"synonyms.put_synonym_rule",
-			new ClientCallInfo("Synonyms", "PutSynonymRule", 0, 0)
+			new ClientCallInfo("Synonyms", "PutSynonymRule", 0, 0, 0, false)
 		}
 ,
 		{
 			"tasks.cancel",
-			new ClientCallInfo("Tasks", "Cancel", 0, 0)
+			new ClientCallInfo("Tasks", "Cancel", 0, 0, 0, false)
 		}
 ,
 		{
 			"tasks.get",
-			new ClientCallInfo("Tasks", "Get", 0, 0)
+			new ClientCallInfo("Tasks", "Get", 0, 0, 0, false)
 		}
 ,
 		{
 			"tasks.list",
-			new ClientCallInfo("Tasks", "List", 0, 0)
+			new ClientCallInfo("Tasks", "List", 0, 0, 0, false)
 		}
 ,
 		{
 			"terms_enum",
-			new ClientCallInfo("", "TermsEnum", 0, 0)
+			new ClientCallInfo("", "TermsEnum", 0, 0, 1, false)
 		}
 ,
 		{
 			"termvectors",
-			new ClientCallInfo("", "Termvectors", 0, 1)
+			new ClientCallInfo("", "Termvectors", 0, 1, 0, true)
 		}
 ,
 		{
 			"text_structure.find_field_structure",
-			new ClientCallInfo("TextStructure", "FindFieldStructure", 0, 0)
+			new ClientCallInfo("TextStructure", "FindFieldStructure", 0, 0, 1, false)
 		}
 ,
 		{
 			"text_structure.find_message_structure",
-			new ClientCallInfo("TextStructure", "FindMessageStructure", 0, 0)
+			new ClientCallInfo("TextStructure", "FindMessageStructure", 0, 0, 1, false)
 		}
 ,
 		{
 			"text_structure.test_grok_pattern",
-			new ClientCallInfo("TextStructure", "TestGrokPattern", 0, 0)
+			new ClientCallInfo("TextStructure", "TestGrokPattern", 0, 0, 0, false)
 		}
 ,
 		{
 			"transform.delete_transform",
-			new ClientCallInfo("TransformManagement", "DeleteTransform", 0, 0)
+			new ClientCallInfo("TransformManagement", "DeleteTransform", 0, 0, 0, false)
 		}
 ,
 		{
 			"transform.get_node_stats",
-			new ClientCallInfo("TransformManagement", "GetNodeStats", 0, 0)
+			new ClientCallInfo("TransformManagement", "GetNodeStats", 0, 0, 0, false)
 		}
 ,
 		{
 			"transform.get_transform",
-			new ClientCallInfo("TransformManagement", "GetTransform", 0, 0)
+			new ClientCallInfo("TransformManagement", "GetTransform", 0, 0, 0, false)
 		}
 ,
 		{
 			"transform.get_transform_stats",
-			new ClientCallInfo("TransformManagement", "GetTransformStats", 0, 0)
+			new ClientCallInfo("TransformManagement", "GetTransformStats", 0, 0, 0, false)
 		}
 ,
 		{
 			"transform.preview_transform",
-			new ClientCallInfo("TransformManagement", "PreviewTransform", 1, 2)
+			new ClientCallInfo("TransformManagement", "PreviewTransform", 1, 2, 0, true)
 		}
 ,
 		{
 			"transform.put_transform",
-			new ClientCallInfo("TransformManagement", "PutTransform", 0, 0)
+			new ClientCallInfo("TransformManagement", "PutTransform", 0, 0, 1, false)
 		}
 ,
 		{
 			"transform.reset_transform",
-			new ClientCallInfo("TransformManagement", "ResetTransform", 0, 0)
+			new ClientCallInfo("TransformManagement", "ResetTransform", 0, 0, 0, false)
 		}
 ,
 		{
 			"transform.schedule_now_transform",
-			new ClientCallInfo("TransformManagement", "ScheduleNowTransform", 0, 0)
+			new ClientCallInfo("TransformManagement", "ScheduleNowTransform", 0, 0, 0, false)
 		}
 ,
 		{
 			"transform.set_upgrade_mode",
-			new ClientCallInfo("TransformManagement", "SetUpgradeMode", 0, 0)
+			new ClientCallInfo("TransformManagement", "SetUpgradeMode", 0, 0, 0, false)
 		}
 ,
 		{
 			"transform.start_transform",
-			new ClientCallInfo("TransformManagement", "StartTransform", 0, 0)
+			new ClientCallInfo("TransformManagement", "StartTransform", 0, 0, 0, false)
 		}
 ,
 		{
 			"transform.stop_transform",
-			new ClientCallInfo("TransformManagement", "StopTransform", 0, 0)
+			new ClientCallInfo("TransformManagement", "StopTransform", 0, 0, 0, false)
 		}
 ,
 		{
 			"transform.update_transform",
-			new ClientCallInfo("TransformManagement", "UpdateTransform", 0, 0)
+			new ClientCallInfo("TransformManagement", "UpdateTransform", 0, 0, 1, false)
 		}
 ,
 		{
 			"transform.upgrade_transforms",
-			new ClientCallInfo("TransformManagement", "UpgradeTransforms", 0, 0)
+			new ClientCallInfo("TransformManagement", "UpgradeTransforms", 0, 0, 0, false)
 		}
 ,
 		{
 			"update",
-			new ClientCallInfo("", "Update", 0, 2)
+			new ClientCallInfo("", "Update", 0, 2, 0, true)
 		}
 ,
 		{
 			"update_by_query",
-			new ClientCallInfo("", "UpdateByQuery", 0, 0)
+			new ClientCallInfo("", "UpdateByQuery", 0, 0, 1, false)
 		}
 ,
 		{
 			"update_by_query_rethrottle",
-			new ClientCallInfo("", "UpdateByQueryRethrottle", 0, 0)
+			new ClientCallInfo("", "UpdateByQueryRethrottle", 0, 0, 0, false)
 		}
 ,
 		{
 			"xpack.info",
-			new ClientCallInfo("Xpack", "Info", 0, 0)
+			new ClientCallInfo("Xpack", "Info", 0, 0, 0, false)
 		}
 ,
 		{
 			"xpack.usage",
-			new ClientCallInfo("Xpack", "Usage", 0, 0)
+			new ClientCallInfo("Xpack", "Usage", 0, 0, 0, false)
 		}
 	});
 }

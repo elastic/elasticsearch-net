@@ -80,11 +80,11 @@ public partial class MoveToStepRequest : RequestConverter.IClientCallFormattable
 	{
 		using var _chainIndent = writer.Indent();
 		{
-			writer.WriteFluentDescriptorCall("CurrentStep", (w) => { CurrentStep.FormatCode(w); }, (w) => { CurrentStep.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("CurrentStep", (w) => { CurrentStep.FormatCode(w); }, true);
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("NextStep", (w) => { NextStep.FormatCode(w); }, (w) => { NextStep.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("NextStep", (w) => { NextStep.FormatCode(w); }, true);
 		}
 	}
 }

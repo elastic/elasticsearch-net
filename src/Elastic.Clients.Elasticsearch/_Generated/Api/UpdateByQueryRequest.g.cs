@@ -325,9 +325,9 @@ public readonly partial struct UpdateByQueryRequestDescriptor
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -430,6 +430,7 @@ public readonly partial struct UpdateByQueryRequestDescriptor
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#slices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor Slices(Elastic.Clients.Elasticsearch.Slices? value)
 	{
 		Instance.Slices = value;
@@ -451,9 +452,9 @@ public readonly partial struct UpdateByQueryRequestDescriptor
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor Sort(params string[] values)
+	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor Sort(params string[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -465,9 +466,9 @@ public readonly partial struct UpdateByQueryRequestDescriptor
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#stats']/*"/>
-	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor Stats(params string[] values)
+	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor Stats(params string[]? values)
 	{
-		Instance.Stats = [.. values];
+		Instance.Stats = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -528,6 +529,7 @@ public readonly partial struct UpdateByQueryRequestDescriptor
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -549,6 +551,7 @@ public readonly partial struct UpdateByQueryRequestDescriptor
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -570,6 +573,7 @@ public readonly partial struct UpdateByQueryRequestDescriptor
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#slice']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor Slice(Elastic.Clients.Elasticsearch.SlicedScroll? value)
 	{
 		Instance.Slice = value;
@@ -633,6 +637,7 @@ public readonly partial struct UpdateByQueryRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -721,9 +726,9 @@ public readonly partial struct UpdateByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -826,6 +831,7 @@ public readonly partial struct UpdateByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#slices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument> Slices(Elastic.Clients.Elasticsearch.Slices? value)
 	{
 		Instance.Slices = value;
@@ -847,9 +853,9 @@ public readonly partial struct UpdateByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument> Sort(params string[] values)
+	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument> Sort(params string[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -861,9 +867,9 @@ public readonly partial struct UpdateByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#stats']/*"/>
-	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument> Stats(params string[] values)
+	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument> Stats(params string[]? values)
 	{
-		Instance.Stats = [.. values];
+		Instance.Stats = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -924,6 +930,7 @@ public readonly partial struct UpdateByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -938,6 +945,7 @@ public readonly partial struct UpdateByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -959,6 +967,7 @@ public readonly partial struct UpdateByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateByQueryRequest.g.xml" path="doc/member[@key='_global.update_by_query.Request#slice']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument> Slice(Elastic.Clients.Elasticsearch.SlicedScroll? value)
 	{
 		Instance.Slice = value;
@@ -1015,6 +1024,7 @@ public readonly partial struct UpdateByQueryRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

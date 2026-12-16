@@ -171,6 +171,7 @@ public readonly partial struct ReindexRequestDescriptor
 	}
 
 	/// <include file="ReindexRequest.g.xml" path="doc/member[@key='_global.reindex.Request#slices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ReindexRequestDescriptor Slices(Elastic.Clients.Elasticsearch.Slices? value)
 	{
 		Instance.Slices = value;
@@ -234,6 +235,7 @@ public readonly partial struct ReindexRequestDescriptor
 	}
 
 	/// <include file="ReindexRequest.g.xml" path="doc/member[@key='_global.reindex.Request#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ReindexRequestDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -318,6 +320,7 @@ public readonly partial struct ReindexRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ReindexRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -380,6 +383,7 @@ public readonly partial struct ReindexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ReindexRequest.g.xml" path="doc/member[@key='_global.reindex.Request#slices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ReindexRequestDescriptor<TDocument> Slices(Elastic.Clients.Elasticsearch.Slices? value)
 	{
 		Instance.Slices = value;
@@ -443,6 +447,7 @@ public readonly partial struct ReindexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ReindexRequest.g.xml" path="doc/member[@key='_global.reindex.Request#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ReindexRequestDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -520,6 +525,7 @@ public readonly partial struct ReindexRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ReindexRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -114,9 +114,9 @@ public readonly partial struct SynonymGraphTokenFilterDescriptor
 	}
 
 	/// <include file="SynonymGraphTokenFilter.g.xml" path="doc/member[@key='_types.analysis.SynonymGraphTokenFilter#synonyms']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.SynonymGraphTokenFilterDescriptor Synonyms(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.SynonymGraphTokenFilterDescriptor Synonyms(params string[]? values)
 	{
-		Instance.Synonyms = [.. values];
+		Instance.Synonyms = values is null ? null : [.. values];
 		return this;
 	}
 

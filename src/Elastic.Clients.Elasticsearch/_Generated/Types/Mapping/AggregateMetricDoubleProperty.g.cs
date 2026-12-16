@@ -92,6 +92,7 @@ public readonly partial struct AggregateMetricDoublePropertyDescriptor<TDocument
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.AggregateMetricDoublePropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -117,6 +118,7 @@ public readonly partial struct AggregateMetricDoublePropertyDescriptor<TDocument
 	}
 
 	/// <include file="AggregateMetricDoubleProperty.g.xml" path="doc/member[@key='_types.mapping.AggregateMetricDoubleProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.AggregateMetricDoublePropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -156,6 +158,7 @@ public readonly partial struct AggregateMetricDoublePropertyDescriptor<TDocument
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.AggregateMetricDoublePropertyDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -221,6 +224,7 @@ public readonly partial struct AggregateMetricDoublePropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.AggregateMetricDoublePropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -252,6 +256,7 @@ public readonly partial struct AggregateMetricDoublePropertyDescriptor
 	}
 
 	/// <include file="AggregateMetricDoubleProperty.g.xml" path="doc/member[@key='_types.mapping.AggregateMetricDoubleProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.AggregateMetricDoublePropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -291,6 +296,7 @@ public readonly partial struct AggregateMetricDoublePropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.AggregateMetricDoublePropertyDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;

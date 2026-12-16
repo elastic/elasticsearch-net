@@ -31,7 +31,7 @@ public partial class FieldCollapse : RequestConverter.ICodeFormattable
 		{
 			if (Collapse is not null)
 			{
-				writer.WriteFluentDescriptorCall("Collapse", (w) => { Collapse.FormatCode(w); }, (w) => { Collapse.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Collapse", (w) => { Collapse.FormatCode(w); }, true);
 			}
 
 			{
@@ -40,7 +40,7 @@ public partial class FieldCollapse : RequestConverter.ICodeFormattable
 
 			if (InnerHits is not null)
 			{
-				writer.WriteFluentDescriptorParams("InnerHits", InnerHits, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Core.Search.InnerHits>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("InnerHits", InnerHits, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Core.Search.InnerHits>"); w.Write("()"); });
 			}
 
 			if (MaxConcurrentGroupSearches is not null)

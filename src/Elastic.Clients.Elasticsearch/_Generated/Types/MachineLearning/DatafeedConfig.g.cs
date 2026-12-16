@@ -99,6 +99,7 @@ public readonly partial struct DatafeedConfigDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfig(Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor<TDocument> Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -134,6 +135,7 @@ public readonly partial struct DatafeedConfigDescriptor<TDocument>
 	}
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#chunking_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor<TDocument> ChunkingConfig(Elastic.Clients.Elasticsearch.MachineLearning.ChunkingConfig? value)
 	{
 		Instance.ChunkingConfig = value;
@@ -155,6 +157,7 @@ public readonly partial struct DatafeedConfigDescriptor<TDocument>
 	}
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#delayed_data_check_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor<TDocument> DelayedDataCheckConfig(Elastic.Clients.Elasticsearch.MachineLearning.DelayedDataCheckConfig? value)
 	{
 		Instance.DelayedDataCheckConfig = value;
@@ -183,6 +186,7 @@ public readonly partial struct DatafeedConfigDescriptor<TDocument>
 	}
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#indices_options']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor<TDocument> IndicesOptions(Elastic.Clients.Elasticsearch.IndicesOptions? value)
 	{
 		Instance.IndicesOptions = value;
@@ -217,6 +221,7 @@ public readonly partial struct DatafeedConfigDescriptor<TDocument>
 	}
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -238,6 +243,7 @@ public readonly partial struct DatafeedConfigDescriptor<TDocument>
 	}
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -287,6 +293,7 @@ public readonly partial struct DatafeedConfigDescriptor<TDocument>
 	}
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor<TDocument> ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -363,6 +370,7 @@ public readonly partial struct DatafeedConfigDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfig(Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -412,6 +420,7 @@ public readonly partial struct DatafeedConfigDescriptor
 	}
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#chunking_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor ChunkingConfig(Elastic.Clients.Elasticsearch.MachineLearning.ChunkingConfig? value)
 	{
 		Instance.ChunkingConfig = value;
@@ -433,6 +442,7 @@ public readonly partial struct DatafeedConfigDescriptor
 	}
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#delayed_data_check_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor DelayedDataCheckConfig(Elastic.Clients.Elasticsearch.MachineLearning.DelayedDataCheckConfig? value)
 	{
 		Instance.DelayedDataCheckConfig = value;
@@ -461,6 +471,7 @@ public readonly partial struct DatafeedConfigDescriptor
 	}
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#indices_options']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor IndicesOptions(Elastic.Clients.Elasticsearch.IndicesOptions? value)
 	{
 		Instance.IndicesOptions = value;
@@ -495,6 +506,7 @@ public readonly partial struct DatafeedConfigDescriptor
 	}
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -523,6 +535,7 @@ public readonly partial struct DatafeedConfigDescriptor
 	}
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -593,6 +606,7 @@ public readonly partial struct DatafeedConfigDescriptor
 	}
 
 	/// <include file="DatafeedConfig.g.xml" path="doc/member[@key='ml._types.DatafeedConfig#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfigDescriptor ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;

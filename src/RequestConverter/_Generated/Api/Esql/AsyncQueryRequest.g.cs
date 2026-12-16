@@ -123,7 +123,7 @@ public partial class AsyncQueryRequest : RequestConverter.IClientCallFormattable
 					writer.Write("new ");
 					writer.WriteTypeRef("System.Collections.Generic.KeyValuePair<string,System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.FieldValue>>");
 					writer.Write("[] ");
-					writer.WriteInlineList(Params.Value2, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<string,System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.FieldValue>>"); w.WriteString(item.Key); w.Write(", "); w.WriteInlineList(item.Value, (w, item) => { item.FormatCode(w); }); w.Write(")"); }, "{ ", " }", ", ");
+					writer.WriteInlineList(Params.Value2, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<string,System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.FieldValue>>"); w.WriteString(item.Key); w.Write(", "); w.WriteNullOr(item.Value, (w, v) => { w.WriteInlineList(v, (w, item) => { item.FormatCode(w); }); }); w.Write(")"); }, "{ ", " }", ", ");
 				}
 			}
 
@@ -182,7 +182,7 @@ public partial class AsyncQueryRequest : RequestConverter.IClientCallFormattable
 
 		if (Filter is not null)
 		{
-			writer.WriteFluentDescriptorCall("Filter", (w) => { Filter.FormatCode(w); }, (w) => { Filter.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Filter", (w) => { Filter.FormatCode(w); }, true);
 		}
 
 		if (IncludeCcsMetadata is not null)
@@ -207,7 +207,7 @@ public partial class AsyncQueryRequest : RequestConverter.IClientCallFormattable
 
 		if (Params is not null)
 		{
-			writer.WriteFluentCall("Params", (w) => { if (Params.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1) { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.FieldValue>"); w.Write("[] "); w.WriteInlineList(Params.Value1, (w, item) => { w.Write("new "); w.WriteTypeRef("Elastic.Clients.Elasticsearch.FieldValue"); w.Write("[] "); w.WriteInlineList(item, (w, item) => { item.FormatCode(w); }, "{ ", " }", ", "); }, "{ ", " }", ", "); } else { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.KeyValuePair<string,System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.FieldValue>>"); w.Write("[] "); w.WriteInlineList(Params.Value2, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<string,System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.FieldValue>>"); w.WriteString(item.Key); w.Write(", "); w.WriteInlineList(item.Value, (w, item) => { item.FormatCode(w); }); w.Write(")"); }, "{ ", " }", ", "); } });
+			writer.WriteFluentCall("Params", (w) => { if (Params.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1) { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.FieldValue>"); w.Write("[] "); w.WriteInlineList(Params.Value1, (w, item) => { w.Write("new "); w.WriteTypeRef("Elastic.Clients.Elasticsearch.FieldValue"); w.Write("[] "); w.WriteInlineList(item, (w, item) => { item.FormatCode(w); }, "{ ", " }", ", "); }, "{ ", " }", ", "); } else { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.KeyValuePair<string,System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.FieldValue>>"); w.Write("[] "); w.WriteInlineList(Params.Value2, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<string,System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.FieldValue>>"); w.WriteString(item.Key); w.Write(", "); w.WriteNullOr(item.Value, (w, v) => { w.WriteInlineList(v, (w, item) => { item.FormatCode(w); }); }); w.Write(")"); }, "{ ", " }", ", "); } });
 		}
 
 		if (Profile is not null)

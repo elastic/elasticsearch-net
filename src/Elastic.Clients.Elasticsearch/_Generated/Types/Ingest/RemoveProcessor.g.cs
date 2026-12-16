@@ -145,6 +145,7 @@ public readonly partial struct RemoveProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RemoveProcessor.g.xml" path="doc/member[@key='ingest._types.RemoveProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RemoveProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -152,9 +153,10 @@ public readonly partial struct RemoveProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RemoveProcessor.g.xml" path="doc/member[@key='ingest._types.RemoveProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RemoveProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.RemoveProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -264,6 +266,7 @@ public readonly partial struct RemoveProcessorDescriptor
 	}
 
 	/// <include file="RemoveProcessor.g.xml" path="doc/member[@key='ingest._types.RemoveProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RemoveProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -271,9 +274,10 @@ public readonly partial struct RemoveProcessorDescriptor
 	}
 
 	/// <include file="RemoveProcessor.g.xml" path="doc/member[@key='ingest._types.RemoveProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RemoveProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.RemoveProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

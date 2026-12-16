@@ -134,6 +134,7 @@ public readonly partial struct IngestRequestDescriptor
 	}
 
 	/// <include file="IngestRequest.g.xml" path="doc/member[@key='simulate.ingest.Request#component_template_substitutions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Simulate.IngestRequestDescriptor ComponentTemplateSubstitutions(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Cluster.ComponentTemplateNode>? value)
 	{
 		Instance.ComponentTemplateSubstitutions = value;
@@ -210,6 +211,7 @@ public readonly partial struct IngestRequestDescriptor
 	}
 
 	/// <include file="IngestRequest.g.xml" path="doc/member[@key='simulate.ingest.Request#index_template_substitutions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Simulate.IngestRequestDescriptor IndexTemplateSubstitutions(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplate>? value)
 	{
 		Instance.IndexTemplateSubstitutions = value;
@@ -258,6 +260,7 @@ public readonly partial struct IngestRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Simulate.IngestRequestDescriptor MappingAddition(Elastic.Clients.Elasticsearch.Mapping.TypeMapping? value)
 	{
 		Instance.MappingAddition = value;
@@ -283,6 +286,7 @@ public readonly partial struct IngestRequestDescriptor
 	}
 
 	/// <include file="IngestRequest.g.xml" path="doc/member[@key='simulate.ingest.Request#pipeline_substitutions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Simulate.IngestRequestDescriptor PipelineSubstitutions(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Ingest.Pipeline>? value)
 	{
 		Instance.PipelineSubstitutions = value;
@@ -401,6 +405,7 @@ public readonly partial struct IngestRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Simulate.IngestRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -458,6 +463,7 @@ public readonly partial struct IngestRequestDescriptor<TDocument>
 	}
 
 	/// <include file="IngestRequest.g.xml" path="doc/member[@key='simulate.ingest.Request#component_template_substitutions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Simulate.IngestRequestDescriptor<TDocument> ComponentTemplateSubstitutions(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Cluster.ComponentTemplateNode>? value)
 	{
 		Instance.ComponentTemplateSubstitutions = value;
@@ -520,6 +526,7 @@ public readonly partial struct IngestRequestDescriptor<TDocument>
 	}
 
 	/// <include file="IngestRequest.g.xml" path="doc/member[@key='simulate.ingest.Request#index_template_substitutions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Simulate.IngestRequestDescriptor<TDocument> IndexTemplateSubstitutions(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplate>? value)
 	{
 		Instance.IndexTemplateSubstitutions = value;
@@ -554,6 +561,7 @@ public readonly partial struct IngestRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Simulate.IngestRequestDescriptor<TDocument> MappingAddition(Elastic.Clients.Elasticsearch.Mapping.TypeMapping? value)
 	{
 		Instance.MappingAddition = value;
@@ -573,6 +581,7 @@ public readonly partial struct IngestRequestDescriptor<TDocument>
 	}
 
 	/// <include file="IngestRequest.g.xml" path="doc/member[@key='simulate.ingest.Request#pipeline_substitutions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Simulate.IngestRequestDescriptor<TDocument> PipelineSubstitutions(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Ingest.Pipeline>? value)
 	{
 		Instance.PipelineSubstitutions = value;
@@ -677,6 +686,7 @@ public readonly partial struct IngestRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Simulate.IngestRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

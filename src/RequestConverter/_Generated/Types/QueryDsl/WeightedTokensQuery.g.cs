@@ -49,7 +49,7 @@ public partial class WeightedTokensQuery : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentCall("Tokens", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("float"); w.Write(">()"); w.WriteBlockList(Tokens, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("f"); w.Write(" }"); }); });
+				writer.WriteFluentCall("Tokens", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("float"); w.Write(">()"); w.WriteBlockList(Tokens, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("f"); }); w.Write(" }"); }); });
 			}
 		}
 		else
@@ -88,7 +88,7 @@ public partial class WeightedTokensQuery : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("float");
 				writer.Write(">()");
-				writer.WriteBlockList(Tokens, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("f"); w.Write(" }"); });
+				writer.WriteBlockList(Tokens, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("f"); }); w.Write(" }"); });
 			}
 
 			initializer.Dispose();

@@ -84,6 +84,7 @@ public readonly partial struct DataframeAnalyticsSourceDescriptor<TDocument>
 	}
 
 	/// <include file="DataframeAnalyticsSource.g.xml" path="doc/member[@key='ml._types.DataframeAnalyticsSource#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalyticsSourceDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -98,6 +99,7 @@ public readonly partial struct DataframeAnalyticsSourceDescriptor<TDocument>
 	}
 
 	/// <include file="DataframeAnalyticsSource.g.xml" path="doc/member[@key='ml._types.DataframeAnalyticsSource#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalyticsSourceDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -147,6 +149,7 @@ public readonly partial struct DataframeAnalyticsSourceDescriptor<TDocument>
 	}
 
 	/// <include file="DataframeAnalyticsSource.g.xml" path="doc/member[@key='ml._types.DataframeAnalyticsSource#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalyticsSourceDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisAnalyzedFields? value)
 	{
 		Instance.Source = value;
@@ -197,6 +200,7 @@ public readonly partial struct DataframeAnalyticsSourceDescriptor
 	}
 
 	/// <include file="DataframeAnalyticsSource.g.xml" path="doc/member[@key='ml._types.DataframeAnalyticsSource#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalyticsSourceDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -218,6 +222,7 @@ public readonly partial struct DataframeAnalyticsSourceDescriptor
 	}
 
 	/// <include file="DataframeAnalyticsSource.g.xml" path="doc/member[@key='ml._types.DataframeAnalyticsSource#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalyticsSourceDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -288,6 +293,7 @@ public readonly partial struct DataframeAnalyticsSourceDescriptor
 	}
 
 	/// <include file="DataframeAnalyticsSource.g.xml" path="doc/member[@key='ml._types.DataframeAnalyticsSource#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalyticsSourceDescriptor Source(Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisAnalyzedFields? value)
 	{
 		Instance.Source = value;

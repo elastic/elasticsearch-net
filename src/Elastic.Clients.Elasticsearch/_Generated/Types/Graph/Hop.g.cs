@@ -75,6 +75,7 @@ public readonly partial struct HopDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Graph.Hop(Elastic.Clients.Elasticsearch.Graph.HopDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="Hop.g.xml" path="doc/member[@key='graph._types.Hop#connections']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.HopDescriptor<TDocument> Connections(Elastic.Clients.Elasticsearch.Graph.Hop? value)
 	{
 		Instance.Connections = value;
@@ -159,6 +160,7 @@ public readonly partial struct HopDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Graph.Hop(Elastic.Clients.Elasticsearch.Graph.HopDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="Hop.g.xml" path="doc/member[@key='graph._types.Hop#connections']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.HopDescriptor Connections(Elastic.Clients.Elasticsearch.Graph.Hop? value)
 	{
 		Instance.Connections = value;

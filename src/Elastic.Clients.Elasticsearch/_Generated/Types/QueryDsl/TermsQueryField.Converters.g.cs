@@ -32,7 +32,7 @@ public sealed partial class TermsQueryFieldConverter : System.Text.Json.Serializ
 		{
 			1 => new Elastic.Clients.Elasticsearch.QueryDsl.TermsQueryField(reader.ReadValue<System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.FieldValue>>(options, static System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.FieldValue> (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadCollectionValue<Elastic.Clients.Elasticsearch.FieldValue>(o, null)!)),
 			2 => new Elastic.Clients.Elasticsearch.QueryDsl.TermsQueryField(reader.ReadValue<Elastic.Clients.Elasticsearch.QueryDsl.TermsLookup>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.QueryDsl.TermsQueryField)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.QueryDsl.TermsQueryField)}'.")
 		};
 	}
 

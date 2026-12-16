@@ -88,6 +88,7 @@ public readonly partial struct RuleRetrieverDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.RuleRetriever(Elastic.Clients.Elasticsearch.RuleRetrieverDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="RuleRetriever.g.xml" path="doc/member[@key='_types.RuleRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RuleRetrieverDescriptor<TDocument> Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -95,9 +96,10 @@ public readonly partial struct RuleRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="RuleRetriever.g.xml" path="doc/member[@key='_types.RuleRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.RuleRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.RuleRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -200,6 +202,7 @@ public readonly partial struct RuleRetrieverDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.RuleRetriever(Elastic.Clients.Elasticsearch.RuleRetrieverDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="RuleRetriever.g.xml" path="doc/member[@key='_types.RuleRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RuleRetrieverDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -207,9 +210,10 @@ public readonly partial struct RuleRetrieverDescriptor
 	}
 
 	/// <include file="RuleRetriever.g.xml" path="doc/member[@key='_types.RuleRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.RuleRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.RuleRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 

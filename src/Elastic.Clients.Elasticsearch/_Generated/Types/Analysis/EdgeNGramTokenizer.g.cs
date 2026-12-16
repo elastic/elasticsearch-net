@@ -91,9 +91,9 @@ public readonly partial struct EdgeNGramTokenizerDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.EdgeNGramTokenizerDescriptor TokenChars(params Elastic.Clients.Elasticsearch.Analysis.TokenChar[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.EdgeNGramTokenizerDescriptor TokenChars(params Elastic.Clients.Elasticsearch.Analysis.TokenChar[]? values)
 	{
-		Instance.TokenChars = [.. values];
+		Instance.TokenChars = values is null ? null : [.. values];
 		return this;
 	}
 

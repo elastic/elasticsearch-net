@@ -32,7 +32,7 @@ public sealed partial class GeohashPrecisionConverter : System.Text.Json.Seriali
 		{
 			1 => new Elastic.Clients.Elasticsearch.GeohashPrecision(reader.ReadValue<long>(options, null)),
 			2 => new Elastic.Clients.Elasticsearch.GeohashPrecision(reader.ReadValue<string>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.GeohashPrecision)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.GeohashPrecision)}'.")
 		};
 	}
 

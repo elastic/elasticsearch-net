@@ -121,6 +121,7 @@ public readonly partial struct SetSecurityUserProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="SetSecurityUserProcessor.g.xml" path="doc/member[@key='ingest._types.SetSecurityUserProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.SetSecurityUserProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -128,9 +129,10 @@ public readonly partial struct SetSecurityUserProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="SetSecurityUserProcessor.g.xml" path="doc/member[@key='ingest._types.SetSecurityUserProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.SetSecurityUserProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.SetSecurityUserProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -155,9 +157,9 @@ public readonly partial struct SetSecurityUserProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="SetSecurityUserProcessor.g.xml" path="doc/member[@key='ingest._types.SetSecurityUserProcessor#properties']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.SetSecurityUserProcessorDescriptor<TDocument> Properties(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.SetSecurityUserProcessorDescriptor<TDocument> Properties(params string[]? values)
 	{
-		Instance.Properties = [.. values];
+		Instance.Properties = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -233,6 +235,7 @@ public readonly partial struct SetSecurityUserProcessorDescriptor
 	}
 
 	/// <include file="SetSecurityUserProcessor.g.xml" path="doc/member[@key='ingest._types.SetSecurityUserProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.SetSecurityUserProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -240,9 +243,10 @@ public readonly partial struct SetSecurityUserProcessorDescriptor
 	}
 
 	/// <include file="SetSecurityUserProcessor.g.xml" path="doc/member[@key='ingest._types.SetSecurityUserProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.SetSecurityUserProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.SetSecurityUserProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -280,9 +284,9 @@ public readonly partial struct SetSecurityUserProcessorDescriptor
 	}
 
 	/// <include file="SetSecurityUserProcessor.g.xml" path="doc/member[@key='ingest._types.SetSecurityUserProcessor#properties']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.SetSecurityUserProcessorDescriptor Properties(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.SetSecurityUserProcessorDescriptor Properties(params string[]? values)
 	{
-		Instance.Properties = [.. values];
+		Instance.Properties = values is null ? null : [.. values];
 		return this;
 	}
 

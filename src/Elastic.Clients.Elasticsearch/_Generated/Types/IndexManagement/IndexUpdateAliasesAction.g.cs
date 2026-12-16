@@ -96,6 +96,7 @@ public readonly partial struct IndexUpdateAliasesActionDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesActionDescriptor<TDocument>(Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesAction instance) => new Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesActionDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesAction(Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesActionDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesActionDescriptor<TDocument> Add(Elastic.Clients.Elasticsearch.IndexManagement.AddAction? value)
 	{
 		Instance.Add = value;
@@ -114,6 +115,7 @@ public readonly partial struct IndexUpdateAliasesActionDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesActionDescriptor<TDocument> Remove(Elastic.Clients.Elasticsearch.IndexManagement.RemoveAction? value)
 	{
 		Instance.Remove = value;
@@ -132,6 +134,7 @@ public readonly partial struct IndexUpdateAliasesActionDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesActionDescriptor<TDocument> RemoveIndex(Elastic.Clients.Elasticsearch.IndexManagement.RemoveIndexAction? value)
 	{
 		Instance.RemoveIndex = value;
@@ -178,6 +181,7 @@ public readonly partial struct IndexUpdateAliasesActionDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesActionDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesAction instance) => new Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesActionDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesAction(Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesActionDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesActionDescriptor Add(Elastic.Clients.Elasticsearch.IndexManagement.AddAction? value)
 	{
 		Instance.Add = value;
@@ -202,6 +206,7 @@ public readonly partial struct IndexUpdateAliasesActionDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesActionDescriptor Remove(Elastic.Clients.Elasticsearch.IndexManagement.RemoveAction? value)
 	{
 		Instance.Remove = value;
@@ -220,6 +225,7 @@ public readonly partial struct IndexUpdateAliasesActionDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexUpdateAliasesActionDescriptor RemoveIndex(Elastic.Clients.Elasticsearch.IndexManagement.RemoveIndexAction? value)
 	{
 		Instance.RemoveIndex = value;

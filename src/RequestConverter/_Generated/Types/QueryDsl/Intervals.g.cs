@@ -31,27 +31,27 @@ public partial class Intervals : RequestConverter.ICodeFormattable
 		{
 			if (AllOf is not null)
 			{
-				writer.WriteFluentDescriptorCall("AllOf", (w) => { AllOf.FormatCode(w); }, (w) => { AllOf.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("AllOf", (w) => { AllOf.FormatCode(w); }, true);
 			}
 
 			if (AnyOf is not null)
 			{
-				writer.WriteFluentDescriptorCall("AnyOf", (w) => { AnyOf.FormatCode(w); }, (w) => { AnyOf.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("AnyOf", (w) => { AnyOf.FormatCode(w); }, true);
 			}
 
 			if (Fuzzy is not null)
 			{
-				writer.WriteFluentDescriptorCall("Fuzzy", (w) => { Fuzzy.FormatCode(w); }, (w) => { Fuzzy.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Fuzzy", (w) => { Fuzzy.FormatCode(w); }, true);
 			}
 
 			if (Match is not null)
 			{
-				writer.WriteFluentDescriptorCall("Match", (w) => { Match.FormatCode(w); }, (w) => { Match.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Match", (w) => { Match.FormatCode(w); }, true);
 			}
 
 			if (Prefix is not null)
 			{
-				writer.WriteFluentDescriptorCall("Prefix", (w) => { Prefix.FormatCode(w); }, (w) => { Prefix.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Prefix", (w) => { Prefix.FormatCode(w); }, true);
 			}
 
 			if (Range is not null)
@@ -61,12 +61,12 @@ public partial class Intervals : RequestConverter.ICodeFormattable
 
 			if (Regexp is not null)
 			{
-				writer.WriteFluentDescriptorCall("Regexp", (w) => { Regexp.FormatCode(w); }, (w) => { Regexp.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Regexp", (w) => { Regexp.FormatCode(w); }, true);
 			}
 
 			if (Wildcard is not null)
 			{
-				writer.WriteFluentDescriptorCall("Wildcard", (w) => { Wildcard.FormatCode(w); }, (w) => { Wildcard.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Wildcard", (w) => { Wildcard.FormatCode(w); }, true);
 			}
 		}
 		else

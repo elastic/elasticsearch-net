@@ -82,6 +82,7 @@ public readonly partial struct FillMaskInferenceUpdateOptionsDescriptor
 	}
 
 	/// <include file="FillMaskInferenceUpdateOptions.g.xml" path="doc/member[@key='ml._types.FillMaskInferenceUpdateOptions#tokenization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.FillMaskInferenceUpdateOptionsDescriptor Tokenization(Elastic.Clients.Elasticsearch.MachineLearning.NlpTokenizationUpdateOptions? value)
 	{
 		Instance.Tokenization = value;

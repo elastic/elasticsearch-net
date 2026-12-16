@@ -31,7 +31,7 @@ public partial class ShapeFieldQuery : RequestConverter.ICodeFormattable
 		{
 			if (IndexedShape is not null)
 			{
-				writer.WriteFluentDescriptorCall("IndexedShape", (w) => { IndexedShape.FormatCode(w); }, (w) => { IndexedShape.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("IndexedShape", (w) => { IndexedShape.FormatCode(w); }, true);
 			}
 
 			if (Relation is not null)

@@ -164,6 +164,7 @@ public readonly partial struct GeoIpProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="GeoIpProcessor.g.xml" path="doc/member[@key='ingest._types.GeoIpProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.GeoIpProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -171,9 +172,10 @@ public readonly partial struct GeoIpProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="GeoIpProcessor.g.xml" path="doc/member[@key='ingest._types.GeoIpProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.GeoIpProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.GeoIpProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -198,9 +200,9 @@ public readonly partial struct GeoIpProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="GeoIpProcessor.g.xml" path="doc/member[@key='ingest._types.GeoIpProcessor#properties']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.GeoIpProcessorDescriptor<TDocument> Properties(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.GeoIpProcessorDescriptor<TDocument> Properties(params string[]? values)
 	{
-		Instance.Properties = [.. values];
+		Instance.Properties = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -318,6 +320,7 @@ public readonly partial struct GeoIpProcessorDescriptor
 	}
 
 	/// <include file="GeoIpProcessor.g.xml" path="doc/member[@key='ingest._types.GeoIpProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.GeoIpProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -325,9 +328,10 @@ public readonly partial struct GeoIpProcessorDescriptor
 	}
 
 	/// <include file="GeoIpProcessor.g.xml" path="doc/member[@key='ingest._types.GeoIpProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.GeoIpProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.GeoIpProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -365,9 +369,9 @@ public readonly partial struct GeoIpProcessorDescriptor
 	}
 
 	/// <include file="GeoIpProcessor.g.xml" path="doc/member[@key='ingest._types.GeoIpProcessor#properties']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.GeoIpProcessorDescriptor Properties(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.GeoIpProcessorDescriptor Properties(params string[]? values)
 	{
-		Instance.Properties = [.. values];
+		Instance.Properties = values is null ? null : [.. values];
 		return this;
 	}
 

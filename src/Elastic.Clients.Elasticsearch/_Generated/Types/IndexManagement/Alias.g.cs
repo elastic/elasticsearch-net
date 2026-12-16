@@ -77,6 +77,7 @@ public readonly partial struct AliasDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.Alias(Elastic.Clients.Elasticsearch.IndexManagement.AliasDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="Alias.g.xml" path="doc/member[@key='indices._types.Alias#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AliasDescriptor<TDocument> Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;
@@ -160,6 +161,7 @@ public readonly partial struct AliasDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.Alias(Elastic.Clients.Elasticsearch.IndexManagement.AliasDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="Alias.g.xml" path="doc/member[@key='indices._types.Alias#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AliasDescriptor Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;

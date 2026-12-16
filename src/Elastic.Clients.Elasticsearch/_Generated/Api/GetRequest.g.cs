@@ -205,6 +205,7 @@ public readonly partial struct GetRequestDescriptor
 	}
 
 	/// <include file="GetRequest.g.xml" path="doc/member[@key='_global.get.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.GetRequestDescriptor Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam? value)
 	{
 		Instance.Source = value;
@@ -324,6 +325,7 @@ public readonly partial struct GetRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.GetRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -433,6 +435,7 @@ public readonly partial struct GetRequestDescriptor<TDocument>
 	}
 
 	/// <include file="GetRequest.g.xml" path="doc/member[@key='_global.get.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.GetRequestDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam? value)
 	{
 		Instance.Source = value;
@@ -545,6 +548,7 @@ public readonly partial struct GetRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.GetRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

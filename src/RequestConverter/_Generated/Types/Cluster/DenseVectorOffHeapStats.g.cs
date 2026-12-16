@@ -38,7 +38,7 @@ public partial class DenseVectorOffHeapStats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("System.Collections.Generic.IReadOnlyDictionary<string,long>");
 			writer.Write(">()");
-			writer.WriteBlockList(Fielddata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("long"); w.Write(">()"); w.WriteBlockList(kvp.Value, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("L"); w.Write(" }"); }); w.Write(" }"); });
+			writer.WriteBlockList(Fielddata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("long"); w.Write(">()"); w.WriteBlockList(v, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("L"); }); w.Write(" }"); }); }); w.Write(" }"); });
 		}
 
 		if (TotalSize is not null)

@@ -40,6 +40,7 @@ public sealed partial class AnomalyConverter : System.Text.Json.Serialization.Js
 	private static readonly System.Text.Json.JsonEncodedText PropInitialRecordScore = System.Text.Json.JsonEncodedText.Encode("initial_record_score"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropIsInterim = System.Text.Json.JsonEncodedText.Encode("is_interim"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropJobId = System.Text.Json.JsonEncodedText.Encode("job_id"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropMultiBucketImpact = System.Text.Json.JsonEncodedText.Encode("multi_bucket_impact"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropOverFieldName = System.Text.Json.JsonEncodedText.Encode("over_field_name"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropOverFieldValue = System.Text.Json.JsonEncodedText.Encode("over_field_value"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropPartitionFieldName = System.Text.Json.JsonEncodedText.Encode("partition_field_name"u8);
@@ -68,6 +69,7 @@ public sealed partial class AnomalyConverter : System.Text.Json.Serialization.Js
 		LocalJsonValue<double> propInitialRecordScore = default;
 		LocalJsonValue<bool> propIsInterim = default;
 		LocalJsonValue<string> propJobId = default;
+		LocalJsonValue<double?> propMultiBucketImpact = default;
 		LocalJsonValue<string?> propOverFieldName = default;
 		LocalJsonValue<string?> propOverFieldValue = default;
 		LocalJsonValue<string?> propPartitionFieldName = default;
@@ -154,6 +156,11 @@ public sealed partial class AnomalyConverter : System.Text.Json.Serialization.Js
 				continue;
 			}
 
+			if (propMultiBucketImpact.TryReadProperty(ref reader, options, PropMultiBucketImpact, static double? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<double>(o)))
+			{
+				continue;
+			}
+
 			if (propOverFieldName.TryReadProperty(ref reader, options, PropOverFieldName, null))
 			{
 				continue;
@@ -226,6 +233,7 @@ public sealed partial class AnomalyConverter : System.Text.Json.Serialization.Js
 			InitialRecordScore = propInitialRecordScore.Value,
 			IsInterim = propIsInterim.Value,
 			JobId = propJobId.Value,
+			MultiBucketImpact = propMultiBucketImpact.Value,
 			OverFieldName = propOverFieldName.Value,
 			OverFieldValue = propOverFieldValue.Value,
 			PartitionFieldName = propPartitionFieldName.Value,
@@ -256,6 +264,7 @@ public sealed partial class AnomalyConverter : System.Text.Json.Serialization.Js
 		writer.WriteProperty(options, PropInitialRecordScore, value.InitialRecordScore, null, null);
 		writer.WriteProperty(options, PropIsInterim, value.IsInterim, null, null);
 		writer.WriteProperty(options, PropJobId, value.JobId, null, null);
+		writer.WriteProperty(options, PropMultiBucketImpact, value.MultiBucketImpact, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, double? v) => w.WriteNullableValue<double>(o, v));
 		writer.WriteProperty(options, PropOverFieldName, value.OverFieldName, null, null);
 		writer.WriteProperty(options, PropOverFieldValue, value.OverFieldValue, null, null);
 		writer.WriteProperty(options, PropPartitionFieldName, value.PartitionFieldName, null, null);

@@ -92,8 +92,8 @@ public readonly partial struct GcsRepositorySettingsDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Snapshot.GcsRepositorySettingsDescriptor(Elastic.Clients.Elasticsearch.Snapshot.GcsRepositorySettings instance) => new Elastic.Clients.Elasticsearch.Snapshot.GcsRepositorySettingsDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Snapshot.GcsRepositorySettings(Elastic.Clients.Elasticsearch.Snapshot.GcsRepositorySettingsDescriptor descriptor) => descriptor.Instance;
 
-	[System.Obsolete("Deprecated in '6.3.0'.")]
 	/// <include file="GcsRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.GcsRepositorySettings#application_name']/*"/>
+	[System.Obsolete("Deprecated in '6.3.0'.")]
 	public Elastic.Clients.Elasticsearch.Snapshot.GcsRepositorySettingsDescriptor ApplicationName(string? value)
 	{
 		Instance.ApplicationName = value;
@@ -115,6 +115,7 @@ public readonly partial struct GcsRepositorySettingsDescriptor
 	}
 
 	/// <include file="GcsRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.GcsRepositorySettings#chunk_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.GcsRepositorySettingsDescriptor ChunkSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.ChunkSize = value;
@@ -143,6 +144,7 @@ public readonly partial struct GcsRepositorySettingsDescriptor
 	}
 
 	/// <include file="GcsRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.GcsRepositorySettings#max_restore_bytes_per_sec']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.GcsRepositorySettingsDescriptor MaxRestoreBytesPerSec(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxRestoreBytesPerSec = value;
@@ -157,6 +159,7 @@ public readonly partial struct GcsRepositorySettingsDescriptor
 	}
 
 	/// <include file="GcsRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.GcsRepositorySettings#max_snapshot_bytes_per_sec']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.GcsRepositorySettingsDescriptor MaxSnapshotBytesPerSec(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxSnapshotBytesPerSec = value;

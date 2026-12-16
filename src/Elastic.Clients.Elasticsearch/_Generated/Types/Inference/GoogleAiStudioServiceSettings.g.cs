@@ -89,6 +89,7 @@ public readonly partial struct GoogleAiStudioServiceSettingsDescriptor
 	}
 
 	/// <include file="GoogleAiStudioServiceSettings.g.xml" path="doc/member[@key='inference._types.GoogleAiStudioServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.GoogleAiStudioServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

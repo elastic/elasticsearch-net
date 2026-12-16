@@ -71,6 +71,7 @@ public readonly partial struct ApiKeyFiltersAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.ApiKeyFiltersAggregation(Elastic.Clients.Elasticsearch.Security.ApiKeyFiltersAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="ApiKeyFiltersAggregation.g.xml" path="doc/member[@key='security.query_api_keys.ApiKeyFiltersAggregation#filters']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.ApiKeyFiltersAggregationDescriptor<TDocument> Filters(Elastic.Clients.Elasticsearch.Aggregations.Buckets<Elastic.Clients.Elasticsearch.Security.ApiKeyQuery>? value)
 	{
 		Instance.Filters = value;
@@ -133,6 +134,7 @@ public readonly partial struct ApiKeyFiltersAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.ApiKeyFiltersAggregation(Elastic.Clients.Elasticsearch.Security.ApiKeyFiltersAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="ApiKeyFiltersAggregation.g.xml" path="doc/member[@key='security.query_api_keys.ApiKeyFiltersAggregation#filters']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.ApiKeyFiltersAggregationDescriptor Filters(Elastic.Clients.Elasticsearch.Aggregations.Buckets<Elastic.Clients.Elasticsearch.Security.ApiKeyQuery>? value)
 	{
 		Instance.Filters = value;

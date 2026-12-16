@@ -105,10 +105,18 @@ public class CodeWriterTests
 	}
 
 	[Fact]
-	public void Empty_descriptor_body_uses_writeEmpty_fallback_when_supplied()
+	public void Empty_descriptor_body_writes_the_value_form_when_writeValueWhenEmpty_is_set()
 	{
-		var writer = Writer();
-		writer.WriteFluentDescriptorCall("Properties", static w => { }, static w => w.Write("new Properties() { }"));
+		var writer = Writer(new FormattingOptions { SyntaxMode = SyntaxMode.Descriptor });
+		// As a generated FormatCode does, the body writes no chain in descriptor mode and the value form otherwise.
+		writer.WriteFluentDescriptorCall(
+			"Properties",
+			static w =>
+			{
+				if (w.EffectiveSyntaxMode == SyntaxMode.ObjectInitializer)
+					w.Write("new Properties() { }");
+			},
+			writeValueWhenEmpty: true);
 		Assert.Equal("\n.Properties(new Properties() { })", writer.ToString());
 	}
 

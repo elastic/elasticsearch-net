@@ -405,9 +405,9 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -572,6 +572,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -617,6 +618,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Collapse(Elastic.Clients.Elasticsearch.Core.Search.FieldCollapse? value)
 	{
 		Instance.Collapse = value;
@@ -636,6 +638,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#docvalue_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor DocvalueFields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.DocvalueFields = value;
@@ -643,9 +646,10 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#docvalue_fields']/*"/>
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.DocvalueFields = [.. values];
+		Instance.DocvalueFields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -683,6 +687,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#ext']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Ext(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Ext = value;
@@ -711,6 +716,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Fields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.Fields = value;
@@ -718,9 +724,10 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#fields']/*"/>
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.Fields = [.. values];
+		Instance.Fields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -757,6 +764,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Highlight(Elastic.Clients.Elasticsearch.Core.Search.Highlight? value)
 	{
 		Instance.Highlight = value;
@@ -776,6 +784,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#indices_boost']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor IndicesBoost(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.IndexName, double>>? value)
 	{
 		Instance.IndicesBoost = value;
@@ -804,6 +813,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#knn']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Knn(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.KnnSearch>? value)
 	{
 		Instance.Knn = value;
@@ -811,9 +821,10 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#knn']/*"/>
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Knn(params Elastic.Clients.Elasticsearch.KnnSearch[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Knn(params Elastic.Clients.Elasticsearch.KnnSearch[]? values)
 	{
-		Instance.Knn = [.. values];
+		Instance.Knn = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -851,6 +862,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#pit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Pit(Elastic.Clients.Elasticsearch.Core.Search.PointInTimeReference? value)
 	{
 		Instance.Pit = value;
@@ -864,6 +876,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor PostFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.PostFilter = value;
@@ -889,6 +902,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -909,15 +923,17 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Rescore(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.Rescore>? value)
 	{
 		Instance.Rescore = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Rescore(params Elastic.Clients.Elasticsearch.Core.Search.Rescore[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Rescore(params Elastic.Clients.Elasticsearch.Core.Search.Rescore[]? values)
 	{
-		Instance.Rescore = [.. values];
+		Instance.Rescore = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -946,6 +962,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -1016,6 +1033,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -1056,9 +1074,9 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[] values)
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[]? values)
 	{
-		Instance.SearchAfter = [.. values];
+		Instance.SearchAfter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1076,6 +1094,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Slice(Elastic.Clients.Elasticsearch.SlicedScroll? value)
 	{
 		Instance.Slice = value;
@@ -1094,15 +1113,17 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1131,6 +1152,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;
@@ -1159,9 +1181,9 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#stats']/*"/>
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Stats(params string[] values)
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Stats(params string[]? values)
 	{
-		Instance.Stats = [.. values];
+		Instance.Stats = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1179,6 +1201,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor Suggest(Elastic.Clients.Elasticsearch.Core.Search.Suggester? value)
 	{
 		Instance.Suggest = value;
@@ -1225,6 +1248,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#track_total_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor TrackTotalHits(Elastic.Clients.Elasticsearch.Core.Search.TrackHits? value)
 	{
 		Instance.TrackTotalHits = value;
@@ -1293,6 +1317,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -1402,9 +1427,9 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1569,6 +1594,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -1601,6 +1627,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Collapse(Elastic.Clients.Elasticsearch.Core.Search.FieldCollapse? value)
 	{
 		Instance.Collapse = value;
@@ -1614,6 +1641,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#docvalue_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> DocvalueFields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.DocvalueFields = value;
@@ -1621,9 +1649,10 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#docvalue_fields']/*"/>
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.DocvalueFields = [.. values];
+		Instance.DocvalueFields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1648,6 +1677,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#ext']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Ext(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Ext = value;
@@ -1676,6 +1706,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Fields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.Fields = value;
@@ -1683,9 +1714,10 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#fields']/*"/>
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.Fields = [.. values];
+		Instance.Fields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1709,6 +1741,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Highlight(Elastic.Clients.Elasticsearch.Core.Search.Highlight? value)
 	{
 		Instance.Highlight = value;
@@ -1722,6 +1755,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#indices_boost']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> IndicesBoost(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.IndexName, double>>? value)
 	{
 		Instance.IndicesBoost = value;
@@ -1750,6 +1784,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#knn']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Knn(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.KnnSearch>? value)
 	{
 		Instance.Knn = value;
@@ -1757,9 +1792,10 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#knn']/*"/>
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Knn(params Elastic.Clients.Elasticsearch.KnnSearch[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Knn(params Elastic.Clients.Elasticsearch.KnnSearch[]? values)
 	{
-		Instance.Knn = [.. values];
+		Instance.Knn = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1784,6 +1820,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#pit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Pit(Elastic.Clients.Elasticsearch.Core.Search.PointInTimeReference? value)
 	{
 		Instance.Pit = value;
@@ -1797,6 +1834,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> PostFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.PostFilter = value;
@@ -1816,6 +1854,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -1829,15 +1868,17 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Rescore(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.Rescore>? value)
 	{
 		Instance.Rescore = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Rescore(params Elastic.Clients.Elasticsearch.Core.Search.Rescore[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Rescore(params Elastic.Clients.Elasticsearch.Core.Search.Rescore[]? values)
 	{
-		Instance.Rescore = [.. values];
+		Instance.Rescore = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1854,6 +1895,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -1903,6 +1945,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -1943,9 +1986,9 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[] values)
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[]? values)
 	{
-		Instance.SearchAfter = [.. values];
+		Instance.SearchAfter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1963,6 +2006,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Slice(Elastic.Clients.Elasticsearch.SlicedScroll? value)
 	{
 		Instance.Slice = value;
@@ -1975,15 +2019,17 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -2000,6 +2046,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;
@@ -2021,9 +2068,9 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#stats']/*"/>
-	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Stats(params string[] values)
+	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Stats(params string[]? values)
 	{
-		Instance.Stats = [.. values];
+		Instance.Stats = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -2041,6 +2088,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> Suggest(Elastic.Clients.Elasticsearch.Core.Search.Suggester? value)
 	{
 		Instance.Suggest = value;
@@ -2081,6 +2129,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SubmitAsyncSearchRequest.g.xml" path="doc/member[@key='async_search.submit.Request#track_total_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> TrackTotalHits(Elastic.Clients.Elasticsearch.Core.Search.TrackHits? value)
 	{
 		Instance.TrackTotalHits = value;
@@ -2149,6 +2198,7 @@ public readonly partial struct SubmitAsyncSearchRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.AsyncSearch.SubmitAsyncSearchRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

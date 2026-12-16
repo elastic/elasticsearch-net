@@ -90,9 +90,9 @@ public readonly partial struct RerouteProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RerouteProcessor.g.xml" path="doc/member[@key='ingest._types.RerouteProcessor#dataset']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor<TDocument> Dataset(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor<TDocument> Dataset(params string[]? values)
 	{
-		Instance.Dataset = [.. values];
+		Instance.Dataset = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -132,13 +132,14 @@ public readonly partial struct RerouteProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RerouteProcessor.g.xml" path="doc/member[@key='ingest._types.RerouteProcessor#namespace']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor<TDocument> Namespace(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor<TDocument> Namespace(params string[]? values)
 	{
-		Instance.Namespace = [.. values];
+		Instance.Namespace = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="RerouteProcessor.g.xml" path="doc/member[@key='ingest._types.RerouteProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -146,9 +147,10 @@ public readonly partial struct RerouteProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RerouteProcessor.g.xml" path="doc/member[@key='ingest._types.RerouteProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -214,9 +216,9 @@ public readonly partial struct RerouteProcessorDescriptor
 	}
 
 	/// <include file="RerouteProcessor.g.xml" path="doc/member[@key='ingest._types.RerouteProcessor#dataset']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor Dataset(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor Dataset(params string[]? values)
 	{
-		Instance.Dataset = [.. values];
+		Instance.Dataset = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -256,13 +258,14 @@ public readonly partial struct RerouteProcessorDescriptor
 	}
 
 	/// <include file="RerouteProcessor.g.xml" path="doc/member[@key='ingest._types.RerouteProcessor#namespace']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor Namespace(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor Namespace(params string[]? values)
 	{
-		Instance.Namespace = [.. values];
+		Instance.Namespace = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="RerouteProcessor.g.xml" path="doc/member[@key='ingest._types.RerouteProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -270,9 +273,10 @@ public readonly partial struct RerouteProcessorDescriptor
 	}
 
 	/// <include file="RerouteProcessor.g.xml" path="doc/member[@key='ingest._types.RerouteProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.RerouteProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

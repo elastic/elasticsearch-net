@@ -124,6 +124,7 @@ public readonly partial struct DotExpanderProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="DotExpanderProcessor.g.xml" path="doc/member[@key='ingest._types.DotExpanderProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DotExpanderProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -131,9 +132,10 @@ public readonly partial struct DotExpanderProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="DotExpanderProcessor.g.xml" path="doc/member[@key='ingest._types.DotExpanderProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.DotExpanderProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.DotExpanderProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -236,6 +238,7 @@ public readonly partial struct DotExpanderProcessorDescriptor
 	}
 
 	/// <include file="DotExpanderProcessor.g.xml" path="doc/member[@key='ingest._types.DotExpanderProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DotExpanderProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -243,9 +246,10 @@ public readonly partial struct DotExpanderProcessorDescriptor
 	}
 
 	/// <include file="DotExpanderProcessor.g.xml" path="doc/member[@key='ingest._types.DotExpanderProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.DotExpanderProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.DotExpanderProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

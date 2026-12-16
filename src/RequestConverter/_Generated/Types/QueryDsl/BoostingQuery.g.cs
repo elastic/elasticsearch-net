@@ -35,7 +35,7 @@ public partial class BoostingQuery : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Negative", (w) => { Negative.FormatCode(w); }, (w) => { Negative.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Negative", (w) => { Negative.FormatCode(w); }, true);
 			}
 
 			{
@@ -43,7 +43,7 @@ public partial class BoostingQuery : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Positive", (w) => { Positive.FormatCode(w); }, (w) => { Positive.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Positive", (w) => { Positive.FormatCode(w); }, true);
 			}
 
 			if (QueryName is not null)

@@ -146,6 +146,7 @@ public readonly partial struct TermsEnumRequestDescriptor
 	}
 
 	/// <include file="TermsEnumRequest.g.xml" path="doc/member[@key='_global.terms_enum.Request#index_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TermsEnumRequestDescriptor IndexFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.IndexFilter = value;
@@ -237,6 +238,7 @@ public readonly partial struct TermsEnumRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TermsEnumRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -308,6 +310,7 @@ public readonly partial struct TermsEnumRequestDescriptor<TDocument>
 	}
 
 	/// <include file="TermsEnumRequest.g.xml" path="doc/member[@key='_global.terms_enum.Request#index_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TermsEnumRequestDescriptor<TDocument> IndexFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.IndexFilter = value;
@@ -392,6 +395,7 @@ public readonly partial struct TermsEnumRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TermsEnumRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

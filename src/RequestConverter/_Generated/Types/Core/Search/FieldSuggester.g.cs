@@ -46,17 +46,17 @@ public partial class FieldSuggester : RequestConverter.ICodeFormattable
 
 			if (Completion is not null)
 			{
-				writer.WriteFluentDescriptorCall("Completion", (w) => { Completion.FormatCode(w); }, (w) => { Completion.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Completion", (w) => { Completion.FormatCode(w); }, true);
 			}
 
 			if (Phrase is not null)
 			{
-				writer.WriteFluentDescriptorCall("Phrase", (w) => { Phrase.FormatCode(w); }, (w) => { Phrase.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Phrase", (w) => { Phrase.FormatCode(w); }, true);
 			}
 
 			if (Term is not null)
 			{
-				writer.WriteFluentDescriptorCall("Term", (w) => { Term.FormatCode(w); }, (w) => { Term.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Term", (w) => { Term.FormatCode(w); }, true);
 			}
 		}
 		else

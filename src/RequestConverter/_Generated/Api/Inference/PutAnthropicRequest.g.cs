@@ -106,12 +106,12 @@ public partial class PutAnthropicRequest : RequestConverter.IClientCallFormattab
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("ServiceSettings", (w) => { ServiceSettings.FormatCode(w); }, (w) => { ServiceSettings.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("ServiceSettings", (w) => { ServiceSettings.FormatCode(w); }, true);
 		}
 
 		if (TaskSettings is not null)
 		{
-			writer.WriteFluentDescriptorCall("TaskSettings", (w) => { TaskSettings.FormatCode(w); }, (w) => { TaskSettings.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("TaskSettings", (w) => { TaskSettings.FormatCode(w); }, true);
 		}
 	}
 }

@@ -81,6 +81,7 @@ public readonly partial struct ElasticsearchServiceSettingsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Inference.ElasticsearchServiceSettings(Elastic.Clients.Elasticsearch.Inference.ElasticsearchServiceSettingsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="ElasticsearchServiceSettings.g.xml" path="doc/member[@key='inference._types.ElasticsearchServiceSettings#adaptive_allocations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.ElasticsearchServiceSettingsDescriptor AdaptiveAllocations(Elastic.Clients.Elasticsearch.Inference.AdaptiveAllocations? value)
 	{
 		Instance.AdaptiveAllocations = value;

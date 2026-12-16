@@ -36,7 +36,7 @@ public partial class RankEvalMetric : RequestConverter.ICodeFormattable
 
 			if (ExpectedReciprocalRank is not null)
 			{
-				writer.WriteFluentDescriptorCall("ExpectedReciprocalRank", (w) => { ExpectedReciprocalRank.FormatCode(w); }, (w) => { ExpectedReciprocalRank.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("ExpectedReciprocalRank", (w) => { ExpectedReciprocalRank.FormatCode(w); }, true);
 			}
 
 			if (MeanReciprocalRank is not null)

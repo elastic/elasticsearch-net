@@ -76,6 +76,7 @@ public readonly partial struct WeightedAverageAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="WeightedAverageAggregation.g.xml" path="doc/member[@key='_types.aggregations.WeightedAverageAggregation#value']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.WeightedAverageAggregationDescriptor<TDocument> Value(Elastic.Clients.Elasticsearch.Aggregations.WeightedAverageValue? value)
 	{
 		Instance.Value = value;
@@ -103,6 +104,7 @@ public readonly partial struct WeightedAverageAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="WeightedAverageAggregation.g.xml" path="doc/member[@key='_types.aggregations.WeightedAverageAggregation#weight']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.WeightedAverageAggregationDescriptor<TDocument> Weight(Elastic.Clients.Elasticsearch.Aggregations.WeightedAverageValue? value)
 	{
 		Instance.Weight = value;
@@ -165,6 +167,7 @@ public readonly partial struct WeightedAverageAggregationDescriptor
 	}
 
 	/// <include file="WeightedAverageAggregation.g.xml" path="doc/member[@key='_types.aggregations.WeightedAverageAggregation#value']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.WeightedAverageAggregationDescriptor Value(Elastic.Clients.Elasticsearch.Aggregations.WeightedAverageValue? value)
 	{
 		Instance.Value = value;
@@ -199,6 +202,7 @@ public readonly partial struct WeightedAverageAggregationDescriptor
 	}
 
 	/// <include file="WeightedAverageAggregation.g.xml" path="doc/member[@key='_types.aggregations.WeightedAverageAggregation#weight']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.WeightedAverageAggregationDescriptor Weight(Elastic.Clients.Elasticsearch.Aggregations.WeightedAverageValue? value)
 	{
 		Instance.Weight = value;

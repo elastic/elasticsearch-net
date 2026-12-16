@@ -129,6 +129,7 @@ public readonly partial struct TermsSetQueryDescriptor<TDocument>
 	}
 
 	/// <include file="TermsSetQuery.g.xml" path="doc/member[@key='_types.query_dsl.TermsSetQuery#minimum_should_match_script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.TermsSetQueryDescriptor<TDocument> MinimumShouldMatchScript(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.MinimumShouldMatchScript = value;
@@ -239,6 +240,7 @@ public readonly partial struct TermsSetQueryDescriptor
 	}
 
 	/// <include file="TermsSetQuery.g.xml" path="doc/member[@key='_types.query_dsl.TermsSetQuery#minimum_should_match_script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.TermsSetQueryDescriptor MinimumShouldMatchScript(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.MinimumShouldMatchScript = value;

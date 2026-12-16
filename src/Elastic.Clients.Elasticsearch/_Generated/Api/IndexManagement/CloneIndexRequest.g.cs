@@ -149,6 +149,7 @@ public readonly partial struct CloneIndexRequestDescriptor
 	}
 
 	/// <include file="CloneIndexRequest.g.xml" path="doc/member[@key='indices.clone.Request#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.CloneIndexRequestDescriptor Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -225,6 +226,7 @@ public readonly partial struct CloneIndexRequestDescriptor
 	}
 
 	/// <include file="CloneIndexRequest.g.xml" path="doc/member[@key='indices.clone.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.CloneIndexRequestDescriptor Settings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Settings = value;
@@ -295,6 +297,7 @@ public readonly partial struct CloneIndexRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.CloneIndexRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -370,6 +373,7 @@ public readonly partial struct CloneIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="CloneIndexRequest.g.xml" path="doc/member[@key='indices.clone.Request#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.CloneIndexRequestDescriptor<TDocument> Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -432,6 +436,7 @@ public readonly partial struct CloneIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="CloneIndexRequest.g.xml" path="doc/member[@key='indices.clone.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.CloneIndexRequestDescriptor<TDocument> Settings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Settings = value;
@@ -502,6 +507,7 @@ public readonly partial struct CloneIndexRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.CloneIndexRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

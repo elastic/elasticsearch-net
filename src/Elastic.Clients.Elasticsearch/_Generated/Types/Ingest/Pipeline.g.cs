@@ -91,6 +91,7 @@ public readonly partial struct PipelineDescriptor<TDocument>
 	}
 
 	/// <include file="Pipeline.g.xml" path="doc/member[@key='ingest._types.Pipeline#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -119,6 +120,7 @@ public readonly partial struct PipelineDescriptor<TDocument>
 	}
 
 	/// <include file="Pipeline.g.xml" path="doc/member[@key='ingest._types.Pipeline#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -126,9 +128,10 @@ public readonly partial struct PipelineDescriptor<TDocument>
 	}
 
 	/// <include file="Pipeline.g.xml" path="doc/member[@key='ingest._types.Pipeline#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -146,6 +149,7 @@ public readonly partial struct PipelineDescriptor<TDocument>
 	}
 
 	/// <include file="Pipeline.g.xml" path="doc/member[@key='ingest._types.Pipeline#processors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor<TDocument> Processors(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.Processors = value;
@@ -153,9 +157,10 @@ public readonly partial struct PipelineDescriptor<TDocument>
 	}
 
 	/// <include file="Pipeline.g.xml" path="doc/member[@key='ingest._types.Pipeline#processors']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor<TDocument> Processors(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor<TDocument> Processors(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.Processors = [.. values];
+		Instance.Processors = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -228,6 +233,7 @@ public readonly partial struct PipelineDescriptor
 	}
 
 	/// <include file="Pipeline.g.xml" path="doc/member[@key='ingest._types.Pipeline#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -256,6 +262,7 @@ public readonly partial struct PipelineDescriptor
 	}
 
 	/// <include file="Pipeline.g.xml" path="doc/member[@key='ingest._types.Pipeline#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -263,9 +270,10 @@ public readonly partial struct PipelineDescriptor
 	}
 
 	/// <include file="Pipeline.g.xml" path="doc/member[@key='ingest._types.Pipeline#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -296,6 +304,7 @@ public readonly partial struct PipelineDescriptor
 	}
 
 	/// <include file="Pipeline.g.xml" path="doc/member[@key='ingest._types.Pipeline#processors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor Processors(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.Processors = value;
@@ -303,9 +312,10 @@ public readonly partial struct PipelineDescriptor
 	}
 
 	/// <include file="Pipeline.g.xml" path="doc/member[@key='ingest._types.Pipeline#processors']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor Processors(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.PipelineDescriptor Processors(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.Processors = [.. values];
+		Instance.Processors = values is null ? null : [.. values];
 		return this;
 	}
 

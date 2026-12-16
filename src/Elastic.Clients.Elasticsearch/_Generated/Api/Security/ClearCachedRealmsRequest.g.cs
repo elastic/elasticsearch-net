@@ -107,9 +107,9 @@ public readonly partial struct ClearCachedRealmsRequestDescriptor
 	}
 
 	/// <include file="ClearCachedRealmsRequest.g.xml" path="doc/member[@key='security.clear_cached_realms.Request#usernames']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.ClearCachedRealmsRequestDescriptor Usernames(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.ClearCachedRealmsRequestDescriptor Usernames(params string[]? values)
 	{
-		Instance.Usernames = [.. values];
+		Instance.Usernames = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -156,6 +156,7 @@ public readonly partial struct ClearCachedRealmsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.ClearCachedRealmsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

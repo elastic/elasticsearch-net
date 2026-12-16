@@ -120,9 +120,9 @@ public readonly partial struct PutTrainedModelVocabularyRequestDescriptor
 	}
 
 	/// <include file="PutTrainedModelVocabularyRequest.g.xml" path="doc/member[@key='ml.put_trained_model_vocabulary.Request#merges']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelVocabularyRequestDescriptor Merges(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelVocabularyRequestDescriptor Merges(params string[]? values)
 	{
-		Instance.Merges = [.. values];
+		Instance.Merges = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -134,9 +134,9 @@ public readonly partial struct PutTrainedModelVocabularyRequestDescriptor
 	}
 
 	/// <include file="PutTrainedModelVocabularyRequest.g.xml" path="doc/member[@key='ml.put_trained_model_vocabulary.Request#scores']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelVocabularyRequestDescriptor Scores(params double[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelVocabularyRequestDescriptor Scores(params double[]? values)
 	{
-		Instance.Scores = [.. values];
+		Instance.Scores = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -197,6 +197,7 @@ public readonly partial struct PutTrainedModelVocabularyRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelVocabularyRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

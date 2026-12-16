@@ -63,6 +63,7 @@ public readonly partial struct AggregateOutputDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.MachineLearning.AggregateOutputDescriptor(Elastic.Clients.Elasticsearch.MachineLearning.AggregateOutput instance) => new Elastic.Clients.Elasticsearch.MachineLearning.AggregateOutputDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.AggregateOutput(Elastic.Clients.Elasticsearch.MachineLearning.AggregateOutputDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.AggregateOutputDescriptor Exponent(Elastic.Clients.Elasticsearch.MachineLearning.Weights? value)
 	{
 		Instance.Exponent = value;
@@ -75,6 +76,7 @@ public readonly partial struct AggregateOutputDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.AggregateOutputDescriptor LogisticRegression(Elastic.Clients.Elasticsearch.MachineLearning.Weights? value)
 	{
 		Instance.LogisticRegression = value;
@@ -87,6 +89,7 @@ public readonly partial struct AggregateOutputDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.AggregateOutputDescriptor WeightedMode(Elastic.Clients.Elasticsearch.MachineLearning.Weights? value)
 	{
 		Instance.WeightedMode = value;
@@ -99,6 +102,7 @@ public readonly partial struct AggregateOutputDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.AggregateOutputDescriptor WeightedSum(Elastic.Clients.Elasticsearch.MachineLearning.Weights? value)
 	{
 		Instance.WeightedSum = value;

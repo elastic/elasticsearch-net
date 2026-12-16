@@ -31,7 +31,7 @@ public partial class CompositeAggregation : RequestConverter.ICodeFormattable
 		{
 			if (After is not null)
 			{
-				writer.WriteFluentCall("After", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("Elastic.Clients.Elasticsearch.FieldValue"); w.Write(">()"); w.WriteBlockList(After, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); }); });
+				writer.WriteFluentCall("After", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("Elastic.Clients.Elasticsearch.FieldValue"); w.Write(">()"); w.WriteBlockList(After, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); }); });
 			}
 
 			if (Size is not null)
@@ -41,7 +41,7 @@ public partial class CompositeAggregation : RequestConverter.ICodeFormattable
 
 			if (Sources is not null)
 			{
-				writer.WriteFluentDescriptorCall("Sources", (w) => { w.WriteFluentDictionaryAdds("Add", Sources, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+				writer.WriteFluentDescriptorCall("Sources", (w) => { w.WriteFluentDictionaryAdds("Add", Sources, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 			}
 		}
 		else
@@ -57,7 +57,7 @@ public partial class CompositeAggregation : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.FieldValue");
 				writer.Write(">()");
-				writer.WriteBlockList(After, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(After, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			if (Size is not null)
@@ -69,7 +69,7 @@ public partial class CompositeAggregation : RequestConverter.ICodeFormattable
 			if (Sources is not null)
 			{
 				initializer.Property("Sources");
-				writer.WriteInlineList(Sources, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<string,Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSource>"); w.WriteString(item.Key); w.Write(", "); item.Value.FormatCode(w); w.Write(")"); });
+				writer.WriteInlineList(Sources, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<string,Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSource>"); w.WriteString(item.Key); w.Write(", "); w.WriteNullOr(item.Value, (w, v) => { v.FormatCode(w); }); w.Write(")"); });
 			}
 
 			initializer.Dispose();

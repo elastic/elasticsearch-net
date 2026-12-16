@@ -115,6 +115,7 @@ public readonly partial struct PostRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.LicenseManagement.PostRequestDescriptor License(Elastic.Clients.Elasticsearch.LicenseManagement.License? value)
 	{
 		Instance.License = value;
@@ -128,6 +129,7 @@ public readonly partial struct PostRequestDescriptor
 	}
 
 	/// <include file="PostRequest.g.xml" path="doc/member[@key='license.post.Request#licenses']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.LicenseManagement.PostRequestDescriptor Licenses(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.LicenseManagement.License>? value)
 	{
 		Instance.Licenses = value;
@@ -135,9 +137,10 @@ public readonly partial struct PostRequestDescriptor
 	}
 
 	/// <include file="PostRequest.g.xml" path="doc/member[@key='license.post.Request#licenses']/*"/>
-	public Elastic.Clients.Elasticsearch.LicenseManagement.PostRequestDescriptor Licenses(params Elastic.Clients.Elasticsearch.LicenseManagement.License[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.LicenseManagement.PostRequestDescriptor Licenses(params Elastic.Clients.Elasticsearch.LicenseManagement.License[]? values)
 	{
-		Instance.Licenses = [.. values];
+		Instance.Licenses = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -202,6 +205,7 @@ public readonly partial struct PostRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.LicenseManagement.PostRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

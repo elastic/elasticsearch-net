@@ -252,13 +252,14 @@ public readonly partial struct MoreLikeThisQueryDescriptor<TDocument>
 	}
 
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#stop_words']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor<TDocument> StopWords(params string[] values)
+	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor<TDocument> StopWords(params string[]? values)
 	{
-		Instance.StopWords = [.. values];
+		Instance.StopWords = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#unlike']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor<TDocument> Unlike(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Like>? value)
 	{
 		Instance.Unlike = value;
@@ -266,9 +267,10 @@ public readonly partial struct MoreLikeThisQueryDescriptor<TDocument>
 	}
 
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#unlike']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor<TDocument> Unlike(params Elastic.Clients.Elasticsearch.QueryDsl.Like[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor<TDocument> Unlike(params Elastic.Clients.Elasticsearch.QueryDsl.Like[]? values)
 	{
-		Instance.Unlike = [.. values];
+		Instance.Unlike = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -466,13 +468,14 @@ public readonly partial struct MoreLikeThisQueryDescriptor
 	}
 
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#stop_words']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor StopWords(params string[] values)
+	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor StopWords(params string[]? values)
 	{
-		Instance.StopWords = [.. values];
+		Instance.StopWords = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#unlike']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor Unlike(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Like>? value)
 	{
 		Instance.Unlike = value;
@@ -480,9 +483,10 @@ public readonly partial struct MoreLikeThisQueryDescriptor
 	}
 
 	/// <include file="MoreLikeThisQuery.g.xml" path="doc/member[@key='_types.query_dsl.MoreLikeThisQuery#unlike']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor Unlike(params Elastic.Clients.Elasticsearch.QueryDsl.Like[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.MoreLikeThisQueryDescriptor Unlike(params Elastic.Clients.Elasticsearch.QueryDsl.Like[]? values)
 	{
-		Instance.Unlike = [.. values];
+		Instance.Unlike = values is null ? null : [.. values];
 		return this;
 	}
 

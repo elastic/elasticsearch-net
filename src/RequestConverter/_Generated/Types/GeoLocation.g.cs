@@ -29,6 +29,36 @@ public partial class GeoLocation : RequestConverter.ICodeFormattable
 	{
 		if (TryGetLatitudeLongitude(out var v1))
 		{
+			v1.FormatCode(writer);
+			return;
+		}
+
+		if (TryGetGeoHash(out var v2))
+		{
+			v2.FormatCode(writer);
+			return;
+		}
+
+		if (TryGetCoordinates(out var v3))
+		{
+			writer.Write("new ");
+			writer.WriteTypeRef("double");
+			writer.Write("[] ");
+			writer.WriteInlineList(v3, (w, item) => { w.WriteValue(item); w.Write("d"); }, "{ ", " }", ", ");
+			return;
+		}
+
+		if (TryGetText(out var v4))
+		{
+			writer.WriteString(v4);
+			return;
+		}
+	}
+
+	public void FormatFactoryCode(RequestConverter.CodeWriter writer)
+	{
+		if (TryGetLatitudeLongitude(out var v1))
+		{
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.GeoLocation");
 			writer.Write(".LatitudeLongitude(");
 			v1.FormatCode(writer);

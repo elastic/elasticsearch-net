@@ -27,7 +27,12 @@ public partial class UnknownTokenizer : RequestConverter.ICodeFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Analysis.UnknownTokenizer", false);
-		initializer.Dispose();
+		writer.Write("new ");
+		writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.UnknownTokenizer");
+		writer.Write("(");
+		writer.WriteString(Type);
+		writer.Write(", ");
+		writer.WriteValue(Content);
+		writer.Write(")");
 	}
 }

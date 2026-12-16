@@ -445,9 +445,9 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -458,8 +458,8 @@ public readonly partial struct SearchRequestDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'.")]
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'.")]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -628,6 +628,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -677,6 +678,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#collapse']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Collapse(Elastic.Clients.Elasticsearch.Core.Search.FieldCollapse? value)
 	{
 		Instance.Collapse = value;
@@ -698,6 +700,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#docvalue_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor DocvalueFields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.DocvalueFields = value;
@@ -705,9 +708,10 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#docvalue_fields']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.DocvalueFields = [.. values];
+		Instance.DocvalueFields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -745,6 +749,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#ext']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Ext(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Ext = value;
@@ -773,6 +778,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Fields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.Fields = value;
@@ -780,9 +786,10 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#fields']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.Fields = [.. values];
+		Instance.Fields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -820,6 +827,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#highlight']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Highlight(Elastic.Clients.Elasticsearch.Core.Search.Highlight? value)
 	{
 		Instance.Highlight = value;
@@ -841,6 +849,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#indices_boost']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor IndicesBoost(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.IndexName, double>>? value)
 	{
 		Instance.IndicesBoost = value;
@@ -869,6 +878,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#knn']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Knn(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.KnnSearch>? value)
 	{
 		Instance.Knn = value;
@@ -876,9 +886,10 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#knn']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Knn(params Elastic.Clients.Elasticsearch.KnnSearch[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Knn(params Elastic.Clients.Elasticsearch.KnnSearch[]? values)
 	{
-		Instance.Knn = [.. values];
+		Instance.Knn = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -916,6 +927,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#pit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Pit(Elastic.Clients.Elasticsearch.Core.Search.PointInTimeReference? value)
 	{
 		Instance.Pit = value;
@@ -930,6 +942,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#post_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor PostFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.PostFilter = value;
@@ -958,6 +971,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -979,6 +993,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#rank']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Rank(Elastic.Clients.Elasticsearch.Rank? value)
 	{
 		Instance.Rank = value;
@@ -993,6 +1008,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#rescore']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Rescore(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.Rescore>? value)
 	{
 		Instance.Rescore = value;
@@ -1000,9 +1016,10 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#rescore']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Rescore(params Elastic.Clients.Elasticsearch.Core.Search.Rescore[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Rescore(params Elastic.Clients.Elasticsearch.Core.Search.Rescore[]? values)
 	{
-		Instance.Rescore = [.. values];
+		Instance.Rescore = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1033,6 +1050,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#retriever']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Retriever(Elastic.Clients.Elasticsearch.Retriever? value)
 	{
 		Instance.Retriever = value;
@@ -1054,6 +1072,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -1124,6 +1143,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -1166,9 +1186,9 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#search_after']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[] values)
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[]? values)
 	{
-		Instance.SearchAfter = [.. values];
+		Instance.SearchAfter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1187,6 +1207,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#slice']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Slice(Elastic.Clients.Elasticsearch.SlicedScroll? value)
 	{
 		Instance.Slice = value;
@@ -1208,6 +1229,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -1215,9 +1237,10 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1248,6 +1271,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;
@@ -1276,9 +1300,9 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#stats']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Stats(params string[] values)
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Stats(params string[]? values)
 	{
-		Instance.Stats = [.. values];
+		Instance.Stats = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1297,6 +1321,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#suggest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor Suggest(Elastic.Clients.Elasticsearch.Core.Search.Suggester? value)
 	{
 		Instance.Suggest = value;
@@ -1346,6 +1371,7 @@ public readonly partial struct SearchRequestDescriptor
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#track_total_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor TrackTotalHits(Elastic.Clients.Elasticsearch.Core.Search.TrackHits? value)
 	{
 		Instance.TrackTotalHits = value;
@@ -1414,6 +1440,7 @@ public readonly partial struct SearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -1523,9 +1550,9 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1536,8 +1563,8 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'.")]
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'.")]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -1706,6 +1733,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -1741,6 +1769,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#collapse']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Collapse(Elastic.Clients.Elasticsearch.Core.Search.FieldCollapse? value)
 	{
 		Instance.Collapse = value;
@@ -1755,6 +1784,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#docvalue_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> DocvalueFields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.DocvalueFields = value;
@@ -1762,9 +1792,10 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#docvalue_fields']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> DocvalueFields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.DocvalueFields = [.. values];
+		Instance.DocvalueFields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1789,6 +1820,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#ext']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Ext(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Ext = value;
@@ -1817,6 +1849,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Fields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat>? value)
 	{
 		Instance.Fields = value;
@@ -1824,9 +1857,10 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#fields']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Fields(params Elastic.Clients.Elasticsearch.QueryDsl.FieldAndFormat[]? values)
 	{
-		Instance.Fields = [.. values];
+		Instance.Fields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1851,6 +1885,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#highlight']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Highlight(Elastic.Clients.Elasticsearch.Core.Search.Highlight? value)
 	{
 		Instance.Highlight = value;
@@ -1865,6 +1900,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#indices_boost']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> IndicesBoost(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.IndexName, double>>? value)
 	{
 		Instance.IndicesBoost = value;
@@ -1893,6 +1929,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#knn']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Knn(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.KnnSearch>? value)
 	{
 		Instance.Knn = value;
@@ -1900,9 +1937,10 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#knn']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Knn(params Elastic.Clients.Elasticsearch.KnnSearch[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Knn(params Elastic.Clients.Elasticsearch.KnnSearch[]? values)
 	{
-		Instance.Knn = [.. values];
+		Instance.Knn = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1927,6 +1965,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#pit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Pit(Elastic.Clients.Elasticsearch.Core.Search.PointInTimeReference? value)
 	{
 		Instance.Pit = value;
@@ -1941,6 +1980,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#post_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> PostFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.PostFilter = value;
@@ -1962,6 +2002,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -1976,6 +2017,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#rank']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Rank(Elastic.Clients.Elasticsearch.Rank? value)
 	{
 		Instance.Rank = value;
@@ -1990,6 +2032,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#rescore']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Rescore(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.Rescore>? value)
 	{
 		Instance.Rescore = value;
@@ -1997,9 +2040,10 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#rescore']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Rescore(params Elastic.Clients.Elasticsearch.Core.Search.Rescore[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Rescore(params Elastic.Clients.Elasticsearch.Core.Search.Rescore[]? values)
 	{
-		Instance.Rescore = [.. values];
+		Instance.Rescore = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -2017,6 +2061,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#retriever']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Retriever(Elastic.Clients.Elasticsearch.Retriever? value)
 	{
 		Instance.Retriever = value;
@@ -2031,6 +2076,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -2080,6 +2126,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -2122,9 +2169,9 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#search_after']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[] values)
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[]? values)
 	{
-		Instance.SearchAfter = [.. values];
+		Instance.SearchAfter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -2143,6 +2190,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#slice']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Slice(Elastic.Clients.Elasticsearch.SlicedScroll? value)
 	{
 		Instance.Slice = value;
@@ -2157,6 +2205,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -2164,9 +2213,10 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -2184,6 +2234,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;
@@ -2205,9 +2256,9 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#stats']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Stats(params string[] values)
+	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Stats(params string[]? values)
 	{
-		Instance.Stats = [.. values];
+		Instance.Stats = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -2226,6 +2277,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#suggest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> Suggest(Elastic.Clients.Elasticsearch.Core.Search.Suggester? value)
 	{
 		Instance.Suggest = value;
@@ -2268,6 +2320,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchRequest.g.xml" path="doc/member[@key='_global.search.Request#track_total_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> TrackTotalHits(Elastic.Clients.Elasticsearch.Core.Search.TrackHits? value)
 	{
 		Instance.TrackTotalHits = value;
@@ -2336,6 +2389,7 @@ public readonly partial struct SearchRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

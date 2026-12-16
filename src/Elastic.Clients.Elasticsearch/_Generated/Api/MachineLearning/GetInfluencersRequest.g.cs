@@ -208,6 +208,7 @@ public readonly partial struct GetInfluencersRequestDescriptor
 	}
 
 	/// <include file="GetInfluencersRequest.g.xml" path="doc/member[@key='ml.get_influencers.Request#page']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.GetInfluencersRequestDescriptor Page(Elastic.Clients.Elasticsearch.MachineLearning.Page? value)
 	{
 		Instance.Page = value;
@@ -271,6 +272,7 @@ public readonly partial struct GetInfluencersRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.GetInfluencersRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -381,6 +383,7 @@ public readonly partial struct GetInfluencersRequestDescriptor<TDocument>
 	}
 
 	/// <include file="GetInfluencersRequest.g.xml" path="doc/member[@key='ml.get_influencers.Request#page']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.GetInfluencersRequestDescriptor<TDocument> Page(Elastic.Clients.Elasticsearch.MachineLearning.Page? value)
 	{
 		Instance.Page = value;
@@ -444,6 +447,7 @@ public readonly partial struct GetInfluencersRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.GetInfluencersRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

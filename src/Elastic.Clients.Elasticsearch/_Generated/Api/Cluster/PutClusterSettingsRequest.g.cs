@@ -118,6 +118,7 @@ public readonly partial struct PutClusterSettingsRequestDescriptor
 	}
 
 	/// <include file="PutClusterSettingsRequest.g.xml" path="doc/member[@key='cluster.put_settings.Request#persistent']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Cluster.PutClusterSettingsRequestDescriptor Persistent(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Persistent = value;
@@ -146,6 +147,7 @@ public readonly partial struct PutClusterSettingsRequestDescriptor
 	}
 
 	/// <include file="PutClusterSettingsRequest.g.xml" path="doc/member[@key='cluster.put_settings.Request#transient']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Cluster.PutClusterSettingsRequestDescriptor Transient(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Transient = value;
@@ -221,6 +223,7 @@ public readonly partial struct PutClusterSettingsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Cluster.PutClusterSettingsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

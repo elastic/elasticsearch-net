@@ -103,6 +103,7 @@ public readonly partial struct GeoPointPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.GeoPointPropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -140,6 +141,7 @@ public readonly partial struct GeoPointPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="GeoPointProperty.g.xml" path="doc/member[@key='_types.mapping.GeoPointProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.GeoPointPropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -167,6 +169,7 @@ public readonly partial struct GeoPointPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.GeoPointPropertyDescriptor<TDocument> NullValue(Elastic.Clients.Elasticsearch.GeoLocation? value)
 	{
 		Instance.NullValue = value;
@@ -185,6 +188,7 @@ public readonly partial struct GeoPointPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.GeoPointPropertyDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -197,6 +201,7 @@ public readonly partial struct GeoPointPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.GeoPointPropertyDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -291,6 +296,7 @@ public readonly partial struct GeoPointPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.GeoPointPropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -334,6 +340,7 @@ public readonly partial struct GeoPointPropertyDescriptor
 	}
 
 	/// <include file="GeoPointProperty.g.xml" path="doc/member[@key='_types.mapping.GeoPointProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.GeoPointPropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -361,6 +368,7 @@ public readonly partial struct GeoPointPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.GeoPointPropertyDescriptor NullValue(Elastic.Clients.Elasticsearch.GeoLocation? value)
 	{
 		Instance.NullValue = value;
@@ -379,6 +387,7 @@ public readonly partial struct GeoPointPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.GeoPointPropertyDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -397,6 +406,7 @@ public readonly partial struct GeoPointPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.GeoPointPropertyDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

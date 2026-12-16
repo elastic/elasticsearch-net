@@ -92,6 +92,7 @@ public readonly partial struct RankDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.RankDescriptor(Elastic.Clients.Elasticsearch.Rank instance) => new Elastic.Clients.Elasticsearch.RankDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Rank(Elastic.Clients.Elasticsearch.RankDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RankDescriptor Rrf(Elastic.Clients.Elasticsearch.RrfRank? value)
 	{
 		Instance.Rrf = value;

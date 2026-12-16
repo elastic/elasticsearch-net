@@ -56,7 +56,7 @@ public partial class MigrateReindexRequest : RequestConverter.IClientCallFormatt
 	{
 		using var _chainIndent = writer.Indent();
 		{
-			writer.WriteFluentDescriptorCall("Reindex", (w) => { Reindex.FormatCode(w); }, (w) => { Reindex.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Reindex", (w) => { Reindex.FormatCode(w); }, true);
 		}
 	}
 }

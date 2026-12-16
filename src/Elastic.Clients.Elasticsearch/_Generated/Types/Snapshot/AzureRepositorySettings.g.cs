@@ -99,6 +99,7 @@ public readonly partial struct AzureRepositorySettingsDescriptor
 	}
 
 	/// <include file="AzureRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.AzureRepositorySettings#chunk_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.AzureRepositorySettingsDescriptor ChunkSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.ChunkSize = value;
@@ -155,6 +156,7 @@ public readonly partial struct AzureRepositorySettingsDescriptor
 	}
 
 	/// <include file="AzureRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.AzureRepositorySettings#max_restore_bytes_per_sec']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.AzureRepositorySettingsDescriptor MaxRestoreBytesPerSec(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxRestoreBytesPerSec = value;
@@ -169,6 +171,7 @@ public readonly partial struct AzureRepositorySettingsDescriptor
 	}
 
 	/// <include file="AzureRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.AzureRepositorySettings#max_snapshot_bytes_per_sec']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.AzureRepositorySettingsDescriptor MaxSnapshotBytesPerSec(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxSnapshotBytesPerSec = value;

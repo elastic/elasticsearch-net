@@ -91,7 +91,7 @@ public partial class PutDataFrameAnalyticsRequest : RequestConverter.IClientCall
 				writer.Write(", ");
 				writer.WriteTypeRef("System.Collections.Generic.ICollection<string>");
 				writer.Write(">()");
-				writer.WriteBlockList(Headers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteInlineList(kvp.Value, (w, item) => { w.WriteString(item); }); w.Write(" }"); });
+				writer.WriteBlockList(Headers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteInlineList(v, (w, item) => { w.WriteString(item); }); }); w.Write(" }"); });
 			}
 
 			if (MaxNumThreads is not null)
@@ -110,7 +110,7 @@ public partial class PutDataFrameAnalyticsRequest : RequestConverter.IClientCall
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			if (ModelMemoryLimit is not null)
@@ -152,12 +152,12 @@ public partial class PutDataFrameAnalyticsRequest : RequestConverter.IClientCall
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("Analysis", (w) => { Analysis.FormatCode(w); }, (w) => { Analysis.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Analysis", (w) => { Analysis.FormatCode(w); }, true);
 		}
 
 		if (AnalyzedFields is not null)
 		{
-			writer.WriteFluentDescriptorCall("AnalyzedFields", (w) => { AnalyzedFields.FormatCode(w); }, (w) => { AnalyzedFields.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("AnalyzedFields", (w) => { AnalyzedFields.FormatCode(w); }, true);
 		}
 
 		if (Description is not null)
@@ -166,12 +166,12 @@ public partial class PutDataFrameAnalyticsRequest : RequestConverter.IClientCall
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("Dest", (w) => { Dest.FormatCode(w); }, (w) => { Dest.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Dest", (w) => { Dest.FormatCode(w); }, true);
 		}
 
 		if (Headers is not null)
 		{
-			writer.WriteFluentCall("Headers", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("System.Collections.Generic.ICollection<string>"); w.Write(">()"); w.WriteBlockList(Headers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteInlineList(kvp.Value, (w, item) => { w.WriteString(item); }); w.Write(" }"); }); });
+			writer.WriteFluentCall("Headers", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("System.Collections.Generic.ICollection<string>"); w.Write(">()"); w.WriteBlockList(Headers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteInlineList(v, (w, item) => { w.WriteString(item); }); }); w.Write(" }"); }); });
 		}
 
 		if (MaxNumThreads is not null)
@@ -181,7 +181,7 @@ public partial class PutDataFrameAnalyticsRequest : RequestConverter.IClientCall
 
 		if (Meta is not null)
 		{
-			writer.WriteFluentCall("Meta", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+			writer.WriteFluentCall("Meta", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 		}
 
 		if (ModelMemoryLimit is not null)
@@ -190,7 +190,7 @@ public partial class PutDataFrameAnalyticsRequest : RequestConverter.IClientCall
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("Source", (w) => { Source.FormatCode(w); }, (w) => { Source.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Source", (w) => { Source.FormatCode(w); }, true);
 		}
 
 		if (Version is not null)

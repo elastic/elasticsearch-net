@@ -114,6 +114,7 @@ public readonly partial struct FuzzyQueryDescriptor<TDocument>
 	}
 
 	/// <include file="FuzzyQuery.g.xml" path="doc/member[@key='_types.query_dsl.FuzzyQuery#fuzziness']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.FuzzyQueryDescriptor<TDocument> Fuzziness(Elastic.Clients.Elasticsearch.Fuzziness? value)
 	{
 		Instance.Fuzziness = value;
@@ -217,6 +218,7 @@ public readonly partial struct FuzzyQueryDescriptor
 	}
 
 	/// <include file="FuzzyQuery.g.xml" path="doc/member[@key='_types.query_dsl.FuzzyQuery#fuzziness']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.FuzzyQueryDescriptor Fuzziness(Elastic.Clients.Elasticsearch.Fuzziness? value)
 	{
 		Instance.Fuzziness = value;

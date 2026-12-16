@@ -79,9 +79,9 @@ public readonly partial struct KeepWordsTokenFilterDescriptor
 	}
 
 	/// <include file="KeepWordsTokenFilter.g.xml" path="doc/member[@key='_types.analysis.KeepWordsTokenFilter#keep_words']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.KeepWordsTokenFilterDescriptor KeepWords(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.KeepWordsTokenFilterDescriptor KeepWords(params string[]? values)
 	{
-		Instance.KeepWords = [.. values];
+		Instance.KeepWords = values is null ? null : [.. values];
 		return this;
 	}
 

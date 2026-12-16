@@ -35,7 +35,7 @@ public partial class BucketCorrelationAggregation : RequestConverter.ICodeFormat
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Function", (w) => { Function.FormatCode(w); }, (w) => { Function.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Function", (w) => { Function.FormatCode(w); }, true);
 			}
 		}
 		else

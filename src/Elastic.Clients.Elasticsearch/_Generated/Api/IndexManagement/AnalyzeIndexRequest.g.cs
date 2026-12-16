@@ -134,13 +134,14 @@ public readonly partial struct AnalyzeIndexRequestDescriptor
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#attributes']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor Attributes(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor Attributes(params string[]? values)
 	{
-		Instance.Attributes = [.. values];
+		Instance.Attributes = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#char_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor CharFilter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Analysis.ICharFilter>? value)
 	{
 		Instance.CharFilter = value;
@@ -148,9 +149,10 @@ public readonly partial struct AnalyzeIndexRequestDescriptor
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#char_filter']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor CharFilter(params Elastic.Clients.Elasticsearch.Analysis.ICharFilter[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor CharFilter(params Elastic.Clients.Elasticsearch.Analysis.ICharFilter[]? values)
 	{
-		Instance.CharFilter = [.. values];
+		Instance.CharFilter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -189,6 +191,7 @@ public readonly partial struct AnalyzeIndexRequestDescriptor
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Analysis.ITokenFilter>? value)
 	{
 		Instance.Filter = value;
@@ -196,9 +199,10 @@ public readonly partial struct AnalyzeIndexRequestDescriptor
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor Filter(params Elastic.Clients.Elasticsearch.Analysis.ITokenFilter[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor Filter(params Elastic.Clients.Elasticsearch.Analysis.ITokenFilter[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -230,13 +234,14 @@ public readonly partial struct AnalyzeIndexRequestDescriptor
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#text']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor Text(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor Text(params string[]? values)
 	{
-		Instance.Text = [.. values];
+		Instance.Text = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#tokenizer']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor Tokenizer(Elastic.Clients.Elasticsearch.Analysis.ITokenizer? value)
 	{
 		Instance.Tokenizer = value;
@@ -298,6 +303,7 @@ public readonly partial struct AnalyzeIndexRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -358,13 +364,14 @@ public readonly partial struct AnalyzeIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#attributes']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor<TDocument> Attributes(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor<TDocument> Attributes(params string[]? values)
 	{
-		Instance.Attributes = [.. values];
+		Instance.Attributes = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#char_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor<TDocument> CharFilter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Analysis.ICharFilter>? value)
 	{
 		Instance.CharFilter = value;
@@ -372,9 +379,10 @@ public readonly partial struct AnalyzeIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#char_filter']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor<TDocument> CharFilter(params Elastic.Clients.Elasticsearch.Analysis.ICharFilter[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor<TDocument> CharFilter(params Elastic.Clients.Elasticsearch.Analysis.ICharFilter[]? values)
 	{
-		Instance.CharFilter = [.. values];
+		Instance.CharFilter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -413,6 +421,7 @@ public readonly partial struct AnalyzeIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor<TDocument> Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Analysis.ITokenFilter>? value)
 	{
 		Instance.Filter = value;
@@ -420,9 +429,10 @@ public readonly partial struct AnalyzeIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.Analysis.ITokenFilter[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.Analysis.ITokenFilter[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -454,13 +464,14 @@ public readonly partial struct AnalyzeIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#text']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor<TDocument> Text(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor<TDocument> Text(params string[]? values)
 	{
-		Instance.Text = [.. values];
+		Instance.Text = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="AnalyzeIndexRequest.g.xml" path="doc/member[@key='indices.analyze.Request#tokenizer']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor<TDocument> Tokenizer(Elastic.Clients.Elasticsearch.Analysis.ITokenizer? value)
 	{
 		Instance.Tokenizer = value;
@@ -522,6 +533,7 @@ public readonly partial struct AnalyzeIndexRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AnalyzeIndexRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

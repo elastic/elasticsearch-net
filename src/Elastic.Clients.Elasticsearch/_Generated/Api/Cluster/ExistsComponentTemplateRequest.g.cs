@@ -107,8 +107,8 @@ public readonly partial struct ExistsComponentTemplateRequestDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '9.0.0'. This parameter has no effect, is now deprecated, and will be removed in a future version.")]
 	/// <include file="ExistsComponentTemplateRequest.g.xml" path="doc/member[@key='cluster.exists_component_template.Request#local']/*"/>
+	[System.Obsolete("Deprecated in '9.0.0'. This parameter has no effect, is now deprecated, and will be removed in a future version.")]
 	public Elastic.Clients.Elasticsearch.Cluster.ExistsComponentTemplateRequestDescriptor Local(bool? value = true)
 	{
 		Instance.Local = value;
@@ -165,6 +165,7 @@ public readonly partial struct ExistsComponentTemplateRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Cluster.ExistsComponentTemplateRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -30,7 +30,7 @@ public partial class ToolCall : RequestConverter.ICodeFormattable
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
 			{
-				writer.WriteFluentDescriptorCall("Function", (w) => { Function.FormatCode(w); }, (w) => { Function.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Function", (w) => { Function.FormatCode(w); }, true);
 			}
 
 			{

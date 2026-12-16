@@ -100,11 +100,6 @@
 		"failsConversion": true
 	},
 	{
-		"digest": "7fde3ff91c4a2e7080444af37d5cd287",
-		"reason": "ESQL named query parameters are not captured in the spec.",
-		"failsConversion": true
-	},
-	{
 		"digest": "c4272ad0309ffbcbe9ce96bf9fb4352a",
 		"reason": "No simplified single-or-many as a dictionary value.",
 		"failsConversion": true
@@ -535,24 +530,19 @@
 		"failsConversion": true
 	},
 	{
-		"digest": "585b19369cb9b9763a7e8d405f009a47",
-		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
-		"failsConversion": true
-	},
-	{
 		"digest": "7f2d511cb64743c006225e5933a14bb4",
 		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
 		"failsConversion": true
 	},
 	{
 		"digest": "0d94d76b7f00d0459d1f8c962c144dcd",
-		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
-		"failsConversion": true
+		"reason": "8.19 only: FieldRule keys other than dn/groups/username (e.g. realm.name, metadata.*) are custom variants on 8.19 and the generated formatter cannot emit them, so they are dropped on round-trip. 9.x models the field rule as an open KeyValuePair.",
+		"failsConversion": false
 	},
 	{
 		"digest": "1f8a6d2cc57ed8997a52354aca371aac",
-		"reason": "A collection or dictionary materializes with a null element or value, which throws a NullReferenceException while formatting during conversion.",
-		"failsConversion": true
+		"reason": "8.19 only: FieldRule keys other than dn/groups/username (e.g. realm.name, metadata.*) are custom variants on 8.19 and the generated formatter cannot emit them, so they are dropped on round-trip. 9.x models the field rule as an open KeyValuePair.",
+		"failsConversion": false
 	},
 	{
 		"digest": "c9c21191ae15a49955bffde0ac749a49",

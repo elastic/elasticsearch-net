@@ -44,7 +44,7 @@ public partial class GeoPolygonQuery : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Polygon", (w) => { Polygon.FormatCode(w); }, (w) => { Polygon.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Polygon", (w) => { Polygon.FormatCode(w); }, true);
 			}
 
 			if (QueryName is not null)

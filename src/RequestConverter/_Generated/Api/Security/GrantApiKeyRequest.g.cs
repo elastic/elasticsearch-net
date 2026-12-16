@@ -110,7 +110,7 @@ public partial class GrantApiKeyRequest : RequestConverter.IClientCallFormattabl
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("ApiKey", (w) => { ApiKey.FormatCode(w); }, (w) => { ApiKey.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("ApiKey", (w) => { ApiKey.FormatCode(w); }, true);
 		}
 
 		{

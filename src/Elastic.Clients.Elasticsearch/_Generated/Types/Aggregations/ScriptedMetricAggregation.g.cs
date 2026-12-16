@@ -81,6 +81,7 @@ public readonly partial struct ScriptedMetricAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregation(Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="ScriptedMetricAggregation.g.xml" path="doc/member[@key='_types.aggregations.ScriptedMetricAggregation#combine_script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor<TDocument> CombineScript(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.CombineScript = value;
@@ -116,6 +117,7 @@ public readonly partial struct ScriptedMetricAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="ScriptedMetricAggregation.g.xml" path="doc/member[@key='_types.aggregations.ScriptedMetricAggregation#init_script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor<TDocument> InitScript(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.InitScript = value;
@@ -137,6 +139,7 @@ public readonly partial struct ScriptedMetricAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="ScriptedMetricAggregation.g.xml" path="doc/member[@key='_types.aggregations.ScriptedMetricAggregation#map_script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor<TDocument> MapScript(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.MapScript = value;
@@ -165,6 +168,7 @@ public readonly partial struct ScriptedMetricAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="ScriptedMetricAggregation.g.xml" path="doc/member[@key='_types.aggregations.ScriptedMetricAggregation#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor<TDocument> Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;
@@ -193,6 +197,7 @@ public readonly partial struct ScriptedMetricAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="ScriptedMetricAggregation.g.xml" path="doc/member[@key='_types.aggregations.ScriptedMetricAggregation#reduce_script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor<TDocument> ReduceScript(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.ReduceScript = value;
@@ -213,6 +218,7 @@ public readonly partial struct ScriptedMetricAggregationDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -266,6 +272,7 @@ public readonly partial struct ScriptedMetricAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregation(Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="ScriptedMetricAggregation.g.xml" path="doc/member[@key='_types.aggregations.ScriptedMetricAggregation#combine_script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor CombineScript(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.CombineScript = value;
@@ -301,6 +308,7 @@ public readonly partial struct ScriptedMetricAggregationDescriptor
 	}
 
 	/// <include file="ScriptedMetricAggregation.g.xml" path="doc/member[@key='_types.aggregations.ScriptedMetricAggregation#init_script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor InitScript(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.InitScript = value;
@@ -322,6 +330,7 @@ public readonly partial struct ScriptedMetricAggregationDescriptor
 	}
 
 	/// <include file="ScriptedMetricAggregation.g.xml" path="doc/member[@key='_types.aggregations.ScriptedMetricAggregation#map_script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor MapScript(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.MapScript = value;
@@ -350,6 +359,7 @@ public readonly partial struct ScriptedMetricAggregationDescriptor
 	}
 
 	/// <include file="ScriptedMetricAggregation.g.xml" path="doc/member[@key='_types.aggregations.ScriptedMetricAggregation#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;
@@ -378,6 +388,7 @@ public readonly partial struct ScriptedMetricAggregationDescriptor
 	}
 
 	/// <include file="ScriptedMetricAggregation.g.xml" path="doc/member[@key='_types.aggregations.ScriptedMetricAggregation#reduce_script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor ReduceScript(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.ReduceScript = value;
@@ -398,6 +409,7 @@ public readonly partial struct ScriptedMetricAggregationDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.ScriptedMetricAggregationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

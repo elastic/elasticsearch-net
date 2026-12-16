@@ -65,7 +65,7 @@ public partial class SparseVectorQuery : RequestConverter.ICodeFormattable
 
 			if (QueryVector is not null)
 			{
-				writer.WriteFluentCall("QueryVector", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("float"); w.Write(">()"); w.WriteBlockList(QueryVector, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("f"); w.Write(" }"); }); });
+				writer.WriteFluentCall("QueryVector", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("float"); w.Write(">()"); w.WriteBlockList(QueryVector, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("f"); }); w.Write(" }"); }); });
 			}
 		}
 		else
@@ -123,7 +123,7 @@ public partial class SparseVectorQuery : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("float");
 				writer.Write(">()");
-				writer.WriteBlockList(QueryVector, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("f"); w.Write(" }"); });
+				writer.WriteBlockList(QueryVector, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("f"); }); w.Write(" }"); });
 			}
 
 			initializer.Dispose();

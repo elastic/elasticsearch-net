@@ -101,6 +101,7 @@ public readonly partial struct CohereServiceSettingsDescriptor
 	}
 
 	/// <include file="CohereServiceSettings.g.xml" path="doc/member[@key='inference._types.CohereServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.CohereServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

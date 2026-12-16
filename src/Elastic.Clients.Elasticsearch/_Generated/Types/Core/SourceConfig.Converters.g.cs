@@ -32,7 +32,7 @@ public sealed partial class SourceConfigConverter : System.Text.Json.Serializati
 		{
 			1 => new Elastic.Clients.Elasticsearch.Core.Search.SourceConfig(reader.ReadValue<bool>(options, null)),
 			2 => new Elastic.Clients.Elasticsearch.Core.Search.SourceConfig(reader.ReadValue<Elastic.Clients.Elasticsearch.Core.Search.SourceFilter>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig)}'.")
 		};
 	}
 

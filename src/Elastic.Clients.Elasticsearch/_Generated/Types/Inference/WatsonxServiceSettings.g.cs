@@ -115,6 +115,7 @@ public readonly partial struct WatsonxServiceSettingsDescriptor
 	}
 
 	/// <include file="WatsonxServiceSettings.g.xml" path="doc/member[@key='inference._types.WatsonxServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.WatsonxServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

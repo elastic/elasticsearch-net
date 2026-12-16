@@ -171,14 +171,14 @@ public readonly partial struct UpdateDatafeedRequestDescriptor
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'.")]
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'.")]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -193,6 +193,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -242,6 +243,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#chunking_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor ChunkingConfig(Elastic.Clients.Elasticsearch.MachineLearning.ChunkingConfig? value)
 	{
 		Instance.ChunkingConfig = value;
@@ -256,6 +258,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#delayed_data_check_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor DelayedDataCheckConfig(Elastic.Clients.Elasticsearch.MachineLearning.DelayedDataCheckConfig? value)
 	{
 		Instance.DelayedDataCheckConfig = value;
@@ -284,13 +287,14 @@ public readonly partial struct UpdateDatafeedRequestDescriptor
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#indices']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor Indices(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor Indices(params string[]? values)
 	{
-		Instance.Indices = [.. values];
+		Instance.Indices = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#indices_options']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor IndicesOptions(Elastic.Clients.Elasticsearch.IndicesOptions? value)
 	{
 		Instance.IndicesOptions = value;
@@ -325,6 +329,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -353,6 +358,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -423,6 +429,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -507,6 +514,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -568,14 +576,14 @@ public readonly partial struct UpdateDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'.")]
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'.")]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -590,6 +598,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -625,6 +634,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#chunking_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> ChunkingConfig(Elastic.Clients.Elasticsearch.MachineLearning.ChunkingConfig? value)
 	{
 		Instance.ChunkingConfig = value;
@@ -639,6 +649,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#delayed_data_check_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> DelayedDataCheckConfig(Elastic.Clients.Elasticsearch.MachineLearning.DelayedDataCheckConfig? value)
 	{
 		Instance.DelayedDataCheckConfig = value;
@@ -667,13 +678,14 @@ public readonly partial struct UpdateDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#indices']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> Indices(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> Indices(params string[]? values)
 	{
-		Instance.Indices = [.. values];
+		Instance.Indices = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#indices_options']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> IndicesOptions(Elastic.Clients.Elasticsearch.IndicesOptions? value)
 	{
 		Instance.IndicesOptions = value;
@@ -708,6 +720,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -729,6 +742,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -778,6 +792,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateDatafeedRequest.g.xml" path="doc/member[@key='ml.update_datafeed.Request#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -862,6 +877,7 @@ public readonly partial struct UpdateDatafeedRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateDatafeedRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

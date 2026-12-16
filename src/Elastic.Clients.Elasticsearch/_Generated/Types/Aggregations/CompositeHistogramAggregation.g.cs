@@ -114,6 +114,7 @@ public readonly partial struct CompositeHistogramAggregationDescriptor<TDocument
 	}
 
 	/// <include file="CompositeHistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.CompositeHistogramAggregation#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeHistogramAggregationDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -208,6 +209,7 @@ public readonly partial struct CompositeHistogramAggregationDescriptor
 	}
 
 	/// <include file="CompositeHistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.CompositeHistogramAggregation#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeHistogramAggregationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

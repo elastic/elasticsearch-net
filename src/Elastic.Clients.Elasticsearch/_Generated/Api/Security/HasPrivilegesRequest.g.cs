@@ -97,15 +97,17 @@ public readonly partial struct HasPrivilegesRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.HasPrivilegesRequestDescriptor Application(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.ApplicationPrivilegesCheck>? value)
 	{
 		Instance.Application = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Security.HasPrivilegesRequestDescriptor Application(params Elastic.Clients.Elasticsearch.Security.ApplicationPrivilegesCheck[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.HasPrivilegesRequestDescriptor Application(params Elastic.Clients.Elasticsearch.Security.ApplicationPrivilegesCheck[]? values)
 	{
-		Instance.Application = [.. values];
+		Instance.Application = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -129,21 +131,23 @@ public readonly partial struct HasPrivilegesRequestDescriptor
 	}
 
 	/// <include file="HasPrivilegesRequest.g.xml" path="doc/member[@key='security.has_privileges.Request#cluster']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.HasPrivilegesRequestDescriptor Cluster(params Elastic.Clients.Elasticsearch.Security.ClusterPrivilege[] values)
+	public Elastic.Clients.Elasticsearch.Security.HasPrivilegesRequestDescriptor Cluster(params Elastic.Clients.Elasticsearch.Security.ClusterPrivilege[]? values)
 	{
-		Instance.Cluster = [.. values];
+		Instance.Cluster = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.HasPrivilegesRequestDescriptor Index(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.IndexPrivilegesCheck>? value)
 	{
 		Instance.Index = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Security.HasPrivilegesRequestDescriptor Index(params Elastic.Clients.Elasticsearch.Security.IndexPrivilegesCheck[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.HasPrivilegesRequestDescriptor Index(params Elastic.Clients.Elasticsearch.Security.IndexPrivilegesCheck[]? values)
 	{
-		Instance.Index = [.. values];
+		Instance.Index = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -207,6 +211,7 @@ public readonly partial struct HasPrivilegesRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.HasPrivilegesRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

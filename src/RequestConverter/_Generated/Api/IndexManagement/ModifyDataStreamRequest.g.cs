@@ -56,7 +56,7 @@ public partial class ModifyDataStreamRequest : RequestConverter.IClientCallForma
 	{
 		using var _chainIndent = writer.Indent();
 		{
-			writer.WriteFluentDescriptorParams("Actions", Actions, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.IndexManagement.IndexModifyDataStreamAction>"); w.Write("()"); });
+			writer.WriteFluentDescriptorParams("Actions", Actions, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.IndexManagement.IndexModifyDataStreamAction>"); w.Write("()"); });
 		}
 	}
 }

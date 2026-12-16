@@ -103,6 +103,7 @@ public readonly partial struct DenseVectorPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorPropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -129,6 +130,7 @@ public readonly partial struct DenseVectorPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="DenseVectorProperty.g.xml" path="doc/member[@key='_types.mapping.DenseVectorProperty#index_options']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorPropertyDescriptor<TDocument> IndexOptions(Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptions? value)
 	{
 		Instance.IndexOptions = value;
@@ -143,6 +145,7 @@ public readonly partial struct DenseVectorPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="DenseVectorProperty.g.xml" path="doc/member[@key='_types.mapping.DenseVectorProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorPropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -170,6 +173,7 @@ public readonly partial struct DenseVectorPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorPropertyDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -249,6 +253,7 @@ public readonly partial struct DenseVectorPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorPropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -281,6 +286,7 @@ public readonly partial struct DenseVectorPropertyDescriptor
 	}
 
 	/// <include file="DenseVectorProperty.g.xml" path="doc/member[@key='_types.mapping.DenseVectorProperty#index_options']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorPropertyDescriptor IndexOptions(Elastic.Clients.Elasticsearch.Mapping.DenseVectorIndexOptions? value)
 	{
 		Instance.IndexOptions = value;
@@ -295,6 +301,7 @@ public readonly partial struct DenseVectorPropertyDescriptor
 	}
 
 	/// <include file="DenseVectorProperty.g.xml" path="doc/member[@key='_types.mapping.DenseVectorProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorPropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -322,6 +329,7 @@ public readonly partial struct DenseVectorPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DenseVectorPropertyDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;

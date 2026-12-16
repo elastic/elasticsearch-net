@@ -124,6 +124,7 @@ public readonly partial struct PreviewDatafeedRequestDescriptor
 	}
 
 	/// <include file="PreviewDatafeedRequest.g.xml" path="doc/member[@key='ml.preview_datafeed.Request#datafeed_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreviewDatafeedRequestDescriptor DatafeedConfig(Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfig? value)
 	{
 		Instance.DatafeedConfig = value;
@@ -152,6 +153,7 @@ public readonly partial struct PreviewDatafeedRequestDescriptor
 	}
 
 	/// <include file="PreviewDatafeedRequest.g.xml" path="doc/member[@key='ml.preview_datafeed.Request#job_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreviewDatafeedRequestDescriptor JobConfig(Elastic.Clients.Elasticsearch.MachineLearning.JobConfig? value)
 	{
 		Instance.JobConfig = value;
@@ -220,6 +222,7 @@ public readonly partial struct PreviewDatafeedRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreviewDatafeedRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -280,6 +283,7 @@ public readonly partial struct PreviewDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PreviewDatafeedRequest.g.xml" path="doc/member[@key='ml.preview_datafeed.Request#datafeed_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreviewDatafeedRequestDescriptor<TDocument> DatafeedConfig(Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfig? value)
 	{
 		Instance.DatafeedConfig = value;
@@ -301,6 +305,7 @@ public readonly partial struct PreviewDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PreviewDatafeedRequest.g.xml" path="doc/member[@key='ml.preview_datafeed.Request#job_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreviewDatafeedRequestDescriptor<TDocument> JobConfig(Elastic.Clients.Elasticsearch.MachineLearning.JobConfig? value)
 	{
 		Instance.JobConfig = value;
@@ -362,6 +367,7 @@ public readonly partial struct PreviewDatafeedRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreviewDatafeedRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

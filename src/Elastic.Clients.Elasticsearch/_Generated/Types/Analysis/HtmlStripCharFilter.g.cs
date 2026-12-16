@@ -70,9 +70,9 @@ public readonly partial struct HtmlStripCharFilterDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilterDescriptor EscapedTags(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilterDescriptor EscapedTags(params string[]? values)
 	{
-		Instance.EscapedTags = [.. values];
+		Instance.EscapedTags = values is null ? null : [.. values];
 		return this;
 	}
 

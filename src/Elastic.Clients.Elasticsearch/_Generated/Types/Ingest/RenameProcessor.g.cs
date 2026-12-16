@@ -135,6 +135,7 @@ public readonly partial struct RenameProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RenameProcessor.g.xml" path="doc/member[@key='ingest._types.RenameProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RenameProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -142,9 +143,10 @@ public readonly partial struct RenameProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RenameProcessor.g.xml" path="doc/member[@key='ingest._types.RenameProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RenameProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.RenameProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -261,6 +263,7 @@ public readonly partial struct RenameProcessorDescriptor
 	}
 
 	/// <include file="RenameProcessor.g.xml" path="doc/member[@key='ingest._types.RenameProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RenameProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -268,9 +271,10 @@ public readonly partial struct RenameProcessorDescriptor
 	}
 
 	/// <include file="RenameProcessor.g.xml" path="doc/member[@key='ingest._types.RenameProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RenameProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.RenameProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

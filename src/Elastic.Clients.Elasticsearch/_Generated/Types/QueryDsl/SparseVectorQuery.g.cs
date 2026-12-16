@@ -109,6 +109,7 @@ public readonly partial struct SparseVectorQueryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.SparseVectorQueryDescriptor<TDocument> QueryVector(System.Collections.Generic.IDictionary<string, float>? value)
 	{
 		Instance.QueryVector = value;
@@ -158,6 +159,7 @@ public readonly partial struct SparseVectorQueryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.SparseVectorQueryDescriptor<TDocument> PruningConfig(Elastic.Clients.Elasticsearch.TokenPruningConfig? value)
 	{
 		Instance.PruningConfig = value;
@@ -222,6 +224,7 @@ public readonly partial struct SparseVectorQueryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.SparseVectorQueryDescriptor QueryVector(System.Collections.Generic.IDictionary<string, float>? value)
 	{
 		Instance.QueryVector = value;
@@ -271,6 +274,7 @@ public readonly partial struct SparseVectorQueryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.SparseVectorQueryDescriptor PruningConfig(Elastic.Clients.Elasticsearch.TokenPruningConfig? value)
 	{
 		Instance.PruningConfig = value;

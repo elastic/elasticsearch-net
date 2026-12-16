@@ -78,9 +78,9 @@ public readonly partial struct NoriAnalyzerDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.NoriAnalyzerDescriptor Stoptags(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.NoriAnalyzerDescriptor Stoptags(params string[]? values)
 	{
-		Instance.Stoptags = [.. values];
+		Instance.Stoptags = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -100,17 +100,17 @@ public partial class PutPolicyRequest : RequestConverter.IClientCallFormattable
 
 		if (GeoMatch is not null)
 		{
-			writer.WriteFluentDescriptorCall("GeoMatch", (w) => { GeoMatch.FormatCode(w); }, (w) => { GeoMatch.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("GeoMatch", (w) => { GeoMatch.FormatCode(w); }, true);
 		}
 
 		if (Match is not null)
 		{
-			writer.WriteFluentDescriptorCall("Match", (w) => { Match.FormatCode(w); }, (w) => { Match.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Match", (w) => { Match.FormatCode(w); }, true);
 		}
 
 		if (Range is not null)
 		{
-			writer.WriteFluentDescriptorCall("Range", (w) => { Range.FormatCode(w); }, (w) => { Range.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Range", (w) => { Range.FormatCode(w); }, true);
 		}
 	}
 }

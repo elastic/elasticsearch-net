@@ -286,9 +286,9 @@ public readonly partial struct NodesStatsRequestDescriptor
 	}
 
 	/// <include file="NodesStatsRequest.g.xml" path="doc/member[@key='nodes.stats.Request#types']/*"/>
-	public Elastic.Clients.Elasticsearch.Nodes.NodesStatsRequestDescriptor Types(params string[] values)
+	public Elastic.Clients.Elasticsearch.Nodes.NodesStatsRequestDescriptor Types(params string[]? values)
 	{
-		Instance.Types = [.. values];
+		Instance.Types = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -340,6 +340,7 @@ public readonly partial struct NodesStatsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Nodes.NodesStatsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -504,9 +505,9 @@ public readonly partial struct NodesStatsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="NodesStatsRequest.g.xml" path="doc/member[@key='nodes.stats.Request#types']/*"/>
-	public Elastic.Clients.Elasticsearch.Nodes.NodesStatsRequestDescriptor<TDocument> Types(params string[] values)
+	public Elastic.Clients.Elasticsearch.Nodes.NodesStatsRequestDescriptor<TDocument> Types(params string[]? values)
 	{
-		Instance.Types = [.. values];
+		Instance.Types = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -558,6 +559,7 @@ public readonly partial struct NodesStatsRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Nodes.NodesStatsRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

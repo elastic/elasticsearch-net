@@ -87,9 +87,9 @@ public readonly partial struct PhoneticTokenFilterDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.PhoneticTokenFilterDescriptor Languageset(params Elastic.Clients.Elasticsearch.Analysis.PhoneticLanguage[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.PhoneticTokenFilterDescriptor Languageset(params Elastic.Clients.Elasticsearch.Analysis.PhoneticLanguage[]? values)
 	{
-		Instance.Languageset = [.. values];
+		Instance.Languageset = values is null ? null : [.. values];
 		return this;
 	}
 

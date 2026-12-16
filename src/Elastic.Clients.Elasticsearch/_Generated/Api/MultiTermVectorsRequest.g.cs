@@ -248,6 +248,7 @@ public readonly partial struct MultiTermVectorsRequestDescriptor
 	}
 
 	/// <include file="MultiTermVectorsRequest.g.xml" path="doc/member[@key='_global.mtermvectors.Request#docs']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor Docs(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Mtermvectors.MultiTermVectorsOperation>? value)
 	{
 		Instance.Docs = value;
@@ -255,9 +256,10 @@ public readonly partial struct MultiTermVectorsRequestDescriptor
 	}
 
 	/// <include file="MultiTermVectorsRequest.g.xml" path="doc/member[@key='_global.mtermvectors.Request#docs']/*"/>
-	public Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor Docs(params Elastic.Clients.Elasticsearch.Core.Mtermvectors.MultiTermVectorsOperation[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor Docs(params Elastic.Clients.Elasticsearch.Core.Mtermvectors.MultiTermVectorsOperation[]? values)
 	{
-		Instance.Docs = [.. values];
+		Instance.Docs = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -295,9 +297,9 @@ public readonly partial struct MultiTermVectorsRequestDescriptor
 	}
 
 	/// <include file="MultiTermVectorsRequest.g.xml" path="doc/member[@key='_global.mtermvectors.Request#ids']/*"/>
-	public Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor Ids(params Elastic.Clients.Elasticsearch.Id[] values)
+	public Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor Ids(params Elastic.Clients.Elasticsearch.Id[]? values)
 	{
-		Instance.Ids = [.. values];
+		Instance.Ids = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -349,6 +351,7 @@ public readonly partial struct MultiTermVectorsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -479,6 +482,7 @@ public readonly partial struct MultiTermVectorsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="MultiTermVectorsRequest.g.xml" path="doc/member[@key='_global.mtermvectors.Request#docs']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor<TDocument> Docs(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Mtermvectors.MultiTermVectorsOperation>? value)
 	{
 		Instance.Docs = value;
@@ -486,9 +490,10 @@ public readonly partial struct MultiTermVectorsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="MultiTermVectorsRequest.g.xml" path="doc/member[@key='_global.mtermvectors.Request#docs']/*"/>
-	public Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor<TDocument> Docs(params Elastic.Clients.Elasticsearch.Core.Mtermvectors.MultiTermVectorsOperation[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor<TDocument> Docs(params Elastic.Clients.Elasticsearch.Core.Mtermvectors.MultiTermVectorsOperation[]? values)
 	{
-		Instance.Docs = [.. values];
+		Instance.Docs = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -513,9 +518,9 @@ public readonly partial struct MultiTermVectorsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="MultiTermVectorsRequest.g.xml" path="doc/member[@key='_global.mtermvectors.Request#ids']/*"/>
-	public Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor<TDocument> Ids(params Elastic.Clients.Elasticsearch.Id[] values)
+	public Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor<TDocument> Ids(params Elastic.Clients.Elasticsearch.Id[]? values)
 	{
-		Instance.Ids = [.. values];
+		Instance.Ids = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -567,6 +572,7 @@ public readonly partial struct MultiTermVectorsRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MultiTermVectorsRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

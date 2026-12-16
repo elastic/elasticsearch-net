@@ -152,9 +152,9 @@ public readonly partial struct RankEvalRequestDescriptor
 	}
 
 	/// <include file="RankEvalRequest.g.xml" path="doc/member[@key='_global.rank_eval.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.RankEvalRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.RankEvalRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -173,6 +173,7 @@ public readonly partial struct RankEvalRequestDescriptor
 	}
 
 	/// <include file="RankEvalRequest.g.xml" path="doc/member[@key='_global.rank_eval.Request#metric']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RankEvalRequestDescriptor Metric(Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetric? value)
 	{
 		Instance.Metric = value;
@@ -276,6 +277,7 @@ public readonly partial struct RankEvalRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RankEvalRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -338,9 +340,9 @@ public readonly partial struct RankEvalRequestDescriptor<TDocument>
 	}
 
 	/// <include file="RankEvalRequest.g.xml" path="doc/member[@key='_global.rank_eval.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.RankEvalRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.RankEvalRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -359,6 +361,7 @@ public readonly partial struct RankEvalRequestDescriptor<TDocument>
 	}
 
 	/// <include file="RankEvalRequest.g.xml" path="doc/member[@key='_global.rank_eval.Request#metric']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RankEvalRequestDescriptor<TDocument> Metric(Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetric? value)
 	{
 		Instance.Metric = value;
@@ -449,6 +452,7 @@ public readonly partial struct RankEvalRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RankEvalRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

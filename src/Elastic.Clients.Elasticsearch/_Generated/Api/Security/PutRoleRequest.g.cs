@@ -137,6 +137,7 @@ public readonly partial struct PutRoleRequestDescriptor
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#applications']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor Applications(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges>? value)
 	{
 		Instance.Applications = value;
@@ -144,9 +145,10 @@ public readonly partial struct PutRoleRequestDescriptor
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#applications']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor Applications(params Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor Applications(params Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges[]? values)
 	{
-		Instance.Applications = [.. values];
+		Instance.Applications = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -171,9 +173,9 @@ public readonly partial struct PutRoleRequestDescriptor
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#cluster']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor Cluster(params Elastic.Clients.Elasticsearch.Security.ClusterPrivilege[] values)
+	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor Cluster(params Elastic.Clients.Elasticsearch.Security.ClusterPrivilege[]? values)
 	{
-		Instance.Cluster = [.. values];
+		Instance.Cluster = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -185,6 +187,7 @@ public readonly partial struct PutRoleRequestDescriptor
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#global']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor Global(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Global = value;
@@ -213,6 +216,7 @@ public readonly partial struct PutRoleRequestDescriptor
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#indices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor Indices(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.IndicesPrivileges>? value)
 	{
 		Instance.Indices = value;
@@ -220,9 +224,10 @@ public readonly partial struct PutRoleRequestDescriptor
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#indices']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor Indices(params Elastic.Clients.Elasticsearch.Security.IndicesPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor Indices(params Elastic.Clients.Elasticsearch.Security.IndicesPrivileges[]? values)
 	{
-		Instance.Indices = [.. values];
+		Instance.Indices = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -253,6 +258,7 @@ public readonly partial struct PutRoleRequestDescriptor
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -281,6 +287,7 @@ public readonly partial struct PutRoleRequestDescriptor
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#remote_cluster']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor RemoteCluster(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges>? value)
 	{
 		Instance.RemoteCluster = value;
@@ -288,9 +295,10 @@ public readonly partial struct PutRoleRequestDescriptor
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#remote_cluster']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor RemoteCluster(params Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor RemoteCluster(params Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges[]? values)
 	{
-		Instance.RemoteCluster = [.. values];
+		Instance.RemoteCluster = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -308,6 +316,7 @@ public readonly partial struct PutRoleRequestDescriptor
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#remote_indices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor RemoteIndices(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges>? value)
 	{
 		Instance.RemoteIndices = value;
@@ -315,9 +324,10 @@ public readonly partial struct PutRoleRequestDescriptor
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#remote_indices']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor RemoteIndices(params Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor RemoteIndices(params Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges[]? values)
 	{
-		Instance.RemoteIndices = [.. values];
+		Instance.RemoteIndices = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -355,13 +365,14 @@ public readonly partial struct PutRoleRequestDescriptor
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#run_as']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor RunAs(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor RunAs(params string[]? values)
 	{
-		Instance.RunAs = [.. values];
+		Instance.RunAs = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#transient_metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor TransientMetadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.TransientMetadata = value;
@@ -432,6 +443,7 @@ public readonly partial struct PutRoleRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -486,6 +498,7 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#applications']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> Applications(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges>? value)
 	{
 		Instance.Applications = value;
@@ -493,9 +506,10 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#applications']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> Applications(params Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> Applications(params Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges[]? values)
 	{
-		Instance.Applications = [.. values];
+		Instance.Applications = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -520,9 +534,9 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#cluster']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> Cluster(params Elastic.Clients.Elasticsearch.Security.ClusterPrivilege[] values)
+	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> Cluster(params Elastic.Clients.Elasticsearch.Security.ClusterPrivilege[]? values)
 	{
-		Instance.Cluster = [.. values];
+		Instance.Cluster = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -534,6 +548,7 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#global']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> Global(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Global = value;
@@ -562,6 +577,7 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#indices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> Indices(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.IndicesPrivileges>? value)
 	{
 		Instance.Indices = value;
@@ -569,9 +585,10 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#indices']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> Indices(params Elastic.Clients.Elasticsearch.Security.IndicesPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> Indices(params Elastic.Clients.Elasticsearch.Security.IndicesPrivileges[]? values)
 	{
-		Instance.Indices = [.. values];
+		Instance.Indices = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -589,6 +606,7 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -617,6 +635,7 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#remote_cluster']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> RemoteCluster(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges>? value)
 	{
 		Instance.RemoteCluster = value;
@@ -624,9 +643,10 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#remote_cluster']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> RemoteCluster(params Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> RemoteCluster(params Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges[]? values)
 	{
-		Instance.RemoteCluster = [.. values];
+		Instance.RemoteCluster = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -644,6 +664,7 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#remote_indices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> RemoteIndices(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges>? value)
 	{
 		Instance.RemoteIndices = value;
@@ -651,9 +672,10 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#remote_indices']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> RemoteIndices(params Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> RemoteIndices(params Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges[]? values)
 	{
-		Instance.RemoteIndices = [.. values];
+		Instance.RemoteIndices = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -678,13 +700,14 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#run_as']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> RunAs(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> RunAs(params string[]? values)
 	{
-		Instance.RunAs = [.. values];
+		Instance.RunAs = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="PutRoleRequest.g.xml" path="doc/member[@key='security.put_role.Request#transient_metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> TransientMetadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.TransientMetadata = value;
@@ -755,6 +778,7 @@ public readonly partial struct PutRoleRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PutRoleRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -141,6 +141,7 @@ public readonly partial struct AppendProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="AppendProcessor.g.xml" path="doc/member[@key='ingest._types.AppendProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.AppendProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -148,9 +149,10 @@ public readonly partial struct AppendProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="AppendProcessor.g.xml" path="doc/member[@key='ingest._types.AppendProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.AppendProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.AppendProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -182,9 +184,9 @@ public readonly partial struct AppendProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="AppendProcessor.g.xml" path="doc/member[@key='ingest._types.AppendProcessor#value']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.AppendProcessorDescriptor<TDocument> Value(params object[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.AppendProcessorDescriptor<TDocument> Value(params object[]? values)
 	{
-		Instance.Value = [.. values];
+		Instance.Value = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -267,6 +269,7 @@ public readonly partial struct AppendProcessorDescriptor
 	}
 
 	/// <include file="AppendProcessor.g.xml" path="doc/member[@key='ingest._types.AppendProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.AppendProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -274,9 +277,10 @@ public readonly partial struct AppendProcessorDescriptor
 	}
 
 	/// <include file="AppendProcessor.g.xml" path="doc/member[@key='ingest._types.AppendProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.AppendProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.AppendProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -321,9 +325,9 @@ public readonly partial struct AppendProcessorDescriptor
 	}
 
 	/// <include file="AppendProcessor.g.xml" path="doc/member[@key='ingest._types.AppendProcessor#value']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.AppendProcessorDescriptor Value(params object[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.AppendProcessorDescriptor Value(params object[]? values)
 	{
-		Instance.Value = [.. values];
+		Instance.Value = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -95,6 +95,7 @@ public readonly partial struct SourceDescriptor<TDocument>
 	}
 
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -109,6 +110,7 @@ public readonly partial struct SourceDescriptor<TDocument>
 	}
 
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#remote']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor<TDocument> Remote(Elastic.Clients.Elasticsearch.Core.Reindex.RemoteSource? value)
 	{
 		Instance.Remote = value;
@@ -122,6 +124,7 @@ public readonly partial struct SourceDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -176,6 +179,7 @@ public readonly partial struct SourceDescriptor<TDocument>
 	}
 
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#slice']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor<TDocument> Slice(Elastic.Clients.Elasticsearch.SlicedScroll? value)
 	{
 		Instance.Slice = value;
@@ -189,24 +193,26 @@ public readonly partial struct SourceDescriptor<TDocument>
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.6.0'.")]
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	[System.Obsolete("Deprecated in '7.6.0'.")]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.6.0'.")]
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	[System.Obsolete("Deprecated in '7.6.0'.")]
+	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.6.0'.")]
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#sort']/*"/>
+	[System.Obsolete("Deprecated in '7.6.0'.")]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor<TDocument> Sort(params System.Action<Elastic.Clients.Elasticsearch.SortOptionsDescriptor<TDocument>>[] actions)
 	{
 		var items = new System.Collections.Generic.List<Elastic.Clients.Elasticsearch.SortOptions>();
@@ -220,6 +226,7 @@ public readonly partial struct SourceDescriptor<TDocument>
 	}
 
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor<TDocument> SourceFields(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.SourceFields = value;
@@ -270,6 +277,7 @@ public readonly partial struct SourceDescriptor
 	}
 
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -291,6 +299,7 @@ public readonly partial struct SourceDescriptor
 	}
 
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#remote']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor Remote(Elastic.Clients.Elasticsearch.Core.Reindex.RemoteSource? value)
 	{
 		Instance.Remote = value;
@@ -304,6 +313,7 @@ public readonly partial struct SourceDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -378,6 +388,7 @@ public readonly partial struct SourceDescriptor
 	}
 
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#slice']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor Slice(Elastic.Clients.Elasticsearch.SlicedScroll? value)
 	{
 		Instance.Slice = value;
@@ -398,24 +409,26 @@ public readonly partial struct SourceDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.6.0'.")]
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	[System.Obsolete("Deprecated in '7.6.0'.")]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.6.0'.")]
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	[System.Obsolete("Deprecated in '7.6.0'.")]
+	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.6.0'.")]
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#sort']/*"/>
+	[System.Obsolete("Deprecated in '7.6.0'.")]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor Sort(params System.Action<Elastic.Clients.Elasticsearch.SortOptionsDescriptor>[] actions)
 	{
 		var items = new System.Collections.Generic.List<Elastic.Clients.Elasticsearch.SortOptions>();
@@ -428,8 +441,8 @@ public readonly partial struct SourceDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.6.0'.")]
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#sort']/*"/>
+	[System.Obsolete("Deprecated in '7.6.0'.")]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor Sort<T>(params System.Action<Elastic.Clients.Elasticsearch.SortOptionsDescriptor<T>>[] actions)
 	{
 		var items = new System.Collections.Generic.List<Elastic.Clients.Elasticsearch.SortOptions>();
@@ -443,6 +456,7 @@ public readonly partial struct SourceDescriptor
 	}
 
 	/// <include file="Source.g.xml" path="doc/member[@key='_global.reindex.Source#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Reindex.SourceDescriptor SourceFields(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.SourceFields = value;

@@ -132,6 +132,7 @@ public readonly partial struct ForeachProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="ForeachProcessor.g.xml" path="doc/member[@key='ingest._types.ForeachProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.ForeachProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -139,9 +140,10 @@ public readonly partial struct ForeachProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="ForeachProcessor.g.xml" path="doc/member[@key='ingest._types.ForeachProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.ForeachProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.ForeachProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -251,6 +253,7 @@ public readonly partial struct ForeachProcessorDescriptor
 	}
 
 	/// <include file="ForeachProcessor.g.xml" path="doc/member[@key='ingest._types.ForeachProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.ForeachProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -258,9 +261,10 @@ public readonly partial struct ForeachProcessorDescriptor
 	}
 
 	/// <include file="ForeachProcessor.g.xml" path="doc/member[@key='ingest._types.ForeachProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.ForeachProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.ForeachProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

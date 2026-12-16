@@ -124,6 +124,7 @@ public readonly partial struct ExplainDataFrameAnalyticsRequestDescriptor
 	}
 
 	/// <include file="ExplainDataFrameAnalyticsRequest.g.xml" path="doc/member[@key='ml.explain_data_frame_analytics.Request#analysis']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.ExplainDataFrameAnalyticsRequestDescriptor Analysis(Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysis? value)
 	{
 		Instance.Analysis = value;
@@ -145,6 +146,7 @@ public readonly partial struct ExplainDataFrameAnalyticsRequestDescriptor
 	}
 
 	/// <include file="ExplainDataFrameAnalyticsRequest.g.xml" path="doc/member[@key='ml.explain_data_frame_analytics.Request#analyzed_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.ExplainDataFrameAnalyticsRequestDescriptor AnalyzedFields(Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisAnalyzedFields? value)
 	{
 		Instance.AnalyzedFields = value;
@@ -166,6 +168,7 @@ public readonly partial struct ExplainDataFrameAnalyticsRequestDescriptor
 	}
 
 	/// <include file="ExplainDataFrameAnalyticsRequest.g.xml" path="doc/member[@key='ml.explain_data_frame_analytics.Request#dest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.ExplainDataFrameAnalyticsRequestDescriptor Dest(Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalyticsDestination? value)
 	{
 		Instance.Dest = value;
@@ -201,6 +204,7 @@ public readonly partial struct ExplainDataFrameAnalyticsRequestDescriptor
 	}
 
 	/// <include file="ExplainDataFrameAnalyticsRequest.g.xml" path="doc/member[@key='ml.explain_data_frame_analytics.Request#source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.ExplainDataFrameAnalyticsRequestDescriptor Source(Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalyticsSource? value)
 	{
 		Instance.Source = value;
@@ -269,6 +273,7 @@ public readonly partial struct ExplainDataFrameAnalyticsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.ExplainDataFrameAnalyticsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -322,6 +327,7 @@ public readonly partial struct ExplainDataFrameAnalyticsRequestDescriptor<TDocum
 	}
 
 	/// <include file="ExplainDataFrameAnalyticsRequest.g.xml" path="doc/member[@key='ml.explain_data_frame_analytics.Request#analysis']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.ExplainDataFrameAnalyticsRequestDescriptor<TDocument> Analysis(Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysis? value)
 	{
 		Instance.Analysis = value;
@@ -336,6 +342,7 @@ public readonly partial struct ExplainDataFrameAnalyticsRequestDescriptor<TDocum
 	}
 
 	/// <include file="ExplainDataFrameAnalyticsRequest.g.xml" path="doc/member[@key='ml.explain_data_frame_analytics.Request#analyzed_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.ExplainDataFrameAnalyticsRequestDescriptor<TDocument> AnalyzedFields(Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisAnalyzedFields? value)
 	{
 		Instance.AnalyzedFields = value;
@@ -357,6 +364,7 @@ public readonly partial struct ExplainDataFrameAnalyticsRequestDescriptor<TDocum
 	}
 
 	/// <include file="ExplainDataFrameAnalyticsRequest.g.xml" path="doc/member[@key='ml.explain_data_frame_analytics.Request#dest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.ExplainDataFrameAnalyticsRequestDescriptor<TDocument> Dest(Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalyticsDestination? value)
 	{
 		Instance.Dest = value;
@@ -385,6 +393,7 @@ public readonly partial struct ExplainDataFrameAnalyticsRequestDescriptor<TDocum
 	}
 
 	/// <include file="ExplainDataFrameAnalyticsRequest.g.xml" path="doc/member[@key='ml.explain_data_frame_analytics.Request#source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.ExplainDataFrameAnalyticsRequestDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalyticsSource? value)
 	{
 		Instance.Source = value;
@@ -446,6 +455,7 @@ public readonly partial struct ExplainDataFrameAnalyticsRequestDescriptor<TDocum
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.ExplainDataFrameAnalyticsRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

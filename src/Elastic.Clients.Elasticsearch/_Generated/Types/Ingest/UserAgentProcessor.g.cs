@@ -147,6 +147,7 @@ public readonly partial struct UserAgentProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="UserAgentProcessor.g.xml" path="doc/member[@key='ingest._types.UserAgentProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.UserAgentProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -154,9 +155,10 @@ public readonly partial struct UserAgentProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="UserAgentProcessor.g.xml" path="doc/member[@key='ingest._types.UserAgentProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.UserAgentProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.UserAgentProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -181,9 +183,9 @@ public readonly partial struct UserAgentProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="UserAgentProcessor.g.xml" path="doc/member[@key='ingest._types.UserAgentProcessor#properties']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.UserAgentProcessorDescriptor<TDocument> Properties(params Elastic.Clients.Elasticsearch.Ingest.UserAgentProperty[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.UserAgentProcessorDescriptor<TDocument> Properties(params Elastic.Clients.Elasticsearch.Ingest.UserAgentProperty[]? values)
 	{
-		Instance.Properties = [.. values];
+		Instance.Properties = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -294,6 +296,7 @@ public readonly partial struct UserAgentProcessorDescriptor
 	}
 
 	/// <include file="UserAgentProcessor.g.xml" path="doc/member[@key='ingest._types.UserAgentProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.UserAgentProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -301,9 +304,10 @@ public readonly partial struct UserAgentProcessorDescriptor
 	}
 
 	/// <include file="UserAgentProcessor.g.xml" path="doc/member[@key='ingest._types.UserAgentProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.UserAgentProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.UserAgentProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -341,9 +345,9 @@ public readonly partial struct UserAgentProcessorDescriptor
 	}
 
 	/// <include file="UserAgentProcessor.g.xml" path="doc/member[@key='ingest._types.UserAgentProcessor#properties']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.UserAgentProcessorDescriptor Properties(params Elastic.Clients.Elasticsearch.Ingest.UserAgentProperty[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.UserAgentProcessorDescriptor Properties(params Elastic.Clients.Elasticsearch.Ingest.UserAgentProperty[]? values)
 	{
-		Instance.Properties = [.. values];
+		Instance.Properties = values is null ? null : [.. values];
 		return this;
 	}
 

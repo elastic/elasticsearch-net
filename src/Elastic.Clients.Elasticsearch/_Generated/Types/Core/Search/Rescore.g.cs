@@ -109,6 +109,7 @@ public readonly partial struct RescoreDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.Core.Search.RescoreDescriptor<TDocument>(Elastic.Clients.Elasticsearch.Core.Search.Rescore instance) => new Elastic.Clients.Elasticsearch.Core.Search.RescoreDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.Rescore(Elastic.Clients.Elasticsearch.Core.Search.RescoreDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.RescoreDescriptor<TDocument> LearningToRank(Elastic.Clients.Elasticsearch.Core.Search.LearningToRank? value)
 	{
 		Instance.LearningToRank = value;
@@ -121,6 +122,7 @@ public readonly partial struct RescoreDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.RescoreDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.Core.Search.RescoreQuery? value)
 	{
 		Instance.Query = value;
@@ -174,6 +176,7 @@ public readonly partial struct RescoreDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Core.Search.RescoreDescriptor(Elastic.Clients.Elasticsearch.Core.Search.Rescore instance) => new Elastic.Clients.Elasticsearch.Core.Search.RescoreDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.Rescore(Elastic.Clients.Elasticsearch.Core.Search.RescoreDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.RescoreDescriptor LearningToRank(Elastic.Clients.Elasticsearch.Core.Search.LearningToRank? value)
 	{
 		Instance.LearningToRank = value;
@@ -186,6 +189,7 @@ public readonly partial struct RescoreDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.RescoreDescriptor Query(Elastic.Clients.Elasticsearch.Core.Search.RescoreQuery? value)
 	{
 		Instance.Query = value;

@@ -105,6 +105,7 @@ public readonly partial struct ZeroShotClassificationInferenceUpdateOptionsDescr
 	}
 
 	/// <include file="ZeroShotClassificationInferenceUpdateOptions.g.xml" path="doc/member[@key='ml._types.ZeroShotClassificationInferenceUpdateOptions#tokenization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.ZeroShotClassificationInferenceUpdateOptionsDescriptor Tokenization(Elastic.Clients.Elasticsearch.MachineLearning.NlpTokenizationUpdateOptions? value)
 	{
 		Instance.Tokenization = value;

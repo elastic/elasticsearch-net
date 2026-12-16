@@ -99,6 +99,7 @@ public readonly partial struct NestedQueryDescriptor<TDocument>
 	}
 
 	/// <include file="NestedQuery.g.xml" path="doc/member[@key='_types.query_dsl.NestedQuery#inner_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.NestedQueryDescriptor<TDocument> InnerHits(Elastic.Clients.Elasticsearch.Core.Search.InnerHits? value)
 	{
 		Instance.InnerHits = value;
@@ -204,6 +205,7 @@ public readonly partial struct NestedQueryDescriptor
 	}
 
 	/// <include file="NestedQuery.g.xml" path="doc/member[@key='_types.query_dsl.NestedQuery#inner_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.NestedQueryDescriptor InnerHits(Elastic.Clients.Elasticsearch.Core.Search.InnerHits? value)
 	{
 		Instance.InnerHits = value;

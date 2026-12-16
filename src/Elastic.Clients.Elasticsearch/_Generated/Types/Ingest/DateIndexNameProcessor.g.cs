@@ -180,6 +180,7 @@ public readonly partial struct DateIndexNameProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="DateIndexNameProcessor.g.xml" path="doc/member[@key='ingest._types.DateIndexNameProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DateIndexNameProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -187,9 +188,10 @@ public readonly partial struct DateIndexNameProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="DateIndexNameProcessor.g.xml" path="doc/member[@key='ingest._types.DateIndexNameProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.DateIndexNameProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.DateIndexNameProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -327,6 +329,7 @@ public readonly partial struct DateIndexNameProcessorDescriptor
 	}
 
 	/// <include file="DateIndexNameProcessor.g.xml" path="doc/member[@key='ingest._types.DateIndexNameProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DateIndexNameProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -334,9 +337,10 @@ public readonly partial struct DateIndexNameProcessorDescriptor
 	}
 
 	/// <include file="DateIndexNameProcessor.g.xml" path="doc/member[@key='ingest._types.DateIndexNameProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.DateIndexNameProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.DateIndexNameProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

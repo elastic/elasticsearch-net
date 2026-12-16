@@ -195,9 +195,9 @@ public readonly partial struct IndicesStatsRequestDescriptor
 	}
 
 	/// <include file="IndicesStatsRequest.g.xml" path="doc/member[@key='indices.stats.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndicesStatsRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndicesStatsRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -244,9 +244,9 @@ public readonly partial struct IndicesStatsRequestDescriptor
 	}
 
 	/// <include file="IndicesStatsRequest.g.xml" path="doc/member[@key='indices.stats.Request#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndicesStatsRequestDescriptor Groups(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndicesStatsRequestDescriptor Groups(params string[]? values)
 	{
-		Instance.Groups = [.. values];
+		Instance.Groups = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -319,6 +319,7 @@ public readonly partial struct IndicesStatsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndicesStatsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -403,9 +404,9 @@ public readonly partial struct IndicesStatsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="IndicesStatsRequest.g.xml" path="doc/member[@key='indices.stats.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndicesStatsRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndicesStatsRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -452,9 +453,9 @@ public readonly partial struct IndicesStatsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="IndicesStatsRequest.g.xml" path="doc/member[@key='indices.stats.Request#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndicesStatsRequestDescriptor<TDocument> Groups(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndicesStatsRequestDescriptor<TDocument> Groups(params string[]? values)
 	{
-		Instance.Groups = [.. values];
+		Instance.Groups = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -527,6 +528,7 @@ public readonly partial struct IndicesStatsRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndicesStatsRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

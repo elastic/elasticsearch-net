@@ -69,6 +69,7 @@ public readonly partial struct NestedSortValueDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.NestedSortValueDescriptor<TDocument>(Elastic.Clients.Elasticsearch.NestedSortValue instance) => new Elastic.Clients.Elasticsearch.NestedSortValueDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.NestedSortValue(Elastic.Clients.Elasticsearch.NestedSortValueDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.NestedSortValueDescriptor<TDocument> Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;
@@ -87,6 +88,7 @@ public readonly partial struct NestedSortValueDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.NestedSortValueDescriptor<TDocument> Nested(Elastic.Clients.Elasticsearch.NestedSortValue? value)
 	{
 		Instance.Nested = value;
@@ -140,6 +142,7 @@ public readonly partial struct NestedSortValueDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.NestedSortValueDescriptor(Elastic.Clients.Elasticsearch.NestedSortValue instance) => new Elastic.Clients.Elasticsearch.NestedSortValueDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.NestedSortValue(Elastic.Clients.Elasticsearch.NestedSortValueDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.NestedSortValueDescriptor Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;
@@ -164,6 +167,7 @@ public readonly partial struct NestedSortValueDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.NestedSortValueDescriptor Nested(Elastic.Clients.Elasticsearch.NestedSortValue? value)
 	{
 		Instance.Nested = value;

@@ -31,15 +31,15 @@ public partial class Hop : RequestConverter.ICodeFormattable
 		{
 			if (Connections is not null)
 			{
-				writer.WriteFluentDescriptorCall("Connections", (w) => { Connections.FormatCode(w); }, (w) => { Connections.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Connections", (w) => { Connections.FormatCode(w); }, true);
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, (w) => { Query.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, true);
 			}
 
 			{
-				writer.WriteFluentDescriptorParams("Vertices", Vertices, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Graph.VertexDefinition>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Vertices", Vertices, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Graph.VertexDefinition>"); w.Write("()"); });
 			}
 		}
 		else

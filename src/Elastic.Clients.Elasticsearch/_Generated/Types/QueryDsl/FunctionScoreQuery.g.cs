@@ -95,6 +95,7 @@ public readonly partial struct FunctionScoreQueryDescriptor<TDocument>
 	}
 
 	/// <include file="FunctionScoreQuery.g.xml" path="doc/member[@key='_types.query_dsl.FunctionScoreQuery#functions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.FunctionScoreQueryDescriptor<TDocument> Functions(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FunctionScore>? value)
 	{
 		Instance.Functions = value;
@@ -102,9 +103,10 @@ public readonly partial struct FunctionScoreQueryDescriptor<TDocument>
 	}
 
 	/// <include file="FunctionScoreQuery.g.xml" path="doc/member[@key='_types.query_dsl.FunctionScoreQuery#functions']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.FunctionScoreQueryDescriptor<TDocument> Functions(params Elastic.Clients.Elasticsearch.QueryDsl.FunctionScore[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.FunctionScoreQueryDescriptor<TDocument> Functions(params Elastic.Clients.Elasticsearch.QueryDsl.FunctionScore[]? values)
 	{
-		Instance.Functions = [.. values];
+		Instance.Functions = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -136,6 +138,7 @@ public readonly partial struct FunctionScoreQueryDescriptor<TDocument>
 	}
 
 	/// <include file="FunctionScoreQuery.g.xml" path="doc/member[@key='_types.query_dsl.FunctionScoreQuery#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.FunctionScoreQueryDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -211,6 +214,7 @@ public readonly partial struct FunctionScoreQueryDescriptor
 	}
 
 	/// <include file="FunctionScoreQuery.g.xml" path="doc/member[@key='_types.query_dsl.FunctionScoreQuery#functions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.FunctionScoreQueryDescriptor Functions(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.FunctionScore>? value)
 	{
 		Instance.Functions = value;
@@ -218,9 +222,10 @@ public readonly partial struct FunctionScoreQueryDescriptor
 	}
 
 	/// <include file="FunctionScoreQuery.g.xml" path="doc/member[@key='_types.query_dsl.FunctionScoreQuery#functions']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.FunctionScoreQueryDescriptor Functions(params Elastic.Clients.Elasticsearch.QueryDsl.FunctionScore[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.FunctionScoreQueryDescriptor Functions(params Elastic.Clients.Elasticsearch.QueryDsl.FunctionScore[]? values)
 	{
-		Instance.Functions = [.. values];
+		Instance.Functions = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -265,6 +270,7 @@ public readonly partial struct FunctionScoreQueryDescriptor
 	}
 
 	/// <include file="FunctionScoreQuery.g.xml" path="doc/member[@key='_types.query_dsl.FunctionScoreQuery#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.FunctionScoreQueryDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;

@@ -76,9 +76,9 @@ public readonly partial struct TrainedModelTreeDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelTreeDescriptor ClassificationLabels(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelTreeDescriptor ClassificationLabels(params string[]? values)
 	{
-		Instance.ClassificationLabels = [.. values];
+		Instance.ClassificationLabels = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -101,6 +101,7 @@ public readonly partial struct RemoteIndicesPrivilegesDescriptor<TDocument>
 	}
 
 	/// <include file="RemoteIndicesPrivileges.g.xml" path="doc/member[@key='security._types.RemoteIndicesPrivileges#field_security']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivilegesDescriptor<TDocument> FieldSecurity(Elastic.Clients.Elasticsearch.Security.FieldSecurity? value)
 	{
 		Instance.FieldSecurity = value;
@@ -201,6 +202,7 @@ public readonly partial struct RemoteIndicesPrivilegesDescriptor
 	}
 
 	/// <include file="RemoteIndicesPrivileges.g.xml" path="doc/member[@key='security._types.RemoteIndicesPrivileges#field_security']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivilegesDescriptor FieldSecurity(Elastic.Clients.Elasticsearch.Security.FieldSecurity? value)
 	{
 		Instance.FieldSecurity = value;
