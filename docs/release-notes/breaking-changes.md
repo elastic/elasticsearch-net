@@ -28,6 +28,8 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 - [3. `ChoiceDecisionQuestionDescriptor.Choices` takes a builder of nullable strings](#3-choices-builder)
 - [4. Removed `RetentionPolicy()` and `ChunkingSettings()` setters](#4-removed-parameterless-setters)
 - [5. A `null` converted into a named union leaves the field out](#5-named-union-null)
+- [6. `IndexSettings.AutoExpandReplicas` is a `ValueOrNull<string>?`](#6-auto-expand-replicas)
+- [7. `GrantApiKey.RoleDescriptors` is one map of role descriptors](#7-grant-api-key-role-descriptors)
 
 ### Breaking changes
 
@@ -86,6 +88,45 @@ JSON `null` to its default, so code that reset a setting this way, such as `Tran
 `FlushThresholdSize = new ByteSize((string)null!)`. In a project with nullable annotations the conversions take a
 nullable value: assigning a `string?` to a nullable property no longer gets the warning CS8604, and assigning the
 result to a variable that is not nullable gets CS8600.
+
+#### 6. `IndexSettings.AutoExpandReplicas` is a `ValueOrNull<string>?` [6-auto-expand-replicas]
+
+**Impact**: Low.
+
+The property `IndexSettings.AutoExpandReplicas` is a `ValueOrNull<string>?`, which tells the JSON `null`
+(`ValueOrNull.Null`) apart from an unset property. A settings update that sends `ValueOrNull.Null` resets the setting to
+its default. A JSON `null` for the field reads as `ValueOrNull.Null`, where it read as an unset property. An assignment
+of a `string`, of a `string?` variable and of `null` compiles without a change and means what it meant. So do a read
+into a `string?`, `==` and `!=` with a `string`, a test for `null` and a string interpolation.
+
+These uses change:
+
+- A member access through the property fails with CS1061, as in `settings.AutoExpandReplicas?.Length`. Convert to
+  `string?` first, or read `.Value`.
+- A pattern on the property fails: `is string s` with CS8121 and `is "0-1"` with CS9135.
+- A conditional expression between the property and a `string` fails with CS0172 where it has no target type.
+- `Equals` with a `string` compiles and gives `false`, where it gave `true`. Compare with `==`.
+- A boxed value is the wrapper, so after `object o = settings.AutoExpandReplicas`, `o is string` is `false`.
+- The operator `??` with a `string` on its right side gives a `ValueOrNull<string>`, so a `var` declaration takes the
+  type of the wrapper.
+
+`IndexSettingsDescriptor` and `IndexSettingsDescriptor<TDocument>` keep `AutoExpandReplicas(string?)` and gain
+`AutoExpandReplicas(ValueOrNull<string>?)`. With `LangVersion` 12 or lower, `.AutoExpandReplicas(null)` and
+`.AutoExpandReplicas(default)` fail with CS0121, because the compiler ignores the overload priority of the new setter. A
+`string` variable that is `null` compiles. Code compiled against an earlier version of the client fails with a
+`MissingMethodException` at a read or a write of the property until it is recompiled.
+
+#### 7. `GrantApiKey.RoleDescriptors` is one map of role descriptors [7-grant-api-key-role-descriptors]
+
+**Impact**: Low.
+
+`GrantApiKey.RoleDescriptors` is an `IDictionary<string, RoleDescriptor>?`, where it was a list of such maps.
+Elasticsearch accepts one object keyed by the role name and rejects an array with status 400, so a request that set the
+list failed before. Code that assigns a list of maps no longer compiles. In `GrantApiKeyDescriptor` and
+`GrantApiKeyDescriptor<TDocument>`, the setter `RoleDescriptors(...)` takes one map or one action that builds it, and
+the `params` setters of maps and of actions are gone. `AddRoleDescriptor(...)` adds one entry. Code compiled against an
+earlier version of the client fails with a `MissingMethodException` at a read or a write of the property until it is
+recompiled.
 
 ## 9.6.0 [elasticsearch-net-client-960-breaking-changes]
 
