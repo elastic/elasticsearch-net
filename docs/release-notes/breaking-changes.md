@@ -30,6 +30,7 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 - [5. A `null` converted into a named union leaves the field out](#5-named-union-null)
 - [6. `IndexSettings.AutoExpandReplicas` is a `ValueOrNull<string>?`](#6-auto-expand-replicas)
 - [7. `GrantApiKey.RoleDescriptors` is one map of role descriptors](#7-grant-api-key-role-descriptors)
+- [8. The search failures of the by-query responses are `PaginatedSearchFailure`](#8-paginated-search-failure)
 
 ### Breaking changes
 
@@ -127,6 +128,20 @@ list failed before. Code that assigns a list of maps no longer compiles. In `Gra
 the `params` setters of maps and of actions are gone. `AddRoleDescriptor(...)` adds one entry. Code compiled against an
 earlier version of the client fails with a `MissingMethodException` at a read or a write of the property until it is
 recompiled.
+
+#### 8. The search failures of the by-query responses are `PaginatedSearchFailure` [8-paginated-search-failure]
+
+**Impact**: Low.
+
+`Failures` of `DeleteByQueryResponse`, `ReindexResponse`, `UpdateByQueryResponse` and `ReindexTaskResult` is an
+`IReadOnlyCollection<Union<BulkIndexByScrollFailure, PaginatedSearchFailure>>?`, where its second arm was
+`ShardFailure`. Elasticsearch writes the `status` of these search failures as a number, which `ShardFailure.Status`, a
+`string?`, could not read, so the client threw on each such response that held a search failure.
+`PaginatedSearchFailure` has the required members `Reason` and `Status`, an `int`, and the optional members `Index`,
+`Node` and `Shard`. It has no `Primary`.
+
+Code that reads the second arm as a `ShardFailure` no longer compiles. Code compiled against an earlier version of the
+client fails with a `MissingMethodException` at a read of `Failures` until it is recompiled.
 
 ## 9.6.0 [elasticsearch-net-client-960-breaking-changes]
 
