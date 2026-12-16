@@ -124,6 +124,7 @@ public readonly partial struct RedactProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RedactProcessor.g.xml" path="doc/member[@key='ingest._types.RedactProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RedactProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -159,6 +160,7 @@ public readonly partial struct RedactProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RedactProcessor.g.xml" path="doc/member[@key='ingest._types.RedactProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RedactProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -166,9 +168,10 @@ public readonly partial struct RedactProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RedactProcessor.g.xml" path="doc/member[@key='ingest._types.RedactProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RedactProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.RedactProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -185,6 +188,7 @@ public readonly partial struct RedactProcessorDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RedactProcessorDescriptor<TDocument> PatternDefinitions(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.PatternDefinitions = value;
@@ -310,6 +314,7 @@ public readonly partial struct RedactProcessorDescriptor
 	}
 
 	/// <include file="RedactProcessor.g.xml" path="doc/member[@key='ingest._types.RedactProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RedactProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -345,6 +350,7 @@ public readonly partial struct RedactProcessorDescriptor
 	}
 
 	/// <include file="RedactProcessor.g.xml" path="doc/member[@key='ingest._types.RedactProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RedactProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -352,9 +358,10 @@ public readonly partial struct RedactProcessorDescriptor
 	}
 
 	/// <include file="RedactProcessor.g.xml" path="doc/member[@key='ingest._types.RedactProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RedactProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.RedactProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -384,6 +391,7 @@ public readonly partial struct RedactProcessorDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RedactProcessorDescriptor PatternDefinitions(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.PatternDefinitions = value;

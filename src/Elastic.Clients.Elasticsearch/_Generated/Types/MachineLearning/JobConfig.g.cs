@@ -138,6 +138,7 @@ public readonly partial struct JobConfigDescriptor<TDocument>
 	}
 
 	/// <include file="JobConfig.g.xml" path="doc/member[@key='ml._types.JobConfig#analysis_limits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.JobConfigDescriptor<TDocument> AnalysisLimits(Elastic.Clients.Elasticsearch.MachineLearning.AnalysisLimits? value)
 	{
 		Instance.AnalysisLimits = value;
@@ -201,6 +202,7 @@ public readonly partial struct JobConfigDescriptor<TDocument>
 	}
 
 	/// <include file="JobConfig.g.xml" path="doc/member[@key='ml._types.JobConfig#datafeed_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.JobConfigDescriptor<TDocument> DatafeedConfig(Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfig? value)
 	{
 		Instance.DatafeedConfig = value;
@@ -236,9 +238,9 @@ public readonly partial struct JobConfigDescriptor<TDocument>
 	}
 
 	/// <include file="JobConfig.g.xml" path="doc/member[@key='ml._types.JobConfig#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.JobConfigDescriptor<TDocument> Groups(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.JobConfigDescriptor<TDocument> Groups(params string[]? values)
 	{
-		Instance.Groups = [.. values];
+		Instance.Groups = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -257,6 +259,7 @@ public readonly partial struct JobConfigDescriptor<TDocument>
 	}
 
 	/// <include file="JobConfig.g.xml" path="doc/member[@key='ml._types.JobConfig#model_plot_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.JobConfigDescriptor<TDocument> ModelPlotConfig(Elastic.Clients.Elasticsearch.MachineLearning.ModelPlotConfig? value)
 	{
 		Instance.ModelPlotConfig = value;
@@ -363,6 +366,7 @@ public readonly partial struct JobConfigDescriptor
 	}
 
 	/// <include file="JobConfig.g.xml" path="doc/member[@key='ml._types.JobConfig#analysis_limits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.JobConfigDescriptor AnalysisLimits(Elastic.Clients.Elasticsearch.MachineLearning.AnalysisLimits? value)
 	{
 		Instance.AnalysisLimits = value;
@@ -433,6 +437,7 @@ public readonly partial struct JobConfigDescriptor
 	}
 
 	/// <include file="JobConfig.g.xml" path="doc/member[@key='ml._types.JobConfig#datafeed_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.JobConfigDescriptor DatafeedConfig(Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfig? value)
 	{
 		Instance.DatafeedConfig = value;
@@ -475,9 +480,9 @@ public readonly partial struct JobConfigDescriptor
 	}
 
 	/// <include file="JobConfig.g.xml" path="doc/member[@key='ml._types.JobConfig#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.JobConfigDescriptor Groups(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.JobConfigDescriptor Groups(params string[]? values)
 	{
-		Instance.Groups = [.. values];
+		Instance.Groups = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -496,6 +501,7 @@ public readonly partial struct JobConfigDescriptor
 	}
 
 	/// <include file="JobConfig.g.xml" path="doc/member[@key='ml._types.JobConfig#model_plot_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.JobConfigDescriptor ModelPlotConfig(Elastic.Clients.Elasticsearch.MachineLearning.ModelPlotConfig? value)
 	{
 		Instance.ModelPlotConfig = value;

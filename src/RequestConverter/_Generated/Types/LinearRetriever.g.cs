@@ -36,7 +36,7 @@ public partial class LinearRetriever : RequestConverter.ICodeFormattable
 
 			if (Filter is not null)
 			{
-				writer.WriteFluentDescriptorParams("Filter", Filter, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.QueryDsl.Query>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Filter", Filter, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.QueryDsl.Query>"); w.Write("()"); });
 			}
 
 			if (MinScore is not null)
@@ -66,7 +66,7 @@ public partial class LinearRetriever : RequestConverter.ICodeFormattable
 
 			if (Retrievers is not null)
 			{
-				writer.WriteFluentDescriptorParams("Retrievers", Retrievers, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.InnerRetriever>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Retrievers", Retrievers, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.InnerRetriever>"); w.Write("()"); });
 			}
 		}
 		else

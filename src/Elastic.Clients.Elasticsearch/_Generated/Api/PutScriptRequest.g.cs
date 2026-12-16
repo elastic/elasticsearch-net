@@ -217,6 +217,7 @@ public readonly partial struct PutScriptRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.PutScriptRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

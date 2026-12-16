@@ -122,6 +122,7 @@ public readonly partial struct KeywordPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.KeywordPropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -153,6 +154,7 @@ public readonly partial struct KeywordPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="KeywordProperty.g.xml" path="doc/member[@key='_types.mapping.KeywordProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.KeywordPropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -204,6 +206,7 @@ public readonly partial struct KeywordPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.KeywordPropertyDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -216,6 +219,7 @@ public readonly partial struct KeywordPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.KeywordPropertyDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -335,6 +339,7 @@ public readonly partial struct KeywordPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.KeywordPropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -372,6 +377,7 @@ public readonly partial struct KeywordPropertyDescriptor
 	}
 
 	/// <include file="KeywordProperty.g.xml" path="doc/member[@key='_types.mapping.KeywordProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.KeywordPropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -423,6 +429,7 @@ public readonly partial struct KeywordPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.KeywordPropertyDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -441,6 +448,7 @@ public readonly partial struct KeywordPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.KeywordPropertyDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

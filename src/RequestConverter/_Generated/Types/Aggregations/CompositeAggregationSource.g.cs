@@ -41,7 +41,7 @@ public partial class CompositeAggregationSource : RequestConverter.ICodeFormatta
 
 			if (Histogram is not null)
 			{
-				writer.WriteFluentDescriptorCall("Histogram", (w) => { Histogram.FormatCode(w); }, (w) => { Histogram.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Histogram", (w) => { Histogram.FormatCode(w); }, true);
 			}
 
 			if (Terms is not null)

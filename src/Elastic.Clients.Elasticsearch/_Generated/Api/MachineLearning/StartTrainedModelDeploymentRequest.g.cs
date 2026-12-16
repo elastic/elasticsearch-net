@@ -145,6 +145,7 @@ public readonly partial struct StartTrainedModelDeploymentRequestDescriptor
 	}
 
 	/// <include file="StartTrainedModelDeploymentRequest.g.xml" path="doc/member[@key='ml.start_trained_model_deployment.Request#cache_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.StartTrainedModelDeploymentRequestDescriptor CacheSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.CacheSize = value;
@@ -208,6 +209,7 @@ public readonly partial struct StartTrainedModelDeploymentRequestDescriptor
 	}
 
 	/// <include file="StartTrainedModelDeploymentRequest.g.xml" path="doc/member[@key='ml.start_trained_model_deployment.Request#adaptive_allocations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.StartTrainedModelDeploymentRequestDescriptor AdaptiveAllocations(Elastic.Clients.Elasticsearch.MachineLearning.AdaptiveAllocationsSettings? value)
 	{
 		Instance.AdaptiveAllocations = value;
@@ -264,6 +266,7 @@ public readonly partial struct StartTrainedModelDeploymentRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.StartTrainedModelDeploymentRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -110,9 +110,9 @@ public readonly partial struct GetRecoverySourcesRequestDescriptor
 	}
 
 	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#expression']/*"/>
-	public Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor Expression(params string[] values)
+	public Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor Expression(params string[]? values)
 	{
-		Instance.Expression = [.. values];
+		Instance.Expression = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -192,6 +192,7 @@ public readonly partial struct GetRecoverySourcesRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

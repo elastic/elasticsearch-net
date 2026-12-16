@@ -164,7 +164,7 @@ public partial class KnnEvalRequest : RequestConverter.IClientCallFormattable
 		}
 
 		{
-			writer.WriteFluentDescriptorParams("KnnSettings", KnnSettings, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Core.KnnEval.KnnEvalSettings>"); w.Write("()"); });
+			writer.WriteFluentDescriptorParams("KnnSettings", KnnSettings, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Core.KnnEval.KnnEvalSettings>"); w.Write("()"); });
 		}
 
 		{

@@ -207,6 +207,7 @@ public readonly partial struct FollowRequestDescriptor
 	}
 
 	/// <include file="FollowRequest.g.xml" path="doc/member[@key='ccr.follow.Request#max_read_request_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.FollowRequestDescriptor MaxReadRequestSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxReadRequestSize = value;
@@ -235,6 +236,7 @@ public readonly partial struct FollowRequestDescriptor
 	}
 
 	/// <include file="FollowRequest.g.xml" path="doc/member[@key='ccr.follow.Request#max_write_buffer_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.FollowRequestDescriptor MaxWriteBufferSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxWriteBufferSize = value;
@@ -256,6 +258,7 @@ public readonly partial struct FollowRequestDescriptor
 	}
 
 	/// <include file="FollowRequest.g.xml" path="doc/member[@key='ccr.follow.Request#max_write_request_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.FollowRequestDescriptor MaxWriteRequestSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxWriteRequestSize = value;
@@ -284,6 +287,7 @@ public readonly partial struct FollowRequestDescriptor
 	}
 
 	/// <include file="FollowRequest.g.xml" path="doc/member[@key='ccr.follow.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.FollowRequestDescriptor Settings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Settings = value;
@@ -354,6 +358,7 @@ public readonly partial struct FollowRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.FollowRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -453,6 +458,7 @@ public readonly partial struct FollowRequestDescriptor<TDocument>
 	}
 
 	/// <include file="FollowRequest.g.xml" path="doc/member[@key='ccr.follow.Request#max_read_request_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.FollowRequestDescriptor<TDocument> MaxReadRequestSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxReadRequestSize = value;
@@ -481,6 +487,7 @@ public readonly partial struct FollowRequestDescriptor<TDocument>
 	}
 
 	/// <include file="FollowRequest.g.xml" path="doc/member[@key='ccr.follow.Request#max_write_buffer_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.FollowRequestDescriptor<TDocument> MaxWriteBufferSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxWriteBufferSize = value;
@@ -502,6 +509,7 @@ public readonly partial struct FollowRequestDescriptor<TDocument>
 	}
 
 	/// <include file="FollowRequest.g.xml" path="doc/member[@key='ccr.follow.Request#max_write_request_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.FollowRequestDescriptor<TDocument> MaxWriteRequestSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxWriteRequestSize = value;
@@ -530,6 +538,7 @@ public readonly partial struct FollowRequestDescriptor<TDocument>
 	}
 
 	/// <include file="FollowRequest.g.xml" path="doc/member[@key='ccr.follow.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.FollowRequestDescriptor<TDocument> Settings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Settings = value;
@@ -593,6 +602,7 @@ public readonly partial struct FollowRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.FollowRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

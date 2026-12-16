@@ -93,9 +93,9 @@ public readonly partial struct GetBehavioralAnalyticsRequestDescriptor
 	}
 
 	/// <include file="GetBehavioralAnalyticsRequest.g.xml" path="doc/member[@key='search_application.get_behavioral_analytics.Request#name']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchApplication.GetBehavioralAnalyticsRequestDescriptor Name(params Elastic.Clients.Elasticsearch.Name[] values)
+	public Elastic.Clients.Elasticsearch.SearchApplication.GetBehavioralAnalyticsRequestDescriptor Name(params Elastic.Clients.Elasticsearch.Name[]? values)
 	{
-		Instance.Name = [.. values];
+		Instance.Name = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -147,6 +147,7 @@ public readonly partial struct GetBehavioralAnalyticsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchApplication.GetBehavioralAnalyticsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

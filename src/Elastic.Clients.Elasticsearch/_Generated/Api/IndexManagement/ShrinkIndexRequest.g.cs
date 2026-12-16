@@ -149,6 +149,7 @@ public readonly partial struct ShrinkIndexRequestDescriptor
 	}
 
 	/// <include file="ShrinkIndexRequest.g.xml" path="doc/member[@key='indices.shrink.Request#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.ShrinkIndexRequestDescriptor Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -225,6 +226,7 @@ public readonly partial struct ShrinkIndexRequestDescriptor
 	}
 
 	/// <include file="ShrinkIndexRequest.g.xml" path="doc/member[@key='indices.shrink.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.ShrinkIndexRequestDescriptor Settings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Settings = value;
@@ -295,6 +297,7 @@ public readonly partial struct ShrinkIndexRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.ShrinkIndexRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -370,6 +373,7 @@ public readonly partial struct ShrinkIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ShrinkIndexRequest.g.xml" path="doc/member[@key='indices.shrink.Request#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.ShrinkIndexRequestDescriptor<TDocument> Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -432,6 +436,7 @@ public readonly partial struct ShrinkIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ShrinkIndexRequest.g.xml" path="doc/member[@key='indices.shrink.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.ShrinkIndexRequestDescriptor<TDocument> Settings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Settings = value;
@@ -502,6 +507,7 @@ public readonly partial struct ShrinkIndexRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.ShrinkIndexRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

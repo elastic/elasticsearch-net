@@ -115,9 +115,9 @@ public readonly partial struct PutFilterRequestDescriptor
 	}
 
 	/// <include file="PutFilterRequest.g.xml" path="doc/member[@key='ml.put_filter.Request#items']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.PutFilterRequestDescriptor Items(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.PutFilterRequestDescriptor Items(params string[]? values)
 	{
-		Instance.Items = [.. values];
+		Instance.Items = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -164,6 +164,7 @@ public readonly partial struct PutFilterRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutFilterRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

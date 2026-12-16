@@ -78,9 +78,9 @@ public readonly partial struct TextClassificationInferenceUpdateOptionsDescripto
 	}
 
 	/// <include file="TextClassificationInferenceUpdateOptions.g.xml" path="doc/member[@key='ml._types.TextClassificationInferenceUpdateOptions#classification_labels']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.TextClassificationInferenceUpdateOptionsDescriptor ClassificationLabels(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.TextClassificationInferenceUpdateOptionsDescriptor ClassificationLabels(params string[]? values)
 	{
-		Instance.ClassificationLabels = [.. values];
+		Instance.ClassificationLabels = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -99,6 +99,7 @@ public readonly partial struct TextClassificationInferenceUpdateOptionsDescripto
 	}
 
 	/// <include file="TextClassificationInferenceUpdateOptions.g.xml" path="doc/member[@key='ml._types.TextClassificationInferenceUpdateOptions#tokenization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.TextClassificationInferenceUpdateOptionsDescriptor Tokenization(Elastic.Clients.Elasticsearch.MachineLearning.NlpTokenizationUpdateOptions? value)
 	{
 		Instance.Tokenization = value;

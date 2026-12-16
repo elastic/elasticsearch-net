@@ -137,9 +137,9 @@ public readonly partial struct SeriesRequestDescriptor
 	}
 
 	/// <include file="SeriesRequest.g.xml" path="doc/member[@key='prometheus.series.Request#match[]']/*"/>
-	public Elastic.Clients.Elasticsearch.Prometheus.SeriesRequestDescriptor Match(params string[] values)
+	public Elastic.Clients.Elasticsearch.Prometheus.SeriesRequestDescriptor Match(params string[]? values)
 	{
-		Instance.Match = [.. values];
+		Instance.Match = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -198,6 +198,7 @@ public readonly partial struct SeriesRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Prometheus.SeriesRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -265,9 +266,9 @@ public readonly partial struct SeriesRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SeriesRequest.g.xml" path="doc/member[@key='prometheus.series.Request#match[]']/*"/>
-	public Elastic.Clients.Elasticsearch.Prometheus.SeriesRequestDescriptor<TDocument> Match(params string[] values)
+	public Elastic.Clients.Elasticsearch.Prometheus.SeriesRequestDescriptor<TDocument> Match(params string[]? values)
 	{
-		Instance.Match = [.. values];
+		Instance.Match = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -326,6 +327,7 @@ public readonly partial struct SeriesRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Prometheus.SeriesRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -177,9 +177,9 @@ public readonly partial struct PutMappingRequestDescriptor
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -233,13 +233,14 @@ public readonly partial struct PutMappingRequestDescriptor
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#dynamic_date_formats']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor DynamicDateFormats(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor DynamicDateFormats(params string[]? values)
 	{
-		Instance.DynamicDateFormats = [.. values];
+		Instance.DynamicDateFormats = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#dynamic_templates']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor DynamicTemplates(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<string, Elastic.Clients.Elasticsearch.Mapping.DynamicTemplate>>? value)
 	{
 		Instance.DynamicTemplates = value;
@@ -289,6 +290,7 @@ public readonly partial struct PutMappingRequestDescriptor
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#_field_names']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor FieldNames(Elastic.Clients.Elasticsearch.Mapping.FieldNamesField? value)
 	{
 		Instance.FieldNames = value;
@@ -303,6 +305,7 @@ public readonly partial struct PutMappingRequestDescriptor
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -338,6 +341,7 @@ public readonly partial struct PutMappingRequestDescriptor
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#properties']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -359,6 +363,7 @@ public readonly partial struct PutMappingRequestDescriptor
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#_routing']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor Routing(Elastic.Clients.Elasticsearch.Mapping.RoutingField? value)
 	{
 		Instance.Routing = value;
@@ -373,6 +378,7 @@ public readonly partial struct PutMappingRequestDescriptor
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#runtime']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor Runtime(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.Runtime = value;
@@ -443,6 +449,7 @@ public readonly partial struct PutMappingRequestDescriptor
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor Source(Elastic.Clients.Elasticsearch.Mapping.SourceField? value)
 	{
 		Instance.Source = value;
@@ -506,6 +513,7 @@ public readonly partial struct PutMappingRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -566,9 +574,9 @@ public readonly partial struct PutMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -622,13 +630,14 @@ public readonly partial struct PutMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#dynamic_date_formats']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor<TDocument> DynamicDateFormats(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor<TDocument> DynamicDateFormats(params string[]? values)
 	{
-		Instance.DynamicDateFormats = [.. values];
+		Instance.DynamicDateFormats = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#dynamic_templates']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor<TDocument> DynamicTemplates(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<string, Elastic.Clients.Elasticsearch.Mapping.DynamicTemplate>>? value)
 	{
 		Instance.DynamicTemplates = value;
@@ -664,6 +673,7 @@ public readonly partial struct PutMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#_field_names']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor<TDocument> FieldNames(Elastic.Clients.Elasticsearch.Mapping.FieldNamesField? value)
 	{
 		Instance.FieldNames = value;
@@ -678,6 +688,7 @@ public readonly partial struct PutMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -713,6 +724,7 @@ public readonly partial struct PutMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#properties']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -727,6 +739,7 @@ public readonly partial struct PutMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#_routing']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor<TDocument> Routing(Elastic.Clients.Elasticsearch.Mapping.RoutingField? value)
 	{
 		Instance.Routing = value;
@@ -741,6 +754,7 @@ public readonly partial struct PutMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#runtime']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor<TDocument> Runtime(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.Runtime = value;
@@ -790,6 +804,7 @@ public readonly partial struct PutMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutMappingRequest.g.xml" path="doc/member[@key='indices.put_mapping.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.Mapping.SourceField? value)
 	{
 		Instance.Source = value;
@@ -853,6 +868,7 @@ public readonly partial struct PutMappingRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutMappingRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

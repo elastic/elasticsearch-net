@@ -87,7 +87,7 @@ public partial class UpdateJobRequest : RequestConverter.IClientCallFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(CustomSettings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(CustomSettings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			if (DailyModelSnapshotRetentionAfterDays is not null)
@@ -177,7 +177,7 @@ public partial class UpdateJobRequest : RequestConverter.IClientCallFormattable
 
 		if (AnalysisLimits is not null)
 		{
-			writer.WriteFluentDescriptorCall("AnalysisLimits", (w) => { AnalysisLimits.FormatCode(w); }, (w) => { AnalysisLimits.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("AnalysisLimits", (w) => { AnalysisLimits.FormatCode(w); }, true);
 		}
 
 		if (BackgroundPersistInterval is not null)
@@ -192,7 +192,7 @@ public partial class UpdateJobRequest : RequestConverter.IClientCallFormattable
 
 		if (CustomSettings is not null)
 		{
-			writer.WriteFluentCall("CustomSettings", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(CustomSettings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+			writer.WriteFluentCall("CustomSettings", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(CustomSettings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 		}
 
 		if (DailyModelSnapshotRetentionAfterDays is not null)
@@ -207,7 +207,7 @@ public partial class UpdateJobRequest : RequestConverter.IClientCallFormattable
 
 		if (Detectors is not null)
 		{
-			writer.WriteFluentDescriptorParams("Detectors", Detectors, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.MachineLearning.DetectorUpdate>"); w.Write("()"); });
+			writer.WriteFluentDescriptorParams("Detectors", Detectors, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.MachineLearning.DetectorUpdate>"); w.Write("()"); });
 		}
 
 		if (Groups is not null)

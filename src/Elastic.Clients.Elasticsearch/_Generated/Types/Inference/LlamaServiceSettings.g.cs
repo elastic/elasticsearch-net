@@ -95,6 +95,7 @@ public readonly partial struct LlamaServiceSettingsDescriptor
 	}
 
 	/// <include file="LlamaServiceSettings.g.xml" path="doc/member[@key='inference._types.LlamaServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.LlamaServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

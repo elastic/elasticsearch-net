@@ -105,6 +105,7 @@ public readonly partial struct InferenceProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#field_map']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor<TDocument> FieldMap(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, object>? value)
 	{
 		Instance.FieldMap = value;
@@ -140,6 +141,7 @@ public readonly partial struct InferenceProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -175,6 +177,7 @@ public readonly partial struct InferenceProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#inference_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor<TDocument> InferenceConfig(Elastic.Clients.Elasticsearch.Ingest.InferenceConfig? value)
 	{
 		Instance.InferenceConfig = value;
@@ -189,6 +192,7 @@ public readonly partial struct InferenceProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#input_output']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor<TDocument> InputOutput(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.InputConfig>? value)
 	{
 		Instance.InputOutput = value;
@@ -196,9 +200,10 @@ public readonly partial struct InferenceProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#input_output']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor<TDocument> InputOutput(params Elastic.Clients.Elasticsearch.Ingest.InputConfig[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor<TDocument> InputOutput(params Elastic.Clients.Elasticsearch.Ingest.InputConfig[]? values)
 	{
-		Instance.InputOutput = [.. values];
+		Instance.InputOutput = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -223,6 +228,7 @@ public readonly partial struct InferenceProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -230,9 +236,10 @@ public readonly partial struct InferenceProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -307,6 +314,7 @@ public readonly partial struct InferenceProcessorDescriptor
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#field_map']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor FieldMap(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, object>? value)
 	{
 		Instance.FieldMap = value;
@@ -349,6 +357,7 @@ public readonly partial struct InferenceProcessorDescriptor
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -384,6 +393,7 @@ public readonly partial struct InferenceProcessorDescriptor
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#inference_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor InferenceConfig(Elastic.Clients.Elasticsearch.Ingest.InferenceConfig? value)
 	{
 		Instance.InferenceConfig = value;
@@ -405,6 +415,7 @@ public readonly partial struct InferenceProcessorDescriptor
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#input_output']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor InputOutput(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.InputConfig>? value)
 	{
 		Instance.InputOutput = value;
@@ -412,9 +423,10 @@ public readonly partial struct InferenceProcessorDescriptor
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#input_output']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor InputOutput(params Elastic.Clients.Elasticsearch.Ingest.InputConfig[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor InputOutput(params Elastic.Clients.Elasticsearch.Ingest.InputConfig[]? values)
 	{
-		Instance.InputOutput = [.. values];
+		Instance.InputOutput = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -439,6 +451,7 @@ public readonly partial struct InferenceProcessorDescriptor
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -446,9 +459,10 @@ public readonly partial struct InferenceProcessorDescriptor
 	}
 
 	/// <include file="InferenceProcessor.g.xml" path="doc/member[@key='ingest._types.InferenceProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.InferenceProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

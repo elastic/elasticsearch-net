@@ -165,9 +165,9 @@ public readonly partial struct HealthRequestDescriptor
 	}
 
 	/// <include file="HealthRequest.g.xml" path="doc/member[@key='cluster.health.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.Cluster.HealthRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.Cluster.HealthRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -289,6 +289,7 @@ public readonly partial struct HealthRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Cluster.HealthRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -342,9 +343,9 @@ public readonly partial struct HealthRequestDescriptor<TDocument>
 	}
 
 	/// <include file="HealthRequest.g.xml" path="doc/member[@key='cluster.health.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.Cluster.HealthRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.Cluster.HealthRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -466,6 +467,7 @@ public readonly partial struct HealthRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Cluster.HealthRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

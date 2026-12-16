@@ -36,7 +36,7 @@ public partial class GlobalPrivilege : RequestConverter.ICodeFormattable
 
 			if (DataSource is not null)
 			{
-				writer.WriteFluentDescriptorParams("DataSource", DataSource, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.DataSourcePrivileges>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("DataSource", DataSource, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.DataSourcePrivileges>"); w.Write("()"); });
 			}
 
 			if (Profile is not null)

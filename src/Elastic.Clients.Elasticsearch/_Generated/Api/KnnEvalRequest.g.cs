@@ -162,9 +162,9 @@ public readonly partial struct KnnEvalRequestDescriptor
 	}
 
 	/// <include file="KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -190,6 +190,7 @@ public readonly partial struct KnnEvalRequestDescriptor
 	}
 
 	/// <include file="KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request#baseline']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor Baseline(Elastic.Clients.Elasticsearch.Core.KnnEval.KnnEvalSettings? value)
 	{
 		Instance.Baseline = value;
@@ -315,6 +316,7 @@ public readonly partial struct KnnEvalRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -379,9 +381,9 @@ public readonly partial struct KnnEvalRequestDescriptor<TDocument>
 	}
 
 	/// <include file="KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -407,6 +409,7 @@ public readonly partial struct KnnEvalRequestDescriptor<TDocument>
 	}
 
 	/// <include file="KnnEvalRequest.g.xml" path="doc/member[@key='_global.knn_eval.Request#baseline']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument> Baseline(Elastic.Clients.Elasticsearch.Core.KnnEval.KnnEvalSettings? value)
 	{
 		Instance.Baseline = value;
@@ -532,6 +535,7 @@ public readonly partial struct KnnEvalRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.KnnEvalRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

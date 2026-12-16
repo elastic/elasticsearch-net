@@ -23,35 +23,74 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.MachineLearning;
 
-public partial class DeleteForecastRequest : RequestConverter.ICodeFormattable
+public partial class DeleteForecastRequest : RequestConverter.IClientCallFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		using var _objectInitializer = writer.ForceObjectInitializer();
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.MachineLearning.DeleteForecastRequest", false);
+		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
+		{
+			writer.Write("new ");
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.MachineLearning.DeleteForecastRequestDescriptor");
+			writer.Write("(");
+			FormatDescriptorHeadArguments(writer);
+			writer.Write(")");
+			FormatDescriptorChain(writer);
+		}
+		else
+		{
+			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.MachineLearning.DeleteForecastRequest", false);
+			if (ForecastId is not null)
+			{
+				initializer.Property("ForecastId");
+				ForecastId.FormatCode(writer);
+			}
+
+			{
+				initializer.Property("JobId");
+				JobId.FormatCode(writer);
+			}
+
+			if (AllowNoForecasts is not null)
+			{
+				initializer.Property("AllowNoForecasts");
+				writer.WriteValue(AllowNoForecasts.Value);
+			}
+
+			if (Timeout is not null)
+			{
+				initializer.Property("Timeout");
+				Timeout.FormatCode(writer);
+			}
+
+			initializer.Dispose();
+		}
+	}
+
+	public void FormatDescriptorHeadArguments(RequestConverter.CodeWriter writer)
+	{
+		writer.WriteInlineArgumentLabel("jobId");
+		{
+			using var _oi = writer.ForceObjectInitializer();
+			JobId.FormatCode(writer);
+		}
+	}
+
+	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
+	{
+		using var _chainIndent = writer.Indent();
 		if (ForecastId is not null)
 		{
-			initializer.Property("ForecastId");
-			ForecastId.FormatCode(writer);
-		}
-
-		{
-			initializer.Property("JobId");
-			JobId.FormatCode(writer);
+			writer.WriteFluentCall("ForecastId", (w) => { ForecastId.FormatCode(w); });
 		}
 
 		if (AllowNoForecasts is not null)
 		{
-			initializer.Property("AllowNoForecasts");
-			writer.WriteValue(AllowNoForecasts.Value);
+			writer.WriteFluentCall("AllowNoForecasts", (w) => { w.WriteValue(AllowNoForecasts.Value); });
 		}
 
 		if (Timeout is not null)
 		{
-			initializer.Property("Timeout");
-			Timeout.FormatCode(writer);
+			writer.WriteFluentCall("Timeout", (w) => { Timeout.FormatCode(w); });
 		}
-
-		initializer.Dispose();
 	}
 }

@@ -30,7 +30,7 @@ public partial class SharedFileSystemRepository : RequestConverter.ICodeFormatta
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
 			{
-				writer.WriteFluentDescriptorCall("Settings", (w) => { Settings.FormatCode(w); }, (w) => { Settings.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Settings", (w) => { Settings.FormatCode(w); }, true);
 			}
 
 			if (Uuid is not null)

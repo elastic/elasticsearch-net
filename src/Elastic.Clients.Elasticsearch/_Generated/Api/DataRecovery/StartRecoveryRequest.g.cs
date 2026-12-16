@@ -109,6 +109,7 @@ public readonly partial struct StartRecoveryRequestDescriptor
 	}
 
 	/// <include file="StartRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.start_recovery.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -151,6 +152,7 @@ public readonly partial struct StartRecoveryRequestDescriptor
 	}
 
 	/// <include file="StartRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.start_recovery.Request#rename_strategy']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor RenameStrategy(Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategy? value)
 	{
 		Instance.RenameStrategy = value;
@@ -228,6 +230,7 @@ public readonly partial struct StartRecoveryRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -33,6 +33,7 @@ public partial class MultiGetRequest : RequestConverter.IClientCallFormattable
 			{
 				writer.Write("new ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.MultiGetRequestDescriptor<TDocument>");
+				writer.ChainDescriptorHasDocumentType = true;
 			}
 			else
 			{
@@ -137,6 +138,11 @@ public partial class MultiGetRequest : RequestConverter.IClientCallFormattable
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
+		if (Index is null && writer.ChainDescriptorHasDocumentType)
+		{
+			writer.WriteFluentCall("Index", (w) => { w.Write("null"); });
+		}
+
 		if (Index is not null)
 		{
 			writer.WriteFluentCall("Index", (w) => { Index.FormatCode(w); });
@@ -194,7 +200,7 @@ public partial class MultiGetRequest : RequestConverter.IClientCallFormattable
 
 		if (Docs is not null)
 		{
-			writer.WriteFluentDescriptorParams("Docs", Docs, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Core.MGet.MultiGetOperation>"); w.Write("()"); });
+			writer.WriteFluentDescriptorParams("Docs", Docs, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Core.MGet.MultiGetOperation>"); w.Write("()"); });
 		}
 
 		if (Ids is not null)

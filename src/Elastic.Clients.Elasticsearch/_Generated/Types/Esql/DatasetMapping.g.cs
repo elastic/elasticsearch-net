@@ -77,6 +77,7 @@ public readonly partial struct DatasetMappingDescriptor
 	}
 
 	/// <include file="DatasetMapping.g.xml" path="doc/member[@key='esql._types.DatasetMapping#_id']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Esql.DatasetMappingDescriptor Id(Elastic.Clients.Elasticsearch.Esql.IdPath? value)
 	{
 		Instance.Id = value;
@@ -91,6 +92,7 @@ public readonly partial struct DatasetMappingDescriptor
 	}
 
 	/// <include file="DatasetMapping.g.xml" path="doc/member[@key='esql._types.DatasetMapping#properties']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Esql.DatasetMappingDescriptor Properties(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Esql.DatasetFieldMapping>? value)
 	{
 		Instance.Properties = value;

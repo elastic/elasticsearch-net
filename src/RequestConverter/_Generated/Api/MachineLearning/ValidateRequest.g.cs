@@ -116,7 +116,7 @@ public partial class ValidateRequest : RequestConverter.IClientCallFormattable
 		using var _chainIndent = writer.Indent();
 		if (AnalysisConfig is not null)
 		{
-			writer.WriteFluentDescriptorCall("AnalysisConfig", (w) => { AnalysisConfig.FormatCode(w); }, (w) => { AnalysisConfig.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("AnalysisConfig", (w) => { AnalysisConfig.FormatCode(w); }, true);
 		}
 
 		if (AnalysisLimits is not null)

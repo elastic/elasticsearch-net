@@ -158,9 +158,9 @@ public readonly partial struct CreateSnapshotRequestDescriptor
 	}
 
 	/// <include file="CreateSnapshotRequest.g.xml" path="doc/member[@key='snapshot.create.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.Snapshot.CreateSnapshotRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.Snapshot.CreateSnapshotRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -172,9 +172,9 @@ public readonly partial struct CreateSnapshotRequestDescriptor
 	}
 
 	/// <include file="CreateSnapshotRequest.g.xml" path="doc/member[@key='snapshot.create.Request#feature_states']/*"/>
-	public Elastic.Clients.Elasticsearch.Snapshot.CreateSnapshotRequestDescriptor FeatureStates(params string[] values)
+	public Elastic.Clients.Elasticsearch.Snapshot.CreateSnapshotRequestDescriptor FeatureStates(params string[]? values)
 	{
-		Instance.FeatureStates = [.. values];
+		Instance.FeatureStates = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -200,6 +200,7 @@ public readonly partial struct CreateSnapshotRequestDescriptor
 	}
 
 	/// <include file="CreateSnapshotRequest.g.xml" path="doc/member[@key='snapshot.create.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.CreateSnapshotRequestDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -277,6 +278,7 @@ public readonly partial struct CreateSnapshotRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.CreateSnapshotRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

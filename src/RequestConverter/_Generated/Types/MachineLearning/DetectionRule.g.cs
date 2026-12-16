@@ -36,12 +36,12 @@ public partial class DetectionRule : RequestConverter.ICodeFormattable
 
 			if (Conditions is not null)
 			{
-				writer.WriteFluentDescriptorParams("Conditions", Conditions, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.MachineLearning.RuleCondition>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Conditions", Conditions, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.MachineLearning.RuleCondition>"); w.Write("()"); });
 			}
 
 			if (Scope is not null)
 			{
-				writer.WriteFluentDescriptorCall("Scope", (w) => { w.WriteFluentDictionaryAdds("Add", Scope, (w, kvp) => { kvp.Key.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+				writer.WriteFluentDescriptorCall("Scope", (w) => { w.WriteFluentDictionaryAdds("Add", Scope, (w, kvp) => { kvp.Key.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 			}
 		}
 		else
@@ -69,7 +69,7 @@ public partial class DetectionRule : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.MachineLearning.FilterRef");
 				writer.Write(">()");
-				writer.WriteBlockList(Scope, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(Scope, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			initializer.Dispose();

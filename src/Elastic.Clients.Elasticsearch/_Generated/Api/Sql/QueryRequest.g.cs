@@ -182,6 +182,7 @@ public readonly partial struct QueryRequestDescriptor
 	}
 
 	/// <include file="QueryRequest.g.xml" path="doc/member[@key='sql.query.Request#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Sql.QueryRequestDescriptor Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;
@@ -238,9 +239,9 @@ public readonly partial struct QueryRequestDescriptor
 	}
 
 	/// <include file="QueryRequest.g.xml" path="doc/member[@key='sql.query.Request#params']/*"/>
-	public Elastic.Clients.Elasticsearch.Sql.QueryRequestDescriptor Params(params object[] values)
+	public Elastic.Clients.Elasticsearch.Sql.QueryRequestDescriptor Params(params object[]? values)
 	{
-		Instance.Params = [.. values];
+		Instance.Params = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -266,6 +267,7 @@ public readonly partial struct QueryRequestDescriptor
 	}
 
 	/// <include file="QueryRequest.g.xml" path="doc/member[@key='sql.query.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Sql.QueryRequestDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -397,6 +399,7 @@ public readonly partial struct QueryRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Sql.QueryRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -480,6 +483,7 @@ public readonly partial struct QueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="QueryRequest.g.xml" path="doc/member[@key='sql.query.Request#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Sql.QueryRequestDescriptor<TDocument> Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;
@@ -529,9 +533,9 @@ public readonly partial struct QueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="QueryRequest.g.xml" path="doc/member[@key='sql.query.Request#params']/*"/>
-	public Elastic.Clients.Elasticsearch.Sql.QueryRequestDescriptor<TDocument> Params(params object[] values)
+	public Elastic.Clients.Elasticsearch.Sql.QueryRequestDescriptor<TDocument> Params(params object[]? values)
 	{
-		Instance.Params = [.. values];
+		Instance.Params = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -557,6 +561,7 @@ public readonly partial struct QueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="QueryRequest.g.xml" path="doc/member[@key='sql.query.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Sql.QueryRequestDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -667,6 +672,7 @@ public readonly partial struct QueryRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Sql.QueryRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

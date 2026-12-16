@@ -125,6 +125,7 @@ public readonly partial struct DenseVectorQueryDescriptor<TDocument>
 	}
 
 	/// <include file="DenseVectorQuery.g.xml" path="doc/member[@key='_types.query_dsl.DenseVectorQuery#query_vector_builder']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQueryDescriptor<TDocument> QueryVectorBuilder(Elastic.Clients.Elasticsearch.QueryVectorBuilder? value)
 	{
 		Instance.QueryVectorBuilder = value;
@@ -216,6 +217,7 @@ public readonly partial struct DenseVectorQueryDescriptor
 	}
 
 	/// <include file="DenseVectorQuery.g.xml" path="doc/member[@key='_types.query_dsl.DenseVectorQuery#query_vector_builder']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.DenseVectorQueryDescriptor QueryVectorBuilder(Elastic.Clients.Elasticsearch.QueryVectorBuilder? value)
 	{
 		Instance.QueryVectorBuilder = value;

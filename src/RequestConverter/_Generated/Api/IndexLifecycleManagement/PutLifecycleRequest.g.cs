@@ -90,7 +90,7 @@ public partial class PutLifecycleRequest : RequestConverter.IClientCallFormattab
 
 		if (Policy is not null)
 		{
-			writer.WriteFluentDescriptorCall("Policy", (w) => { Policy.FormatCode(w); }, (w) => { Policy.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Policy", (w) => { Policy.FormatCode(w); }, true);
 		}
 	}
 }

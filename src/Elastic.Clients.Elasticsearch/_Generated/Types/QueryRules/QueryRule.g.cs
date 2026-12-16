@@ -51,6 +51,8 @@ public sealed partial class QueryRule
 
 	/// <include file="QueryRule.g.xml" path="doc/member[@key='query_rules._types.QueryRule#criteria']/*"/>
 	public required System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryRules.QueryRuleCriteria> Criteria { get; set; }
+
+	/// <include file="QueryRule.g.xml" path="doc/member[@key='query_rules._types.QueryRule#priority']/*"/>
 	public int? Priority { get; set; }
 
 	/// <include file="QueryRule.g.xml" path="doc/member[@key='query_rules._types.QueryRule#rule_id']/*"/>
@@ -128,6 +130,7 @@ public readonly partial struct QueryRuleDescriptor
 		return this;
 	}
 
+	/// <include file="QueryRule.g.xml" path="doc/member[@key='query_rules._types.QueryRule#priority']/*"/>
 	public Elastic.Clients.Elasticsearch.QueryRules.QueryRuleDescriptor Priority(int? value)
 	{
 		Instance.Priority = value;

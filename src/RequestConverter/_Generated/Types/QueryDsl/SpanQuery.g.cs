@@ -31,52 +31,52 @@ public partial class SpanQuery : RequestConverter.ICodeFormattable
 		{
 			if (SpanContaining is not null)
 			{
-				writer.WriteFluentDescriptorCall("SpanContaining", (w) => { SpanContaining.FormatCode(w); }, (w) => { SpanContaining.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SpanContaining", (w) => { SpanContaining.FormatCode(w); }, true);
 			}
 
 			if (SpanFieldMasking is not null)
 			{
-				writer.WriteFluentDescriptorCall("SpanFieldMasking", (w) => { SpanFieldMasking.FormatCode(w); }, (w) => { SpanFieldMasking.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SpanFieldMasking", (w) => { SpanFieldMasking.FormatCode(w); }, true);
 			}
 
 			if (SpanFirst is not null)
 			{
-				writer.WriteFluentDescriptorCall("SpanFirst", (w) => { SpanFirst.FormatCode(w); }, (w) => { SpanFirst.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SpanFirst", (w) => { SpanFirst.FormatCode(w); }, true);
 			}
 
 			if (SpanGap is not null)
 			{
-				writer.WriteFluentCall("SpanGap", (w) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field,int>"); SpanGap.Value.Key.FormatCode(w); w.Write(", "); w.WriteValue(SpanGap.Value.Value); w.Write(")"); });
+				writer.WriteFluentCall("SpanGap", (w) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field,int>"); SpanGap.Value.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(SpanGap.Value.Value, (w, v) => { w.WriteValue(v); }); w.Write(")"); });
 			}
 
 			if (SpanMulti is not null)
 			{
-				writer.WriteFluentDescriptorCall("SpanMulti", (w) => { SpanMulti.FormatCode(w); }, (w) => { SpanMulti.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SpanMulti", (w) => { SpanMulti.FormatCode(w); }, true);
 			}
 
 			if (SpanNear is not null)
 			{
-				writer.WriteFluentDescriptorCall("SpanNear", (w) => { SpanNear.FormatCode(w); }, (w) => { SpanNear.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SpanNear", (w) => { SpanNear.FormatCode(w); }, true);
 			}
 
 			if (SpanNot is not null)
 			{
-				writer.WriteFluentDescriptorCall("SpanNot", (w) => { SpanNot.FormatCode(w); }, (w) => { SpanNot.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SpanNot", (w) => { SpanNot.FormatCode(w); }, true);
 			}
 
 			if (SpanOr is not null)
 			{
-				writer.WriteFluentDescriptorCall("SpanOr", (w) => { SpanOr.FormatCode(w); }, (w) => { SpanOr.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SpanOr", (w) => { SpanOr.FormatCode(w); }, true);
 			}
 
 			if (SpanTerm is not null)
 			{
-				writer.WriteFluentDescriptorCall("SpanTerm", (w) => { SpanTerm.FormatCode(w); }, (w) => { SpanTerm.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SpanTerm", (w) => { SpanTerm.FormatCode(w); }, true);
 			}
 
 			if (SpanWithin is not null)
 			{
-				writer.WriteFluentDescriptorCall("SpanWithin", (w) => { SpanWithin.FormatCode(w); }, (w) => { SpanWithin.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SpanWithin", (w) => { SpanWithin.FormatCode(w); }, true);
 			}
 		}
 		else
@@ -106,7 +106,7 @@ public partial class SpanQuery : RequestConverter.ICodeFormattable
 				writer.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field,int>");
 				SpanGap.Value.Key.FormatCode(writer);
 				writer.Write(", ");
-				writer.WriteValue(SpanGap.Value.Value);
+				writer.WriteNullOr(SpanGap.Value.Value, (w, v) => { w.WriteValue(v); });
 				writer.Write(")");
 			}
 

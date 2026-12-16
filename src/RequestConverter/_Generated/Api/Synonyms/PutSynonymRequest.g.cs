@@ -88,7 +88,7 @@ public partial class PutSynonymRequest : RequestConverter.IClientCallFormattable
 		}
 
 		{
-			writer.WriteFluentDescriptorParams("SynonymsSet", SynonymsSet, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Synonyms.SynonymRule>"); w.Write("()"); });
+			writer.WriteFluentDescriptorParams("SynonymsSet", SynonymsSet, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Synonyms.SynonymRule>"); w.Write("()"); });
 		}
 	}
 }

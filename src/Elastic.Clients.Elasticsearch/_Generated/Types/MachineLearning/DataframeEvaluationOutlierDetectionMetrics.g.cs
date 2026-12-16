@@ -71,6 +71,7 @@ public readonly partial struct DataframeEvaluationOutlierDetectionMetricsDescrip
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationOutlierDetectionMetrics(Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationOutlierDetectionMetricsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="DataframeEvaluationOutlierDetectionMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationOutlierDetectionMetrics#auc_roc']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationOutlierDetectionMetricsDescriptor AucRoc(Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationMetricsAucRoc? value)
 	{
 		Instance.AucRoc = value;
@@ -92,6 +93,7 @@ public readonly partial struct DataframeEvaluationOutlierDetectionMetricsDescrip
 	}
 
 	/// <include file="DataframeEvaluationOutlierDetectionMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationOutlierDetectionMetrics#confusion_matrix']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationOutlierDetectionMetricsDescriptor ConfusionMatrix(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.ConfusionMatrix = value;
@@ -120,6 +122,7 @@ public readonly partial struct DataframeEvaluationOutlierDetectionMetricsDescrip
 	}
 
 	/// <include file="DataframeEvaluationOutlierDetectionMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationOutlierDetectionMetrics#precision']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationOutlierDetectionMetricsDescriptor Precision(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Precision = value;
@@ -148,6 +151,7 @@ public readonly partial struct DataframeEvaluationOutlierDetectionMetricsDescrip
 	}
 
 	/// <include file="DataframeEvaluationOutlierDetectionMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationOutlierDetectionMetrics#recall']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationOutlierDetectionMetricsDescriptor Recall(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Recall = value;

@@ -32,7 +32,7 @@ public sealed partial class CategorizeTextAnalyzerConverter : System.Text.Json.S
 		{
 			1 => new Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer(reader.ReadValue<string>(options, null)),
 			2 => new Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer(reader.ReadValue<Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzer>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer)}'.")
 		};
 	}
 

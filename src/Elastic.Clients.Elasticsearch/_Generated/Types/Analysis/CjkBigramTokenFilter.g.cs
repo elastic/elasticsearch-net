@@ -76,9 +76,9 @@ public readonly partial struct CjkBigramTokenFilterDescriptor
 	}
 
 	/// <include file="CjkBigramTokenFilter.g.xml" path="doc/member[@key='_types.analysis.CjkBigramTokenFilter#ignored_scripts']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.CjkBigramTokenFilterDescriptor IgnoredScripts(params Elastic.Clients.Elasticsearch.Analysis.CjkBigramIgnoredScript[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.CjkBigramTokenFilterDescriptor IgnoredScripts(params Elastic.Clients.Elasticsearch.Analysis.CjkBigramIgnoredScript[]? values)
 	{
-		Instance.IgnoredScripts = [.. values];
+		Instance.IgnoredScripts = values is null ? null : [.. values];
 		return this;
 	}
 

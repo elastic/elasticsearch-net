@@ -47,7 +47,7 @@ public partial class FieldTypesMappings : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("int");
 			writer.Write(">()");
-			writer.WriteBlockList(SourceModes, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(SourceModes, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); }); w.Write(" }"); });
 		}
 
 		if (TotalDeduplicatedFieldCount is not null)

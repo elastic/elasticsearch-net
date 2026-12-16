@@ -32,7 +32,7 @@ public sealed partial class SlicesConverter : System.Text.Json.Serialization.Jso
 		{
 			1 => new Elastic.Clients.Elasticsearch.Slices(reader.ReadValue<int>(options, null)),
 			2 => new Elastic.Clients.Elasticsearch.Slices(reader.ReadValue<Elastic.Clients.Elasticsearch.SlicesCalculation>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Slices)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Slices)}'.")
 		};
 	}
 

@@ -73,7 +73,7 @@ public partial class PutJobRequest : RequestConverter.IClientCallFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("System.Collections.Generic.ICollection<string>");
 				writer.Write(">()");
-				writer.WriteBlockList(Headers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteInlineList(kvp.Value, (w, item) => { w.WriteString(item); }); w.Write(" }"); });
+				writer.WriteBlockList(Headers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteInlineList(v, (w, item) => { w.WriteString(item); }); }); w.Write(" }"); });
 			}
 
 			{
@@ -124,12 +124,12 @@ public partial class PutJobRequest : RequestConverter.IClientCallFormattable
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("Groups", (w) => { Groups.FormatCode(w); }, (w) => { Groups.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Groups", (w) => { Groups.FormatCode(w); }, true);
 		}
 
 		if (Headers is not null)
 		{
-			writer.WriteFluentCall("Headers", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("System.Collections.Generic.ICollection<string>"); w.Write(">()"); w.WriteBlockList(Headers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteInlineList(kvp.Value, (w, item) => { w.WriteString(item); }); w.Write(" }"); }); });
+			writer.WriteFluentCall("Headers", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("System.Collections.Generic.ICollection<string>"); w.Write(">()"); w.WriteBlockList(Headers, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteInlineList(v, (w, item) => { w.WriteString(item); }); }); w.Write(" }"); }); });
 		}
 
 		{
@@ -138,7 +138,7 @@ public partial class PutJobRequest : RequestConverter.IClientCallFormattable
 
 		if (Metrics is not null)
 		{
-			writer.WriteFluentDescriptorParams("Metrics", Metrics, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Rollup.FieldMetric>"); w.Write("()"); });
+			writer.WriteFluentDescriptorParams("Metrics", Metrics, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Rollup.FieldMetric>"); w.Write("()"); });
 		}
 
 		{

@@ -188,13 +188,14 @@ public readonly partial struct SimulateTemplateRequestDescriptor
 	}
 
 	/// <include file="SimulateTemplateRequest.g.xml" path="doc/member[@key='indices.simulate_template.Request#composed_of']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor ComposedOf(params Elastic.Clients.Elasticsearch.Name[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor ComposedOf(params Elastic.Clients.Elasticsearch.Name[]? values)
 	{
-		Instance.ComposedOf = [.. values];
+		Instance.ComposedOf = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="SimulateTemplateRequest.g.xml" path="doc/member[@key='indices.simulate_template.Request#data_stream']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor DataStream(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamVisibility? value)
 	{
 		Instance.DataStream = value;
@@ -230,9 +231,9 @@ public readonly partial struct SimulateTemplateRequestDescriptor
 	}
 
 	/// <include file="SimulateTemplateRequest.g.xml" path="doc/member[@key='indices.simulate_template.Request#ignore_missing_component_templates']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor IgnoreMissingComponentTemplates(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor IgnoreMissingComponentTemplates(params string[]? values)
 	{
-		Instance.IgnoreMissingComponentTemplates = [.. values];
+		Instance.IgnoreMissingComponentTemplates = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -244,6 +245,7 @@ public readonly partial struct SimulateTemplateRequestDescriptor
 	}
 
 	/// <include file="SimulateTemplateRequest.g.xml" path="doc/member[@key='indices.simulate_template.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -279,6 +281,7 @@ public readonly partial struct SimulateTemplateRequestDescriptor
 	}
 
 	/// <include file="SimulateTemplateRequest.g.xml" path="doc/member[@key='indices.simulate_template.Request#template']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor Template(Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMapping? value)
 	{
 		Instance.Template = value;
@@ -361,6 +364,7 @@ public readonly partial struct SimulateTemplateRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -449,13 +453,14 @@ public readonly partial struct SimulateTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SimulateTemplateRequest.g.xml" path="doc/member[@key='indices.simulate_template.Request#composed_of']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor<TDocument> ComposedOf(params Elastic.Clients.Elasticsearch.Name[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor<TDocument> ComposedOf(params Elastic.Clients.Elasticsearch.Name[]? values)
 	{
-		Instance.ComposedOf = [.. values];
+		Instance.ComposedOf = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="SimulateTemplateRequest.g.xml" path="doc/member[@key='indices.simulate_template.Request#data_stream']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor<TDocument> DataStream(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamVisibility? value)
 	{
 		Instance.DataStream = value;
@@ -491,9 +496,9 @@ public readonly partial struct SimulateTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SimulateTemplateRequest.g.xml" path="doc/member[@key='indices.simulate_template.Request#ignore_missing_component_templates']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor<TDocument> IgnoreMissingComponentTemplates(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor<TDocument> IgnoreMissingComponentTemplates(params string[]? values)
 	{
-		Instance.IgnoreMissingComponentTemplates = [.. values];
+		Instance.IgnoreMissingComponentTemplates = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -505,6 +510,7 @@ public readonly partial struct SimulateTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SimulateTemplateRequest.g.xml" path="doc/member[@key='indices.simulate_template.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -540,6 +546,7 @@ public readonly partial struct SimulateTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SimulateTemplateRequest.g.xml" path="doc/member[@key='indices.simulate_template.Request#template']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor<TDocument> Template(Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMapping? value)
 	{
 		Instance.Template = value;
@@ -615,6 +622,7 @@ public readonly partial struct SimulateTemplateRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SimulateTemplateRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

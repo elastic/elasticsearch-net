@@ -175,6 +175,7 @@ public readonly partial struct PutPipelineRequestDescriptor
 	}
 
 	/// <include file="PutPipelineRequest.g.xml" path="doc/member[@key='ingest.put_pipeline.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -203,6 +204,7 @@ public readonly partial struct PutPipelineRequestDescriptor
 	}
 
 	/// <include file="PutPipelineRequest.g.xml" path="doc/member[@key='ingest.put_pipeline.Request#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -210,9 +212,10 @@ public readonly partial struct PutPipelineRequestDescriptor
 	}
 
 	/// <include file="PutPipelineRequest.g.xml" path="doc/member[@key='ingest.put_pipeline.Request#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -243,6 +246,7 @@ public readonly partial struct PutPipelineRequestDescriptor
 	}
 
 	/// <include file="PutPipelineRequest.g.xml" path="doc/member[@key='ingest.put_pipeline.Request#processors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor Processors(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.Processors = value;
@@ -250,9 +254,10 @@ public readonly partial struct PutPipelineRequestDescriptor
 	}
 
 	/// <include file="PutPipelineRequest.g.xml" path="doc/member[@key='ingest.put_pipeline.Request#processors']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor Processors(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor Processors(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.Processors = [.. values];
+		Instance.Processors = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -332,6 +337,7 @@ public readonly partial struct PutPipelineRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -421,6 +427,7 @@ public readonly partial struct PutPipelineRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutPipelineRequest.g.xml" path="doc/member[@key='ingest.put_pipeline.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -449,6 +456,7 @@ public readonly partial struct PutPipelineRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutPipelineRequest.g.xml" path="doc/member[@key='ingest.put_pipeline.Request#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -456,9 +464,10 @@ public readonly partial struct PutPipelineRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutPipelineRequest.g.xml" path="doc/member[@key='ingest.put_pipeline.Request#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -476,6 +485,7 @@ public readonly partial struct PutPipelineRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutPipelineRequest.g.xml" path="doc/member[@key='ingest.put_pipeline.Request#processors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor<TDocument> Processors(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.Processors = value;
@@ -483,9 +493,10 @@ public readonly partial struct PutPipelineRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutPipelineRequest.g.xml" path="doc/member[@key='ingest.put_pipeline.Request#processors']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor<TDocument> Processors(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor<TDocument> Processors(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.Processors = [.. values];
+		Instance.Processors = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -552,6 +563,7 @@ public readonly partial struct PutPipelineRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.PutPipelineRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

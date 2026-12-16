@@ -66,6 +66,7 @@ public readonly partial struct IndexRoutingAllocationDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocationDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocation instance) => new Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocationDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocation(Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocationDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocationDescriptor Disk(Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocationDisk? value)
 	{
 		Instance.Disk = value;
@@ -90,6 +91,7 @@ public readonly partial struct IndexRoutingAllocationDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocationDescriptor Include(Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocationInclude? value)
 	{
 		Instance.Include = value;
@@ -108,6 +110,7 @@ public readonly partial struct IndexRoutingAllocationDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocationDescriptor InitialRecovery(Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocationInitialRecovery? value)
 	{
 		Instance.InitialRecovery = value;
@@ -127,6 +130,7 @@ public readonly partial struct IndexRoutingAllocationDescriptor
 	}
 
 	/// <include file="IndexRoutingAllocation.g.xml" path="doc/member[@key='indices._types.IndexRoutingAllocation#require']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexRoutingAllocationDescriptor Require(System.Collections.Generic.IDictionary<string, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Require = value;

@@ -96,6 +96,9 @@ public sealed partial class Anomaly
 	/// <include file="Anomaly.g.xml" path="doc/member[@key='ml._types.Anomaly#job_id']/*"/>
 	public required string JobId { get; set; }
 
+	/// <include file="Anomaly.g.xml" path="doc/member[@key='ml._types.Anomaly#multi_bucket_impact']/*"/>
+	public double? MultiBucketImpact { get; set; }
+
 	/// <include file="Anomaly.g.xml" path="doc/member[@key='ml._types.Anomaly#over_field_name']/*"/>
 	public string? OverFieldName { get; set; }
 

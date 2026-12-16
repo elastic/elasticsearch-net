@@ -72,9 +72,9 @@ public readonly partial struct DataframeAnalysisAnalyzedFieldsDescriptor
 	}
 
 	/// <include file="DataframeAnalysisAnalyzedFields.g.xml" path="doc/member[@key='ml._types.DataframeAnalysisAnalyzedFields#excludes']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisAnalyzedFieldsDescriptor Excludes(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisAnalyzedFieldsDescriptor Excludes(params string[]? values)
 	{
-		Instance.Excludes = [.. values];
+		Instance.Excludes = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -86,9 +86,9 @@ public readonly partial struct DataframeAnalysisAnalyzedFieldsDescriptor
 	}
 
 	/// <include file="DataframeAnalysisAnalyzedFields.g.xml" path="doc/member[@key='ml._types.DataframeAnalysisAnalyzedFields#includes']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisAnalyzedFieldsDescriptor Includes(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeAnalysisAnalyzedFieldsDescriptor Includes(params string[]? values)
 	{
-		Instance.Includes = [.. values];
+		Instance.Includes = values is null ? null : [.. values];
 		return this;
 	}
 

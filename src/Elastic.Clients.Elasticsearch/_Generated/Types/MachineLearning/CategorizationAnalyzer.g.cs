@@ -35,8 +35,10 @@ public sealed partial class CategorizationAnalyzer : Elastic.Clients.Elasticsear
 	{
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzer(string value) => new Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzer(Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzerDefinition value) => new Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzer?(string? value) => value is null ? null : new Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzer?(Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzerDefinition? value) => value is null ? null : new Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzer(value);
 }
 
 public readonly partial struct CategorizationAnalyzerFactory

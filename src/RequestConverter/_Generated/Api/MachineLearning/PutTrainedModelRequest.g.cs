@@ -165,7 +165,7 @@ public partial class PutTrainedModelRequest : RequestConverter.IClientCallFormat
 
 		if (Definition is not null)
 		{
-			writer.WriteFluentDescriptorCall("Definition", (w) => { Definition.FormatCode(w); }, (w) => { Definition.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Definition", (w) => { Definition.FormatCode(w); }, true);
 		}
 
 		if (Description is not null)
@@ -175,12 +175,12 @@ public partial class PutTrainedModelRequest : RequestConverter.IClientCallFormat
 
 		if (InferenceConfig is not null)
 		{
-			writer.WriteFluentDescriptorCall("InferenceConfig", (w) => { InferenceConfig.FormatCode(w); }, (w) => { InferenceConfig.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("InferenceConfig", (w) => { InferenceConfig.FormatCode(w); }, true);
 		}
 
 		if (Input is not null)
 		{
-			writer.WriteFluentDescriptorCall("Input", (w) => { Input.FormatCode(w); }, (w) => { Input.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Input", (w) => { Input.FormatCode(w); }, true);
 		}
 
 		if (Metadata is not null)

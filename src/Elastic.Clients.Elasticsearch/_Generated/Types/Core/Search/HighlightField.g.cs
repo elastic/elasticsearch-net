@@ -174,6 +174,7 @@ public readonly partial struct HighlightFieldDescriptor<TDocument>
 	}
 
 	/// <include file="HighlightField.g.xml" path="doc/member[@key='_global.search._types.HighlightField#highlight_query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<TDocument> HighlightQuery(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.HighlightQuery = value;
@@ -226,6 +227,7 @@ public readonly partial struct HighlightFieldDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<TDocument> Options(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Options = value;
@@ -273,9 +275,9 @@ public readonly partial struct HighlightFieldDescriptor<TDocument>
 	}
 
 	/// <include file="HighlightField.g.xml" path="doc/member[@key='_global.search._types.HighlightField#post_tags']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<TDocument> PostTags(params string[] values)
+	public Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<TDocument> PostTags(params string[]? values)
 	{
-		Instance.PostTags = [.. values];
+		Instance.PostTags = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -287,9 +289,9 @@ public readonly partial struct HighlightFieldDescriptor<TDocument>
 	}
 
 	/// <include file="HighlightField.g.xml" path="doc/member[@key='_global.search._types.HighlightField#pre_tags']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<TDocument> PreTags(params string[] values)
+	public Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<TDocument> PreTags(params string[]? values)
 	{
-		Instance.PreTags = [.. values];
+		Instance.PreTags = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -408,6 +410,7 @@ public readonly partial struct HighlightFieldDescriptor
 	}
 
 	/// <include file="HighlightField.g.xml" path="doc/member[@key='_global.search._types.HighlightField#highlight_query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor HighlightQuery(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.HighlightQuery = value;
@@ -467,6 +470,7 @@ public readonly partial struct HighlightFieldDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor Options(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Options = value;
@@ -514,9 +518,9 @@ public readonly partial struct HighlightFieldDescriptor
 	}
 
 	/// <include file="HighlightField.g.xml" path="doc/member[@key='_global.search._types.HighlightField#post_tags']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor PostTags(params string[] values)
+	public Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor PostTags(params string[]? values)
 	{
-		Instance.PostTags = [.. values];
+		Instance.PostTags = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -528,9 +532,9 @@ public readonly partial struct HighlightFieldDescriptor
 	}
 
 	/// <include file="HighlightField.g.xml" path="doc/member[@key='_global.search._types.HighlightField#pre_tags']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor PreTags(params string[] values)
+	public Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor PreTags(params string[]? values)
 	{
-		Instance.PreTags = [.. values];
+		Instance.PreTags = values is null ? null : [.. values];
 		return this;
 	}
 

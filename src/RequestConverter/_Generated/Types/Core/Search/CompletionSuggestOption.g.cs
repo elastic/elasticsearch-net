@@ -44,7 +44,7 @@ public partial class CompletionSuggestOption<TDocument> : RequestConverter.ICode
 			writer.Write(", ");
 			writer.WriteTypeRef("System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.Core.Search.Context>");
 			writer.Write(">()");
-			writer.WriteBlockList(Contexts, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteInlineList(kvp.Value, (w, item) => { item.FormatCode(w); }); w.Write(" }"); });
+			writer.WriteBlockList(Contexts, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteInlineList(v, (w, item) => { item.FormatCode(w); }); }); w.Write(" }"); });
 		}
 
 		if (Fields is not null)
@@ -57,7 +57,7 @@ public partial class CompletionSuggestOption<TDocument> : RequestConverter.ICode
 			writer.Write(", ");
 			writer.WriteTypeRef("object");
 			writer.Write(">()");
-			writer.WriteBlockList(Fields, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Fields, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 		}
 
 		if (Id is not null)

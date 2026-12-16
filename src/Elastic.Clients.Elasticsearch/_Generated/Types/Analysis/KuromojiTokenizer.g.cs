@@ -128,9 +128,9 @@ public readonly partial struct KuromojiTokenizerDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizerDescriptor UserDictionaryRules(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizerDescriptor UserDictionaryRules(params string[]? values)
 	{
-		Instance.UserDictionaryRules = [.. values];
+		Instance.UserDictionaryRules = values is null ? null : [.. values];
 		return this;
 	}
 

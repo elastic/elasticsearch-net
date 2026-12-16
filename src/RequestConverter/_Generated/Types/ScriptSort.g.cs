@@ -36,7 +36,7 @@ public partial class ScriptSort : RequestConverter.ICodeFormattable
 
 			if (Nested is not null)
 			{
-				writer.WriteFluentDescriptorCall("Nested", (w) => { Nested.FormatCode(w); }, (w) => { Nested.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Nested", (w) => { Nested.FormatCode(w); }, true);
 			}
 
 			if (Order is not null)

@@ -88,6 +88,7 @@ public readonly partial struct RankEvalRequestItemDescriptor<TDocument>
 	}
 
 	/// <include file="RankEvalRequestItem.g.xml" path="doc/member[@key='_global.rank_eval.RankEvalRequestItem#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalRequestItemDescriptor<TDocument> Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;
@@ -143,6 +144,7 @@ public readonly partial struct RankEvalRequestItemDescriptor<TDocument>
 	}
 
 	/// <include file="RankEvalRequestItem.g.xml" path="doc/member[@key='_global.rank_eval.RankEvalRequestItem#request']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalRequestItemDescriptor<TDocument> Request(Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalQuery? value)
 	{
 		Instance.Request = value;
@@ -200,6 +202,7 @@ public readonly partial struct RankEvalRequestItemDescriptor
 	}
 
 	/// <include file="RankEvalRequestItem.g.xml" path="doc/member[@key='_global.rank_eval.RankEvalRequestItem#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalRequestItemDescriptor Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;
@@ -255,6 +258,7 @@ public readonly partial struct RankEvalRequestItemDescriptor
 	}
 
 	/// <include file="RankEvalRequestItem.g.xml" path="doc/member[@key='_global.rank_eval.RankEvalRequestItem#request']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalRequestItemDescriptor Request(Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalQuery? value)
 	{
 		Instance.Request = value;

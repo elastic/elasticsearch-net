@@ -97,6 +97,7 @@ public readonly partial struct AlibabaCloudServiceSettingsDescriptor
 	}
 
 	/// <include file="AlibabaCloudServiceSettings.g.xml" path="doc/member[@key='inference._types.AlibabaCloudServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.AlibabaCloudServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

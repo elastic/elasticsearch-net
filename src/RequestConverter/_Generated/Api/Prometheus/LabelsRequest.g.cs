@@ -33,6 +33,7 @@ public partial class LabelsRequest : RequestConverter.IClientCallFormattable
 			{
 				writer.Write("new ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Prometheus.LabelsRequestDescriptor<TDocument>");
+				writer.ChainDescriptorHasDocumentType = true;
 			}
 			else
 			{
@@ -89,6 +90,11 @@ public partial class LabelsRequest : RequestConverter.IClientCallFormattable
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
+		if (Index is null && writer.ChainDescriptorHasDocumentType)
+		{
+			writer.WriteFluentCall("Index", (w) => { w.Write("null"); });
+		}
+
 		if (Index is not null)
 		{
 			writer.WriteFluentCall("Index", (w) => { Index.FormatCode(w); });

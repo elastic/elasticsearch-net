@@ -41,7 +41,7 @@ public partial class KnnEvalSettings : RequestConverter.ICodeFormattable
 
 			if (RescoreVector is not null)
 			{
-				writer.WriteFluentDescriptorCall("RescoreVector", (w) => { RescoreVector.FormatCode(w); }, (w) => { RescoreVector.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("RescoreVector", (w) => { RescoreVector.FormatCode(w); }, true);
 			}
 
 			if (VisitPercentage is not null)

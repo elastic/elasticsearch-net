@@ -111,6 +111,7 @@ public readonly partial struct CreateApiKeyRequestDescriptor
 	}
 
 	/// <include file="CreateApiKeyRequest.g.xml" path="doc/member[@key='security.create_api_key.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.CreateApiKeyRequestDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -146,6 +147,7 @@ public readonly partial struct CreateApiKeyRequestDescriptor
 	}
 
 	/// <include file="CreateApiKeyRequest.g.xml" path="doc/member[@key='security.create_api_key.Request#role_descriptors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.CreateApiKeyRequestDescriptor RoleDescriptors(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>? value)
 	{
 		Instance.RoleDescriptors = value;
@@ -264,6 +266,7 @@ public readonly partial struct CreateApiKeyRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.CreateApiKeyRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -312,6 +315,7 @@ public readonly partial struct CreateApiKeyRequestDescriptor<TDocument>
 	}
 
 	/// <include file="CreateApiKeyRequest.g.xml" path="doc/member[@key='security.create_api_key.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.CreateApiKeyRequestDescriptor<TDocument> Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -347,6 +351,7 @@ public readonly partial struct CreateApiKeyRequestDescriptor<TDocument>
 	}
 
 	/// <include file="CreateApiKeyRequest.g.xml" path="doc/member[@key='security.create_api_key.Request#role_descriptors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.CreateApiKeyRequestDescriptor<TDocument> RoleDescriptors(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>? value)
 	{
 		Instance.RoleDescriptors = value;
@@ -451,6 +456,7 @@ public readonly partial struct CreateApiKeyRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.CreateApiKeyRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

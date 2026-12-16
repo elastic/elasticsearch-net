@@ -86,6 +86,7 @@ public readonly partial struct MatchOnlyTextPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="MatchOnlyTextProperty.g.xml" path="doc/member[@key='_types.mapping.MatchOnlyTextProperty#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.MatchOnlyTextPropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -100,6 +101,7 @@ public readonly partial struct MatchOnlyTextPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="MatchOnlyTextProperty.g.xml" path="doc/member[@key='_types.mapping.MatchOnlyTextProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.MatchOnlyTextPropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -177,6 +179,7 @@ public readonly partial struct MatchOnlyTextPropertyDescriptor
 	}
 
 	/// <include file="MatchOnlyTextProperty.g.xml" path="doc/member[@key='_types.mapping.MatchOnlyTextProperty#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.MatchOnlyTextPropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -198,6 +201,7 @@ public readonly partial struct MatchOnlyTextPropertyDescriptor
 	}
 
 	/// <include file="MatchOnlyTextProperty.g.xml" path="doc/member[@key='_types.mapping.MatchOnlyTextProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.MatchOnlyTextPropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;

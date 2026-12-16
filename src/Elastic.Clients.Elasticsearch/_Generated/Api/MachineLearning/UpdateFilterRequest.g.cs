@@ -111,9 +111,9 @@ public readonly partial struct UpdateFilterRequestDescriptor
 	}
 
 	/// <include file="UpdateFilterRequest.g.xml" path="doc/member[@key='ml.update_filter.Request#add_items']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateFilterRequestDescriptor AddItems(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateFilterRequestDescriptor AddItems(params string[]? values)
 	{
-		Instance.AddItems = [.. values];
+		Instance.AddItems = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -132,9 +132,9 @@ public readonly partial struct UpdateFilterRequestDescriptor
 	}
 
 	/// <include file="UpdateFilterRequest.g.xml" path="doc/member[@key='ml.update_filter.Request#remove_items']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateFilterRequestDescriptor RemoveItems(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateFilterRequestDescriptor RemoveItems(params string[]? values)
 	{
-		Instance.RemoveItems = [.. values];
+		Instance.RemoveItems = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -181,6 +181,7 @@ public readonly partial struct UpdateFilterRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateFilterRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

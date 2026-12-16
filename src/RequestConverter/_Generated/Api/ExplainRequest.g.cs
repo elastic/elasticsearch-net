@@ -23,106 +23,216 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch;
 
-public partial class ExplainRequest : RequestConverter.ICodeFormattable
+public partial class ExplainRequest : RequestConverter.IClientCallFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		using var _objectInitializer = writer.ForceObjectInitializer();
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.ExplainRequest", false);
+		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
-			initializer.Property("Id");
-			Id.FormatCode(writer);
-		}
+			if (writer.Options.UseStronglyTypedDocument)
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.ExplainRequestDescriptor<TDocument>");
+			}
+			else
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.ExplainRequestDescriptor");
+			}
 
+			writer.Write("(");
+			FormatDescriptorHeadArguments(writer);
+			writer.Write(")");
+			FormatDescriptorChain(writer);
+		}
+		else
 		{
-			initializer.Property("Index");
+			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.ExplainRequest", false);
+			{
+				initializer.Property("Id");
+				Id.FormatCode(writer);
+			}
+
+			{
+				initializer.Property("Index");
+				Index.FormatCode(writer);
+			}
+
+			if (RouteSlice is not null)
+			{
+				initializer.Property("RouteSlice");
+				writer.WriteString(RouteSlice);
+			}
+
+			if (Analyzer is not null)
+			{
+				initializer.Property("Analyzer");
+				writer.WriteString(Analyzer);
+			}
+
+			if (AnalyzeWildcard is not null)
+			{
+				initializer.Property("AnalyzeWildcard");
+				writer.WriteValue(AnalyzeWildcard.Value);
+			}
+
+			if (DefaultOperator is not null)
+			{
+				initializer.Property("DefaultOperator");
+				Elastic.Clients.Elasticsearch.QueryDsl.OperatorCodeFormatter.FormatCode(DefaultOperator.Value, writer);
+			}
+
+			if (Df is not null)
+			{
+				initializer.Property("Df");
+				writer.WriteString(Df);
+			}
+
+			if (Lenient is not null)
+			{
+				initializer.Property("Lenient");
+				writer.WriteValue(Lenient.Value);
+			}
+
+			if (Preference is not null)
+			{
+				initializer.Property("Preference");
+				writer.WriteString(Preference);
+			}
+
+			if (QueryLuceneSyntax is not null)
+			{
+				initializer.Property("QueryLuceneSyntax");
+				writer.WriteString(QueryLuceneSyntax);
+			}
+
+			if (Routing is not null)
+			{
+				initializer.Property("Routing");
+				Routing.FormatCode(writer);
+			}
+
+			if (Source is not null)
+			{
+				initializer.Property("Source");
+				Source.FormatCode(writer);
+			}
+
+			if (SourceExcludes is not null)
+			{
+				initializer.Property("SourceExcludes");
+				SourceExcludes.FormatCode(writer);
+			}
+
+			if (SourceIncludes is not null)
+			{
+				initializer.Property("SourceIncludes");
+				SourceIncludes.FormatCode(writer);
+			}
+
+			if (StoredFields is not null)
+			{
+				initializer.Property("StoredFields");
+				StoredFields.FormatCode(writer);
+			}
+
+			if (Query is not null)
+			{
+				initializer.Property("Query");
+				Query.FormatCode(writer);
+			}
+
+			initializer.Dispose();
+		}
+	}
+
+	public void FormatDescriptorHeadArguments(RequestConverter.CodeWriter writer)
+	{
+		writer.WriteInlineArgumentLabel("index");
+		{
+			using var _oi = writer.ForceObjectInitializer();
 			Index.FormatCode(writer);
 		}
 
+		writer.Write(", ");
+		writer.WriteInlineArgumentLabel("id");
+		{
+			using var _oi = writer.ForceObjectInitializer();
+			Id.FormatCode(writer);
+		}
+	}
+
+	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
+	{
+		using var _chainIndent = writer.Indent();
 		if (RouteSlice is not null)
 		{
-			initializer.Property("RouteSlice");
-			writer.WriteString(RouteSlice);
+			writer.WriteFluentCall("RouteSlice", (w) => { w.WriteString(RouteSlice); });
 		}
 
 		if (Analyzer is not null)
 		{
-			initializer.Property("Analyzer");
-			writer.WriteString(Analyzer);
+			writer.WriteFluentCall("Analyzer", (w) => { w.WriteString(Analyzer); });
 		}
 
 		if (AnalyzeWildcard is not null)
 		{
-			initializer.Property("AnalyzeWildcard");
-			writer.WriteValue(AnalyzeWildcard.Value);
+			writer.WriteFluentCall("AnalyzeWildcard", (w) => { w.WriteValue(AnalyzeWildcard.Value); });
 		}
 
 		if (DefaultOperator is not null)
 		{
-			initializer.Property("DefaultOperator");
-			Elastic.Clients.Elasticsearch.QueryDsl.OperatorCodeFormatter.FormatCode(DefaultOperator.Value, writer);
+			writer.WriteFluentCall("DefaultOperator", (w) => { Elastic.Clients.Elasticsearch.QueryDsl.OperatorCodeFormatter.FormatCode(DefaultOperator.Value, w); });
 		}
 
 		if (Df is not null)
 		{
-			initializer.Property("Df");
-			writer.WriteString(Df);
+			writer.WriteFluentCall("Df", (w) => { w.WriteString(Df); });
 		}
 
 		if (Lenient is not null)
 		{
-			initializer.Property("Lenient");
-			writer.WriteValue(Lenient.Value);
+			writer.WriteFluentCall("Lenient", (w) => { w.WriteValue(Lenient.Value); });
 		}
 
 		if (Preference is not null)
 		{
-			initializer.Property("Preference");
-			writer.WriteString(Preference);
+			writer.WriteFluentCall("Preference", (w) => { w.WriteString(Preference); });
 		}
 
 		if (QueryLuceneSyntax is not null)
 		{
-			initializer.Property("QueryLuceneSyntax");
-			writer.WriteString(QueryLuceneSyntax);
+			writer.WriteFluentCall("QueryLuceneSyntax", (w) => { w.WriteString(QueryLuceneSyntax); });
 		}
 
 		if (Routing is not null)
 		{
-			initializer.Property("Routing");
-			Routing.FormatCode(writer);
+			writer.WriteFluentCall("Routing", (w) => { Routing.FormatCode(w); });
 		}
 
 		if (Source is not null)
 		{
-			initializer.Property("Source");
-			Source.FormatCode(writer);
+			writer.WriteFluentCall("Source", (w) => { Source.FormatCode(w); });
 		}
 
 		if (SourceExcludes is not null)
 		{
-			initializer.Property("SourceExcludes");
-			SourceExcludes.FormatCode(writer);
+			writer.WriteFluentCall("SourceExcludes", (w) => { SourceExcludes.FormatCode(w); }, false);
 		}
 
 		if (SourceIncludes is not null)
 		{
-			initializer.Property("SourceIncludes");
-			SourceIncludes.FormatCode(writer);
+			writer.WriteFluentCall("SourceIncludes", (w) => { SourceIncludes.FormatCode(w); }, false);
 		}
 
 		if (StoredFields is not null)
 		{
-			initializer.Property("StoredFields");
-			StoredFields.FormatCode(writer);
+			writer.WriteFluentCall("StoredFields", (w) => { StoredFields.FormatCode(w); }, false);
 		}
 
 		if (Query is not null)
 		{
-			initializer.Property("Query");
-			Query.FormatCode(writer);
+			writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, true);
 		}
-
-		initializer.Dispose();
 	}
 }

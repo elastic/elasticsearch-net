@@ -31,7 +31,7 @@ public partial class RetentionPolicy : RequestConverter.ICodeFormattable
 		{
 			if (Time is not null)
 			{
-				writer.WriteFluentDescriptorCall("Time", (w) => { Time.FormatCode(w); }, (w) => { Time.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Time", (w) => { Time.FormatCode(w); }, true);
 			}
 		}
 		else

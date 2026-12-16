@@ -64,6 +64,7 @@ public readonly partial struct DataStreamOptionsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptions(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptionsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="DataStreamOptions.g.xml" path="doc/member[@key='indices._types.DataStreamOptions#failure_store']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamOptionsDescriptor FailureStore(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamFailureStore? value)
 	{
 		Instance.FailureStore = value;

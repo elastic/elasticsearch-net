@@ -120,8 +120,8 @@ public readonly partial struct ExistsTemplateRequestDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '9.0.0'. This parameter has no effect, is now deprecated, and will be removed in a future version.")]
 	/// <include file="ExistsTemplateRequest.g.xml" path="doc/member[@key='indices.exists_template.Request#local']/*"/>
+	[System.Obsolete("Deprecated in '9.0.0'. This parameter has no effect, is now deprecated, and will be removed in a future version.")]
 	public Elastic.Clients.Elasticsearch.IndexManagement.ExistsTemplateRequestDescriptor Local(bool? value = true)
 	{
 		Instance.Local = value;
@@ -178,6 +178,7 @@ public readonly partial struct ExistsTemplateRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.ExistsTemplateRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

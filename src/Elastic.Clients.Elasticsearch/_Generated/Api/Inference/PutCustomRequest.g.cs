@@ -126,6 +126,7 @@ public readonly partial struct PutCustomRequestDescriptor
 	}
 
 	/// <include file="PutCustomRequest.g.xml" path="doc/member[@key='inference.put_custom.Request#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutCustomRequestDescriptor ChunkingSettings(Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;
@@ -161,6 +162,7 @@ public readonly partial struct PutCustomRequestDescriptor
 	}
 
 	/// <include file="PutCustomRequest.g.xml" path="doc/member[@key='inference.put_custom.Request#task_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutCustomRequestDescriptor TaskSettings(Elastic.Clients.Elasticsearch.Inference.CustomTaskSettings? value)
 	{
 		Instance.TaskSettings = value;
@@ -224,6 +226,7 @@ public readonly partial struct PutCustomRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutCustomRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

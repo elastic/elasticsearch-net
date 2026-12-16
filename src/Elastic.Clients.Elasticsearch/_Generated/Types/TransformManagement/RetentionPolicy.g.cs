@@ -92,6 +92,7 @@ public readonly partial struct RetentionPolicyDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor<TDocument>(Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicy instance) => new Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicy(Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor<TDocument> Time(Elastic.Clients.Elasticsearch.TransformManagement.TimeRetentionPolicy? value)
 	{
 		Instance.Time = value;
@@ -132,6 +133,7 @@ public readonly partial struct RetentionPolicyDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor(Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicy instance) => new Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicy(Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicyDescriptor Time(Elastic.Clients.Elasticsearch.TransformManagement.TimeRetentionPolicy? value)
 	{
 		Instance.Time = value;

@@ -67,6 +67,7 @@ public readonly partial struct AzureRepositoryDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Snapshot.AzureRepository(Elastic.Clients.Elasticsearch.Snapshot.AzureRepositoryDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="AzureRepository.g.xml" path="doc/member[@key='snapshot._types.AzureRepository#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.AzureRepositoryDescriptor Settings(Elastic.Clients.Elasticsearch.Snapshot.AzureRepositorySettings? value)
 	{
 		Instance.Settings = value;

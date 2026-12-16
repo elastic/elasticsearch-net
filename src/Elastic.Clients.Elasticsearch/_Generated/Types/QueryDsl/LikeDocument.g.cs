@@ -108,6 +108,7 @@ public readonly partial struct LikeDocumentDescriptor<TDocument>
 	}
 
 	/// <include file="LikeDocument.g.xml" path="doc/member[@key='_types.query_dsl.LikeDocument#per_field_analyzer']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.LikeDocumentDescriptor<TDocument> PerFieldAnalyzer(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, string>? value)
 	{
 		Instance.PerFieldAnalyzer = value;
@@ -228,6 +229,7 @@ public readonly partial struct LikeDocumentDescriptor
 	}
 
 	/// <include file="LikeDocument.g.xml" path="doc/member[@key='_types.query_dsl.LikeDocument#per_field_analyzer']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.LikeDocumentDescriptor PerFieldAnalyzer(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, string>? value)
 	{
 		Instance.PerFieldAnalyzer = value;

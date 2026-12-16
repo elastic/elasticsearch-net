@@ -89,6 +89,7 @@ public readonly partial struct ReadOnlyUrlRepositorySettingsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Snapshot.ReadOnlyUrlRepositorySettings(Elastic.Clients.Elasticsearch.Snapshot.ReadOnlyUrlRepositorySettingsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="ReadOnlyUrlRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.ReadOnlyUrlRepositorySettings#chunk_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.ReadOnlyUrlRepositorySettingsDescriptor ChunkSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.ChunkSize = value;
@@ -131,6 +132,7 @@ public readonly partial struct ReadOnlyUrlRepositorySettingsDescriptor
 	}
 
 	/// <include file="ReadOnlyUrlRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.ReadOnlyUrlRepositorySettings#max_restore_bytes_per_sec']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.ReadOnlyUrlRepositorySettingsDescriptor MaxRestoreBytesPerSec(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxRestoreBytesPerSec = value;
@@ -145,6 +147,7 @@ public readonly partial struct ReadOnlyUrlRepositorySettingsDescriptor
 	}
 
 	/// <include file="ReadOnlyUrlRepositorySettings.g.xml" path="doc/member[@key='snapshot._types.ReadOnlyUrlRepositorySettings#max_snapshot_bytes_per_sec']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.ReadOnlyUrlRepositorySettingsDescriptor MaxSnapshotBytesPerSec(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxSnapshotBytesPerSec = value;

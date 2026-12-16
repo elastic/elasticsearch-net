@@ -126,9 +126,9 @@ public readonly partial struct KuromojiAnalyzerDescriptor
 	}
 
 	/// <include file="KuromojiAnalyzer.g.xml" path="doc/member[@key='_types.analysis.KuromojiAnalyzer#user_dictionary_rules']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor UserDictionaryRules(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.KuromojiAnalyzerDescriptor UserDictionaryRules(params string[]? values)
 	{
-		Instance.UserDictionaryRules = [.. values];
+		Instance.UserDictionaryRules = values is null ? null : [.. values];
 		return this;
 	}
 

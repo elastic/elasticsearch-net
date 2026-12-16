@@ -99,6 +99,7 @@ public readonly partial struct HasParentQueryDescriptor<TDocument>
 	}
 
 	/// <include file="HasParentQuery.g.xml" path="doc/member[@key='_types.query_dsl.HasParentQuery#inner_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.HasParentQueryDescriptor<TDocument> InnerHits(Elastic.Clients.Elasticsearch.Core.Search.InnerHits? value)
 	{
 		Instance.InnerHits = value;
@@ -197,6 +198,7 @@ public readonly partial struct HasParentQueryDescriptor
 	}
 
 	/// <include file="HasParentQuery.g.xml" path="doc/member[@key='_types.query_dsl.HasParentQuery#inner_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.HasParentQueryDescriptor InnerHits(Elastic.Clients.Elasticsearch.Core.Search.InnerHits? value)
 	{
 		Instance.InnerHits = value;

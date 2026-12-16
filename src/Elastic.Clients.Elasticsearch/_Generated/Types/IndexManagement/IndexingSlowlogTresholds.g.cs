@@ -62,6 +62,7 @@ public readonly partial struct IndexingSlowlogTresholdsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexingSlowlogTresholds(Elastic.Clients.Elasticsearch.IndexManagement.IndexingSlowlogTresholdsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="IndexingSlowlogTresholds.g.xml" path="doc/member[@key='indices._types.IndexingSlowlogTresholds#index']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexingSlowlogTresholdsDescriptor Index(Elastic.Clients.Elasticsearch.IndexManagement.SlowlogTresholdLevels? value)
 	{
 		Instance.Index = value;

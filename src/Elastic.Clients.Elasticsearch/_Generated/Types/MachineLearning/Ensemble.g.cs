@@ -70,6 +70,7 @@ public readonly partial struct EnsembleDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.MachineLearning.EnsembleDescriptor(Elastic.Clients.Elasticsearch.MachineLearning.Ensemble instance) => new Elastic.Clients.Elasticsearch.MachineLearning.EnsembleDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.Ensemble(Elastic.Clients.Elasticsearch.MachineLearning.EnsembleDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EnsembleDescriptor AggregateOutput(Elastic.Clients.Elasticsearch.MachineLearning.AggregateOutput? value)
 	{
 		Instance.AggregateOutput = value;
@@ -94,9 +95,9 @@ public readonly partial struct EnsembleDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.MachineLearning.EnsembleDescriptor ClassificationLabels(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.EnsembleDescriptor ClassificationLabels(params string[]? values)
 	{
-		Instance.ClassificationLabels = [.. values];
+		Instance.ClassificationLabels = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -106,9 +107,9 @@ public readonly partial struct EnsembleDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.MachineLearning.EnsembleDescriptor FeatureNames(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.EnsembleDescriptor FeatureNames(params string[]? values)
 	{
-		Instance.FeatureNames = [.. values];
+		Instance.FeatureNames = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -189,14 +189,14 @@ public readonly partial struct PutJobRequestDescriptor
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='ml.put_job.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'.")]
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='ml.put_job.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'.")]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -239,6 +239,7 @@ public readonly partial struct PutJobRequestDescriptor
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='ml.put_job.Request#analysis_limits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor AnalysisLimits(Elastic.Clients.Elasticsearch.MachineLearning.AnalysisLimits? value)
 	{
 		Instance.AnalysisLimits = value;
@@ -309,6 +310,7 @@ public readonly partial struct PutJobRequestDescriptor
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='ml.put_job.Request#datafeed_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor DatafeedConfig(Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfig? value)
 	{
 		Instance.DatafeedConfig = value;
@@ -351,13 +353,14 @@ public readonly partial struct PutJobRequestDescriptor
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='ml.put_job.Request#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor Groups(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor Groups(params string[]? values)
 	{
-		Instance.Groups = [.. values];
+		Instance.Groups = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='ml.put_job.Request#model_plot_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor ModelPlotConfig(Elastic.Clients.Elasticsearch.MachineLearning.ModelPlotConfig? value)
 	{
 		Instance.ModelPlotConfig = value;
@@ -456,6 +459,7 @@ public readonly partial struct PutJobRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -519,14 +523,14 @@ public readonly partial struct PutJobRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='ml.put_job.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'.")]
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='ml.put_job.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'.")]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor<TDocument> IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -562,6 +566,7 @@ public readonly partial struct PutJobRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='ml.put_job.Request#analysis_limits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor<TDocument> AnalysisLimits(Elastic.Clients.Elasticsearch.MachineLearning.AnalysisLimits? value)
 	{
 		Instance.AnalysisLimits = value;
@@ -625,6 +630,7 @@ public readonly partial struct PutJobRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='ml.put_job.Request#datafeed_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor<TDocument> DatafeedConfig(Elastic.Clients.Elasticsearch.MachineLearning.DatafeedConfig? value)
 	{
 		Instance.DatafeedConfig = value;
@@ -660,13 +666,14 @@ public readonly partial struct PutJobRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='ml.put_job.Request#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor<TDocument> Groups(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor<TDocument> Groups(params string[]? values)
 	{
-		Instance.Groups = [.. values];
+		Instance.Groups = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='ml.put_job.Request#model_plot_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor<TDocument> ModelPlotConfig(Elastic.Clients.Elasticsearch.MachineLearning.ModelPlotConfig? value)
 	{
 		Instance.ModelPlotConfig = value;
@@ -758,6 +765,7 @@ public readonly partial struct PutJobRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutJobRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

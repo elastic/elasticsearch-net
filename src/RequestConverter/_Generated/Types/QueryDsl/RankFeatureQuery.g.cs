@@ -45,7 +45,7 @@ public partial class RankFeatureQuery : RequestConverter.ICodeFormattable
 
 			if (Log is not null)
 			{
-				writer.WriteFluentDescriptorCall("Log", (w) => { Log.FormatCode(w); }, (w) => { Log.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Log", (w) => { Log.FormatCode(w); }, true);
 			}
 
 			if (QueryName is not null)
@@ -60,7 +60,7 @@ public partial class RankFeatureQuery : RequestConverter.ICodeFormattable
 
 			if (Sigmoid is not null)
 			{
-				writer.WriteFluentDescriptorCall("Sigmoid", (w) => { Sigmoid.FormatCode(w); }, (w) => { Sigmoid.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Sigmoid", (w) => { Sigmoid.FormatCode(w); }, true);
 			}
 		}
 		else

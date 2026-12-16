@@ -110,6 +110,7 @@ public readonly partial struct HtmlStripProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="HtmlStripProcessor.g.xml" path="doc/member[@key='ingest._types.HtmlStripProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.HtmlStripProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -145,6 +146,7 @@ public readonly partial struct HtmlStripProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="HtmlStripProcessor.g.xml" path="doc/member[@key='ingest._types.HtmlStripProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.HtmlStripProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -152,9 +154,10 @@ public readonly partial struct HtmlStripProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="HtmlStripProcessor.g.xml" path="doc/member[@key='ingest._types.HtmlStripProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.HtmlStripProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.HtmlStripProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -243,6 +246,7 @@ public readonly partial struct HtmlStripProcessorDescriptor
 	}
 
 	/// <include file="HtmlStripProcessor.g.xml" path="doc/member[@key='ingest._types.HtmlStripProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.HtmlStripProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -278,6 +282,7 @@ public readonly partial struct HtmlStripProcessorDescriptor
 	}
 
 	/// <include file="HtmlStripProcessor.g.xml" path="doc/member[@key='ingest._types.HtmlStripProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.HtmlStripProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -285,9 +290,10 @@ public readonly partial struct HtmlStripProcessorDescriptor
 	}
 
 	/// <include file="HtmlStripProcessor.g.xml" path="doc/member[@key='ingest._types.HtmlStripProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.HtmlStripProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.HtmlStripProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

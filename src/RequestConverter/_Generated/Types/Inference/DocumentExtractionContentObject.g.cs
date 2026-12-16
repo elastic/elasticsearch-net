@@ -30,7 +30,7 @@ public partial class DocumentExtractionContentObject : RequestConverter.ICodeFor
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
 			{
-				writer.WriteFluentDescriptorCall("Content", (w) => { Content.FormatCode(w); }, (w) => { Content.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Content", (w) => { Content.FormatCode(w); }, true);
 			}
 		}
 		else

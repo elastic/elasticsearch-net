@@ -96,6 +96,7 @@ public readonly partial struct PreprocessorDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.MachineLearning.PreprocessorDescriptor(Elastic.Clients.Elasticsearch.MachineLearning.Preprocessor instance) => new Elastic.Clients.Elasticsearch.MachineLearning.PreprocessorDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.Preprocessor(Elastic.Clients.Elasticsearch.MachineLearning.PreprocessorDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreprocessorDescriptor FrequencyEncoding(Elastic.Clients.Elasticsearch.MachineLearning.FrequencyEncodingPreprocessor? value)
 	{
 		Instance.FrequencyEncoding = value;
@@ -108,6 +109,7 @@ public readonly partial struct PreprocessorDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreprocessorDescriptor OneHotEncoding(Elastic.Clients.Elasticsearch.MachineLearning.OneHotEncodingPreprocessor? value)
 	{
 		Instance.OneHotEncoding = value;
@@ -120,6 +122,7 @@ public readonly partial struct PreprocessorDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PreprocessorDescriptor TargetMeanEncoding(Elastic.Clients.Elasticsearch.MachineLearning.TargetMeanEncodingPreprocessor? value)
 	{
 		Instance.TargetMeanEncoding = value;

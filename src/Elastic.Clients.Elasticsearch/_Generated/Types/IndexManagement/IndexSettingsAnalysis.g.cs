@@ -64,6 +64,7 @@ public readonly partial struct IndexSettingsAnalysisDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysis instance) => new Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysis(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor Analyzers(Elastic.Clients.Elasticsearch.Analysis.Analyzers? value)
 	{
 		Instance.Analyzers = value;
@@ -76,6 +77,7 @@ public readonly partial struct IndexSettingsAnalysisDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor CharFilters(Elastic.Clients.Elasticsearch.Analysis.CharFilters? value)
 	{
 		Instance.CharFilters = value;
@@ -88,6 +90,7 @@ public readonly partial struct IndexSettingsAnalysisDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor Normalizers(Elastic.Clients.Elasticsearch.Analysis.Normalizers? value)
 	{
 		Instance.Normalizers = value;
@@ -100,6 +103,7 @@ public readonly partial struct IndexSettingsAnalysisDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor TokenFilters(Elastic.Clients.Elasticsearch.Analysis.TokenFilters? value)
 	{
 		Instance.TokenFilters = value;
@@ -112,6 +116,7 @@ public readonly partial struct IndexSettingsAnalysisDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor Tokenizers(Elastic.Clients.Elasticsearch.Analysis.Tokenizers? value)
 	{
 		Instance.Tokenizers = value;

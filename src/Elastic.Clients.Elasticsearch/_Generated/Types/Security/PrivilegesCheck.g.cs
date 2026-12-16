@@ -64,15 +64,17 @@ public readonly partial struct PrivilegesCheckDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Security.PrivilegesCheckDescriptor(Elastic.Clients.Elasticsearch.Security.PrivilegesCheck instance) => new Elastic.Clients.Elasticsearch.Security.PrivilegesCheckDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.PrivilegesCheck(Elastic.Clients.Elasticsearch.Security.PrivilegesCheckDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PrivilegesCheckDescriptor Application(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.ApplicationPrivilegesCheck>? value)
 	{
 		Instance.Application = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Security.PrivilegesCheckDescriptor Application(params Elastic.Clients.Elasticsearch.Security.ApplicationPrivilegesCheck[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.PrivilegesCheckDescriptor Application(params Elastic.Clients.Elasticsearch.Security.ApplicationPrivilegesCheck[]? values)
 	{
-		Instance.Application = [.. values];
+		Instance.Application = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -96,21 +98,23 @@ public readonly partial struct PrivilegesCheckDescriptor
 	}
 
 	/// <include file="PrivilegesCheck.g.xml" path="doc/member[@key='security.has_privileges_user_profile.PrivilegesCheck#cluster']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.PrivilegesCheckDescriptor Cluster(params Elastic.Clients.Elasticsearch.Security.ClusterPrivilege[] values)
+	public Elastic.Clients.Elasticsearch.Security.PrivilegesCheckDescriptor Cluster(params Elastic.Clients.Elasticsearch.Security.ClusterPrivilege[]? values)
 	{
-		Instance.Cluster = [.. values];
+		Instance.Cluster = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.PrivilegesCheckDescriptor Index(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.IndexPrivilegesCheck>? value)
 	{
 		Instance.Index = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Security.PrivilegesCheckDescriptor Index(params Elastic.Clients.Elasticsearch.Security.IndexPrivilegesCheck[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.PrivilegesCheckDescriptor Index(params Elastic.Clients.Elasticsearch.Security.IndexPrivilegesCheck[]? values)
 	{
-		Instance.Index = [.. values];
+		Instance.Index = values is null ? null : [.. values];
 		return this;
 	}
 

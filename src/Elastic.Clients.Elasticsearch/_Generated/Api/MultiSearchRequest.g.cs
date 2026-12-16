@@ -221,14 +221,14 @@ public readonly partial struct MultiSearchRequestDescriptor
 	}
 
 	/// <include file="MultiSearchRequest.g.xml" path="doc/member[@key='_global.msearch.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.MultiSearchRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.MultiSearchRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'. This parameter is deprecated because frozen indices have been deprecated.")]
 	/// <include file="MultiSearchRequest.g.xml" path="doc/member[@key='_global.msearch.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'. This parameter is deprecated because frozen indices have been deprecated.")]
 	public Elastic.Clients.Elasticsearch.MultiSearchRequestDescriptor IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -292,9 +292,9 @@ public readonly partial struct MultiSearchRequestDescriptor
 	}
 
 	/// <include file="MultiSearchRequest.g.xml" path="doc/member[@key='_global.msearch.Request#_slice']/*"/>
-	public Elastic.Clients.Elasticsearch.MultiSearchRequestDescriptor RouteSlice(params string[] values)
+	public Elastic.Clients.Elasticsearch.MultiSearchRequestDescriptor RouteSlice(params string[]? values)
 	{
-		Instance.RouteSlice = [.. values];
+		Instance.RouteSlice = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -374,6 +374,7 @@ public readonly partial struct MultiSearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MultiSearchRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -443,14 +444,14 @@ public readonly partial struct MultiSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="MultiSearchRequest.g.xml" path="doc/member[@key='_global.msearch.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.MultiSearchRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.MultiSearchRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'. This parameter is deprecated because frozen indices have been deprecated.")]
 	/// <include file="MultiSearchRequest.g.xml" path="doc/member[@key='_global.msearch.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'. This parameter is deprecated because frozen indices have been deprecated.")]
 	public Elastic.Clients.Elasticsearch.MultiSearchRequestDescriptor<TDocument> IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -514,9 +515,9 @@ public readonly partial struct MultiSearchRequestDescriptor<TDocument>
 	}
 
 	/// <include file="MultiSearchRequest.g.xml" path="doc/member[@key='_global.msearch.Request#_slice']/*"/>
-	public Elastic.Clients.Elasticsearch.MultiSearchRequestDescriptor<TDocument> RouteSlice(params string[] values)
+	public Elastic.Clients.Elasticsearch.MultiSearchRequestDescriptor<TDocument> RouteSlice(params string[]? values)
 	{
-		Instance.RouteSlice = [.. values];
+		Instance.RouteSlice = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -596,6 +597,7 @@ public readonly partial struct MultiSearchRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MultiSearchRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -68,6 +68,7 @@ public readonly partial struct LearningToRankConfigDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor<TDocument>(Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfig instance) => new Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfig(Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor<TDocument> DefaultParams(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.DefaultParams = value;
@@ -93,15 +94,17 @@ public readonly partial struct LearningToRankConfigDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor<TDocument> FeatureExtractors(System.Collections.Generic.ICollection<System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.MachineLearning.QueryFeatureExtractor>>? value)
 	{
 		Instance.FeatureExtractors = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor<TDocument> FeatureExtractors(params System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.MachineLearning.QueryFeatureExtractor>[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor<TDocument> FeatureExtractors(params System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.MachineLearning.QueryFeatureExtractor>[]? values)
 	{
-		Instance.FeatureExtractors = [.. values];
+		Instance.FeatureExtractors = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -152,6 +155,7 @@ public readonly partial struct LearningToRankConfigDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor(Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfig instance) => new Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfig(Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor DefaultParams(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.DefaultParams = value;
@@ -177,15 +181,17 @@ public readonly partial struct LearningToRankConfigDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor FeatureExtractors(System.Collections.Generic.ICollection<System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.MachineLearning.QueryFeatureExtractor>>? value)
 	{
 		Instance.FeatureExtractors = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor FeatureExtractors(params System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.MachineLearning.QueryFeatureExtractor>[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.LearningToRankConfigDescriptor FeatureExtractors(params System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.MachineLearning.QueryFeatureExtractor>[]? values)
 	{
-		Instance.FeatureExtractors = [.. values];
+		Instance.FeatureExtractors = values is null ? null : [.. values];
 		return this;
 	}
 

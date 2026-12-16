@@ -65,6 +65,7 @@ public readonly partial struct FireworksAiTaskSettingsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Inference.FireworksAITaskSettings(Elastic.Clients.Elasticsearch.Inference.FireworksAiTaskSettingsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="FireworksAITaskSettings.g.xml" path="doc/member[@key='inference._types.FireworksAITaskSettings#headers']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.FireworksAiTaskSettingsDescriptor Headers(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Headers = value;

@@ -65,6 +65,7 @@ public readonly partial struct PivotDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.TransformManagement.Pivot(Elastic.Clients.Elasticsearch.TransformManagement.PivotDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="Pivot.g.xml" path="doc/member[@key='transform._types.Pivot#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PivotDescriptor<TDocument> Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -100,6 +101,7 @@ public readonly partial struct PivotDescriptor<TDocument>
 	}
 
 	/// <include file="Pivot.g.xml" path="doc/member[@key='transform._types.Pivot#group_by']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PivotDescriptor<TDocument> GroupBy(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupBy>? value)
 	{
 		Instance.GroupBy = value;
@@ -169,6 +171,7 @@ public readonly partial struct PivotDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.TransformManagement.Pivot(Elastic.Clients.Elasticsearch.TransformManagement.PivotDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="Pivot.g.xml" path="doc/member[@key='transform._types.Pivot#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PivotDescriptor Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -218,6 +221,7 @@ public readonly partial struct PivotDescriptor
 	}
 
 	/// <include file="Pivot.g.xml" path="doc/member[@key='transform._types.Pivot#group_by']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PivotDescriptor GroupBy(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupBy>? value)
 	{
 		Instance.GroupBy = value;

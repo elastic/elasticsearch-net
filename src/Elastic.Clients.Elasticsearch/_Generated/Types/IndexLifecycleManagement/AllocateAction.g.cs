@@ -64,6 +64,7 @@ public readonly partial struct AllocateActionDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexLifecycleManagement.AllocateActionDescriptor(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.AllocateAction instance) => new Elastic.Clients.Elasticsearch.IndexLifecycleManagement.AllocateActionDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexLifecycleManagement.AllocateAction(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.AllocateActionDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.AllocateActionDescriptor Exclude(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Exclude = value;
@@ -89,6 +90,7 @@ public readonly partial struct AllocateActionDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.AllocateActionDescriptor Include(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Include = value;
@@ -120,6 +122,7 @@ public readonly partial struct AllocateActionDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.AllocateActionDescriptor Require(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Require = value;

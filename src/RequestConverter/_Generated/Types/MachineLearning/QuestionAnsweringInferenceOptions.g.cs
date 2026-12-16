@@ -46,7 +46,7 @@ public partial class QuestionAnsweringInferenceOptions : RequestConverter.ICodeF
 
 			if (Tokenization is not null)
 			{
-				writer.WriteFluentDescriptorCall("Tokenization", (w) => { Tokenization.FormatCode(w); }, (w) => { Tokenization.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Tokenization", (w) => { Tokenization.FormatCode(w); }, true);
 			}
 		}
 		else

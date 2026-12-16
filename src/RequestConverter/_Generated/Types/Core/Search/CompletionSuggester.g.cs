@@ -36,7 +36,7 @@ public partial class CompletionSuggester : RequestConverter.ICodeFormattable
 
 			if (Contexts is not null)
 			{
-				writer.WriteFluentCall("Contexts", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.CompletionContext>"); w.Write(">()"); w.WriteBlockList(Contexts, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteInlineList(kvp.Value, (w, item) => { item.FormatCode(w); }); w.Write(" }"); }); });
+				writer.WriteFluentCall("Contexts", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.CompletionContext>"); w.Write(">()"); w.WriteBlockList(Contexts, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteInlineList(v, (w, item) => { item.FormatCode(w); }); }); w.Write(" }"); }); });
 			}
 
 			{
@@ -82,7 +82,7 @@ public partial class CompletionSuggester : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.CompletionContext>");
 				writer.Write(">()");
-				writer.WriteBlockList(Contexts, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteInlineList(kvp.Value, (w, item) => { item.FormatCode(w); }); w.Write(" }"); });
+				writer.WriteBlockList(Contexts, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteInlineList(v, (w, item) => { item.FormatCode(w); }); }); w.Write(" }"); });
 			}
 
 			{

@@ -74,6 +74,7 @@ public readonly partial struct DataframeEvaluationClassificationMetricsDescripto
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationMetrics(Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationMetricsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="DataframeEvaluationClassificationMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationClassificationMetrics#accuracy']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationMetricsDescriptor Accuracy(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Accuracy = value;
@@ -102,6 +103,7 @@ public readonly partial struct DataframeEvaluationClassificationMetricsDescripto
 	}
 
 	/// <include file="DataframeEvaluationClassificationMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationClassificationMetrics#auc_roc']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationMetricsDescriptor AucRoc(Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationMetricsAucRoc? value)
 	{
 		Instance.AucRoc = value;
@@ -123,6 +125,7 @@ public readonly partial struct DataframeEvaluationClassificationMetricsDescripto
 	}
 
 	/// <include file="DataframeEvaluationClassificationMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationClassificationMetrics#multiclass_confusion_matrix']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationMetricsDescriptor MulticlassConfusionMatrix(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.MulticlassConfusionMatrix = value;
@@ -151,6 +154,7 @@ public readonly partial struct DataframeEvaluationClassificationMetricsDescripto
 	}
 
 	/// <include file="DataframeEvaluationClassificationMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationClassificationMetrics#precision']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationMetricsDescriptor Precision(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Precision = value;
@@ -179,6 +183,7 @@ public readonly partial struct DataframeEvaluationClassificationMetricsDescripto
 	}
 
 	/// <include file="DataframeEvaluationClassificationMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationClassificationMetrics#recall']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationClassificationMetricsDescriptor Recall(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Recall = value;

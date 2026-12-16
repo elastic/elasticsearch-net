@@ -74,6 +74,7 @@ public readonly partial struct GeohashGridAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.GeohashGridAggregation(Elastic.Clients.Elasticsearch.Aggregations.GeohashGridAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="GeohashGridAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeohashGridAggregation#bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeohashGridAggregationDescriptor<TDocument> Bounds(Elastic.Clients.Elasticsearch.GeoBounds? value)
 	{
 		Instance.Bounds = value;
@@ -102,6 +103,7 @@ public readonly partial struct GeohashGridAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="GeohashGridAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeohashGridAggregation#precision']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeohashGridAggregationDescriptor<TDocument> Precision(Elastic.Clients.Elasticsearch.GeohashPrecision? value)
 	{
 		Instance.Precision = value;
@@ -164,6 +166,7 @@ public readonly partial struct GeohashGridAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.GeohashGridAggregation(Elastic.Clients.Elasticsearch.Aggregations.GeohashGridAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="GeohashGridAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeohashGridAggregation#bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeohashGridAggregationDescriptor Bounds(Elastic.Clients.Elasticsearch.GeoBounds? value)
 	{
 		Instance.Bounds = value;
@@ -192,6 +195,7 @@ public readonly partial struct GeohashGridAggregationDescriptor
 	}
 
 	/// <include file="GeohashGridAggregation.g.xml" path="doc/member[@key='_types.aggregations.GeohashGridAggregation#precision']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.GeohashGridAggregationDescriptor Precision(Elastic.Clients.Elasticsearch.GeohashPrecision? value)
 	{
 		Instance.Precision = value;

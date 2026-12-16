@@ -195,6 +195,7 @@ public readonly partial struct PutTransformRequestDescriptor
 	}
 
 	/// <include file="PutTransformRequest.g.xml" path="doc/member[@key='transform.put_transform.Request#latest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor Latest(Elastic.Clients.Elasticsearch.TransformManagement.Latest? value)
 	{
 		Instance.Latest = value;
@@ -216,6 +217,7 @@ public readonly partial struct PutTransformRequestDescriptor
 	}
 
 	/// <include file="PutTransformRequest.g.xml" path="doc/member[@key='transform.put_transform.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -244,6 +246,7 @@ public readonly partial struct PutTransformRequestDescriptor
 	}
 
 	/// <include file="PutTransformRequest.g.xml" path="doc/member[@key='transform.put_transform.Request#pivot']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor Pivot(Elastic.Clients.Elasticsearch.TransformManagement.Pivot? value)
 	{
 		Instance.Pivot = value;
@@ -272,6 +275,7 @@ public readonly partial struct PutTransformRequestDescriptor
 	}
 
 	/// <include file="PutTransformRequest.g.xml" path="doc/member[@key='transform.put_transform.Request#retention_policy']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor RetentionPolicy(Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicy? value)
 	{
 		Instance.RetentionPolicy = value;
@@ -293,6 +297,7 @@ public readonly partial struct PutTransformRequestDescriptor
 	}
 
 	/// <include file="PutTransformRequest.g.xml" path="doc/member[@key='transform.put_transform.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor Settings(Elastic.Clients.Elasticsearch.TransformManagement.Settings? value)
 	{
 		Instance.Settings = value;
@@ -335,6 +340,7 @@ public readonly partial struct PutTransformRequestDescriptor
 	}
 
 	/// <include file="PutTransformRequest.g.xml" path="doc/member[@key='transform.put_transform.Request#sync']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor Sync(Elastic.Clients.Elasticsearch.TransformManagement.Sync? value)
 	{
 		Instance.Sync = value;
@@ -398,6 +404,7 @@ public readonly partial struct PutTransformRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -496,6 +503,7 @@ public readonly partial struct PutTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTransformRequest.g.xml" path="doc/member[@key='transform.put_transform.Request#latest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor<TDocument> Latest(Elastic.Clients.Elasticsearch.TransformManagement.Latest? value)
 	{
 		Instance.Latest = value;
@@ -510,6 +518,7 @@ public readonly partial struct PutTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTransformRequest.g.xml" path="doc/member[@key='transform.put_transform.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -538,6 +547,7 @@ public readonly partial struct PutTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTransformRequest.g.xml" path="doc/member[@key='transform.put_transform.Request#pivot']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor<TDocument> Pivot(Elastic.Clients.Elasticsearch.TransformManagement.Pivot? value)
 	{
 		Instance.Pivot = value;
@@ -559,6 +569,7 @@ public readonly partial struct PutTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTransformRequest.g.xml" path="doc/member[@key='transform.put_transform.Request#retention_policy']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor<TDocument> RetentionPolicy(Elastic.Clients.Elasticsearch.TransformManagement.RetentionPolicy? value)
 	{
 		Instance.RetentionPolicy = value;
@@ -573,6 +584,7 @@ public readonly partial struct PutTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTransformRequest.g.xml" path="doc/member[@key='transform.put_transform.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor<TDocument> Settings(Elastic.Clients.Elasticsearch.TransformManagement.Settings? value)
 	{
 		Instance.Settings = value;
@@ -608,6 +620,7 @@ public readonly partial struct PutTransformRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTransformRequest.g.xml" path="doc/member[@key='transform.put_transform.Request#sync']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor<TDocument> Sync(Elastic.Clients.Elasticsearch.TransformManagement.Sync? value)
 	{
 		Instance.Sync = value;
@@ -664,6 +677,7 @@ public readonly partial struct PutTransformRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PutTransformRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

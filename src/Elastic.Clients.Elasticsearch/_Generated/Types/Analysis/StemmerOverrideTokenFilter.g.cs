@@ -76,9 +76,9 @@ public readonly partial struct StemmerOverrideTokenFilterDescriptor
 	}
 
 	/// <include file="StemmerOverrideTokenFilter.g.xml" path="doc/member[@key='_types.analysis.StemmerOverrideTokenFilter#rules']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.StemmerOverrideTokenFilterDescriptor Rules(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.StemmerOverrideTokenFilterDescriptor Rules(params string[]? values)
 	{
-		Instance.Rules = [.. values];
+		Instance.Rules = values is null ? null : [.. values];
 		return this;
 	}
 

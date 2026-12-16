@@ -99,7 +99,7 @@ public partial class UpdateTransformRequest : RequestConverter.IClientCallFormat
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			if (RetentionPolicy is not null)
@@ -174,12 +174,12 @@ public partial class UpdateTransformRequest : RequestConverter.IClientCallFormat
 
 		if (Meta is not null)
 		{
-			writer.WriteFluentCall("Meta", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+			writer.WriteFluentCall("Meta", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 		}
 
 		if (RetentionPolicy is not null)
 		{
-			writer.WriteFluentDescriptorCall("RetentionPolicy", (w) => { RetentionPolicy.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("RetentionPolicy", (w) => { RetentionPolicy.FormatCode(w); }, true);
 		}
 
 		if (Settings is not null)
@@ -189,12 +189,12 @@ public partial class UpdateTransformRequest : RequestConverter.IClientCallFormat
 
 		if (Source is not null)
 		{
-			writer.WriteFluentDescriptorCall("Source", (w) => { Source.FormatCode(w); }, (w) => { Source.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Source", (w) => { Source.FormatCode(w); }, true);
 		}
 
 		if (Sync is not null)
 		{
-			writer.WriteFluentDescriptorCall("Sync", (w) => { Sync.FormatCode(w); }, (w) => { Sync.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Sync", (w) => { Sync.FormatCode(w); }, true);
 		}
 	}
 }

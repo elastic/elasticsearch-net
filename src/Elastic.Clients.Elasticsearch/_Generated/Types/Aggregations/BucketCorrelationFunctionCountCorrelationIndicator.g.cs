@@ -103,9 +103,9 @@ public readonly partial struct BucketCorrelationFunctionCountCorrelationIndicato
 	}
 
 	/// <include file="BucketCorrelationFunctionCountCorrelationIndicator.g.xml" path="doc/member[@key='_types.aggregations.BucketCorrelationFunctionCountCorrelationIndicator#fractions']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.BucketCorrelationFunctionCountCorrelationIndicatorDescriptor Fractions(params double[] values)
+	public Elastic.Clients.Elasticsearch.Aggregations.BucketCorrelationFunctionCountCorrelationIndicatorDescriptor Fractions(params double[]? values)
 	{
-		Instance.Fractions = [.. values];
+		Instance.Fractions = values is null ? null : [.. values];
 		return this;
 	}
 

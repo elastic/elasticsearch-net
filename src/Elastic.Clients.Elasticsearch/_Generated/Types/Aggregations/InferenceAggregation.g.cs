@@ -101,6 +101,7 @@ public readonly partial struct InferenceAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="InferenceAggregation.g.xml" path="doc/member[@key='_types.aggregations.InferenceAggregation#inference_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.InferenceAggregationDescriptor<TDocument> InferenceConfig(Elastic.Clients.Elasticsearch.Aggregations.InferenceConfig? value)
 	{
 		Instance.InferenceConfig = value;
@@ -172,6 +173,7 @@ public readonly partial struct InferenceAggregationDescriptor
 	}
 
 	/// <include file="InferenceAggregation.g.xml" path="doc/member[@key='_types.aggregations.InferenceAggregation#inference_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.InferenceAggregationDescriptor InferenceConfig(Elastic.Clients.Elasticsearch.Aggregations.InferenceConfig? value)
 	{
 		Instance.InferenceConfig = value;

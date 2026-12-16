@@ -104,9 +104,9 @@ public readonly partial struct InvalidateApiKeyRequestDescriptor
 	}
 
 	/// <include file="InvalidateApiKeyRequest.g.xml" path="doc/member[@key='security.invalidate_api_key.Request#ids']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.InvalidateApiKeyRequestDescriptor Ids(params Elastic.Clients.Elasticsearch.Id[] values)
+	public Elastic.Clients.Elasticsearch.Security.InvalidateApiKeyRequestDescriptor Ids(params Elastic.Clients.Elasticsearch.Id[]? values)
 	{
-		Instance.Ids = [.. values];
+		Instance.Ids = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -186,6 +186,7 @@ public readonly partial struct InvalidateApiKeyRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.InvalidateApiKeyRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

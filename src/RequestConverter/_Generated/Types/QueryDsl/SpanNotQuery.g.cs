@@ -40,11 +40,11 @@ public partial class SpanNotQuery : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Exclude", (w) => { Exclude.FormatCode(w); }, (w) => { Exclude.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Exclude", (w) => { Exclude.FormatCode(w); }, true);
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Include", (w) => { Include.FormatCode(w); }, (w) => { Include.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Include", (w) => { Include.FormatCode(w); }, true);
 			}
 
 			if (Post is not null)

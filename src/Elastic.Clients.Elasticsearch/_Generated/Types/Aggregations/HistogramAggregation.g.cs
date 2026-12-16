@@ -85,6 +85,7 @@ public readonly partial struct HistogramAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregation(Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="HistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.HistogramAggregation#extended_bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregationDescriptor<TDocument> ExtendedBounds(Elastic.Clients.Elasticsearch.Aggregations.ExtendedBounds<double?>? value)
 	{
 		Instance.ExtendedBounds = value;
@@ -126,6 +127,7 @@ public readonly partial struct HistogramAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="HistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.HistogramAggregation#hard_bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregationDescriptor<TDocument> HardBounds(Elastic.Clients.Elasticsearch.Aggregations.ExtendedBounds<double?>? value)
 	{
 		Instance.HardBounds = value;
@@ -175,6 +177,7 @@ public readonly partial struct HistogramAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="HistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.HistogramAggregation#order']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregationDescriptor<TDocument> Order(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.SortOrder>>? value)
 	{
 		Instance.Order = value;
@@ -209,6 +212,7 @@ public readonly partial struct HistogramAggregationDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregationDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -262,6 +266,7 @@ public readonly partial struct HistogramAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregation(Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="HistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.HistogramAggregation#extended_bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregationDescriptor ExtendedBounds(Elastic.Clients.Elasticsearch.Aggregations.ExtendedBounds<double?>? value)
 	{
 		Instance.ExtendedBounds = value;
@@ -303,6 +308,7 @@ public readonly partial struct HistogramAggregationDescriptor
 	}
 
 	/// <include file="HistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.HistogramAggregation#hard_bounds']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregationDescriptor HardBounds(Elastic.Clients.Elasticsearch.Aggregations.ExtendedBounds<double?>? value)
 	{
 		Instance.HardBounds = value;
@@ -352,6 +358,7 @@ public readonly partial struct HistogramAggregationDescriptor
 	}
 
 	/// <include file="HistogramAggregation.g.xml" path="doc/member[@key='_types.aggregations.HistogramAggregation#order']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregationDescriptor Order(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.SortOrder>>? value)
 	{
 		Instance.Order = value;
@@ -393,6 +400,7 @@ public readonly partial struct HistogramAggregationDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

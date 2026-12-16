@@ -107,6 +107,7 @@ public readonly partial struct DiversifyRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="DiversifyRetriever.g.xml" path="doc/member[@key='_types.DiversifyRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DiversifyRetrieverDescriptor<TDocument> Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -114,9 +115,10 @@ public readonly partial struct DiversifyRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="DiversifyRetriever.g.xml" path="doc/member[@key='_types.DiversifyRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.DiversifyRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.DiversifyRetrieverDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -162,6 +164,7 @@ public readonly partial struct DiversifyRetrieverDescriptor<TDocument>
 	}
 
 	/// <include file="DiversifyRetriever.g.xml" path="doc/member[@key='_types.DiversifyRetriever#query_vector_builder']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DiversifyRetrieverDescriptor<TDocument> QueryVectorBuilder(Elastic.Clients.Elasticsearch.QueryVectorBuilder? value)
 	{
 		Instance.QueryVectorBuilder = value;
@@ -247,6 +250,7 @@ public readonly partial struct DiversifyRetrieverDescriptor
 	}
 
 	/// <include file="DiversifyRetriever.g.xml" path="doc/member[@key='_types.DiversifyRetriever#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DiversifyRetrieverDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -254,9 +258,10 @@ public readonly partial struct DiversifyRetrieverDescriptor
 	}
 
 	/// <include file="DiversifyRetriever.g.xml" path="doc/member[@key='_types.DiversifyRetriever#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.DiversifyRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.DiversifyRetrieverDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -315,6 +320,7 @@ public readonly partial struct DiversifyRetrieverDescriptor
 	}
 
 	/// <include file="DiversifyRetriever.g.xml" path="doc/member[@key='_types.DiversifyRetriever#query_vector_builder']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DiversifyRetrieverDescriptor QueryVectorBuilder(Elastic.Clients.Elasticsearch.QueryVectorBuilder? value)
 	{
 		Instance.QueryVectorBuilder = value;

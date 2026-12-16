@@ -100,7 +100,7 @@ public partial class PutGoogleaistudioRequest : RequestConverter.IClientCallForm
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("ServiceSettings", (w) => { ServiceSettings.FormatCode(w); }, (w) => { ServiceSettings.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("ServiceSettings", (w) => { ServiceSettings.FormatCode(w); }, true);
 		}
 	}
 }

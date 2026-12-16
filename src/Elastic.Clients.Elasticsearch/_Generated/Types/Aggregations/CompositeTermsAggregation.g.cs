@@ -101,6 +101,7 @@ public readonly partial struct CompositeTermsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="CompositeTermsAggregation.g.xml" path="doc/member[@key='_types.aggregations.CompositeTermsAggregation#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeTermsAggregationDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -194,6 +195,7 @@ public readonly partial struct CompositeTermsAggregationDescriptor
 	}
 
 	/// <include file="CompositeTermsAggregation.g.xml" path="doc/member[@key='_types.aggregations.CompositeTermsAggregation#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeTermsAggregationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

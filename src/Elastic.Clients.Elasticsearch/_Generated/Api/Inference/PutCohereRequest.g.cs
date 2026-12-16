@@ -138,6 +138,7 @@ public readonly partial struct PutCohereRequestDescriptor
 	}
 
 	/// <include file="PutCohereRequest.g.xml" path="doc/member[@key='inference.put_cohere.Request#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutCohereRequestDescriptor ChunkingSettings(Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;
@@ -173,6 +174,7 @@ public readonly partial struct PutCohereRequestDescriptor
 	}
 
 	/// <include file="PutCohereRequest.g.xml" path="doc/member[@key='inference.put_cohere.Request#task_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutCohereRequestDescriptor TaskSettings(Elastic.Clients.Elasticsearch.Inference.CohereTaskSettings? value)
 	{
 		Instance.TaskSettings = value;
@@ -229,6 +231,7 @@ public readonly partial struct PutCohereRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutCohereRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

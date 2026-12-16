@@ -69,6 +69,7 @@ public readonly partial struct IlmPolicyDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexLifecycleManagement.IlmPolicy(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.IlmPolicyDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="IlmPolicy.g.xml" path="doc/member[@key='ilm._types.Policy#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.IlmPolicyDescriptor Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;

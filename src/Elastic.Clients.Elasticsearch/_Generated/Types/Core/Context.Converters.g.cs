@@ -32,7 +32,7 @@ public sealed partial class ContextConverter : System.Text.Json.Serialization.Js
 		{
 			1 => new Elastic.Clients.Elasticsearch.Core.Search.Context(reader.ReadValue<string>(options, null)),
 			2 => new Elastic.Clients.Elasticsearch.Core.Search.Context(reader.ReadValue<Elastic.Clients.Elasticsearch.GeoLocation>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Core.Search.Context)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Core.Search.Context)}'.")
 		};
 	}
 

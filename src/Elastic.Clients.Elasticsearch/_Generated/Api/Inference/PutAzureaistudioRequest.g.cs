@@ -138,6 +138,7 @@ public readonly partial struct PutAzureaistudioRequestDescriptor
 	}
 
 	/// <include file="PutAzureaistudioRequest.g.xml" path="doc/member[@key='inference.put_azureaistudio.Request#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutAzureaistudioRequestDescriptor ChunkingSettings(Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;
@@ -173,6 +174,7 @@ public readonly partial struct PutAzureaistudioRequestDescriptor
 	}
 
 	/// <include file="PutAzureaistudioRequest.g.xml" path="doc/member[@key='inference.put_azureaistudio.Request#task_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutAzureaistudioRequestDescriptor TaskSettings(Elastic.Clients.Elasticsearch.Inference.AzureAiStudioTaskSettings? value)
 	{
 		Instance.TaskSettings = value;
@@ -236,6 +238,7 @@ public readonly partial struct PutAzureaistudioRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutAzureaistudioRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

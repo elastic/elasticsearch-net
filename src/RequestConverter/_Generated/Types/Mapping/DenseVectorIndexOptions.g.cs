@@ -86,7 +86,7 @@ public partial class DenseVectorIndexOptions : RequestConverter.ICodeFormattable
 
 			if (RescoreVector is not null)
 			{
-				writer.WriteFluentDescriptorCall("RescoreVector", (w) => { RescoreVector.FormatCode(w); }, (w) => { RescoreVector.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("RescoreVector", (w) => { RescoreVector.FormatCode(w); }, true);
 			}
 
 			{

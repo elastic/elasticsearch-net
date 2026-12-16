@@ -137,6 +137,7 @@ public readonly partial struct GoogleVertexAiServiceSettingsDescriptor
 	}
 
 	/// <include file="GoogleVertexAIServiceSettings.g.xml" path="doc/member[@key='inference._types.GoogleVertexAIServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.GoogleVertexAiServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

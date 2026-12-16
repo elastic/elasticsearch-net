@@ -99,6 +99,7 @@ public readonly partial struct PercentilesAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="PercentilesAggregation.g.xml" path="doc/member[@key='_types.aggregations.PercentilesAggregation#hdr']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.PercentilesAggregationDescriptor<TDocument> Hdr(Elastic.Clients.Elasticsearch.Aggregations.HdrMethod? value)
 	{
 		Instance.Hdr = value;
@@ -134,12 +135,13 @@ public readonly partial struct PercentilesAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="PercentilesAggregation.g.xml" path="doc/member[@key='_types.aggregations.PercentilesAggregation#percents']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.PercentilesAggregationDescriptor<TDocument> Percents(params double[] values)
+	public Elastic.Clients.Elasticsearch.Aggregations.PercentilesAggregationDescriptor<TDocument> Percents(params double[]? values)
 	{
-		Instance.Percents = [.. values];
+		Instance.Percents = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.PercentilesAggregationDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -159,6 +161,7 @@ public readonly partial struct PercentilesAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="PercentilesAggregation.g.xml" path="doc/member[@key='_types.aggregations.PercentilesAggregation#tdigest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.PercentilesAggregationDescriptor<TDocument> TDigest(Elastic.Clients.Elasticsearch.Aggregations.TDigest? value)
 	{
 		Instance.TDigest = value;
@@ -234,6 +237,7 @@ public readonly partial struct PercentilesAggregationDescriptor
 	}
 
 	/// <include file="PercentilesAggregation.g.xml" path="doc/member[@key='_types.aggregations.PercentilesAggregation#hdr']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.PercentilesAggregationDescriptor Hdr(Elastic.Clients.Elasticsearch.Aggregations.HdrMethod? value)
 	{
 		Instance.Hdr = value;
@@ -269,12 +273,13 @@ public readonly partial struct PercentilesAggregationDescriptor
 	}
 
 	/// <include file="PercentilesAggregation.g.xml" path="doc/member[@key='_types.aggregations.PercentilesAggregation#percents']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.PercentilesAggregationDescriptor Percents(params double[] values)
+	public Elastic.Clients.Elasticsearch.Aggregations.PercentilesAggregationDescriptor Percents(params double[]? values)
 	{
-		Instance.Percents = [.. values];
+		Instance.Percents = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.PercentilesAggregationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -294,6 +299,7 @@ public readonly partial struct PercentilesAggregationDescriptor
 	}
 
 	/// <include file="PercentilesAggregation.g.xml" path="doc/member[@key='_types.aggregations.PercentilesAggregation#tdigest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.PercentilesAggregationDescriptor TDigest(Elastic.Clients.Elasticsearch.Aggregations.TDigest? value)
 	{
 		Instance.TDigest = value;

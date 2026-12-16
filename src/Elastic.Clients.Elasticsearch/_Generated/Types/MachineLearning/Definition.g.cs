@@ -71,6 +71,7 @@ public readonly partial struct DefinitionDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.Definition(Elastic.Clients.Elasticsearch.MachineLearning.DefinitionDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="Definition.g.xml" path="doc/member[@key='ml.put_trained_model.Definition#preprocessors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DefinitionDescriptor Preprocessors(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.MachineLearning.Preprocessor>? value)
 	{
 		Instance.Preprocessors = value;
@@ -78,9 +79,10 @@ public readonly partial struct DefinitionDescriptor
 	}
 
 	/// <include file="Definition.g.xml" path="doc/member[@key='ml.put_trained_model.Definition#preprocessors']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.DefinitionDescriptor Preprocessors(params Elastic.Clients.Elasticsearch.MachineLearning.Preprocessor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.DefinitionDescriptor Preprocessors(params Elastic.Clients.Elasticsearch.MachineLearning.Preprocessor[]? values)
 	{
-		Instance.Preprocessors = [.. values];
+		Instance.Preprocessors = values is null ? null : [.. values];
 		return this;
 	}
 

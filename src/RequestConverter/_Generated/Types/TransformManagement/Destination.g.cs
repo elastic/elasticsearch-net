@@ -31,7 +31,7 @@ public partial class Destination : RequestConverter.ICodeFormattable
 		{
 			if (Aliases is not null)
 			{
-				writer.WriteFluentDescriptorParams("Aliases", Aliases, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.TransformManagement.DestinationAlias>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Aliases", Aliases, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.TransformManagement.DestinationAlias>"); w.Write("()"); });
 			}
 
 			if (Index is not null)

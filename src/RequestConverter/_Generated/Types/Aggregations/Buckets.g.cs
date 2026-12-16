@@ -39,7 +39,7 @@ public partial class Buckets<TBucket> : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeName(typeof(TBucket));
 			writer.Write(">()");
-			writer.WriteBlockList(Value1, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Value1, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); }); w.Write(" }"); });
 			writer.Write(")");
 			return;
 		}

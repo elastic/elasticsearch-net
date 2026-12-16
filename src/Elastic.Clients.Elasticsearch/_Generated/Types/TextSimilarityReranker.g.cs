@@ -104,6 +104,7 @@ public readonly partial struct TextSimilarityRerankerDescriptor<TDocument>
 	}
 
 	/// <include file="TextSimilarityReranker.g.xml" path="doc/member[@key='_types.TextSimilarityReranker#chunk_rescorer']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor<TDocument> ChunkRescorer(Elastic.Clients.Elasticsearch.ChunkRescorer? value)
 	{
 		Instance.ChunkRescorer = value;
@@ -132,6 +133,7 @@ public readonly partial struct TextSimilarityRerankerDescriptor<TDocument>
 	}
 
 	/// <include file="TextSimilarityReranker.g.xml" path="doc/member[@key='_types.TextSimilarityReranker#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor<TDocument> Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -139,9 +141,10 @@ public readonly partial struct TextSimilarityRerankerDescriptor<TDocument>
 	}
 
 	/// <include file="TextSimilarityReranker.g.xml" path="doc/member[@key='_types.TextSimilarityReranker#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -244,6 +247,7 @@ public readonly partial struct TextSimilarityRerankerDescriptor
 	}
 
 	/// <include file="TextSimilarityReranker.g.xml" path="doc/member[@key='_types.TextSimilarityReranker#chunk_rescorer']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor ChunkRescorer(Elastic.Clients.Elasticsearch.ChunkRescorer? value)
 	{
 		Instance.ChunkRescorer = value;
@@ -272,6 +276,7 @@ public readonly partial struct TextSimilarityRerankerDescriptor
 	}
 
 	/// <include file="TextSimilarityReranker.g.xml" path="doc/member[@key='_types.TextSimilarityReranker#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -279,9 +284,10 @@ public readonly partial struct TextSimilarityRerankerDescriptor
 	}
 
 	/// <include file="TextSimilarityReranker.g.xml" path="doc/member[@key='_types.TextSimilarityReranker#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.TextSimilarityRerankerDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 

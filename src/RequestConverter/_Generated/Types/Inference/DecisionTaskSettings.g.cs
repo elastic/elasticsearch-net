@@ -31,7 +31,7 @@ public partial class DecisionTaskSettings : RequestConverter.ICodeFormattable
 		{
 			if (Questions is not null)
 			{
-				writer.WriteFluentDescriptorCall("Questions", (w) => { Questions.FormatCode(w); }, (w) => { Questions.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Questions", (w) => { Questions.FormatCode(w); }, true);
 			}
 		}
 		else

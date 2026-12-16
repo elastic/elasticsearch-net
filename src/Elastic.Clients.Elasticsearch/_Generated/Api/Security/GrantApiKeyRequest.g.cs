@@ -145,6 +145,7 @@ public readonly partial struct GrantApiKeyRequestDescriptor
 	}
 
 	/// <include file="GrantApiKeyRequest.g.xml" path="doc/member[@key='security.grant_api_key.Request#client_authentication']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyRequestDescriptor ClientAuthentication(Elastic.Clients.Elasticsearch.Security.GrantApiKeyClientAuthentication? value)
 	{
 		Instance.ClientAuthentication = value;
@@ -236,6 +237,7 @@ public readonly partial struct GrantApiKeyRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -298,6 +300,7 @@ public readonly partial struct GrantApiKeyRequestDescriptor<TDocument>
 	}
 
 	/// <include file="GrantApiKeyRequest.g.xml" path="doc/member[@key='security.grant_api_key.Request#client_authentication']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyRequestDescriptor<TDocument> ClientAuthentication(Elastic.Clients.Elasticsearch.Security.GrantApiKeyClientAuthentication? value)
 	{
 		Instance.ClientAuthentication = value;
@@ -389,6 +392,7 @@ public readonly partial struct GrantApiKeyRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -116,6 +116,7 @@ public readonly partial struct CefProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="CefProcessor.g.xml" path="doc/member[@key='ingest._types.CefProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.CefProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -158,6 +159,7 @@ public readonly partial struct CefProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="CefProcessor.g.xml" path="doc/member[@key='ingest._types.CefProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.CefProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -165,9 +167,10 @@ public readonly partial struct CefProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="CefProcessor.g.xml" path="doc/member[@key='ingest._types.CefProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.CefProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.CefProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -263,6 +266,7 @@ public readonly partial struct CefProcessorDescriptor
 	}
 
 	/// <include file="CefProcessor.g.xml" path="doc/member[@key='ingest._types.CefProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.CefProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -305,6 +309,7 @@ public readonly partial struct CefProcessorDescriptor
 	}
 
 	/// <include file="CefProcessor.g.xml" path="doc/member[@key='ingest._types.CefProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.CefProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -312,9 +317,10 @@ public readonly partial struct CefProcessorDescriptor
 	}
 
 	/// <include file="CefProcessor.g.xml" path="doc/member[@key='ingest._types.CefProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.CefProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.CefProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

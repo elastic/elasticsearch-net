@@ -71,6 +71,7 @@ public readonly partial struct CompositeGeoTileGridAggregationDescriptor<TDocume
 	public static explicit operator Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregationDescriptor<TDocument>(Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregation instance) => new Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregationDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregation(Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregationDescriptor<TDocument> Bounds(Elastic.Clients.Elasticsearch.GeoBounds? value)
 	{
 		Instance.Bounds = value;
@@ -122,6 +123,7 @@ public readonly partial struct CompositeGeoTileGridAggregationDescriptor<TDocume
 	}
 
 	/// <include file="CompositeGeoTileGridAggregation.g.xml" path="doc/member[@key='_types.aggregations.CompositeGeoTileGridAggregation#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregationDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -182,6 +184,7 @@ public readonly partial struct CompositeGeoTileGridAggregationDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregationDescriptor(Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregation instance) => new Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregationDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregation(Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregationDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregationDescriptor Bounds(Elastic.Clients.Elasticsearch.GeoBounds? value)
 	{
 		Instance.Bounds = value;
@@ -233,6 +236,7 @@ public readonly partial struct CompositeGeoTileGridAggregationDescriptor
 	}
 
 	/// <include file="CompositeGeoTileGridAggregation.g.xml" path="doc/member[@key='_types.aggregations.CompositeGeoTileGridAggregation#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

@@ -130,6 +130,7 @@ public readonly partial struct QueryApiKeysRequestDescriptor
 	}
 
 	/// <include file="QueryApiKeysRequest.g.xml" path="doc/member[@key='security.query_api_keys.Request#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.ApiKeyAggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -186,6 +187,7 @@ public readonly partial struct QueryApiKeysRequestDescriptor
 	}
 
 	/// <include file="QueryApiKeysRequest.g.xml" path="doc/member[@key='security.query_api_keys.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor Query(Elastic.Clients.Elasticsearch.Security.ApiKeyQuery? value)
 	{
 		Instance.Query = value;
@@ -214,9 +216,9 @@ public readonly partial struct QueryApiKeysRequestDescriptor
 	}
 
 	/// <include file="QueryApiKeysRequest.g.xml" path="doc/member[@key='security.query_api_keys.Request#search_after']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[] values)
+	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[]? values)
 	{
-		Instance.SearchAfter = [.. values];
+		Instance.SearchAfter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -228,6 +230,7 @@ public readonly partial struct QueryApiKeysRequestDescriptor
 	}
 
 	/// <include file="QueryApiKeysRequest.g.xml" path="doc/member[@key='security.query_api_keys.Request#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -235,9 +238,10 @@ public readonly partial struct QueryApiKeysRequestDescriptor
 	}
 
 	/// <include file="QueryApiKeysRequest.g.xml" path="doc/member[@key='security.query_api_keys.Request#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -315,6 +319,7 @@ public readonly partial struct QueryApiKeysRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -370,6 +375,7 @@ public readonly partial struct QueryApiKeysRequestDescriptor<TDocument>
 	}
 
 	/// <include file="QueryApiKeysRequest.g.xml" path="doc/member[@key='security.query_api_keys.Request#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor<TDocument> Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.ApiKeyAggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -412,6 +418,7 @@ public readonly partial struct QueryApiKeysRequestDescriptor<TDocument>
 	}
 
 	/// <include file="QueryApiKeysRequest.g.xml" path="doc/member[@key='security.query_api_keys.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.Security.ApiKeyQuery? value)
 	{
 		Instance.Query = value;
@@ -433,9 +440,9 @@ public readonly partial struct QueryApiKeysRequestDescriptor<TDocument>
 	}
 
 	/// <include file="QueryApiKeysRequest.g.xml" path="doc/member[@key='security.query_api_keys.Request#search_after']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor<TDocument> SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[] values)
+	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor<TDocument> SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[]? values)
 	{
-		Instance.SearchAfter = [.. values];
+		Instance.SearchAfter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -447,6 +454,7 @@ public readonly partial struct QueryApiKeysRequestDescriptor<TDocument>
 	}
 
 	/// <include file="QueryApiKeysRequest.g.xml" path="doc/member[@key='security.query_api_keys.Request#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -454,9 +462,10 @@ public readonly partial struct QueryApiKeysRequestDescriptor<TDocument>
 	}
 
 	/// <include file="QueryApiKeysRequest.g.xml" path="doc/member[@key='security.query_api_keys.Request#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -521,6 +530,7 @@ public readonly partial struct QueryApiKeysRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryApiKeysRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
