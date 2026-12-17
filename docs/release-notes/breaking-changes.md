@@ -32,6 +32,9 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 - [7. `IndexSettings.AutoExpandReplicas` is a `ValueOrNull<string>?`](#7-auto-expand-replicas)
 - [8. `GrantApiKey.RoleDescriptors` is one map of role descriptors](#8-grant-api-key-role-descriptors)
 - [9. The search failures of the by-query responses are `PaginatedSearchFailure`](#9-paginated-search-failure)
+- [10. The lifecycle retention properties are strings](#10-lifecycle-retention-strings)
+- [11. Removed `MustExist` from the add and remove index alias actions](#11-alias-must-exist)
+- [12. The data recovery APIs name a recovery point a backup](#12-data-recovery-backups)
 
 ### Breaking changes
 
@@ -238,6 +241,54 @@ recompiled.
 
 Code that reads the second arm as a `ShardFailure` no longer compiles. Code compiled against an earlier version of the
 client fails with a `MissingMethodException` at a read of `Failures` until it is recompiled.
+
+#### 10. The lifecycle retention properties are strings [10-lifecycle-retention-strings]
+
+**Impact**: Low.
+
+The retention properties of the data stream lifecycle and of the failure store lifecycle are a `string?`, where they
+were a `Duration?`: `DataRetention`, `EffectiveRetention` and `FrozenAfter` of `DataStreamLifecycle` and
+`DataStreamLifecycleWithRollover`, `DataRetention` of `FailureStoreLifecycle`, `FailureStoreLifecycleTemplate` and
+`PutDataLifecycleRequest`, and `DefaultRetention` and `MaxRetention` of `GlobalRetention`. Elasticsearch reads and
+writes each of these fields as a duration text such as `7d` and rejects a number. The setters of the descriptors take a
+`string?` too.
+
+An assignment of a text such as `"7d"` compiles without a change. An assignment of a `TimeSpan`, of a number of
+milliseconds or of a `Duration` no longer compiles, and neither does a read into a `Duration`. Pass a duration text, and
+assign a text that you read to a `Duration` to get its `TimeSpan` with `ToTimeSpan()`. Code compiled against an earlier
+version of the client fails with a `MissingMethodException` at a read or a write of these properties until it is
+recompiled.
+
+#### 11. Removed `MustExist` from the add and remove index alias actions [11-alias-must-exist]
+
+**Impact**: Low.
+
+`AddAction` and `RemoveIndexAction` of the alias update request lose the property `MustExist`, and
+`AddActionDescriptor`, `AddActionDescriptor<TDocument>` and `RemoveIndexActionDescriptor` lose the setter
+`MustExist(bool?)`. Elasticsearch rejects `must_exist` on these actions with the error `[must_exist] is unsupported for
+[...]`, so a request that set it failed. `RemoveAction` keeps `MustExist`. Remove the assignment or the call. Code
+compiled against an earlier version of the client fails with a `MissingMethodException` at a read or a write of the
+property until it is recompiled.
+
+#### 12. The data recovery APIs name a recovery point a backup [12-data-recovery-backups]
+
+**Impact**: Low.
+
+The data recovery APIs of Elasticsearch Serverless identify the state to recover from as a backup:
+
+- `GetRecoveryPoints` and `GetRecoveryPointsAsync` of the data recovery namespace become `GetBackups` and
+  `GetBackupsAsync` on the path `_data_recovery/backups`, with the types `GetBackupsRequest`,
+  `GetBackupsRequestDescriptor`, `GetBackupsRequestParameters` and `GetBackupsResponse`. The response lists `Backups`,
+  where it listed `RecoveryPoints`.
+- `GetRecoverySources` takes the id of a backup, on the path `_data_recovery/backups/{backup_id}/sources`. Its query
+  parameter `Expression` becomes `SourcePatterns`, and `RecoveryPointEndTime` is gone.
+- `GetRecoverySourcesResponse` and `StartRecoveryResponse` hold a `Backup`, where they held a `RecoveryPoint`.
+- The type `Point` becomes `Backup` and gains the required member `Id`.
+- `Recovery` and `GetRecoveryResponse` hold a `BackupId`, where they held a `RecoveryPoint`.
+- `StartRecoveryRequest` takes a `BackupId` in place of `RecoveryPointEndTime`.
+
+Code compiled against an earlier version of the client fails with a `TypeLoadException` or a `MissingMethodException`
+at a use of a renamed type or member until it is recompiled.
 
 ## 9.6.0 [elasticsearch-net-client-960-breaking-changes]
 
