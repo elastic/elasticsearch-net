@@ -37,84 +37,162 @@ public sealed partial class TokenFilter : Elastic.Clients.Elasticsearch.Union<st
 
 	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
 	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(string? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.ApostropheTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.ArabicNormalizationTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.ArabicStemTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.AsciiFoldingTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.BengaliNormalizationTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.BrazilianStemTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.CjkBigramTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.CjkWidthTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.ClassicTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.CommonGramsTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.ConditionTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.CzechStemTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.DecimalDigitTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.DelimitedPayloadTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.DictionaryDecompounderTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.DutchStemTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.EdgeNGramTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.ElisionTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.FingerprintTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.FlattenGraphTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.FrenchStemTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.GermanNormalizationTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.GermanStemTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.HindiNormalizationTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.HunspellTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.HyphenationDecompounderTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.IcuCollationTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.IcuFoldingTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.IcuTransformTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.IndicNormalizationTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.JaStopTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.KeepWordsTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.KeepTypesTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.KeywordMarkerTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.KeywordRepeatTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.KStemTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.KuromojiPartOfSpeechTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.KuromojiReadingFormTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.KuromojiStemmerTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.LengthTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.LimitTokenCountTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.LowercaseTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.MinHashTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.MultiplexerTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.NGramTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.NoriPartOfSpeechTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.PatternCaptureTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.PatternReplaceTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.PersianNormalizationTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.PersianStemTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.PhoneticTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.PorterStemTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.PredicateTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.RemoveDuplicatesTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.ReverseTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.RussianStemTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.ScandinavianFoldingTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.ScandinavianNormalizationTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.SerbianNormalizationTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.ShingleTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.SnowballTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.SoraniNormalizationTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.StemmerTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.StemmerOverrideTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.StopTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.SynonymTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.SynonymGraphTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.TrimTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.TruncateTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.UniqueTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.UppercaseTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.WordDelimiterTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter(Elastic.Clients.Elasticsearch.Analysis.WordDelimiterGraphTokenFilter value) => new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.ApostropheTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.ArabicNormalizationTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.ArabicStemTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.AsciiFoldingTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.BengaliNormalizationTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.BrazilianStemTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.CjkBigramTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.CjkWidthTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.ClassicTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.CommonGramsTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.ConditionTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.CzechStemTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.DecimalDigitTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.DelimitedPayloadTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.DictionaryDecompounderTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.DutchStemTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.EdgeNGramTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.ElisionTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.FingerprintTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.FlattenGraphTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.FrenchStemTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.GermanNormalizationTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.GermanStemTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.HindiNormalizationTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.HunspellTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.HyphenationDecompounderTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.IcuCollationTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.IcuFoldingTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.IcuTransformTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.IndicNormalizationTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.JaStopTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.KeepWordsTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.KeepTypesTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.KeywordMarkerTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.KeywordRepeatTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.KStemTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.KuromojiPartOfSpeechTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.KuromojiReadingFormTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.KuromojiStemmerTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.LengthTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.LimitTokenCountTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.LowercaseTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.MinHashTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.MultiplexerTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.NGramTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.NoriPartOfSpeechTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.PatternCaptureTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.PatternReplaceTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.PersianNormalizationTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.PersianStemTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.PhoneticTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.PolishStemTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.PolishStopTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.PorterStemTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.PredicateTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.RemoveDuplicatesTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.ReverseTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.RussianStemTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.ScandinavianFoldingTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.ScandinavianNormalizationTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.SerbianNormalizationTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.ShingleTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.SmartcnStopTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.SmartcnWordTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.SnowballTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.SoraniNormalizationTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.StemmerTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.StemmerOverrideTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.StopTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.SynonymTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.SynonymGraphTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.TrimTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.TruncateTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.UniqueTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.UppercaseTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.WordDelimiterTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.TokenFilter?(Elastic.Clients.Elasticsearch.Analysis.WordDelimiterGraphTokenFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.TokenFilter(value);
 }
 
 public readonly partial struct TokenFilterFactory

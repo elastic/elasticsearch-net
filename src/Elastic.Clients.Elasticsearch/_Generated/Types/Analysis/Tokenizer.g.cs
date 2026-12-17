@@ -37,26 +37,46 @@ public sealed partial class Tokenizer : Elastic.Clients.Elasticsearch.Union<stri
 
 	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
 	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(string? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.CharGroupTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.ClassicTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.EdgeNGramTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.IcuTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.KeywordTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.LetterTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.LowercaseTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.NGramTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.NoriTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.PathHierarchyTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.PatternTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.SimplePatternTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.SimplePatternSplitTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.ThaiTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.UaxEmailUrlTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer(Elastic.Clients.Elasticsearch.Analysis.WhitespaceTokenizer value) => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.CharGroupTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.ClassicTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.EdgeNGramTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.IcuTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.KeywordTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.LetterTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.LowercaseTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.NGramTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.NoriTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.PathHierarchyTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.PatternTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.SimplePatternTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.SimplePatternSplitTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.ThaiTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.UaxEmailUrlTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.Tokenizer?(Elastic.Clients.Elasticsearch.Analysis.WhitespaceTokenizer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(value);
 }
 
 public readonly partial struct TokenizerFactory

@@ -37,11 +37,16 @@ public sealed partial class CharFilter : Elastic.Clients.Elasticsearch.Union<str
 
 	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
 	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter?(string? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter(Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilter value) => new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter(Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationCharFilter value) => new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter(Elastic.Clients.Elasticsearch.Analysis.KuromojiIterationMarkCharFilter value) => new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter(Elastic.Clients.Elasticsearch.Analysis.MappingCharFilter value) => new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter(Elastic.Clients.Elasticsearch.Analysis.PatternReplaceCharFilter value) => new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter?(Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter?(Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationCharFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter?(Elastic.Clients.Elasticsearch.Analysis.KuromojiIterationMarkCharFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter?(Elastic.Clients.Elasticsearch.Analysis.MappingCharFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter?(Elastic.Clients.Elasticsearch.Analysis.PatternReplaceCharFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
 }
 
 public readonly partial struct CharFilterFactory
