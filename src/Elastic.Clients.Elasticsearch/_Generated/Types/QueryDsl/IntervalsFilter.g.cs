@@ -100,6 +100,7 @@ public readonly partial struct IntervalsFilterDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor<TDocument>(Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilter instance) => new Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilter(Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor<TDocument> After(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.After = value;
@@ -112,6 +113,7 @@ public readonly partial struct IntervalsFilterDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor<TDocument> Before(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.Before = value;
@@ -124,6 +126,7 @@ public readonly partial struct IntervalsFilterDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor<TDocument> ContainedBy(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.ContainedBy = value;
@@ -136,6 +139,7 @@ public readonly partial struct IntervalsFilterDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor<TDocument> Containing(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.Containing = value;
@@ -148,6 +152,7 @@ public readonly partial struct IntervalsFilterDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor<TDocument> NotContainedBy(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.NotContainedBy = value;
@@ -160,6 +165,7 @@ public readonly partial struct IntervalsFilterDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor<TDocument> NotContaining(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.NotContaining = value;
@@ -172,6 +178,7 @@ public readonly partial struct IntervalsFilterDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor<TDocument> NotOverlapping(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.NotOverlapping = value;
@@ -184,6 +191,7 @@ public readonly partial struct IntervalsFilterDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor<TDocument> Overlapping(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.Overlapping = value;
@@ -196,6 +204,7 @@ public readonly partial struct IntervalsFilterDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -242,6 +251,7 @@ public readonly partial struct IntervalsFilterDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor(Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilter instance) => new Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilter(Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor After(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.After = value;
@@ -260,6 +270,7 @@ public readonly partial struct IntervalsFilterDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor Before(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.Before = value;
@@ -278,6 +289,7 @@ public readonly partial struct IntervalsFilterDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor ContainedBy(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.ContainedBy = value;
@@ -296,6 +308,7 @@ public readonly partial struct IntervalsFilterDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor Containing(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.Containing = value;
@@ -314,6 +327,7 @@ public readonly partial struct IntervalsFilterDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor NotContainedBy(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.NotContainedBy = value;
@@ -332,6 +346,7 @@ public readonly partial struct IntervalsFilterDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor NotContaining(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.NotContaining = value;
@@ -350,6 +365,7 @@ public readonly partial struct IntervalsFilterDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor NotOverlapping(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.NotOverlapping = value;
@@ -368,6 +384,7 @@ public readonly partial struct IntervalsFilterDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor Overlapping(Elastic.Clients.Elasticsearch.QueryDsl.Intervals? value)
 	{
 		Instance.Overlapping = value;
@@ -386,6 +403,7 @@ public readonly partial struct IntervalsFilterDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.IntervalsFilterDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

@@ -29,6 +29,12 @@ public partial class FieldDateMath : RequestConverter.ICodeFormattable
 	{
 		if (Tag == Elastic.Clients.Elasticsearch.UnionTag.T1)
 		{
+			if (Value1 is RequestConverter.IFormattedType formatted && formatted.GetFormattedType(writer) is var type && (type == typeof(Elastic.Clients.Elasticsearch.DateMath) || type == typeof(long) || type == typeof(System.DateTime) || type == typeof(string)))
+			{
+				Value1.FormatCode(writer);
+				return;
+			}
+
 			writer.Write("new ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath");
 			writer.Write("(");
@@ -39,12 +45,8 @@ public partial class FieldDateMath : RequestConverter.ICodeFormattable
 
 		if (Tag == Elastic.Clients.Elasticsearch.UnionTag.T2)
 		{
-			writer.Write("new ");
-			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath");
-			writer.Write("(");
 			writer.WriteValue(Value2);
 			writer.Write("L");
-			writer.Write(")");
 			return;
 		}
 	}

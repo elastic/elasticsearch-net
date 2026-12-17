@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.LetterTokenizer']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.LetterTokenizerConverter))]
-public sealed partial class LetterTokenizer : Elastic.Clients.Elasticsearch.Analysis.ITokenizer
+public sealed partial class LetterTokenizer : Elastic.Clients.Elasticsearch.Analysis.ITokenizerDefinition
 {
 	public LetterTokenizer()
 	{

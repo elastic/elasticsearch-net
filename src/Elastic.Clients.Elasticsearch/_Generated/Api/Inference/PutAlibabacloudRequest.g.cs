@@ -138,6 +138,7 @@ public readonly partial struct PutAlibabacloudRequestDescriptor
 	}
 
 	/// <include file="PutAlibabacloudRequest.g.xml" path="doc/member[@key='inference.put_alibabacloud.Request#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutAlibabacloudRequestDescriptor ChunkingSettings(Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;
@@ -173,6 +174,7 @@ public readonly partial struct PutAlibabacloudRequestDescriptor
 	}
 
 	/// <include file="PutAlibabacloudRequest.g.xml" path="doc/member[@key='inference.put_alibabacloud.Request#task_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutAlibabacloudRequestDescriptor TaskSettings(Elastic.Clients.Elasticsearch.Inference.AlibabaCloudTaskSettings? value)
 	{
 		Instance.TaskSettings = value;
@@ -236,6 +238,7 @@ public readonly partial struct PutAlibabacloudRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutAlibabacloudRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

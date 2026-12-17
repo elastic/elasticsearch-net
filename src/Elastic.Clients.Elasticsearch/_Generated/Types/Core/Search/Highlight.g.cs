@@ -28,7 +28,7 @@ namespace Elastic.Clients.Elasticsearch.Core.Search;
 public sealed partial class Highlight
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public Highlight(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>> fields)
+	public Highlight(Elastic.Clients.Elasticsearch.Union<System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>, System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>> fields)
 	{
 		Fields = fields;
 	}
@@ -55,7 +55,9 @@ public sealed partial class Highlight
 	/// <include file="Highlight.g.xml" path="doc/member[@key='_global.search._types.Highlight#boundary_scanner_locale']/*"/>
 	public string? BoundaryScannerLocale { get; set; }
 	public Elastic.Clients.Elasticsearch.Core.Search.HighlighterEncoder? Encoder { get; set; }
-	public required System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>> Fields { get; set; }
+
+	/// <include file="Highlight.g.xml" path="doc/member[@key='_global.search._types.Highlight#fields']/*"/>
+	public required Elastic.Clients.Elasticsearch.Union<System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>, System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>> Fields { get; set; }
 	public bool? ForceSource { get; set; }
 
 	/// <include file="Highlight.g.xml" path="doc/member[@key='_global.search._types.Highlight#fragmenter']/*"/>
@@ -153,63 +155,10 @@ public readonly partial struct HighlightDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> Fields(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>> value)
+	/// <include file="Highlight.g.xml" path="doc/member[@key='_global.search._types.Highlight#fields']/*"/>
+	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Union<System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>, System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>> value)
 	{
 		Instance.Fields = value;
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> Fields()
-	{
-		Instance.Fields = Elastic.Clients.Elasticsearch.Fluent.FluentCollectionOfKeyValuePairOfFieldHighlightField<TDocument>.Build(null);
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> Fields(System.Action<Elastic.Clients.Elasticsearch.Fluent.FluentCollectionOfKeyValuePairOfFieldHighlightField<TDocument>>? action)
-	{
-		Instance.Fields = Elastic.Clients.Elasticsearch.Fluent.FluentCollectionOfKeyValuePairOfFieldHighlightField<TDocument>.Build(action);
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> AddField(Elastic.Clients.Elasticsearch.Field key, Elastic.Clients.Elasticsearch.Core.Search.HighlightField value)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, value));
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> AddField(System.Linq.Expressions.Expression<System.Func<TDocument, object?>> key, Elastic.Clients.Elasticsearch.Core.Search.HighlightField value)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, value));
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> AddField(Elastic.Clients.Elasticsearch.Field key)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<TDocument>.Build(null)));
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> AddField(System.Linq.Expressions.Expression<System.Func<TDocument, object?>> key)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<TDocument>.Build(null)));
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> AddField(Elastic.Clients.Elasticsearch.Field key, System.Action<Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<TDocument>>? action)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<TDocument>.Build(action)));
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> AddField(System.Linq.Expressions.Expression<System.Func<TDocument, object?>> key, System.Action<Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<TDocument>>? action)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<TDocument>.Build(action)));
 		return this;
 	}
 
@@ -240,6 +189,7 @@ public readonly partial struct HighlightDescriptor<TDocument>
 	}
 
 	/// <include file="Highlight.g.xml" path="doc/member[@key='_global.search._types.Highlight#highlight_query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> HighlightQuery(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.HighlightQuery = value;
@@ -280,6 +230,7 @@ public readonly partial struct HighlightDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> Options(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Options = value;
@@ -327,9 +278,9 @@ public readonly partial struct HighlightDescriptor<TDocument>
 	}
 
 	/// <include file="Highlight.g.xml" path="doc/member[@key='_global.search._types.Highlight#post_tags']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> PostTags(params string[] values)
+	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> PostTags(params string[]? values)
 	{
-		Instance.PostTags = [.. values];
+		Instance.PostTags = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -341,9 +292,9 @@ public readonly partial struct HighlightDescriptor<TDocument>
 	}
 
 	/// <include file="Highlight.g.xml" path="doc/member[@key='_global.search._types.Highlight#pre_tags']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> PreTags(params string[] values)
+	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor<TDocument> PreTags(params string[]? values)
 	{
-		Instance.PreTags = [.. values];
+		Instance.PreTags = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -430,83 +381,10 @@ public readonly partial struct HighlightDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor Fields(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>> value)
+	/// <include file="Highlight.g.xml" path="doc/member[@key='_global.search._types.Highlight#fields']/*"/>
+	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor Fields(Elastic.Clients.Elasticsearch.Union<System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>, System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>> value)
 	{
 		Instance.Fields = value;
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor Fields()
-	{
-		Instance.Fields = Elastic.Clients.Elasticsearch.Fluent.FluentCollectionOfKeyValuePairOfFieldHighlightField.Build(null);
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor Fields(System.Action<Elastic.Clients.Elasticsearch.Fluent.FluentCollectionOfKeyValuePairOfFieldHighlightField>? action)
-	{
-		Instance.Fields = Elastic.Clients.Elasticsearch.Fluent.FluentCollectionOfKeyValuePairOfFieldHighlightField.Build(action);
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor Fields<T>(System.Action<Elastic.Clients.Elasticsearch.Fluent.FluentCollectionOfKeyValuePairOfFieldHighlightField<T>>? action)
-	{
-		Instance.Fields = Elastic.Clients.Elasticsearch.Fluent.FluentCollectionOfKeyValuePairOfFieldHighlightField<T>.Build(action);
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor AddField(Elastic.Clients.Elasticsearch.Field key, Elastic.Clients.Elasticsearch.Core.Search.HighlightField value)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, value));
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor AddField<T>(System.Linq.Expressions.Expression<System.Func<T, object?>> key, Elastic.Clients.Elasticsearch.Core.Search.HighlightField value)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, value));
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor AddField(Elastic.Clients.Elasticsearch.Field key)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor.Build(null)));
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor AddField<T>(System.Linq.Expressions.Expression<System.Func<T, object?>> key)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor.Build(null)));
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor AddField(Elastic.Clients.Elasticsearch.Field key, System.Action<Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor>? action)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor.Build(action)));
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor AddField<T>(System.Linq.Expressions.Expression<System.Func<T, object?>> key, System.Action<Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor>? action)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor.Build(action)));
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor AddField<T>(Elastic.Clients.Elasticsearch.Field key, System.Action<Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<T>>? action)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<T>.Build(action)));
-		return this;
-	}
-
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor AddField<T>(System.Linq.Expressions.Expression<System.Func<T, object?>> key, System.Action<Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<T>>? action)
-	{
-		Instance.Fields ??= new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>>();
-		Instance.Fields.Add(new System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Core.Search.HighlightField>(key, Elastic.Clients.Elasticsearch.Core.Search.HighlightFieldDescriptor<T>.Build(action)));
 		return this;
 	}
 
@@ -537,6 +415,7 @@ public readonly partial struct HighlightDescriptor
 	}
 
 	/// <include file="Highlight.g.xml" path="doc/member[@key='_global.search._types.Highlight#highlight_query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor HighlightQuery(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.HighlightQuery = value;
@@ -584,6 +463,7 @@ public readonly partial struct HighlightDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor Options(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Options = value;
@@ -631,9 +511,9 @@ public readonly partial struct HighlightDescriptor
 	}
 
 	/// <include file="Highlight.g.xml" path="doc/member[@key='_global.search._types.Highlight#post_tags']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor PostTags(params string[] values)
+	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor PostTags(params string[]? values)
 	{
-		Instance.PostTags = [.. values];
+		Instance.PostTags = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -645,9 +525,9 @@ public readonly partial struct HighlightDescriptor
 	}
 
 	/// <include file="Highlight.g.xml" path="doc/member[@key='_global.search._types.Highlight#pre_tags']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor PreTags(params string[] values)
+	public Elastic.Clients.Elasticsearch.Core.Search.HighlightDescriptor PreTags(params string[]? values)
 	{
-		Instance.PreTags = [.. values];
+		Instance.PreTags = values is null ? null : [.. values];
 		return this;
 	}
 

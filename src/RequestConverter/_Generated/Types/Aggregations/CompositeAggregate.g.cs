@@ -38,7 +38,7 @@ public partial class CompositeAggregate : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.FieldValue");
 			writer.Write(">()");
-			writer.WriteBlockList(AfterKey, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+			writer.WriteBlockList(AfterKey, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 		}
 
 		{
@@ -56,7 +56,7 @@ public partial class CompositeAggregate : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("object");
 			writer.Write(">()");
-			writer.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 		}
 
 		initializer.Dispose();

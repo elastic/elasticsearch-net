@@ -35,10 +35,10 @@ public sealed partial class IndexSettingsAnalysisConverter : System.Text.Json.Se
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Analysis.Analyzers?> propAnalyzers = default;
-		LocalJsonValue<Elastic.Clients.Elasticsearch.Analysis.CharFilters?> propCharFilters = default;
+		LocalJsonValue<Elastic.Clients.Elasticsearch.Analysis.CharFilterDefinitions?> propCharFilters = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Analysis.Normalizers?> propNormalizers = default;
-		LocalJsonValue<Elastic.Clients.Elasticsearch.Analysis.TokenFilters?> propTokenFilters = default;
-		LocalJsonValue<Elastic.Clients.Elasticsearch.Analysis.Tokenizers?> propTokenizers = default;
+		LocalJsonValue<Elastic.Clients.Elasticsearch.Analysis.TokenFilterDefinitions?> propTokenFilters = default;
+		LocalJsonValue<Elastic.Clients.Elasticsearch.Analysis.TokenizerDefinitions?> propTokenizers = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
 			if (propAnalyzers.TryReadProperty(ref reader, options, PropAnalyzers, null))

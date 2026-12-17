@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.IcuTransformTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.IcuTransformTokenFilterConverter))]
-public sealed partial class IcuTransformTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class IcuTransformTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 	public IcuTransformTokenFilter(string id)

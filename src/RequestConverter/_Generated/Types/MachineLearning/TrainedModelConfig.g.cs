@@ -56,7 +56,7 @@ public partial class TrainedModelConfig : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("string");
 			writer.Write(">()");
-			writer.WriteBlockList(DefaultFieldMap, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(DefaultFieldMap, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); });
 		}
 
 		if (Description is not null)

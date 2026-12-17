@@ -31,7 +31,7 @@ public partial class FailureStoreLifecycleTemplate : RequestConverter.ICodeForma
 		{
 			if (DataRetention is not null)
 			{
-				writer.WriteFluentCall("DataRetention", (w) => { DataRetention.FormatCode(w); });
+				writer.WriteFluentCall("DataRetention", (w) => { w.WriteString(DataRetention); });
 			}
 
 			if (Enabled is not null)
@@ -45,7 +45,7 @@ public partial class FailureStoreLifecycleTemplate : RequestConverter.ICodeForma
 			if (DataRetention is not null)
 			{
 				initializer.Property("DataRetention");
-				DataRetention.FormatCode(writer);
+				writer.WriteString(DataRetention);
 			}
 
 			if (Enabled is not null)

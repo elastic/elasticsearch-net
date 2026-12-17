@@ -25,9 +25,9 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateGraphExplore(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateGraphExplore(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.Graph.ExploreRequest>(serializer, body, "graph.explore");
+		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.Graph.ExploreRequest>(serializer, body, "graph.explore");
 		if (pathParameters is not null)
 		{
 			foreach (var parameter in pathParameters)

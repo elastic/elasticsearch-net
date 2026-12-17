@@ -65,6 +65,7 @@ public readonly partial struct QueryRuleActionsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryRules.QueryRuleActions(Elastic.Clients.Elasticsearch.QueryRules.QueryRuleActionsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="QueryRuleActions.g.xml" path="doc/member[@key='query_rules._types.QueryRuleActions#docs']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryRules.QueryRuleActionsDescriptor Docs(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.PinnedDoc>? value)
 	{
 		Instance.Docs = value;
@@ -72,9 +73,10 @@ public readonly partial struct QueryRuleActionsDescriptor
 	}
 
 	/// <include file="QueryRuleActions.g.xml" path="doc/member[@key='query_rules._types.QueryRuleActions#docs']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryRules.QueryRuleActionsDescriptor Docs(params Elastic.Clients.Elasticsearch.QueryDsl.PinnedDoc[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryRules.QueryRuleActionsDescriptor Docs(params Elastic.Clients.Elasticsearch.QueryDsl.PinnedDoc[]? values)
 	{
-		Instance.Docs = [.. values];
+		Instance.Docs = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -99,9 +101,9 @@ public readonly partial struct QueryRuleActionsDescriptor
 	}
 
 	/// <include file="QueryRuleActions.g.xml" path="doc/member[@key='query_rules._types.QueryRuleActions#ids']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryRules.QueryRuleActionsDescriptor Ids(params Elastic.Clients.Elasticsearch.Id[] values)
+	public Elastic.Clients.Elasticsearch.QueryRules.QueryRuleActionsDescriptor Ids(params Elastic.Clients.Elasticsearch.Id[]? values)
 	{
-		Instance.Ids = [.. values];
+		Instance.Ids = values is null ? null : [.. values];
 		return this;
 	}
 

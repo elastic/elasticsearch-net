@@ -90,6 +90,13 @@ At that point, Elasticsearch will try to allocate any replicas and may decide to
 </para>
 <para>
 Because the clone operation creates a new index to clone the shards to, the wait for active shards setting on index creation applies to the clone index action as well.
+</para>
+<para>
+<strong>Security requirements for aliases</strong>
+</para>
+<para>
+If the request body defines <c>aliases</c>, you need the <c>manage</c> index privilege on each of those aliases and on the target index.
+Your permissions on each alias must be a subset of your permissions on the target index.
 </para></summary></member>
   <member key="indices.clone.Request#aliases"><summary><para>
 Aliases for the resulting index.

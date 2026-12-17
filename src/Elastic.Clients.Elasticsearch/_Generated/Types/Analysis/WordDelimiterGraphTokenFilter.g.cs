@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.WordDelimiterGraphTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.WordDelimiterGraphTokenFilterConverter))]
-public sealed partial class WordDelimiterGraphTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class WordDelimiterGraphTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public WordDelimiterGraphTokenFilter()
 	{
@@ -170,9 +170,9 @@ public readonly partial struct WordDelimiterGraphTokenFilterDescriptor
 	}
 
 	/// <include file="WordDelimiterGraphTokenFilter.g.xml" path="doc/member[@key='_types.analysis.WordDelimiterGraphTokenFilter#protected_words']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.WordDelimiterGraphTokenFilterDescriptor ProtectedWords(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.WordDelimiterGraphTokenFilterDescriptor ProtectedWords(params string[]? values)
 	{
-		Instance.ProtectedWords = [.. values];
+		Instance.ProtectedWords = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -212,9 +212,9 @@ public readonly partial struct WordDelimiterGraphTokenFilterDescriptor
 	}
 
 	/// <include file="WordDelimiterGraphTokenFilter.g.xml" path="doc/member[@key='_types.analysis.WordDelimiterGraphTokenFilter#type_table']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.WordDelimiterGraphTokenFilterDescriptor TypeTable(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.WordDelimiterGraphTokenFilterDescriptor TypeTable(params string[]? values)
 	{
-		Instance.TypeTable = [.. values];
+		Instance.TypeTable = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -33,6 +33,7 @@ public partial class IngestRequest : RequestConverter.IClientCallFormattable
 			{
 				writer.Write("new ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Simulate.IngestRequestDescriptor<TDocument>");
+				writer.ChainDescriptorHasDocumentType = true;
 			}
 			else
 			{
@@ -76,7 +77,7 @@ public partial class IngestRequest : RequestConverter.IClientCallFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Cluster.ComponentTemplateNode");
 				writer.Write(">()");
-				writer.WriteBlockList(ComponentTemplateSubstitutions, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(ComponentTemplateSubstitutions, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			{
@@ -94,7 +95,7 @@ public partial class IngestRequest : RequestConverter.IClientCallFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplate");
 				writer.Write(">()");
-				writer.WriteBlockList(IndexTemplateSubstitutions, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(IndexTemplateSubstitutions, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			if (MappingAddition is not null)
@@ -113,7 +114,7 @@ public partial class IngestRequest : RequestConverter.IClientCallFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Ingest.Pipeline");
 				writer.Write(">()");
-				writer.WriteBlockList(PipelineSubstitutions, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(PipelineSubstitutions, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			initializer.Dispose();
@@ -127,6 +128,11 @@ public partial class IngestRequest : RequestConverter.IClientCallFormattable
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
+		if (Index is null && writer.ChainDescriptorHasDocumentType)
+		{
+			writer.WriteFluentCall("Index", (w) => { w.Write("null"); });
+		}
+
 		if (Index is not null)
 		{
 			writer.WriteFluentCall("Index", (w) => { Index.FormatCode(w); });
@@ -144,16 +150,16 @@ public partial class IngestRequest : RequestConverter.IClientCallFormattable
 
 		if (ComponentTemplateSubstitutions is not null)
 		{
-			writer.WriteFluentDescriptorCall("ComponentTemplateSubstitutions", (w) => { w.WriteFluentDictionaryAdds("Add", ComponentTemplateSubstitutions, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+			writer.WriteFluentDescriptorCall("ComponentTemplateSubstitutions", (w) => { w.WriteFluentDictionaryAdds("Add", ComponentTemplateSubstitutions, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 		}
 
 		{
-			writer.WriteFluentDescriptorParams("Docs", Docs, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Ingest.Document>"); w.Write("()"); });
+			writer.WriteFluentDescriptorParams("Docs", Docs, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Ingest.Document>"); w.Write("()"); });
 		}
 
 		if (IndexTemplateSubstitutions is not null)
 		{
-			writer.WriteFluentDescriptorCall("IndexTemplateSubstitutions", (w) => { w.WriteFluentDictionaryAdds("Add", IndexTemplateSubstitutions, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+			writer.WriteFluentDescriptorCall("IndexTemplateSubstitutions", (w) => { w.WriteFluentDictionaryAdds("Add", IndexTemplateSubstitutions, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 		}
 
 		if (MappingAddition is not null)
@@ -163,7 +169,7 @@ public partial class IngestRequest : RequestConverter.IClientCallFormattable
 
 		if (PipelineSubstitutions is not null)
 		{
-			writer.WriteFluentDescriptorCall("PipelineSubstitutions", (w) => { w.WriteFluentDictionaryAdds("Add", PipelineSubstitutions, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+			writer.WriteFluentDescriptorCall("PipelineSubstitutions", (w) => { w.WriteFluentDictionaryAdds("Add", PipelineSubstitutions, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 		}
 	}
 }

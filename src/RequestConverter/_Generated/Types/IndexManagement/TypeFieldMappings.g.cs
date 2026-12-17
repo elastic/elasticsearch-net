@@ -37,7 +37,7 @@ public partial class TypeFieldMappings : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Mapping.FieldMapping");
 			writer.Write(">()");
-			writer.WriteBlockList(Mappings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+			writer.WriteBlockList(Mappings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 		}
 
 		initializer.Dispose();

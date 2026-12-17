@@ -60,6 +60,7 @@ public readonly partial struct RequestsDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.RequestsDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.Requests instance) => new Elastic.Clients.Elasticsearch.IndexManagement.RequestsDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.Requests(Elastic.Clients.Elasticsearch.IndexManagement.RequestsDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RequestsDescriptor Cache(Elastic.Clients.Elasticsearch.IndexManagement.CacheRequests? value)
 	{
 		Instance.Cache = value;

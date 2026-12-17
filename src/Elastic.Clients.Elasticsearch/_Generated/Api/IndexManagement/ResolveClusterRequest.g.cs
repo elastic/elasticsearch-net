@@ -138,14 +138,14 @@ public readonly partial struct ResolveClusterRequestDescriptor
 	}
 
 	/// <include file="ResolveClusterRequest.g.xml" path="doc/member[@key='indices.resolve_cluster.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.ResolveClusterRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.ResolveClusterRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'.")]
 	/// <include file="ResolveClusterRequest.g.xml" path="doc/member[@key='indices.resolve_cluster.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'.")]
 	public Elastic.Clients.Elasticsearch.IndexManagement.ResolveClusterRequestDescriptor IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -214,6 +214,7 @@ public readonly partial struct ResolveClusterRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.ResolveClusterRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

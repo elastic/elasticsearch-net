@@ -92,6 +92,7 @@ public readonly partial struct IndexModifyDataStreamActionDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexModifyDataStreamActionDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.IndexModifyDataStreamAction instance) => new Elastic.Clients.Elasticsearch.IndexManagement.IndexModifyDataStreamActionDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexModifyDataStreamAction(Elastic.Clients.Elasticsearch.IndexManagement.IndexModifyDataStreamActionDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexModifyDataStreamActionDescriptor AddBackingIndex(Elastic.Clients.Elasticsearch.IndexManagement.IndexAndDataStreamAction? value)
 	{
 		Instance.AddBackingIndex = value;
@@ -104,6 +105,7 @@ public readonly partial struct IndexModifyDataStreamActionDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexModifyDataStreamActionDescriptor DeleteBackingIndex(Elastic.Clients.Elasticsearch.IndexManagement.IndexAndDataStreamAction? value)
 	{
 		Instance.DeleteBackingIndex = value;
@@ -116,6 +118,7 @@ public readonly partial struct IndexModifyDataStreamActionDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexModifyDataStreamActionDescriptor RemoveBackingIndex(Elastic.Clients.Elasticsearch.IndexManagement.IndexAndDataStreamAction? value)
 	{
 		Instance.RemoveBackingIndex = value;

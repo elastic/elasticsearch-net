@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.IndicNormalizationTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.IndicNormalizationTokenFilterConverter))]
-public sealed partial class IndicNormalizationTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class IndicNormalizationTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public IndicNormalizationTokenFilter()
 	{

@@ -170,9 +170,9 @@ public readonly partial struct RestoreRequestDescriptor
 	}
 
 	/// <include file="RestoreRequest.g.xml" path="doc/member[@key='snapshot.restore.Request#feature_states']/*"/>
-	public Elastic.Clients.Elasticsearch.Snapshot.RestoreRequestDescriptor FeatureStates(params string[] values)
+	public Elastic.Clients.Elasticsearch.Snapshot.RestoreRequestDescriptor FeatureStates(params string[]? values)
 	{
-		Instance.FeatureStates = [.. values];
+		Instance.FeatureStates = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -184,9 +184,9 @@ public readonly partial struct RestoreRequestDescriptor
 	}
 
 	/// <include file="RestoreRequest.g.xml" path="doc/member[@key='snapshot.restore.Request#ignore_index_settings']/*"/>
-	public Elastic.Clients.Elasticsearch.Snapshot.RestoreRequestDescriptor IgnoreIndexSettings(params string[] values)
+	public Elastic.Clients.Elasticsearch.Snapshot.RestoreRequestDescriptor IgnoreIndexSettings(params string[]? values)
 	{
-		Instance.IgnoreIndexSettings = [.. values];
+		Instance.IgnoreIndexSettings = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -212,6 +212,7 @@ public readonly partial struct RestoreRequestDescriptor
 	}
 
 	/// <include file="RestoreRequest.g.xml" path="doc/member[@key='snapshot.restore.Request#index_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.RestoreRequestDescriptor IndexSettings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.IndexSettings = value;
@@ -317,6 +318,7 @@ public readonly partial struct RestoreRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.RestoreRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -392,9 +394,9 @@ public readonly partial struct RestoreRequestDescriptor<TDocument>
 	}
 
 	/// <include file="RestoreRequest.g.xml" path="doc/member[@key='snapshot.restore.Request#feature_states']/*"/>
-	public Elastic.Clients.Elasticsearch.Snapshot.RestoreRequestDescriptor<TDocument> FeatureStates(params string[] values)
+	public Elastic.Clients.Elasticsearch.Snapshot.RestoreRequestDescriptor<TDocument> FeatureStates(params string[]? values)
 	{
-		Instance.FeatureStates = [.. values];
+		Instance.FeatureStates = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -406,9 +408,9 @@ public readonly partial struct RestoreRequestDescriptor<TDocument>
 	}
 
 	/// <include file="RestoreRequest.g.xml" path="doc/member[@key='snapshot.restore.Request#ignore_index_settings']/*"/>
-	public Elastic.Clients.Elasticsearch.Snapshot.RestoreRequestDescriptor<TDocument> IgnoreIndexSettings(params string[] values)
+	public Elastic.Clients.Elasticsearch.Snapshot.RestoreRequestDescriptor<TDocument> IgnoreIndexSettings(params string[]? values)
 	{
-		Instance.IgnoreIndexSettings = [.. values];
+		Instance.IgnoreIndexSettings = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -434,6 +436,7 @@ public readonly partial struct RestoreRequestDescriptor<TDocument>
 	}
 
 	/// <include file="RestoreRequest.g.xml" path="doc/member[@key='snapshot.restore.Request#index_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.RestoreRequestDescriptor<TDocument> IndexSettings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.IndexSettings = value;
@@ -532,6 +535,7 @@ public readonly partial struct RestoreRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.RestoreRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -108,6 +108,7 @@ public readonly partial struct QueryServiceAccountsRequestDescriptor
 	}
 
 	/// <include file="QueryServiceAccountsRequest.g.xml" path="doc/member[@key='security.query_service_accounts.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor Query(Elastic.Clients.Elasticsearch.Security.ServiceAccountQuery? value)
 	{
 		Instance.Query = value;
@@ -136,9 +137,9 @@ public readonly partial struct QueryServiceAccountsRequestDescriptor
 	}
 
 	/// <include file="QueryServiceAccountsRequest.g.xml" path="doc/member[@key='security.query_service_accounts.Request#search_after']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[] values)
+	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[]? values)
 	{
-		Instance.SearchAfter = [.. values];
+		Instance.SearchAfter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -150,6 +151,7 @@ public readonly partial struct QueryServiceAccountsRequestDescriptor
 	}
 
 	/// <include file="QueryServiceAccountsRequest.g.xml" path="doc/member[@key='security.query_service_accounts.Request#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -157,9 +159,10 @@ public readonly partial struct QueryServiceAccountsRequestDescriptor
 	}
 
 	/// <include file="QueryServiceAccountsRequest.g.xml" path="doc/member[@key='security.query_service_accounts.Request#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -237,6 +240,7 @@ public readonly partial struct QueryServiceAccountsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -285,6 +289,7 @@ public readonly partial struct QueryServiceAccountsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="QueryServiceAccountsRequest.g.xml" path="doc/member[@key='security.query_service_accounts.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.Security.ServiceAccountQuery? value)
 	{
 		Instance.Query = value;
@@ -306,9 +311,9 @@ public readonly partial struct QueryServiceAccountsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="QueryServiceAccountsRequest.g.xml" path="doc/member[@key='security.query_service_accounts.Request#search_after']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor<TDocument> SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[] values)
+	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor<TDocument> SearchAfter(params Elastic.Clients.Elasticsearch.FieldValue[]? values)
 	{
-		Instance.SearchAfter = [.. values];
+		Instance.SearchAfter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -320,6 +325,7 @@ public readonly partial struct QueryServiceAccountsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="QueryServiceAccountsRequest.g.xml" path="doc/member[@key='security.query_service_accounts.Request#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -327,9 +333,10 @@ public readonly partial struct QueryServiceAccountsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="QueryServiceAccountsRequest.g.xml" path="doc/member[@key='security.query_service_accounts.Request#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -394,6 +401,7 @@ public readonly partial struct QueryServiceAccountsRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.QueryServiceAccountsRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

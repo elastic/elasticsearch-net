@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.CharGroupTokenizer']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.CharGroupTokenizerConverter))]
-public sealed partial class CharGroupTokenizer : Elastic.Clients.Elasticsearch.Analysis.ITokenizer
+public sealed partial class CharGroupTokenizer : Elastic.Clients.Elasticsearch.Analysis.ITokenizerDefinition
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 	public CharGroupTokenizer(System.Collections.Generic.ICollection<string> tokenizeOnChars)

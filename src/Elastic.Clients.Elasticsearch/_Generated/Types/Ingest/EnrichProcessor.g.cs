@@ -124,6 +124,7 @@ public readonly partial struct EnrichProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="EnrichProcessor.g.xml" path="doc/member[@key='ingest._types.EnrichProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.EnrichProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -166,6 +167,7 @@ public readonly partial struct EnrichProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="EnrichProcessor.g.xml" path="doc/member[@key='ingest._types.EnrichProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.EnrichProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -173,9 +175,10 @@ public readonly partial struct EnrichProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="EnrichProcessor.g.xml" path="doc/member[@key='ingest._types.EnrichProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.EnrichProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.EnrichProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -285,6 +288,7 @@ public readonly partial struct EnrichProcessorDescriptor
 	}
 
 	/// <include file="EnrichProcessor.g.xml" path="doc/member[@key='ingest._types.EnrichProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.EnrichProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -327,6 +331,7 @@ public readonly partial struct EnrichProcessorDescriptor
 	}
 
 	/// <include file="EnrichProcessor.g.xml" path="doc/member[@key='ingest._types.EnrichProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.EnrichProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -334,9 +339,10 @@ public readonly partial struct EnrichProcessorDescriptor
 	}
 
 	/// <include file="EnrichProcessor.g.xml" path="doc/member[@key='ingest._types.EnrichProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.EnrichProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.EnrichProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

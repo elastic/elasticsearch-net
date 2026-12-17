@@ -32,7 +32,7 @@ public sealed partial class ByteSizeConverter : System.Text.Json.Serialization.J
 		{
 			1 => new Elastic.Clients.Elasticsearch.ByteSize(reader.ReadValue<long>(options, null)),
 			2 => new Elastic.Clients.Elasticsearch.ByteSize(reader.ReadValue<string>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.ByteSize)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.ByteSize)}'.")
 		};
 	}
 

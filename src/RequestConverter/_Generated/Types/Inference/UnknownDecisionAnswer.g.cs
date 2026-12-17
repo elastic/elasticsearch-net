@@ -27,7 +27,12 @@ public partial class UnknownDecisionAnswer : RequestConverter.ICodeFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Inference.UnknownDecisionAnswer", false);
-		initializer.Dispose();
+		writer.Write("new ");
+		writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Inference.UnknownDecisionAnswer");
+		writer.Write("(");
+		writer.WriteString(Type);
+		writer.Write(", ");
+		writer.WriteValue(Content);
+		writer.Write(")");
 	}
 }

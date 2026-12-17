@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <doc>
+  <member key="data_recovery._types.Recovery#backup_id"><summary><para>
+The identifier of the backup that the sources are recovered from.
+</para></summary></member>
   <member key="data_recovery._types.Recovery#completed_at"><summary><para>
 The time when the recovery finished. It is omitted while the recovery is running.
 </para></summary></member>
@@ -19,11 +22,12 @@ The progress of the recovery.
   <member key="data_recovery._types.Recovery#recovery_id"><summary><para>
 The identifier of the recovery.
 </para></summary></member>
-  <member key="data_recovery._types.Recovery#recovery_point"><summary><para>
-The recovery point that the sources are recovered from.
-</para></summary></member>
   <member key="data_recovery._types.Recovery#rename_strategy"><summary><para>
 The naming strategy supplied when the recovery was started, if recorded.
+</para></summary></member>
+  <member key="data_recovery._types.Recovery#requested_sources"><summary><para>
+The source expressions that were supplied when the recovery was started, as they were written, including any wildcards and <c>-</c> exclusions.
+The <c>sources</c> field lists what they resolved to. It is omitted for a recovery that was started before the expressions were recorded.
 </para></summary></member>
   <member key="data_recovery._types.Recovery#sources"><summary><para>
 The sources that the requested source expressions resolved to, with the destinations that they are recovered to.

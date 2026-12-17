@@ -90,6 +90,7 @@ public readonly partial struct RuntimeFieldDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Mapping.RuntimeField(Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="RuntimeField.g.xml" path="doc/member[@key='_types.mapping.RuntimeField#fetch_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldDescriptor<TDocument> FetchFields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldFetchFields>? value)
 	{
 		Instance.FetchFields = value;
@@ -97,9 +98,10 @@ public readonly partial struct RuntimeFieldDescriptor<TDocument>
 	}
 
 	/// <include file="RuntimeField.g.xml" path="doc/member[@key='_types.mapping.RuntimeField#fetch_fields']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldDescriptor<TDocument> FetchFields(params Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldFetchFields[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldDescriptor<TDocument> FetchFields(params Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldFetchFields[]? values)
 	{
-		Instance.FetchFields = [.. values];
+		Instance.FetchFields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -117,6 +119,7 @@ public readonly partial struct RuntimeFieldDescriptor<TDocument>
 	}
 
 	/// <include file="RuntimeField.g.xml" path="doc/member[@key='_types.mapping.RuntimeField#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldDescriptor<TDocument> Fields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Mapping.CompositeSubField>? value)
 	{
 		Instance.Fields = value;
@@ -179,6 +182,7 @@ public readonly partial struct RuntimeFieldDescriptor<TDocument>
 	}
 
 	/// <include file="RuntimeField.g.xml" path="doc/member[@key='_types.mapping.RuntimeField#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -257,6 +261,7 @@ public readonly partial struct RuntimeFieldDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Mapping.RuntimeField(Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="RuntimeField.g.xml" path="doc/member[@key='_types.mapping.RuntimeField#fetch_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldDescriptor FetchFields(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldFetchFields>? value)
 	{
 		Instance.FetchFields = value;
@@ -264,9 +269,10 @@ public readonly partial struct RuntimeFieldDescriptor
 	}
 
 	/// <include file="RuntimeField.g.xml" path="doc/member[@key='_types.mapping.RuntimeField#fetch_fields']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldDescriptor FetchFields(params Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldFetchFields[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldDescriptor FetchFields(params Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldFetchFields[]? values)
 	{
-		Instance.FetchFields = [.. values];
+		Instance.FetchFields = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -297,6 +303,7 @@ public readonly partial struct RuntimeFieldDescriptor
 	}
 
 	/// <include file="RuntimeField.g.xml" path="doc/member[@key='_types.mapping.RuntimeField#fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldDescriptor Fields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Mapping.CompositeSubField>? value)
 	{
 		Instance.Fields = value;
@@ -359,6 +366,7 @@ public readonly partial struct RuntimeFieldDescriptor
 	}
 
 	/// <include file="RuntimeField.g.xml" path="doc/member[@key='_types.mapping.RuntimeField#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.RuntimeFieldDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

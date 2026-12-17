@@ -42,7 +42,7 @@ public partial class TargetMeanEncodingPreprocessor : RequestConverter.ICodeForm
 			}
 
 			{
-				writer.WriteFluentCall("TargetMap", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("double"); w.Write(">()"); w.WriteBlockList(TargetMap, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("d"); w.Write(" }"); }); });
+				writer.WriteFluentCall("TargetMap", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("double"); w.Write(">()"); w.WriteBlockList(TargetMap, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("d"); }); w.Write(" }"); }); });
 			}
 		}
 		else
@@ -73,7 +73,7 @@ public partial class TargetMeanEncodingPreprocessor : RequestConverter.ICodeForm
 				writer.Write(", ");
 				writer.WriteTypeRef("double");
 				writer.Write(">()");
-				writer.WriteBlockList(TargetMap, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("d"); w.Write(" }"); });
+				writer.WriteBlockList(TargetMap, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("d"); }); w.Write(" }"); });
 			}
 
 			initializer.Dispose();

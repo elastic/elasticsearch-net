@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.PhoneticTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.PhoneticTokenFilterConverter))]
-public sealed partial class PhoneticTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class PhoneticTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 	public PhoneticTokenFilter(Elastic.Clients.Elasticsearch.Analysis.PhoneticEncoder encoder)
@@ -87,9 +87,9 @@ public readonly partial struct PhoneticTokenFilterDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.PhoneticTokenFilterDescriptor Languageset(params Elastic.Clients.Elasticsearch.Analysis.PhoneticLanguage[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.PhoneticTokenFilterDescriptor Languageset(params Elastic.Clients.Elasticsearch.Analysis.PhoneticLanguage[]? values)
 	{
-		Instance.Languageset = [.. values];
+		Instance.Languageset = values is null ? null : [.. values];
 		return this;
 	}
 

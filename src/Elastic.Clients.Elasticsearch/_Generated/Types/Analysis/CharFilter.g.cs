@@ -23,81 +23,51 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Analysis;
 
-[System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.ICharFilterConverter))]
-public partial interface ICharFilter
+/// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.CharFilter']/*"/>
+[System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.CharFilterConverter))]
+public sealed partial class CharFilter : Elastic.Clients.Elasticsearch.Union<string, Elastic.Clients.Elasticsearch.Analysis.ICharFilterDefinition>
 {
-	public string Type { get; }
+	public CharFilter(string value) : base(value)
+	{
+	}
+
+	public CharFilter(Elastic.Clients.Elasticsearch.Analysis.ICharFilterDefinition value) : base(value)
+	{
+	}
+
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter?(string? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter?(Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter?(Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationCharFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter?(Elastic.Clients.Elasticsearch.Analysis.KuromojiIterationMarkCharFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter?(Elastic.Clients.Elasticsearch.Analysis.MappingCharFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Analysis.CharFilter?(Elastic.Clients.Elasticsearch.Analysis.PatternReplaceCharFilter? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
 }
 
 public readonly partial struct CharFilterFactory
 {
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter HtmlStrip(Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilter value)
+	public Elastic.Clients.Elasticsearch.Analysis.CharFilter Name(string value)
 	{
-		return value;
+		return new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter HtmlStrip()
+	public Elastic.Clients.Elasticsearch.Analysis.CharFilter Definition(Elastic.Clients.Elasticsearch.Analysis.ICharFilterDefinition value)
 	{
-		return Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilterDescriptor.Build(null);
+		return new Elastic.Clients.Elasticsearch.Analysis.CharFilter(value);
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter HtmlStrip(System.Action<Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilterDescriptor>? action)
+	public Elastic.Clients.Elasticsearch.Analysis.CharFilter Definition(System.Func<Elastic.Clients.Elasticsearch.Analysis.CharFilterDefinitionFactory, Elastic.Clients.Elasticsearch.Analysis.ICharFilterDefinition> action)
 	{
-		return Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilterDescriptor.Build(action);
-	}
-
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter IcuNormalization(Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationCharFilter value)
-	{
-		return value;
-	}
-
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter IcuNormalization()
-	{
-		return Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationCharFilterDescriptor.Build(null);
-	}
-
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter IcuNormalization(System.Action<Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationCharFilterDescriptor>? action)
-	{
-		return Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationCharFilterDescriptor.Build(action);
-	}
-
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter KuromojiIterationMark(Elastic.Clients.Elasticsearch.Analysis.KuromojiIterationMarkCharFilter value)
-	{
-		return value;
-	}
-
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter KuromojiIterationMark(System.Action<Elastic.Clients.Elasticsearch.Analysis.KuromojiIterationMarkCharFilterDescriptor> action)
-	{
-		return Elastic.Clients.Elasticsearch.Analysis.KuromojiIterationMarkCharFilterDescriptor.Build(action);
-	}
-
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter Mapping(Elastic.Clients.Elasticsearch.Analysis.MappingCharFilter value)
-	{
-		return value;
-	}
-
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter Mapping()
-	{
-		return Elastic.Clients.Elasticsearch.Analysis.MappingCharFilterDescriptor.Build(null);
-	}
-
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter Mapping(System.Action<Elastic.Clients.Elasticsearch.Analysis.MappingCharFilterDescriptor>? action)
-	{
-		return Elastic.Clients.Elasticsearch.Analysis.MappingCharFilterDescriptor.Build(action);
-	}
-
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter PatternReplace(Elastic.Clients.Elasticsearch.Analysis.PatternReplaceCharFilter value)
-	{
-		return value;
-	}
-
-	public Elastic.Clients.Elasticsearch.Analysis.ICharFilter PatternReplace(System.Action<Elastic.Clients.Elasticsearch.Analysis.PatternReplaceCharFilterDescriptor> action)
-	{
-		return Elastic.Clients.Elasticsearch.Analysis.PatternReplaceCharFilterDescriptor.Build(action);
+		return new Elastic.Clients.Elasticsearch.Analysis.CharFilter(Elastic.Clients.Elasticsearch.Analysis.CharFilterDefinitionFactory.Build(action));
 	}
 
 	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-	internal static Elastic.Clients.Elasticsearch.Analysis.ICharFilter Build(System.Func<Elastic.Clients.Elasticsearch.Analysis.CharFilterFactory, Elastic.Clients.Elasticsearch.Analysis.ICharFilter> action)
+	internal static Elastic.Clients.Elasticsearch.Analysis.CharFilter Build(System.Func<Elastic.Clients.Elasticsearch.Analysis.CharFilterFactory, Elastic.Clients.Elasticsearch.Analysis.CharFilter> action)
 	{
 		var builder = new Elastic.Clients.Elasticsearch.Analysis.CharFilterFactory();
 		return action.Invoke(builder);

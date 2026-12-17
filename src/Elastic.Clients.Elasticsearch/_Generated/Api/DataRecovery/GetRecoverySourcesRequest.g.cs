@@ -27,20 +27,17 @@ namespace Elastic.Clients.Elasticsearch.DataRecovery;
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
 public sealed partial class GetRecoverySourcesRequestParameters : Elastic.Transport.RequestParameters
 {
-	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#expression']/*"/>
-	public System.Collections.Generic.ICollection<string>? Expression { get => Q<System.Collections.Generic.ICollection<string>?>("expression"); set => Q("expression", value); }
-
 	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#include_incomplete_sources']/*"/>
 	public bool? IncludeIncompleteSources { get => Q<bool?>("include_incomplete_sources"); set => Q("include_incomplete_sources", value); }
 
 	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#master_timeout']/*"/>
 	public Elastic.Clients.Elasticsearch.Duration? MasterTimeout { get => Q<Elastic.Clients.Elasticsearch.Duration?>("master_timeout"); set => Q("master_timeout", value); }
 
-	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#recovery_point_end_time']/*"/>
-	public System.DateTimeOffset? RecoveryPointEndTime { get => Q<System.DateTimeOffset?>("recovery_point_end_time"); set => Q("recovery_point_end_time", value); }
-
 	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#size']/*"/>
 	public int? Size { get => Q<int?>("size"); set => Q("size", value); }
+
+	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#source_patterns']/*"/>
+	public System.Collections.Generic.ICollection<string>? SourcePatterns { get => Q<System.Collections.Generic.ICollection<string>?>("source_patterns"); set => Q("source_patterns", value); }
 }
 
 /// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
@@ -48,6 +45,11 @@ public sealed partial class GetRecoverySourcesRequestParameters : Elastic.Transp
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.DataRecovery.Json.GetRecoverySourcesRequestConverter))]
 public sealed partial class GetRecoverySourcesRequest : Elastic.Clients.Elasticsearch.Requests.PlainRequest<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestParameters>
 {
+	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
+	public GetRecoverySourcesRequest(string backupId) : base(r => r.Required("backup_id", backupId))
+	{
+	}
+
 	public GetRecoverySourcesRequest()
 	{
 	}
@@ -66,8 +68,8 @@ public sealed partial class GetRecoverySourcesRequest : Elastic.Clients.Elastics
 
 	internal override string OperationName => "data_recovery.get_recovery_sources";
 
-	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#expression']/*"/>
-	public System.Collections.Generic.ICollection<string>? Expression { get => Q<System.Collections.Generic.ICollection<string>?>("expression"); set => Q("expression", value); }
+	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#backup_id']/*"/>
+	public required string BackupId { get => P<string>("backup_id"); set => PR("backup_id", value); }
 
 	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#include_incomplete_sources']/*"/>
 	public bool? IncludeIncompleteSources { get => Q<bool?>("include_incomplete_sources"); set => Q("include_incomplete_sources", value); }
@@ -75,11 +77,11 @@ public sealed partial class GetRecoverySourcesRequest : Elastic.Clients.Elastics
 	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#master_timeout']/*"/>
 	public Elastic.Clients.Elasticsearch.Duration? MasterTimeout { get => Q<Elastic.Clients.Elasticsearch.Duration?>("master_timeout"); set => Q("master_timeout", value); }
 
-	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#recovery_point_end_time']/*"/>
-	public System.DateTimeOffset? RecoveryPointEndTime { get => Q<System.DateTimeOffset?>("recovery_point_end_time"); set => Q("recovery_point_end_time", value); }
-
 	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#size']/*"/>
 	public int? Size { get => Q<int?>("size"); set => Q("size", value); }
+
+	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#source_patterns']/*"/>
+	public System.Collections.Generic.ICollection<string>? SourcePatterns { get => Q<System.Collections.Generic.ICollection<string>?>("source_patterns"); set => Q("source_patterns", value); }
 }
 
 /// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
@@ -94,25 +96,24 @@ public readonly partial struct GetRecoverySourcesRequestDescriptor
 		Instance = instance;
 	}
 
+	public GetRecoverySourcesRequestDescriptor(string backupId)
+	{
+		Instance = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest(backupId);
+	}
+
+	[System.Obsolete("The use of the parameterless constructor is not permitted for this type.")]
 	public GetRecoverySourcesRequestDescriptor()
 	{
-		Instance = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance);
+		throw new System.InvalidOperationException("The use of the parameterless constructor is not permitted for this type.");
 	}
 
 	public static explicit operator Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor(Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest instance) => new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest(Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor descriptor) => descriptor.Instance;
 
-	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#expression']/*"/>
-	public Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor Expression(System.Collections.Generic.ICollection<string>? value)
+	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#backup_id']/*"/>
+	public Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor BackupId(string value)
 	{
-		Instance.Expression = value;
-		return this;
-	}
-
-	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#expression']/*"/>
-	public Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor Expression(params string[] values)
-	{
-		Instance.Expression = [.. values];
+		Instance.BackupId = value;
 		return this;
 	}
 
@@ -130,13 +131,6 @@ public readonly partial struct GetRecoverySourcesRequestDescriptor
 		return this;
 	}
 
-	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#recovery_point_end_time']/*"/>
-	public Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor RecoveryPointEndTime(System.DateTimeOffset? value)
-	{
-		Instance.RecoveryPointEndTime = value;
-		return this;
-	}
-
 	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#size']/*"/>
 	public Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor Size(int? value)
 	{
@@ -144,14 +138,23 @@ public readonly partial struct GetRecoverySourcesRequestDescriptor
 		return this;
 	}
 
-	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-	internal static Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest Build(System.Action<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor>? action)
+	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#source_patterns']/*"/>
+	public Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor SourcePatterns(System.Collections.Generic.ICollection<string>? value)
 	{
-		if (action is null)
-		{
-			return new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance);
-		}
+		Instance.SourcePatterns = value;
+		return this;
+	}
 
+	/// <include file="GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request#source_patterns']/*"/>
+	public Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor SourcePatterns(params string[]? values)
+	{
+		Instance.SourcePatterns = values is null ? null : [.. values];
+		return this;
+	}
+
+	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+	internal static Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest Build(System.Action<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor> action)
+	{
 		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor(new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance));
 		action.Invoke(builder);
 		return builder.Instance;
@@ -192,6 +195,7 @@ public readonly partial struct GetRecoverySourcesRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -68,6 +68,7 @@ public readonly partial struct ShrinkActionDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ShrinkActionDescriptor MaxPrimaryShardSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxPrimaryShardSize = value;

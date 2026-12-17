@@ -77,7 +77,7 @@ public partial class ChatCompletionRequest : RequestConverter.IClientCallFormatt
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("ChatCompletion", (w) => { ChatCompletion.FormatCode(w); }, (w) => { ChatCompletion.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("ChatCompletion", (w) => { ChatCompletion.FormatCode(w); }, true);
 		}
 	}
 }

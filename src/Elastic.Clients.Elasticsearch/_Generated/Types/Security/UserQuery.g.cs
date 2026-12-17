@@ -130,6 +130,7 @@ public readonly partial struct UserQueryDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument>(Elastic.Clients.Elasticsearch.Security.UserQuery instance) => new Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.UserQuery(Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument> Bool(Elastic.Clients.Elasticsearch.QueryDsl.BoolQuery? value)
 	{
 		Instance.Bool = value;
@@ -148,6 +149,7 @@ public readonly partial struct UserQueryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument> Exists(Elastic.Clients.Elasticsearch.QueryDsl.ExistsQuery? value)
 	{
 		Instance.Exists = value;
@@ -160,6 +162,7 @@ public readonly partial struct UserQueryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument> Ids(Elastic.Clients.Elasticsearch.QueryDsl.IdsQuery? value)
 	{
 		Instance.Ids = value;
@@ -178,6 +181,7 @@ public readonly partial struct UserQueryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument> Match(Elastic.Clients.Elasticsearch.QueryDsl.MatchQuery? value)
 	{
 		Instance.Match = value;
@@ -190,6 +194,7 @@ public readonly partial struct UserQueryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument> MatchAll(Elastic.Clients.Elasticsearch.QueryDsl.MatchAllQuery? value)
 	{
 		Instance.MatchAll = value;
@@ -208,6 +213,7 @@ public readonly partial struct UserQueryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument> Prefix(Elastic.Clients.Elasticsearch.QueryDsl.PrefixQuery? value)
 	{
 		Instance.Prefix = value;
@@ -220,6 +226,7 @@ public readonly partial struct UserQueryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument> Range(Elastic.Clients.Elasticsearch.QueryDsl.IRangeQuery? value)
 	{
 		Instance.Range = value;
@@ -232,6 +239,7 @@ public readonly partial struct UserQueryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument> SimpleQueryString(Elastic.Clients.Elasticsearch.QueryDsl.SimpleQueryStringQuery? value)
 	{
 		Instance.SimpleQueryString = value;
@@ -244,6 +252,7 @@ public readonly partial struct UserQueryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument> Term(Elastic.Clients.Elasticsearch.QueryDsl.TermQuery? value)
 	{
 		Instance.Term = value;
@@ -256,6 +265,7 @@ public readonly partial struct UserQueryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument> Terms(Elastic.Clients.Elasticsearch.QueryDsl.TermsQuery? value)
 	{
 		Instance.Terms = value;
@@ -268,6 +278,7 @@ public readonly partial struct UserQueryDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor<TDocument> Wildcard(Elastic.Clients.Elasticsearch.QueryDsl.WildcardQuery? value)
 	{
 		Instance.Wildcard = value;
@@ -315,6 +326,7 @@ public readonly partial struct UserQueryDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor(Elastic.Clients.Elasticsearch.Security.UserQuery instance) => new Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.UserQuery(Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor Bool(Elastic.Clients.Elasticsearch.QueryDsl.BoolQuery? value)
 	{
 		Instance.Bool = value;
@@ -339,6 +351,7 @@ public readonly partial struct UserQueryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor Exists(Elastic.Clients.Elasticsearch.QueryDsl.ExistsQuery? value)
 	{
 		Instance.Exists = value;
@@ -357,6 +370,7 @@ public readonly partial struct UserQueryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor Ids(Elastic.Clients.Elasticsearch.QueryDsl.IdsQuery? value)
 	{
 		Instance.Ids = value;
@@ -375,6 +389,7 @@ public readonly partial struct UserQueryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor Match(Elastic.Clients.Elasticsearch.QueryDsl.MatchQuery? value)
 	{
 		Instance.Match = value;
@@ -393,6 +408,7 @@ public readonly partial struct UserQueryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor MatchAll(Elastic.Clients.Elasticsearch.QueryDsl.MatchAllQuery? value)
 	{
 		Instance.MatchAll = value;
@@ -411,6 +427,7 @@ public readonly partial struct UserQueryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor Prefix(Elastic.Clients.Elasticsearch.QueryDsl.PrefixQuery? value)
 	{
 		Instance.Prefix = value;
@@ -429,6 +446,7 @@ public readonly partial struct UserQueryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor Range(Elastic.Clients.Elasticsearch.QueryDsl.IRangeQuery? value)
 	{
 		Instance.Range = value;
@@ -447,6 +465,7 @@ public readonly partial struct UserQueryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor SimpleQueryString(Elastic.Clients.Elasticsearch.QueryDsl.SimpleQueryStringQuery? value)
 	{
 		Instance.SimpleQueryString = value;
@@ -465,6 +484,7 @@ public readonly partial struct UserQueryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor Term(Elastic.Clients.Elasticsearch.QueryDsl.TermQuery? value)
 	{
 		Instance.Term = value;
@@ -483,6 +503,7 @@ public readonly partial struct UserQueryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor Terms(Elastic.Clients.Elasticsearch.QueryDsl.TermsQuery? value)
 	{
 		Instance.Terms = value;
@@ -501,6 +522,7 @@ public readonly partial struct UserQueryDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UserQueryDescriptor Wildcard(Elastic.Clients.Elasticsearch.QueryDsl.WildcardQuery? value)
 	{
 		Instance.Wildcard = value;

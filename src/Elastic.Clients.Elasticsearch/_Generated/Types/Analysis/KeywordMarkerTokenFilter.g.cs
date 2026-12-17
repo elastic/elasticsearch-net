@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.KeywordMarkerTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.KeywordMarkerTokenFilterConverter))]
-public sealed partial class KeywordMarkerTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class KeywordMarkerTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public KeywordMarkerTokenFilter()
 	{
@@ -89,9 +89,9 @@ public readonly partial struct KeywordMarkerTokenFilterDescriptor
 	}
 
 	/// <include file="KeywordMarkerTokenFilter.g.xml" path="doc/member[@key='_types.analysis.KeywordMarkerTokenFilter#keywords']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.KeywordMarkerTokenFilterDescriptor Keywords(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.KeywordMarkerTokenFilterDescriptor Keywords(params string[]? values)
 	{
-		Instance.Keywords = [.. values];
+		Instance.Keywords = values is null ? null : [.. values];
 		return this;
 	}
 

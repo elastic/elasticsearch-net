@@ -93,7 +93,7 @@ public partial class PutGeoipDatabaseRequest : RequestConverter.IClientCallForma
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("Maxmind", (w) => { Maxmind.FormatCode(w); }, (w) => { Maxmind.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Maxmind", (w) => { Maxmind.FormatCode(w); }, true);
 		}
 
 		{

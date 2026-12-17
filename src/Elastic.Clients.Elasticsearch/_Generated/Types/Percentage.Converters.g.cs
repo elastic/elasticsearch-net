@@ -32,7 +32,7 @@ public sealed partial class PercentageConverter : System.Text.Json.Serialization
 		{
 			1 => new Elastic.Clients.Elasticsearch.Percentage(reader.ReadValue<string>(options, null)),
 			2 => new Elastic.Clients.Elasticsearch.Percentage(reader.ReadValue<float>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Percentage)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Percentage)}'.")
 		};
 	}
 

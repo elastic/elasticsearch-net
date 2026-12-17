@@ -28,6 +28,7 @@ public sealed partial class EsqlQuerySettingsConverter : System.Text.Json.Serial
 	private static readonly System.Text.Json.JsonEncodedText PropApproximation = System.Text.Json.JsonEncodedText.Encode("approximation"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropColumnMetadata = System.Text.Json.JsonEncodedText.Encode("column_metadata"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropExemplars = System.Text.Json.JsonEncodedText.Encode("exemplars"u8);
+	private static readonly System.Text.Json.JsonEncodedText PropParamAnyValue = System.Text.Json.JsonEncodedText.Encode("param_any_value"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropProjectRouting = System.Text.Json.JsonEncodedText.Encode("project_routing"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropTimeZone = System.Text.Json.JsonEncodedText.Encode("time_zone"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropUnmappedFields = System.Text.Json.JsonEncodedText.Encode("unmapped_fields"u8);
@@ -40,6 +41,7 @@ public sealed partial class EsqlQuerySettingsConverter : System.Text.Json.Serial
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Union<bool, Elastic.Clients.Elasticsearch.Esql.EsqlApproximationSettings>?> propApproximation = default;
 		LocalJsonValue<bool?> propColumnMetadata = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Union<bool, Elastic.Clients.Elasticsearch.Esql.EsqlExemplarsSettings>?> propExemplars = default;
+		LocalJsonValue<string?> propParamAnyValue = default;
 		LocalJsonValue<string?> propProjectRouting = default;
 		LocalJsonValue<string?> propTimeZone = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Esql.EsqlUnmappedFields?> propUnmappedFields = default;
@@ -58,6 +60,11 @@ public sealed partial class EsqlQuerySettingsConverter : System.Text.Json.Serial
 			}
 
 			if (propExemplars.TryReadProperty(ref reader, options, PropExemplars, static Elastic.Clients.Elasticsearch.Union<bool, Elastic.Clients.Elasticsearch.Esql.EsqlExemplarsSettings>? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadUnionValue<bool, Elastic.Clients.Elasticsearch.Esql.EsqlExemplarsSettings>(o, static (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => JsonUnionSelector.ByTokenType(ref r, o, Elastic.Clients.Elasticsearch.Serialization.JsonTokenTypes.True | Elastic.Clients.Elasticsearch.Serialization.JsonTokenTypes.False, Elastic.Clients.Elasticsearch.Serialization.JsonTokenTypes.StartObject), null, null)))
+			{
+				continue;
+			}
+
+			if (propParamAnyValue.TryReadProperty(ref reader, options, PropParamAnyValue, null))
 			{
 				continue;
 			}
@@ -102,6 +109,7 @@ public sealed partial class EsqlQuerySettingsConverter : System.Text.Json.Serial
 			Approximation = propApproximation.Value,
 			ColumnMetadata = propColumnMetadata.Value,
 			Exemplars = propExemplars.Value,
+			ParamAnyValue = propParamAnyValue.Value,
 			ProjectRouting = propProjectRouting.Value,
 			TimeZone = propTimeZone.Value,
 			UnmappedFields = propUnmappedFields.Value,
@@ -116,6 +124,7 @@ public sealed partial class EsqlQuerySettingsConverter : System.Text.Json.Serial
 		writer.WriteProperty(options, PropApproximation, value.Approximation, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, Elastic.Clients.Elasticsearch.Union<bool, Elastic.Clients.Elasticsearch.Esql.EsqlApproximationSettings>? v) => w.WriteUnionValue<bool, Elastic.Clients.Elasticsearch.Esql.EsqlApproximationSettings>(o, v, null, null));
 		writer.WriteProperty(options, PropColumnMetadata, value.ColumnMetadata, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropExemplars, value.Exemplars, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, Elastic.Clients.Elasticsearch.Union<bool, Elastic.Clients.Elasticsearch.Esql.EsqlExemplarsSettings>? v) => w.WriteUnionValue<bool, Elastic.Clients.Elasticsearch.Esql.EsqlExemplarsSettings>(o, v, null, null));
+		writer.WriteProperty(options, PropParamAnyValue, value.ParamAnyValue, null, null);
 		writer.WriteProperty(options, PropProjectRouting, value.ProjectRouting, null, null);
 		writer.WriteProperty(options, PropTimeZone, value.TimeZone, null, null);
 		writer.WriteProperty(options, PropUnmappedFields, value.UnmappedFields, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, Elastic.Clients.Elasticsearch.Esql.EsqlUnmappedFields? v) => w.WriteNullableValue<Elastic.Clients.Elasticsearch.Esql.EsqlUnmappedFields>(o, v));

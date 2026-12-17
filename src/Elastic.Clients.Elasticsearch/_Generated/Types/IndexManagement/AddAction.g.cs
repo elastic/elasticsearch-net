@@ -61,9 +61,6 @@ public sealed partial class AddAction
 	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#is_write_index']/*"/>
 	public bool? IsWriteIndex { get; set; }
 
-	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#must_exist']/*"/>
-	public bool? MustExist { get; set; }
-
 	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#routing']/*"/>
 	public Elastic.Clients.Elasticsearch.Routing? Routing { get; set; }
 
@@ -106,13 +103,14 @@ public readonly partial struct AddActionDescriptor<TDocument>
 	}
 
 	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#aliases']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor<TDocument> Aliases(params Elastic.Clients.Elasticsearch.IndexAlias[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor<TDocument> Aliases(params Elastic.Clients.Elasticsearch.IndexAlias[]? values)
 	{
-		Instance.Aliases = [.. values];
+		Instance.Aliases = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor<TDocument> Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;
@@ -158,13 +156,6 @@ public readonly partial struct AddActionDescriptor<TDocument>
 	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor<TDocument> IsWriteIndex(bool? value = true)
 	{
 		Instance.IsWriteIndex = value;
-		return this;
-	}
-
-	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#must_exist']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor<TDocument> MustExist(bool? value = true)
-	{
-		Instance.MustExist = value;
 		return this;
 	}
 
@@ -231,13 +222,14 @@ public readonly partial struct AddActionDescriptor
 	}
 
 	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#aliases']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor Aliases(params Elastic.Clients.Elasticsearch.IndexAlias[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor Aliases(params Elastic.Clients.Elasticsearch.IndexAlias[]? values)
 	{
-		Instance.Aliases = [.. values];
+		Instance.Aliases = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;
@@ -290,13 +282,6 @@ public readonly partial struct AddActionDescriptor
 	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor IsWriteIndex(bool? value = true)
 	{
 		Instance.IsWriteIndex = value;
-		return this;
-	}
-
-	/// <include file="AddAction.g.xml" path="doc/member[@key='indices.update_aliases.AddAction#must_exist']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.AddActionDescriptor MustExist(bool? value = true)
-	{
-		Instance.MustExist = value;
 		return this;
 	}
 

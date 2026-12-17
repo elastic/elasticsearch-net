@@ -30,7 +30,7 @@ public partial class ManageRolesPrivileges : RequestConverter.ICodeFormattable
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
 			{
-				writer.WriteFluentDescriptorParams("Indices", Indices, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.ManageRolesIndexPermissions>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Indices", Indices, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.ManageRolesIndexPermissions>"); w.Write("()"); });
 			}
 		}
 		else

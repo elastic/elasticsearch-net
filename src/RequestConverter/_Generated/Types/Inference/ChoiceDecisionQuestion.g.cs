@@ -30,7 +30,7 @@ public partial class ChoiceDecisionQuestion : RequestConverter.ICodeFormattable
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
 			{
-				writer.WriteFluentCall("Choices", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("string?"); w.Write(">()"); w.WriteBlockList(Choices, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); }); });
+				writer.WriteFluentCall("Choices", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("string?"); w.Write(">()"); w.WriteBlockList(Choices, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); }); });
 			}
 
 			{
@@ -49,7 +49,7 @@ public partial class ChoiceDecisionQuestion : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("string?");
 				writer.Write(">()");
-				writer.WriteBlockList(Choices, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Choices, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); });
 			}
 
 			{

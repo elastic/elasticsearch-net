@@ -31,12 +31,12 @@ public partial class AllocateAction : RequestConverter.ICodeFormattable
 		{
 			if (Exclude is not null)
 			{
-				writer.WriteFluentCall("Exclude", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("string"); w.Write(">()"); w.WriteBlockList(Exclude, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); }); });
+				writer.WriteFluentCall("Exclude", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("string"); w.Write(">()"); w.WriteBlockList(Exclude, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); }); });
 			}
 
 			if (Include is not null)
 			{
-				writer.WriteFluentCall("Include", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("string"); w.Write(">()"); w.WriteBlockList(Include, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); }); });
+				writer.WriteFluentCall("Include", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("string"); w.Write(">()"); w.WriteBlockList(Include, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); }); });
 			}
 
 			if (NumberOfReplicas is not null)
@@ -46,7 +46,7 @@ public partial class AllocateAction : RequestConverter.ICodeFormattable
 
 			if (Require is not null)
 			{
-				writer.WriteFluentCall("Require", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("string"); w.Write(">()"); w.WriteBlockList(Require, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); }); });
+				writer.WriteFluentCall("Require", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("string"); w.Write(">()"); w.WriteBlockList(Require, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); }); });
 			}
 
 			if (TotalShardsPerNode is not null)
@@ -67,7 +67,7 @@ public partial class AllocateAction : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("string");
 				writer.Write(">()");
-				writer.WriteBlockList(Exclude, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Exclude, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); });
 			}
 
 			if (Include is not null)
@@ -80,7 +80,7 @@ public partial class AllocateAction : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("string");
 				writer.Write(">()");
-				writer.WriteBlockList(Include, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Include, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); });
 			}
 
 			if (NumberOfReplicas is not null)
@@ -99,7 +99,7 @@ public partial class AllocateAction : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("string");
 				writer.Write(">()");
-				writer.WriteBlockList(Require, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Require, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); });
 			}
 
 			if (TotalShardsPerNode is not null)

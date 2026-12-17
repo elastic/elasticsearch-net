@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.ElisionTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.ElisionTokenFilterConverter))]
-public sealed partial class ElisionTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class ElisionTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public ElisionTokenFilter()
 	{
@@ -79,9 +79,9 @@ public readonly partial struct ElisionTokenFilterDescriptor
 	}
 
 	/// <include file="ElisionTokenFilter.g.xml" path="doc/member[@key='_types.analysis.ElisionTokenFilter#articles']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.ElisionTokenFilterDescriptor Articles(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.ElisionTokenFilterDescriptor Articles(params string[]? values)
 	{
-		Instance.Articles = [.. values];
+		Instance.Articles = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -32,9 +32,6 @@ If <c>true</c>, the alias is hidden.
   <member key="indices.update_aliases.AddAction#is_write_index"><summary><para>
 If <c>true</c>, sets the write index or data stream for the alias.
 </para></summary></member>
-  <member key="indices.update_aliases.AddAction#must_exist"><summary><para>
-If <c>true</c>, the alias must exist to perform the action.
-</para></summary></member>
   <member key="indices.update_aliases.AddAction#routing"><summary><para>
 Value used to route indexing and search operations to a specific shard.
 Data stream aliases don’t support this parameter.

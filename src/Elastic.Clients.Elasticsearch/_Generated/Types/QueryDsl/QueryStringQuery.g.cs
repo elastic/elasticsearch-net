@@ -225,6 +225,7 @@ public readonly partial struct QueryStringQueryDescriptor<TDocument>
 	}
 
 	/// <include file="QueryStringQuery.g.xml" path="doc/member[@key='_types.query_dsl.QueryStringQuery#fuzziness']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.QueryStringQueryDescriptor<TDocument> Fuzziness(Elastic.Clients.Elasticsearch.Fuzziness? value)
 	{
 		Instance.Fuzziness = value;
@@ -462,6 +463,7 @@ public readonly partial struct QueryStringQueryDescriptor
 	}
 
 	/// <include file="QueryStringQuery.g.xml" path="doc/member[@key='_types.query_dsl.QueryStringQuery#fuzziness']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.QueryStringQueryDescriptor Fuzziness(Elastic.Clients.Elasticsearch.Fuzziness? value)
 	{
 		Instance.Fuzziness = value;

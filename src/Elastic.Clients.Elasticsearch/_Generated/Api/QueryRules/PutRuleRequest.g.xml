@@ -20,6 +20,13 @@ The format of this action depends on the rule type.
 The criteria that must be met for the rule to be applied.
 If multiple criteria are specified for a rule, all criteria must be met for the rule to be applied.
 </para></summary></member>
+  <member key="query_rules.put_rule.Request#priority"><summary><para>
+The priority of the rule.
+Rules with a priority are applied first, in ascending order of priority.
+Rules without a priority are applied next, in the order they appear in the ruleset.
+The value must be between 0 and 1000000.
+If the rule has no priority, updating it with this API moves it to the end of the ruleset.
+</para></summary></member>
   <member key="query_rules.put_rule.Request#rule_id"><summary><para>
 The unique identifier of the query rule within the specified ruleset to be created or updated.
 </para></summary></member>

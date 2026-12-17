@@ -121,7 +121,7 @@ public partial class SimulateIndexTemplateRequest : RequestConverter.IClientCall
 
 		if (IndexTemplate is not null)
 		{
-			writer.WriteFluentDescriptorCall("IndexTemplate", (w) => { IndexTemplate.FormatCode(w); }, (w) => { IndexTemplate.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("IndexTemplate", (w) => { IndexTemplate.FormatCode(w); }, true);
 		}
 	}
 }

@@ -138,6 +138,7 @@ public readonly partial struct PutGooglevertexaiRequestDescriptor
 	}
 
 	/// <include file="PutGooglevertexaiRequest.g.xml" path="doc/member[@key='inference.put_googlevertexai.Request#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutGooglevertexaiRequestDescriptor ChunkingSettings(Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;
@@ -173,6 +174,7 @@ public readonly partial struct PutGooglevertexaiRequestDescriptor
 	}
 
 	/// <include file="PutGooglevertexaiRequest.g.xml" path="doc/member[@key='inference.put_googlevertexai.Request#task_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutGooglevertexaiRequestDescriptor TaskSettings(Elastic.Clients.Elasticsearch.Inference.GoogleVertexAITaskSettings? value)
 	{
 		Instance.TaskSettings = value;
@@ -236,6 +238,7 @@ public readonly partial struct PutGooglevertexaiRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutGooglevertexaiRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

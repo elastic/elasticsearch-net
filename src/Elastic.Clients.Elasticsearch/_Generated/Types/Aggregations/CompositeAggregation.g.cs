@@ -68,6 +68,7 @@ public readonly partial struct CompositeAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregation(Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="CompositeAggregation.g.xml" path="doc/member[@key='_types.aggregations.CompositeAggregation#after']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationDescriptor<TDocument> After(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.FieldValue>? value)
 	{
 		Instance.After = value;
@@ -110,6 +111,7 @@ public readonly partial struct CompositeAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="CompositeAggregation.g.xml" path="doc/member[@key='_types.aggregations.CompositeAggregation#sources']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationDescriptor<TDocument> Sources(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<string, Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSource>>? value)
 	{
 		Instance.Sources = value;
@@ -179,6 +181,7 @@ public readonly partial struct CompositeAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregation(Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="CompositeAggregation.g.xml" path="doc/member[@key='_types.aggregations.CompositeAggregation#after']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationDescriptor After(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.FieldValue>? value)
 	{
 		Instance.After = value;
@@ -228,6 +231,7 @@ public readonly partial struct CompositeAggregationDescriptor
 	}
 
 	/// <include file="CompositeAggregation.g.xml" path="doc/member[@key='_types.aggregations.CompositeAggregation#sources']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationDescriptor Sources(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<string, Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSource>>? value)
 	{
 		Instance.Sources = value;

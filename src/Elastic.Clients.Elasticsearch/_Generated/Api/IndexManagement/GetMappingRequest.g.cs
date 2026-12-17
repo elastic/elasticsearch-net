@@ -138,9 +138,9 @@ public readonly partial struct GetMappingRequestDescriptor
 	}
 
 	/// <include file="GetMappingRequest.g.xml" path="doc/member[@key='indices.get_mapping.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.GetMappingRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.GetMappingRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -151,8 +151,8 @@ public readonly partial struct GetMappingRequestDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.8.0'. This parameter is a no-op and field mappings are always retrieved locally.")]
 	/// <include file="GetMappingRequest.g.xml" path="doc/member[@key='indices.get_mapping.Request#local']/*"/>
+	[System.Obsolete("Deprecated in '7.8.0'. This parameter is a no-op and field mappings are always retrieved locally.")]
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetMappingRequestDescriptor Local(bool? value = true)
 	{
 		Instance.Local = value;
@@ -214,6 +214,7 @@ public readonly partial struct GetMappingRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetMappingRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -274,9 +275,9 @@ public readonly partial struct GetMappingRequestDescriptor<TDocument>
 	}
 
 	/// <include file="GetMappingRequest.g.xml" path="doc/member[@key='indices.get_mapping.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.GetMappingRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.GetMappingRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -287,8 +288,8 @@ public readonly partial struct GetMappingRequestDescriptor<TDocument>
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.8.0'. This parameter is a no-op and field mappings are always retrieved locally.")]
 	/// <include file="GetMappingRequest.g.xml" path="doc/member[@key='indices.get_mapping.Request#local']/*"/>
+	[System.Obsolete("Deprecated in '7.8.0'. This parameter is a no-op and field mappings are always retrieved locally.")]
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetMappingRequestDescriptor<TDocument> Local(bool? value = true)
 	{
 		Instance.Local = value;
@@ -350,6 +351,7 @@ public readonly partial struct GetMappingRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetMappingRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

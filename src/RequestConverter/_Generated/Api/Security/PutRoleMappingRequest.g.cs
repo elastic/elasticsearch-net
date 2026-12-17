@@ -75,7 +75,7 @@ public partial class PutRoleMappingRequest : RequestConverter.IClientCallFormatt
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			if (Roles is not null)
@@ -130,7 +130,7 @@ public partial class PutRoleMappingRequest : RequestConverter.IClientCallFormatt
 
 		if (Metadata is not null)
 		{
-			writer.WriteFluentCall("Metadata", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+			writer.WriteFluentCall("Metadata", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 		}
 
 		if (Roles is not null)
@@ -140,12 +140,12 @@ public partial class PutRoleMappingRequest : RequestConverter.IClientCallFormatt
 
 		if (RoleTemplates is not null)
 		{
-			writer.WriteFluentDescriptorParams("RoleTemplates", RoleTemplates, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.RoleTemplate>"); w.Write("()"); });
+			writer.WriteFluentDescriptorParams("RoleTemplates", RoleTemplates, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Security.RoleTemplate>"); w.Write("()"); });
 		}
 
 		if (Rules is not null)
 		{
-			writer.WriteFluentDescriptorCall("Rules", (w) => { Rules.FormatCode(w); }, (w) => { Rules.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Rules", (w) => { Rules.FormatCode(w); }, true);
 		}
 
 		if (RunAs is not null)

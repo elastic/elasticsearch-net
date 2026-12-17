@@ -31,17 +31,17 @@ public partial class SmoothingModel : RequestConverter.ICodeFormattable
 		{
 			if (Laplace is not null)
 			{
-				writer.WriteFluentDescriptorCall("Laplace", (w) => { Laplace.FormatCode(w); }, (w) => { Laplace.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Laplace", (w) => { Laplace.FormatCode(w); }, true);
 			}
 
 			if (LinearInterpolation is not null)
 			{
-				writer.WriteFluentDescriptorCall("LinearInterpolation", (w) => { LinearInterpolation.FormatCode(w); }, (w) => { LinearInterpolation.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("LinearInterpolation", (w) => { LinearInterpolation.FormatCode(w); }, true);
 			}
 
 			if (StupidBackoff is not null)
 			{
-				writer.WriteFluentDescriptorCall("StupidBackoff", (w) => { StupidBackoff.FormatCode(w); }, (w) => { StupidBackoff.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("StupidBackoff", (w) => { StupidBackoff.FormatCode(w); }, true);
 			}
 		}
 		else

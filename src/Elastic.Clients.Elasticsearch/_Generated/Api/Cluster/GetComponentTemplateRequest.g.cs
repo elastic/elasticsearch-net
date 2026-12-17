@@ -137,8 +137,8 @@ public readonly partial struct GetComponentTemplateRequestDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '9.0.0'. This parameter has no effect, is now deprecated, and will be removed in a future version.")]
 	/// <include file="GetComponentTemplateRequest.g.xml" path="doc/member[@key='cluster.get_component_template.Request#local']/*"/>
+	[System.Obsolete("Deprecated in '9.0.0'. This parameter has no effect, is now deprecated, and will be removed in a future version.")]
 	public Elastic.Clients.Elasticsearch.Cluster.GetComponentTemplateRequestDescriptor Local(bool? value = true)
 	{
 		Instance.Local = value;
@@ -160,9 +160,9 @@ public readonly partial struct GetComponentTemplateRequestDescriptor
 	}
 
 	/// <include file="GetComponentTemplateRequest.g.xml" path="doc/member[@key='cluster.get_component_template.Request#settings_filter']/*"/>
-	public Elastic.Clients.Elasticsearch.Cluster.GetComponentTemplateRequestDescriptor SettingsFilter(params string[] values)
+	public Elastic.Clients.Elasticsearch.Cluster.GetComponentTemplateRequestDescriptor SettingsFilter(params string[]? values)
 	{
-		Instance.SettingsFilter = [.. values];
+		Instance.SettingsFilter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -214,6 +214,7 @@ public readonly partial struct GetComponentTemplateRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Cluster.GetComponentTemplateRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

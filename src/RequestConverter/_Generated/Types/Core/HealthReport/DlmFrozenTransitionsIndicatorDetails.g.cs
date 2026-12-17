@@ -57,7 +57,7 @@ public partial class DlmFrozenTransitionsIndicatorDetails : RequestConverter.ICo
 			writer.Write(", ");
 			writer.WriteTypeRef("int");
 			writer.Write(">()");
-			writer.WriteBlockList(OverdueIndicesCountByState, (w, kvp) => { w.Write("{ "); Elastic.Clients.Elasticsearch.Core.HealthReport.DlmFrozenTransitionStateCodeFormatter.FormatCode(kvp.Key, w); w.Write(", "); w.WriteValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(OverdueIndicesCountByState, (w, kvp) => { w.Write("{ "); Elastic.Clients.Elasticsearch.Core.HealthReport.DlmFrozenTransitionStateCodeFormatter.FormatCode(kvp.Key, w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); }); w.Write(" }"); });
 		}
 
 		if (OverdueIndicesSample is not null)

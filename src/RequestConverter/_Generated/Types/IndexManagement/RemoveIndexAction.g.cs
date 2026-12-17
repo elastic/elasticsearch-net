@@ -38,11 +38,6 @@ public partial class RemoveIndexAction : RequestConverter.ICodeFormattable
 			{
 				writer.WriteFluentCall("Indices", (w) => { Indices.FormatCode(w); });
 			}
-
-			if (MustExist is not null)
-			{
-				writer.WriteFluentCall("MustExist", (w) => { w.WriteValue(MustExist.Value); });
-			}
 		}
 		else
 		{
@@ -57,12 +52,6 @@ public partial class RemoveIndexAction : RequestConverter.ICodeFormattable
 			{
 				initializer.Property("Indices");
 				Indices.FormatCode(writer);
-			}
-
-			if (MustExist is not null)
-			{
-				initializer.Property("MustExist");
-				writer.WriteValue(MustExist.Value);
 			}
 
 			initializer.Dispose();

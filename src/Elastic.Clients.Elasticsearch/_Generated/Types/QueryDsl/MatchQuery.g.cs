@@ -155,6 +155,7 @@ public readonly partial struct MatchQueryDescriptor<TDocument>
 	}
 
 	/// <include file="MatchQuery.g.xml" path="doc/member[@key='_types.query_dsl.MatchQuery#fuzziness']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.MatchQueryDescriptor<TDocument> Fuzziness(Elastic.Clients.Elasticsearch.Fuzziness? value)
 	{
 		Instance.Fuzziness = value;
@@ -307,6 +308,7 @@ public readonly partial struct MatchQueryDescriptor
 	}
 
 	/// <include file="MatchQuery.g.xml" path="doc/member[@key='_types.query_dsl.MatchQuery#fuzziness']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.MatchQueryDescriptor Fuzziness(Elastic.Clients.Elasticsearch.Fuzziness? value)
 	{
 		Instance.Fuzziness = value;

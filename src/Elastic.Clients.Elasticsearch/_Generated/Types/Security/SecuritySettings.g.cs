@@ -60,6 +60,7 @@ public readonly partial struct SecuritySettingsDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.Security.SecuritySettingsDescriptor<TDocument>(Elastic.Clients.Elasticsearch.Security.SecuritySettings instance) => new Elastic.Clients.Elasticsearch.Security.SecuritySettingsDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.SecuritySettings(Elastic.Clients.Elasticsearch.Security.SecuritySettingsDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.SecuritySettingsDescriptor<TDocument> Index(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Index = value;
@@ -112,6 +113,7 @@ public readonly partial struct SecuritySettingsDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Security.SecuritySettingsDescriptor(Elastic.Clients.Elasticsearch.Security.SecuritySettings instance) => new Elastic.Clients.Elasticsearch.Security.SecuritySettingsDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.SecuritySettings(Elastic.Clients.Elasticsearch.Security.SecuritySettingsDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.SecuritySettingsDescriptor Index(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Index = value;

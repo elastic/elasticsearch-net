@@ -97,6 +97,7 @@ public readonly partial struct CategorizeTextAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAggregation(Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="CategorizeTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.CategorizeTextAggregation#categorization_analyzer']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAggregationDescriptor<TDocument> CategorizationAnalyzer(Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer? value)
 	{
 		Instance.CategorizationAnalyzer = value;
@@ -118,9 +119,9 @@ public readonly partial struct CategorizeTextAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="CategorizeTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.CategorizeTextAggregation#categorization_filters']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAggregationDescriptor<TDocument> CategorizationFilters(params string[] values)
+	public Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAggregationDescriptor<TDocument> CategorizationFilters(params string[]? values)
 	{
-		Instance.CategorizationFilters = [.. values];
+		Instance.CategorizationFilters = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -218,6 +219,7 @@ public readonly partial struct CategorizeTextAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAggregation(Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="CategorizeTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.CategorizeTextAggregation#categorization_analyzer']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAggregationDescriptor CategorizationAnalyzer(Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer? value)
 	{
 		Instance.CategorizationAnalyzer = value;
@@ -239,9 +241,9 @@ public readonly partial struct CategorizeTextAggregationDescriptor
 	}
 
 	/// <include file="CategorizeTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.CategorizeTextAggregation#categorization_filters']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAggregationDescriptor CategorizationFilters(params string[] values)
+	public Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAggregationDescriptor CategorizationFilters(params string[]? values)
 	{
-		Instance.CategorizationFilters = [.. values];
+		Instance.CategorizationFilters = values is null ? null : [.. values];
 		return this;
 	}
 

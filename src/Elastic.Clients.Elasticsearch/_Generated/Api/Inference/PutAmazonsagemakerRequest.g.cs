@@ -138,6 +138,7 @@ public readonly partial struct PutAmazonsagemakerRequestDescriptor
 	}
 
 	/// <include file="PutAmazonsagemakerRequest.g.xml" path="doc/member[@key='inference.put_amazonsagemaker.Request#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutAmazonsagemakerRequestDescriptor ChunkingSettings(Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;
@@ -173,6 +174,7 @@ public readonly partial struct PutAmazonsagemakerRequestDescriptor
 	}
 
 	/// <include file="PutAmazonsagemakerRequest.g.xml" path="doc/member[@key='inference.put_amazonsagemaker.Request#task_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutAmazonsagemakerRequestDescriptor TaskSettings(Elastic.Clients.Elasticsearch.Inference.AmazonSageMakerTaskSettings? value)
 	{
 		Instance.TaskSettings = value;
@@ -236,6 +238,7 @@ public readonly partial struct PutAmazonsagemakerRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutAmazonsagemakerRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

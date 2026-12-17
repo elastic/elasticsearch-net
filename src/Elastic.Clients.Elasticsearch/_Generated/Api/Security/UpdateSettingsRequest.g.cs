@@ -108,6 +108,7 @@ public readonly partial struct UpdateSettingsRequestDescriptor
 	}
 
 	/// <include file="UpdateSettingsRequest.g.xml" path="doc/member[@key='security.update_settings.Request#security']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UpdateSettingsRequestDescriptor Security(Elastic.Clients.Elasticsearch.Security.SecuritySettings? value)
 	{
 		Instance.Security = value;
@@ -136,6 +137,7 @@ public readonly partial struct UpdateSettingsRequestDescriptor
 	}
 
 	/// <include file="UpdateSettingsRequest.g.xml" path="doc/member[@key='security.update_settings.Request#security-profile']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UpdateSettingsRequestDescriptor SecurityProfile(Elastic.Clients.Elasticsearch.Security.SecuritySettings? value)
 	{
 		Instance.SecurityProfile = value;
@@ -164,6 +166,7 @@ public readonly partial struct UpdateSettingsRequestDescriptor
 	}
 
 	/// <include file="UpdateSettingsRequest.g.xml" path="doc/member[@key='security.update_settings.Request#security-tokens']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UpdateSettingsRequestDescriptor SecurityTokens(Elastic.Clients.Elasticsearch.Security.SecuritySettings? value)
 	{
 		Instance.SecurityTokens = value;
@@ -239,6 +242,7 @@ public readonly partial struct UpdateSettingsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UpdateSettingsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -287,6 +291,7 @@ public readonly partial struct UpdateSettingsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateSettingsRequest.g.xml" path="doc/member[@key='security.update_settings.Request#security']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UpdateSettingsRequestDescriptor<TDocument> Security(Elastic.Clients.Elasticsearch.Security.SecuritySettings? value)
 	{
 		Instance.Security = value;
@@ -308,6 +313,7 @@ public readonly partial struct UpdateSettingsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateSettingsRequest.g.xml" path="doc/member[@key='security.update_settings.Request#security-profile']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UpdateSettingsRequestDescriptor<TDocument> SecurityProfile(Elastic.Clients.Elasticsearch.Security.SecuritySettings? value)
 	{
 		Instance.SecurityProfile = value;
@@ -329,6 +335,7 @@ public readonly partial struct UpdateSettingsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateSettingsRequest.g.xml" path="doc/member[@key='security.update_settings.Request#security-tokens']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UpdateSettingsRequestDescriptor<TDocument> SecurityTokens(Elastic.Clients.Elasticsearch.Security.SecuritySettings? value)
 	{
 		Instance.SecurityTokens = value;
@@ -397,6 +404,7 @@ public readonly partial struct UpdateSettingsRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.UpdateSettingsRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

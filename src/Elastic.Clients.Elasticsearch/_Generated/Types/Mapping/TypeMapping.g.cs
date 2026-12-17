@@ -76,6 +76,7 @@ public readonly partial struct TypeMappingDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument>(Elastic.Clients.Elasticsearch.Mapping.TypeMapping instance) => new Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Mapping.TypeMapping(Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> AllField(Elastic.Clients.Elasticsearch.Mapping.AllField? value)
 	{
 		Instance.AllField = value;
@@ -88,6 +89,7 @@ public readonly partial struct TypeMappingDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> DataStreamTimestamp(Elastic.Clients.Elasticsearch.Mapping.DataStreamTimestamp? value)
 	{
 		Instance.DataStreamTimestamp = value;
@@ -118,12 +120,13 @@ public readonly partial struct TypeMappingDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> DynamicDateFormats(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> DynamicDateFormats(params string[]? values)
 	{
-		Instance.DynamicDateFormats = [.. values];
+		Instance.DynamicDateFormats = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> DynamicTemplates(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<string, Elastic.Clients.Elasticsearch.Mapping.DynamicTemplate>>? value)
 	{
 		Instance.DynamicTemplates = value;
@@ -162,6 +165,7 @@ public readonly partial struct TypeMappingDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> FieldNames(Elastic.Clients.Elasticsearch.Mapping.FieldNamesField? value)
 	{
 		Instance.FieldNames = value;
@@ -174,6 +178,7 @@ public readonly partial struct TypeMappingDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> IndexField(Elastic.Clients.Elasticsearch.Mapping.IndexField? value)
 	{
 		Instance.IndexField = value;
@@ -186,6 +191,7 @@ public readonly partial struct TypeMappingDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -217,6 +223,7 @@ public readonly partial struct TypeMappingDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -229,6 +236,7 @@ public readonly partial struct TypeMappingDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> Routing(Elastic.Clients.Elasticsearch.Mapping.RoutingField? value)
 	{
 		Instance.Routing = value;
@@ -241,6 +249,7 @@ public readonly partial struct TypeMappingDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> Runtime(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.Runtime = value;
@@ -273,6 +282,7 @@ public readonly partial struct TypeMappingDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> Size(Elastic.Clients.Elasticsearch.Mapping.SizeField? value)
 	{
 		Instance.Size = value;
@@ -285,6 +295,7 @@ public readonly partial struct TypeMappingDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.Mapping.SourceField? value)
 	{
 		Instance.Source = value;
@@ -343,6 +354,7 @@ public readonly partial struct TypeMappingDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor(Elastic.Clients.Elasticsearch.Mapping.TypeMapping instance) => new Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Mapping.TypeMapping(Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor AllField(Elastic.Clients.Elasticsearch.Mapping.AllField? value)
 	{
 		Instance.AllField = value;
@@ -355,6 +367,7 @@ public readonly partial struct TypeMappingDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor DataStreamTimestamp(Elastic.Clients.Elasticsearch.Mapping.DataStreamTimestamp? value)
 	{
 		Instance.DataStreamTimestamp = value;
@@ -385,12 +398,13 @@ public readonly partial struct TypeMappingDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor DynamicDateFormats(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor DynamicDateFormats(params string[]? values)
 	{
-		Instance.DynamicDateFormats = [.. values];
+		Instance.DynamicDateFormats = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor DynamicTemplates(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<string, Elastic.Clients.Elasticsearch.Mapping.DynamicTemplate>>? value)
 	{
 		Instance.DynamicTemplates = value;
@@ -442,6 +456,7 @@ public readonly partial struct TypeMappingDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor FieldNames(Elastic.Clients.Elasticsearch.Mapping.FieldNamesField? value)
 	{
 		Instance.FieldNames = value;
@@ -454,6 +469,7 @@ public readonly partial struct TypeMappingDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor IndexField(Elastic.Clients.Elasticsearch.Mapping.IndexField? value)
 	{
 		Instance.IndexField = value;
@@ -466,6 +482,7 @@ public readonly partial struct TypeMappingDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -497,6 +514,7 @@ public readonly partial struct TypeMappingDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -515,6 +533,7 @@ public readonly partial struct TypeMappingDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor Routing(Elastic.Clients.Elasticsearch.Mapping.RoutingField? value)
 	{
 		Instance.Routing = value;
@@ -527,6 +546,7 @@ public readonly partial struct TypeMappingDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor Runtime(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.Runtime = value;
@@ -572,6 +592,7 @@ public readonly partial struct TypeMappingDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor Size(Elastic.Clients.Elasticsearch.Mapping.SizeField? value)
 	{
 		Instance.Size = value;
@@ -584,6 +605,7 @@ public readonly partial struct TypeMappingDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.TypeMappingDescriptor Source(Elastic.Clients.Elasticsearch.Mapping.SourceField? value)
 	{
 		Instance.Source = value;

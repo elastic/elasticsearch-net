@@ -29,6 +29,33 @@ public partial class GeoBounds : RequestConverter.ICodeFormattable
 	{
 		if (TryGetCoordinates(out var v1))
 		{
+			v1.FormatCode(writer);
+			return;
+		}
+
+		if (TryGetTopLeftBottomRight(out var v2))
+		{
+			v2.FormatCode(writer);
+			return;
+		}
+
+		if (TryGetTopRightBottomLeft(out var v3))
+		{
+			v3.FormatCode(writer);
+			return;
+		}
+
+		if (TryGetWkt(out var v4))
+		{
+			v4.FormatCode(writer);
+			return;
+		}
+	}
+
+	public void FormatFactoryCode(RequestConverter.CodeWriter writer)
+	{
+		if (TryGetCoordinates(out var v1))
+		{
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.GeoBounds");
 			writer.Write(".Coordinates(");
 			v1.FormatCode(writer);

@@ -8,5 +8,9 @@ The status of the request: <c>success</c>.
 </para></summary></member>
   <member key="prometheus.label_values.Response#warnings"><summary><para>
 Warnings, such as a notice that the results were truncated because of <c>limit</c>.
+</para>
+<para>
+On Serverless and on Elasticsearch 9.7.0 and later, when <c>name</c> is <c>__name__</c> and the range is wider than the time-range limit, the response also adds <c>label values are limited to the most recent [1d] of the time range</c>.
+The bracketed value is the limit in effect, <c>[1d]</c> by default.
 </para></summary></member>
 </doc>

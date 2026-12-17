@@ -110,6 +110,7 @@ public readonly partial struct SearchApplicationSearchRequestDescriptor
 	}
 
 	/// <include file="SearchApplicationSearchRequest.g.xml" path="doc/member[@key='search_application.search.Request#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchApplication.SearchApplicationSearchRequestDescriptor Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;
@@ -180,6 +181,7 @@ public readonly partial struct SearchApplicationSearchRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchApplication.SearchApplicationSearchRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

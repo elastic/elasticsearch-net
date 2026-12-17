@@ -90,9 +90,9 @@ public readonly partial struct VertexDefinitionDescriptor<TDocument>
 	}
 
 	/// <include file="VertexDefinition.g.xml" path="doc/member[@key='graph._types.VertexDefinition#exclude']/*"/>
-	public Elastic.Clients.Elasticsearch.Graph.VertexDefinitionDescriptor<TDocument> Exclude(params string[] values)
+	public Elastic.Clients.Elasticsearch.Graph.VertexDefinitionDescriptor<TDocument> Exclude(params string[]? values)
 	{
-		Instance.Exclude = [.. values];
+		Instance.Exclude = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -111,6 +111,7 @@ public readonly partial struct VertexDefinitionDescriptor<TDocument>
 	}
 
 	/// <include file="VertexDefinition.g.xml" path="doc/member[@key='graph._types.VertexDefinition#include']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.VertexDefinitionDescriptor<TDocument> Include(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Graph.VertexInclude>? value)
 	{
 		Instance.Include = value;
@@ -118,9 +119,10 @@ public readonly partial struct VertexDefinitionDescriptor<TDocument>
 	}
 
 	/// <include file="VertexDefinition.g.xml" path="doc/member[@key='graph._types.VertexDefinition#include']/*"/>
-	public Elastic.Clients.Elasticsearch.Graph.VertexDefinitionDescriptor<TDocument> Include(params Elastic.Clients.Elasticsearch.Graph.VertexInclude[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Graph.VertexDefinitionDescriptor<TDocument> Include(params Elastic.Clients.Elasticsearch.Graph.VertexInclude[]? values)
 	{
-		Instance.Include = [.. values];
+		Instance.Include = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -195,9 +197,9 @@ public readonly partial struct VertexDefinitionDescriptor
 	}
 
 	/// <include file="VertexDefinition.g.xml" path="doc/member[@key='graph._types.VertexDefinition#exclude']/*"/>
-	public Elastic.Clients.Elasticsearch.Graph.VertexDefinitionDescriptor Exclude(params string[] values)
+	public Elastic.Clients.Elasticsearch.Graph.VertexDefinitionDescriptor Exclude(params string[]? values)
 	{
-		Instance.Exclude = [.. values];
+		Instance.Exclude = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -216,6 +218,7 @@ public readonly partial struct VertexDefinitionDescriptor
 	}
 
 	/// <include file="VertexDefinition.g.xml" path="doc/member[@key='graph._types.VertexDefinition#include']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.VertexDefinitionDescriptor Include(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Graph.VertexInclude>? value)
 	{
 		Instance.Include = value;
@@ -223,9 +226,10 @@ public readonly partial struct VertexDefinitionDescriptor
 	}
 
 	/// <include file="VertexDefinition.g.xml" path="doc/member[@key='graph._types.VertexDefinition#include']/*"/>
-	public Elastic.Clients.Elasticsearch.Graph.VertexDefinitionDescriptor Include(params Elastic.Clients.Elasticsearch.Graph.VertexInclude[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Graph.VertexDefinitionDescriptor Include(params Elastic.Clients.Elasticsearch.Graph.VertexInclude[]? values)
 	{
-		Instance.Include = [.. values];
+		Instance.Include = values is null ? null : [.. values];
 		return this;
 	}
 

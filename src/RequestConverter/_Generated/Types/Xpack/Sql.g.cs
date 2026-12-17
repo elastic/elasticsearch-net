@@ -47,7 +47,7 @@ public partial class Sql : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("int");
 			writer.Write(">()");
-			writer.WriteBlockList(Features, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Features, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); }); w.Write(" }"); });
 		}
 
 		{
@@ -59,7 +59,7 @@ public partial class Sql : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Xpack.XpackUsageQuery");
 			writer.Write(">()");
-			writer.WriteBlockList(Queries, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+			writer.WriteBlockList(Queries, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 		}
 
 		initializer.Dispose();

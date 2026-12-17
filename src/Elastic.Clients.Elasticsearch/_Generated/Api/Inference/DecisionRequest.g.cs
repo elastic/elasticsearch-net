@@ -129,6 +129,7 @@ public readonly partial struct DecisionRequestDescriptor
 	}
 
 	/// <include file="DecisionRequest.g.xml" path="doc/member[@key='inference.decision.Request#task_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.DecisionRequestDescriptor TaskSettings(Elastic.Clients.Elasticsearch.Inference.DecisionTaskSettings? value)
 	{
 		Instance.TaskSettings = value;
@@ -192,6 +193,7 @@ public readonly partial struct DecisionRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.DecisionRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -89,7 +89,7 @@ public sealed partial class IndexSettingsConverter : System.Text.Json.Serializat
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysis?> propAnalysis = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.SettingsAnalyze?> propAnalyze = default;
-		LocalJsonValue<string?> propAutoExpandReplicas = default;
+		LocalJsonValue<Elastic.Clients.Elasticsearch.ValueOrNull<string>?> propAutoExpandReplicas = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingBlocks?> propBlocks = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.IndexCheckOnStartup?> propCheckOnStartup = default;
 		LocalJsonValue<string?> propCodec = default;
@@ -158,7 +158,7 @@ public sealed partial class IndexSettingsConverter : System.Text.Json.Serializat
 				continue;
 			}
 
-			if (propAutoExpandReplicas.TryReadProperty(ref reader, options, PropAutoExpandReplicas, null))
+			if (propAutoExpandReplicas.TryReadProperty(ref reader, options, PropAutoExpandReplicas, static Elastic.Clients.Elasticsearch.ValueOrNull<string>? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadValueOrNull<string>(o, null)))
 			{
 				continue;
 			}

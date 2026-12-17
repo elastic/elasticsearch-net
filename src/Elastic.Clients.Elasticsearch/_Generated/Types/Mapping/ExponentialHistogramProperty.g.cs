@@ -76,6 +76,7 @@ public readonly partial struct ExponentialHistogramPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.ExponentialHistogramPropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -95,6 +96,7 @@ public readonly partial struct ExponentialHistogramPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="ExponentialHistogramProperty.g.xml" path="doc/member[@key='_types.mapping.ExponentialHistogramProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.ExponentialHistogramPropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -122,6 +124,7 @@ public readonly partial struct ExponentialHistogramPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.ExponentialHistogramPropertyDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -186,6 +189,7 @@ public readonly partial struct ExponentialHistogramPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.ExponentialHistogramPropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -211,6 +215,7 @@ public readonly partial struct ExponentialHistogramPropertyDescriptor
 	}
 
 	/// <include file="ExponentialHistogramProperty.g.xml" path="doc/member[@key='_types.mapping.ExponentialHistogramProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.ExponentialHistogramPropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -238,6 +243,7 @@ public readonly partial struct ExponentialHistogramPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.ExponentialHistogramPropertyDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;

@@ -64,6 +64,7 @@ public readonly partial struct PhasesDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PhasesDescriptor(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.Phases instance) => new Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PhasesDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexLifecycleManagement.Phases(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PhasesDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PhasesDescriptor Cold(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.Phase? value)
 	{
 		Instance.Cold = value;
@@ -82,6 +83,7 @@ public readonly partial struct PhasesDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PhasesDescriptor Delete(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.Phase? value)
 	{
 		Instance.Delete = value;
@@ -100,6 +102,7 @@ public readonly partial struct PhasesDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PhasesDescriptor Frozen(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.Phase? value)
 	{
 		Instance.Frozen = value;
@@ -118,6 +121,7 @@ public readonly partial struct PhasesDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PhasesDescriptor Hot(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.Phase? value)
 	{
 		Instance.Hot = value;
@@ -136,6 +140,7 @@ public readonly partial struct PhasesDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PhasesDescriptor Warm(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.Phase? value)
 	{
 		Instance.Warm = value;

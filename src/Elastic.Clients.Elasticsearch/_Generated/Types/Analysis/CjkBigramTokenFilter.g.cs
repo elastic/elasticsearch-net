@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.CjkBigramTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.CjkBigramTokenFilterConverter))]
-public sealed partial class CjkBigramTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class CjkBigramTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public CjkBigramTokenFilter()
 	{
@@ -76,9 +76,9 @@ public readonly partial struct CjkBigramTokenFilterDescriptor
 	}
 
 	/// <include file="CjkBigramTokenFilter.g.xml" path="doc/member[@key='_types.analysis.CjkBigramTokenFilter#ignored_scripts']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.CjkBigramTokenFilterDescriptor IgnoredScripts(params Elastic.Clients.Elasticsearch.Analysis.CjkBigramIgnoredScript[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.CjkBigramTokenFilterDescriptor IgnoredScripts(params Elastic.Clients.Elasticsearch.Analysis.CjkBigramIgnoredScript[]? values)
 	{
-		Instance.IgnoredScripts = [.. values];
+		Instance.IgnoredScripts = values is null ? null : [.. values];
 		return this;
 	}
 

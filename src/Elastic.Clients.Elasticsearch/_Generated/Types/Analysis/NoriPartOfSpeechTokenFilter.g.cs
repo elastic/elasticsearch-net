@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.NoriPartOfSpeechTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.NoriPartOfSpeechTokenFilterConverter))]
-public sealed partial class NoriPartOfSpeechTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class NoriPartOfSpeechTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public NoriPartOfSpeechTokenFilter()
 	{
@@ -73,9 +73,9 @@ public readonly partial struct NoriPartOfSpeechTokenFilterDescriptor
 	}
 
 	/// <include file="NoriPartOfSpeechTokenFilter.g.xml" path="doc/member[@key='_types.analysis.NoriPartOfSpeechTokenFilter#stoptags']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.NoriPartOfSpeechTokenFilterDescriptor Stoptags(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.NoriPartOfSpeechTokenFilterDescriptor Stoptags(params string[]? values)
 	{
-		Instance.Stoptags = [.. values];
+		Instance.Stoptags = values is null ? null : [.. values];
 		return this;
 	}
 

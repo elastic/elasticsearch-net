@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.MappingCharFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.MappingCharFilterConverter))]
-public sealed partial class MappingCharFilter : Elastic.Clients.Elasticsearch.Analysis.ICharFilter
+public sealed partial class MappingCharFilter : Elastic.Clients.Elasticsearch.Analysis.ICharFilterDefinition
 {
 	public MappingCharFilter()
 	{
@@ -71,9 +71,9 @@ public readonly partial struct MappingCharFilterDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.MappingCharFilterDescriptor Mappings(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.MappingCharFilterDescriptor Mappings(params string[]? values)
 	{
-		Instance.Mappings = [.. values];
+		Instance.Mappings = values is null ? null : [.. values];
 		return this;
 	}
 

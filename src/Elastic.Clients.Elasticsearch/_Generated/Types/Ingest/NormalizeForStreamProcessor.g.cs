@@ -81,6 +81,7 @@ public readonly partial struct NormalizeForStreamProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="NormalizeForStreamProcessor.g.xml" path="doc/member[@key='ingest._types.NormalizeForStreamProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.NormalizeForStreamProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -109,6 +110,7 @@ public readonly partial struct NormalizeForStreamProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="NormalizeForStreamProcessor.g.xml" path="doc/member[@key='ingest._types.NormalizeForStreamProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.NormalizeForStreamProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -116,9 +118,10 @@ public readonly partial struct NormalizeForStreamProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="NormalizeForStreamProcessor.g.xml" path="doc/member[@key='ingest._types.NormalizeForStreamProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.NormalizeForStreamProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.NormalizeForStreamProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -184,6 +187,7 @@ public readonly partial struct NormalizeForStreamProcessorDescriptor
 	}
 
 	/// <include file="NormalizeForStreamProcessor.g.xml" path="doc/member[@key='ingest._types.NormalizeForStreamProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.NormalizeForStreamProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -212,6 +216,7 @@ public readonly partial struct NormalizeForStreamProcessorDescriptor
 	}
 
 	/// <include file="NormalizeForStreamProcessor.g.xml" path="doc/member[@key='ingest._types.NormalizeForStreamProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.NormalizeForStreamProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -219,9 +224,10 @@ public readonly partial struct NormalizeForStreamProcessorDescriptor
 	}
 
 	/// <include file="NormalizeForStreamProcessor.g.xml" path="doc/member[@key='ingest._types.NormalizeForStreamProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.NormalizeForStreamProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.NormalizeForStreamProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

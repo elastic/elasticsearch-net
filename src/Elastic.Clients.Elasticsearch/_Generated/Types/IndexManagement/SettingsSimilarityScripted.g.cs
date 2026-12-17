@@ -88,6 +88,7 @@ public readonly partial struct SettingsSimilarityScriptedDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SettingsSimilarityScriptedDescriptor WeightScript(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.WeightScript = value;

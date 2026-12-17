@@ -37,7 +37,8 @@ public sealed partial class SourceConfigParam : Elastic.Clients.Elasticsearch.Un
 	}
 
 	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam(bool value) => new Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam(Elastic.Clients.Elasticsearch.Fields value) => new Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam?(Elastic.Clients.Elasticsearch.Fields? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam(value);
 }
 
 public readonly partial struct SourceConfigParamFactory<TDocument>

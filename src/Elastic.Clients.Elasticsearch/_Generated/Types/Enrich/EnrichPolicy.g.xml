@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="enrich._types.Policy#enrich_fields"><summary><para>
+The fields in the source indices that the enrich policy adds to incoming documents.
+</para></summary></member>
+  <member key="enrich._types.Policy#indices"><summary><para>
+A list of one or more source indices that store enrich data as documents.
+</para></summary></member>
+  <member key="enrich._types.Policy#match_field"><summary><para>
+The field in the source indices that is used to match incoming documents.
+</para></summary></member>
+</doc>

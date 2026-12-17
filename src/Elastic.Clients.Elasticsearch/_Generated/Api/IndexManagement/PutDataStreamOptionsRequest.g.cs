@@ -122,9 +122,9 @@ public readonly partial struct PutDataStreamOptionsRequestDescriptor
 	}
 
 	/// <include file="PutDataStreamOptionsRequest.g.xml" path="doc/member[@key='indices.put_data_stream_options.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutDataStreamOptionsRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutDataStreamOptionsRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -143,6 +143,7 @@ public readonly partial struct PutDataStreamOptionsRequestDescriptor
 	}
 
 	/// <include file="PutDataStreamOptionsRequest.g.xml" path="doc/member[@key='indices.put_data_stream_options.Request#failure_store']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutDataStreamOptionsRequestDescriptor FailureStore(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamFailureStore? value)
 	{
 		Instance.FailureStore = value;
@@ -206,6 +207,7 @@ public readonly partial struct PutDataStreamOptionsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutDataStreamOptionsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -27,7 +27,12 @@ public partial class UnknownDenseVectorAutoCalibration : RequestConverter.ICodeF
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.Cluster.UnknownDenseVectorAutoCalibration", false);
-		initializer.Dispose();
+		writer.Write("new ");
+		writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Cluster.UnknownDenseVectorAutoCalibration");
+		writer.Write("(");
+		writer.WriteString(Type);
+		writer.Write(", ");
+		writer.WriteValue(Content);
+		writer.Write(")");
 	}
 }

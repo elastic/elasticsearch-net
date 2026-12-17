@@ -85,6 +85,7 @@ public readonly partial struct GoogleVertexAiTaskSettingsDescriptor
 	}
 
 	/// <include file="GoogleVertexAITaskSettings.g.xml" path="doc/member[@key='inference._types.GoogleVertexAITaskSettings#thinking_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.GoogleVertexAiTaskSettingsDescriptor ThinkingConfig(Elastic.Clients.Elasticsearch.Inference.ThinkingConfig? value)
 	{
 		Instance.ThinkingConfig = value;

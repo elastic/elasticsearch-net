@@ -37,10 +37,10 @@ public sealed partial class StartRecoveryRequestParameters : Elastic.Transport.R
 public sealed partial class StartRecoveryRequest : Elastic.Clients.Elasticsearch.Requests.PlainRequest<Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestParameters>
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public StartRecoveryRequest(Elastic.Clients.Elasticsearch.DataRecovery.RecoveryMode mode, System.DateTimeOffset recoveryPointEndTime, System.Collections.Generic.ICollection<string> sources)
+	public StartRecoveryRequest(string backupId, Elastic.Clients.Elasticsearch.DataRecovery.RecoveryMode mode, System.Collections.Generic.ICollection<string> sources)
 	{
+		BackupId = backupId;
 		Mode = mode;
-		RecoveryPointEndTime = recoveryPointEndTime;
 		Sources = sources;
 	}
 
@@ -65,14 +65,14 @@ public sealed partial class StartRecoveryRequest : Elastic.Clients.Elasticsearch
 	/// <include file="StartRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.start_recovery.Request#master_timeout']/*"/>
 	public Elastic.Clients.Elasticsearch.Duration? MasterTimeout { get => Q<Elastic.Clients.Elasticsearch.Duration?>("master_timeout"); set => Q("master_timeout", value); }
 
+	/// <include file="StartRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.start_recovery.Request#backup_id']/*"/>
+	public required string BackupId { get; set; }
+
 	/// <include file="StartRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.start_recovery.Request#metadata']/*"/>
 	public System.Collections.Generic.IDictionary<string, object>? Metadata { get; set; }
 
 	/// <include file="StartRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.start_recovery.Request#mode']/*"/>
 	public required Elastic.Clients.Elasticsearch.DataRecovery.RecoveryMode Mode { get; set; }
-
-	/// <include file="StartRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.start_recovery.Request#recovery_point_end_time']/*"/>
-	public required System.DateTimeOffset RecoveryPointEndTime { get; set; }
 
 	/// <include file="StartRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.start_recovery.Request#rename_strategy']/*"/>
 	public Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategy? RenameStrategy { get; set; }
@@ -108,7 +108,15 @@ public readonly partial struct StartRecoveryRequestDescriptor
 		return this;
 	}
 
+	/// <include file="StartRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.start_recovery.Request#backup_id']/*"/>
+	public Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor BackupId(string value)
+	{
+		Instance.BackupId = value;
+		return this;
+	}
+
 	/// <include file="StartRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.start_recovery.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -143,14 +151,8 @@ public readonly partial struct StartRecoveryRequestDescriptor
 		return this;
 	}
 
-	/// <include file="StartRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.start_recovery.Request#recovery_point_end_time']/*"/>
-	public Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor RecoveryPointEndTime(System.DateTimeOffset value)
-	{
-		Instance.RecoveryPointEndTime = value;
-		return this;
-	}
-
 	/// <include file="StartRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.start_recovery.Request#rename_strategy']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor RenameStrategy(Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategy? value)
 	{
 		Instance.RenameStrategy = value;
@@ -228,6 +230,7 @@ public readonly partial struct StartRecoveryRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

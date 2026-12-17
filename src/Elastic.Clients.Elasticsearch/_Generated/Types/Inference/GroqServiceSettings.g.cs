@@ -88,6 +88,7 @@ public readonly partial struct GroqServiceSettingsDescriptor
 	}
 
 	/// <include file="GroqServiceSettings.g.xml" path="doc/member[@key='inference._types.GroqServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.GroqServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

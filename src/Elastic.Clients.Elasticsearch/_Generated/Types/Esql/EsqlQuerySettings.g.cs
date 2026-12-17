@@ -47,6 +47,9 @@ public sealed partial class EsqlQuerySettings
 	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#exemplars']/*"/>
 	public Elastic.Clients.Elasticsearch.Union<bool, Elastic.Clients.Elasticsearch.Esql.EsqlExemplarsSettings>? Exemplars { get; set; }
 
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#param_any_value']/*"/>
+	public string? ParamAnyValue { get; set; }
+
 	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#project_routing']/*"/>
 	public string? ProjectRouting { get; set; }
 
@@ -102,6 +105,13 @@ public readonly partial struct EsqlQuerySettingsDescriptor
 	public Elastic.Clients.Elasticsearch.Esql.EsqlQuerySettingsDescriptor Exemplars(Elastic.Clients.Elasticsearch.Union<bool, Elastic.Clients.Elasticsearch.Esql.EsqlExemplarsSettings>? value)
 	{
 		Instance.Exemplars = value;
+		return this;
+	}
+
+	/// <include file="EsqlQuerySettings.g.xml" path="doc/member[@key='esql._types.EsqlQuerySettings#param_any_value']/*"/>
+	public Elastic.Clients.Elasticsearch.Esql.EsqlQuerySettingsDescriptor ParamAnyValue(string? value)
+	{
+		Instance.ParamAnyValue = value;
 		return this;
 	}
 

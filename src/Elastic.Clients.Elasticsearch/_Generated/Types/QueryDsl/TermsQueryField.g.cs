@@ -35,8 +35,10 @@ public sealed partial class TermsQueryField : Elastic.Clients.Elasticsearch.Unio
 	{
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.TermsQueryField(Elastic.Clients.Elasticsearch.FieldValue[] value) => new Elastic.Clients.Elasticsearch.QueryDsl.TermsQueryField(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.TermsQueryField(Elastic.Clients.Elasticsearch.QueryDsl.TermsLookup value) => new Elastic.Clients.Elasticsearch.QueryDsl.TermsQueryField(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.TermsQueryField?(Elastic.Clients.Elasticsearch.FieldValue[]? value) => value is null ? null : new Elastic.Clients.Elasticsearch.QueryDsl.TermsQueryField(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.TermsQueryField?(Elastic.Clients.Elasticsearch.QueryDsl.TermsLookup? value) => value is null ? null : new Elastic.Clients.Elasticsearch.QueryDsl.TermsQueryField(value);
 }
 
 public readonly partial struct TermsQueryFieldFactory<TDocument>

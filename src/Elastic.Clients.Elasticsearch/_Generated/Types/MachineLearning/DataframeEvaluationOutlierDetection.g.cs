@@ -89,6 +89,7 @@ public readonly partial struct DataframeEvaluationOutlierDetectionDescriptor<TDo
 	}
 
 	/// <include file="DataframeEvaluationOutlierDetection.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationOutlierDetection#metrics']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationOutlierDetectionDescriptor<TDocument> Metrics(Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationOutlierDetectionMetrics? value)
 	{
 		Instance.Metrics = value;
@@ -167,6 +168,7 @@ public readonly partial struct DataframeEvaluationOutlierDetectionDescriptor
 	}
 
 	/// <include file="DataframeEvaluationOutlierDetection.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationOutlierDetection#metrics']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationOutlierDetectionDescriptor Metrics(Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationOutlierDetectionMetrics? value)
 	{
 		Instance.Metrics = value;

@@ -23,89 +23,184 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch;
 
-public partial class ExistsRequest : RequestConverter.ICodeFormattable
+public partial class ExistsRequest : RequestConverter.IClientCallFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		using var _objectInitializer = writer.ForceObjectInitializer();
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.ExistsRequest", false);
+		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
-			initializer.Property("Id");
-			Id.FormatCode(writer);
-		}
+			if (writer.Options.UseStronglyTypedDocument)
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.ExistsRequestDescriptor<TDocument>");
+			}
+			else
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.ExistsRequestDescriptor");
+			}
 
+			writer.Write("(");
+			FormatDescriptorHeadArguments(writer);
+			writer.Write(")");
+			FormatDescriptorChain(writer);
+		}
+		else
 		{
-			initializer.Property("Index");
+			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.ExistsRequest", false);
+			{
+				initializer.Property("Id");
+				Id.FormatCode(writer);
+			}
+
+			{
+				initializer.Property("Index");
+				Index.FormatCode(writer);
+			}
+
+			if (RouteSlice is not null)
+			{
+				initializer.Property("RouteSlice");
+				writer.WriteString(RouteSlice);
+			}
+
+			if (Preference is not null)
+			{
+				initializer.Property("Preference");
+				writer.WriteString(Preference);
+			}
+
+			if (Realtime is not null)
+			{
+				initializer.Property("Realtime");
+				writer.WriteValue(Realtime.Value);
+			}
+
+			if (Refresh is not null)
+			{
+				initializer.Property("Refresh");
+				writer.WriteValue(Refresh.Value);
+			}
+
+			if (Routing is not null)
+			{
+				initializer.Property("Routing");
+				Routing.FormatCode(writer);
+			}
+
+			if (Source is not null)
+			{
+				initializer.Property("Source");
+				Source.FormatCode(writer);
+			}
+
+			if (SourceExcludes is not null)
+			{
+				initializer.Property("SourceExcludes");
+				SourceExcludes.FormatCode(writer);
+			}
+
+			if (SourceIncludes is not null)
+			{
+				initializer.Property("SourceIncludes");
+				SourceIncludes.FormatCode(writer);
+			}
+
+			if (StoredFields is not null)
+			{
+				initializer.Property("StoredFields");
+				StoredFields.FormatCode(writer);
+			}
+
+			if (Version is not null)
+			{
+				initializer.Property("Version");
+				writer.WriteValue(Version.Value);
+				writer.Write("L");
+			}
+
+			if (VersionType is not null)
+			{
+				initializer.Property("VersionType");
+				Elastic.Clients.Elasticsearch.VersionTypeCodeFormatter.FormatCode(VersionType.Value, writer);
+			}
+
+			initializer.Dispose();
+		}
+	}
+
+	public void FormatDescriptorHeadArguments(RequestConverter.CodeWriter writer)
+	{
+		writer.WriteInlineArgumentLabel("index");
+		{
+			using var _oi = writer.ForceObjectInitializer();
 			Index.FormatCode(writer);
 		}
 
+		writer.Write(", ");
+		writer.WriteInlineArgumentLabel("id");
+		{
+			using var _oi = writer.ForceObjectInitializer();
+			Id.FormatCode(writer);
+		}
+	}
+
+	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
+	{
+		using var _chainIndent = writer.Indent();
 		if (RouteSlice is not null)
 		{
-			initializer.Property("RouteSlice");
-			writer.WriteString(RouteSlice);
+			writer.WriteFluentCall("RouteSlice", (w) => { w.WriteString(RouteSlice); });
 		}
 
 		if (Preference is not null)
 		{
-			initializer.Property("Preference");
-			writer.WriteString(Preference);
+			writer.WriteFluentCall("Preference", (w) => { w.WriteString(Preference); });
 		}
 
 		if (Realtime is not null)
 		{
-			initializer.Property("Realtime");
-			writer.WriteValue(Realtime.Value);
+			writer.WriteFluentCall("Realtime", (w) => { w.WriteValue(Realtime.Value); });
 		}
 
 		if (Refresh is not null)
 		{
-			initializer.Property("Refresh");
-			writer.WriteValue(Refresh.Value);
+			writer.WriteFluentCall("Refresh", (w) => { w.WriteValue(Refresh.Value); });
 		}
 
 		if (Routing is not null)
 		{
-			initializer.Property("Routing");
-			Routing.FormatCode(writer);
+			writer.WriteFluentCall("Routing", (w) => { Routing.FormatCode(w); });
 		}
 
 		if (Source is not null)
 		{
-			initializer.Property("Source");
-			Source.FormatCode(writer);
+			writer.WriteFluentCall("Source", (w) => { Source.FormatCode(w); });
 		}
 
 		if (SourceExcludes is not null)
 		{
-			initializer.Property("SourceExcludes");
-			SourceExcludes.FormatCode(writer);
+			writer.WriteFluentCall("SourceExcludes", (w) => { SourceExcludes.FormatCode(w); }, false);
 		}
 
 		if (SourceIncludes is not null)
 		{
-			initializer.Property("SourceIncludes");
-			SourceIncludes.FormatCode(writer);
+			writer.WriteFluentCall("SourceIncludes", (w) => { SourceIncludes.FormatCode(w); }, false);
 		}
 
 		if (StoredFields is not null)
 		{
-			initializer.Property("StoredFields");
-			StoredFields.FormatCode(writer);
+			writer.WriteFluentCall("StoredFields", (w) => { StoredFields.FormatCode(w); }, false);
 		}
 
 		if (Version is not null)
 		{
-			initializer.Property("Version");
-			writer.WriteValue(Version.Value);
-			writer.Write("L");
+			writer.WriteFluentCall("Version", (w) => { w.WriteValue(Version.Value); w.Write("L"); });
 		}
 
 		if (VersionType is not null)
 		{
-			initializer.Property("VersionType");
-			Elastic.Clients.Elasticsearch.VersionTypeCodeFormatter.FormatCode(VersionType.Value, writer);
+			writer.WriteFluentCall("VersionType", (w) => { Elastic.Clients.Elasticsearch.VersionTypeCodeFormatter.FormatCode(VersionType.Value, w); });
 		}
-
-		initializer.Dispose();
 	}
 }

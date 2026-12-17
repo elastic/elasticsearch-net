@@ -281,9 +281,9 @@ public readonly partial struct DeleteByQueryRequestDescriptor
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#_slice']/*"/>
-	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor RouteSlice(params string[] values)
+	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor RouteSlice(params string[]? values)
 	{
-		Instance.RouteSlice = [.. values];
+		Instance.RouteSlice = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -337,9 +337,9 @@ public readonly partial struct DeleteByQueryRequestDescriptor
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -435,6 +435,7 @@ public readonly partial struct DeleteByQueryRequestDescriptor
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#slices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor Slices(Elastic.Clients.Elasticsearch.Slices? value)
 	{
 		Instance.Slices = value;
@@ -456,9 +457,9 @@ public readonly partial struct DeleteByQueryRequestDescriptor
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#stats']/*"/>
-	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor Stats(params string[] values)
+	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor Stats(params string[]? values)
 	{
-		Instance.Stats = [.. values];
+		Instance.Stats = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -505,6 +506,7 @@ public readonly partial struct DeleteByQueryRequestDescriptor
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -526,6 +528,7 @@ public readonly partial struct DeleteByQueryRequestDescriptor
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -596,6 +599,7 @@ public readonly partial struct DeleteByQueryRequestDescriptor
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#slice']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor Slice(Elastic.Clients.Elasticsearch.SlicedScroll? value)
 	{
 		Instance.Slice = value;
@@ -617,6 +621,7 @@ public readonly partial struct DeleteByQueryRequestDescriptor
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -624,9 +629,10 @@ public readonly partial struct DeleteByQueryRequestDescriptor
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -699,6 +705,7 @@ public readonly partial struct DeleteByQueryRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -752,9 +759,9 @@ public readonly partial struct DeleteByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#_slice']/*"/>
-	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> RouteSlice(params string[] values)
+	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> RouteSlice(params string[]? values)
 	{
-		Instance.RouteSlice = [.. values];
+		Instance.RouteSlice = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -808,9 +815,9 @@ public readonly partial struct DeleteByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -906,6 +913,7 @@ public readonly partial struct DeleteByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#slices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> Slices(Elastic.Clients.Elasticsearch.Slices? value)
 	{
 		Instance.Slices = value;
@@ -927,9 +935,9 @@ public readonly partial struct DeleteByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#stats']/*"/>
-	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> Stats(params string[] values)
+	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> Stats(params string[]? values)
 	{
-		Instance.Stats = [.. values];
+		Instance.Stats = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -976,6 +984,7 @@ public readonly partial struct DeleteByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -990,6 +999,7 @@ public readonly partial struct DeleteByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -1039,6 +1049,7 @@ public readonly partial struct DeleteByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#slice']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> Slice(Elastic.Clients.Elasticsearch.SlicedScroll? value)
 	{
 		Instance.Slice = value;
@@ -1053,6 +1064,7 @@ public readonly partial struct DeleteByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -1060,9 +1072,10 @@ public readonly partial struct DeleteByQueryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="DeleteByQueryRequest.g.xml" path="doc/member[@key='_global.delete_by_query.Request#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -1122,6 +1135,7 @@ public readonly partial struct DeleteByQueryRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DeleteByQueryRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

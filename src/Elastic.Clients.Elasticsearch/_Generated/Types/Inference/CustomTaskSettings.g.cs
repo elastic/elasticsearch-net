@@ -62,6 +62,7 @@ public readonly partial struct CustomTaskSettingsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Inference.CustomTaskSettings(Elastic.Clients.Elasticsearch.Inference.CustomTaskSettingsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="CustomTaskSettings.g.xml" path="doc/member[@key='inference._types.CustomTaskSettings#parameters']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.CustomTaskSettingsDescriptor Parameters(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Parameters = value;

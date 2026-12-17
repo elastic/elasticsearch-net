@@ -122,12 +122,12 @@ public partial class GrantApiKeyRequest : RequestConverter.IClientCallFormattabl
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("ApiKey", (w) => { ApiKey.FormatCode(w); }, (w) => { ApiKey.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("ApiKey", (w) => { ApiKey.FormatCode(w); }, true);
 		}
 
 		if (ClientAuthentication is not null)
 		{
-			writer.WriteFluentDescriptorCall("ClientAuthentication", (w) => { ClientAuthentication.FormatCode(w); }, (w) => { ClientAuthentication.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("ClientAuthentication", (w) => { ClientAuthentication.FormatCode(w); }, true);
 		}
 
 		{

@@ -23,85 +23,37 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Analysis.Json;
 
-public sealed partial class ICharFilterConverter : System.Text.Json.Serialization.JsonConverter<Elastic.Clients.Elasticsearch.Analysis.ICharFilter>
+public sealed partial class CharFilterConverter : System.Text.Json.Serialization.JsonConverter<Elastic.Clients.Elasticsearch.Analysis.CharFilter>
 {
-	private static readonly System.Text.Json.JsonEncodedText PropDiscriminator = System.Text.Json.JsonEncodedText.Encode("type");
-
-	public override Elastic.Clients.Elasticsearch.Analysis.ICharFilter Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
+	public override Elastic.Clients.Elasticsearch.Analysis.CharFilter Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
-		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
-		var readerSnapshot = reader;
-		string? discriminator = null;
-		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
+		var selector = static (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => JsonUnionSelector.ByTokenType(ref r, o, Elastic.Clients.Elasticsearch.Serialization.JsonTokenTypes.String, Elastic.Clients.Elasticsearch.Serialization.JsonTokenTypes.StartObject);
+		return selector(ref reader, options) switch
 		{
-			if (reader.TryReadProperty(options, PropDiscriminator, ref discriminator, null))
-			{
-				break;
-			}
-
-			reader.SafeSkip();
-		}
-
-		reader = readerSnapshot;
-		return discriminator switch
-		{
-			"html_strip" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilter>(options, null),
-			"icu_normalizer" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationCharFilter>(options, null),
-			"kuromoji_iteration_mark" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.KuromojiIterationMarkCharFilter>(options, null),
-			"mapping" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.MappingCharFilter>(options, null),
-			"pattern_replace" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PatternReplaceCharFilter>(options, null),
-			_ => ReadCustomVariant(ref reader, options, discriminator!)
+			1 => new Elastic.Clients.Elasticsearch.Analysis.CharFilter(reader.ReadValue<string>(options, null)),
+			2 => new Elastic.Clients.Elasticsearch.Analysis.CharFilter(reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.ICharFilterDefinition>(options, null)),
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Analysis.CharFilter)}'.")
 		};
 	}
 
-	public override void Write(System.Text.Json.Utf8JsonWriter writer, Elastic.Clients.Elasticsearch.Analysis.ICharFilter value, System.Text.Json.JsonSerializerOptions options)
+	public override void Write(System.Text.Json.Utf8JsonWriter writer, Elastic.Clients.Elasticsearch.Analysis.CharFilter value, System.Text.Json.JsonSerializerOptions options)
 	{
-		switch (value.Type)
+		switch (value.Tag)
 		{
-			case "html_strip":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilter)value, null);
-				break;
-			case "icu_normalizer":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationCharFilter)value, null);
-				break;
-			case "kuromoji_iteration_mark":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.KuromojiIterationMarkCharFilter)value, null);
-				break;
-			case "mapping":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.MappingCharFilter)value, null);
-				break;
-			case "pattern_replace":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.PatternReplaceCharFilter)value, null);
-				break;
+			case Elastic.Clients.Elasticsearch.UnionTag.T1:
+				{
+					writer.WriteValue(options, value.Value1, null);
+					break;
+				}
+
+			case Elastic.Clients.Elasticsearch.UnionTag.T2:
+				{
+					writer.WriteValue(options, value.Value2, null);
+					break;
+				}
+
 			default:
-				if (value is Elastic.Clients.Elasticsearch.Analysis.UnknownCharFilter custom)
-				{
-					writer.WriteValue(options, custom, null);
-					break;
-				}
-
-				if (options.TryGetContext<Elastic.Clients.Elasticsearch.IElasticsearchClientSettings>(out var settings) && settings.Variants.TryGetWriter<Elastic.Clients.Elasticsearch.Analysis.ICharFilter>(value.GetType(), out var variantWriter))
-				{
-					if (!string.Equals(value.Type, variantWriter.Discriminator, System.StringComparison.Ordinal))
-					{
-						throw new System.Text.Json.JsonException($"Variant of runtime type '{value.GetType().Name}' is registered for discriminator '{variantWriter.Discriminator}' but reports '{value.Type}' for type '{nameof(Elastic.Clients.Elasticsearch.Analysis.ICharFilter)}'.");
-					}
-
-					variantWriter.Write(writer, value, options);
-					break;
-				}
-
-				throw new System.Text.Json.JsonException($"Variant of runtime type '{value.GetType().Name}' with discriminator '{value.Type}' is not registered. Call settings.Variants.Register<{nameof(Elastic.Clients.Elasticsearch.Analysis.ICharFilter)}, T>(\"{value.Type}\") at startup.");
+				throw new System.InvalidOperationException($"Unrecognized tag value: {value.Tag}");
 		}
-	}
-
-	private static Elastic.Clients.Elasticsearch.Analysis.ICharFilter ReadCustomVariant(ref System.Text.Json.Utf8JsonReader reader, System.Text.Json.JsonSerializerOptions options, string discriminator)
-	{
-		if (options.TryGetContext<Elastic.Clients.Elasticsearch.IElasticsearchClientSettings>(out var settings) && settings.Variants.TryGetReader<Elastic.Clients.Elasticsearch.Analysis.ICharFilter>(discriminator, out var variantReader))
-		{
-			return variantReader(ref reader, options)!;
-		}
-
-		return reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.UnknownCharFilter>(options)!;
 	}
 }

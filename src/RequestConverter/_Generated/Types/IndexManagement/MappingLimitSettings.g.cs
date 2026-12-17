@@ -66,7 +66,7 @@ public partial class MappingLimitSettings : RequestConverter.ICodeFormattable
 
 			if (Source is not null)
 			{
-				writer.WriteFluentDescriptorCall("Source", (w) => { Source.FormatCode(w); }, (w) => { Source.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Source", (w) => { Source.FormatCode(w); }, true);
 			}
 
 			if (TotalFields is not null)

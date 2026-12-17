@@ -68,6 +68,7 @@ public readonly partial struct TopMetricsAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregation(Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="TopMetricsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopMetricsAggregation#metrics']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor<TDocument> Metrics(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Aggregations.TopMetricsValue>? value)
 	{
 		Instance.Metrics = value;
@@ -75,9 +76,10 @@ public readonly partial struct TopMetricsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TopMetricsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopMetricsAggregation#metrics']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor<TDocument> Metrics(params Elastic.Clients.Elasticsearch.Aggregations.TopMetricsValue[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor<TDocument> Metrics(params Elastic.Clients.Elasticsearch.Aggregations.TopMetricsValue[]? values)
 	{
-		Instance.Metrics = [.. values];
+		Instance.Metrics = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -102,6 +104,7 @@ public readonly partial struct TopMetricsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TopMetricsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopMetricsAggregation#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -109,9 +112,10 @@ public readonly partial struct TopMetricsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TopMetricsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopMetricsAggregation#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -163,6 +167,7 @@ public readonly partial struct TopMetricsAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregation(Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="TopMetricsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopMetricsAggregation#metrics']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor Metrics(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Aggregations.TopMetricsValue>? value)
 	{
 		Instance.Metrics = value;
@@ -170,9 +175,10 @@ public readonly partial struct TopMetricsAggregationDescriptor
 	}
 
 	/// <include file="TopMetricsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopMetricsAggregation#metrics']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor Metrics(params Elastic.Clients.Elasticsearch.Aggregations.TopMetricsValue[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor Metrics(params Elastic.Clients.Elasticsearch.Aggregations.TopMetricsValue[]? values)
 	{
-		Instance.Metrics = [.. values];
+		Instance.Metrics = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -210,6 +216,7 @@ public readonly partial struct TopMetricsAggregationDescriptor
 	}
 
 	/// <include file="TopMetricsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopMetricsAggregation#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -217,9 +224,10 @@ public readonly partial struct TopMetricsAggregationDescriptor
 	}
 
 	/// <include file="TopMetricsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TopMetricsAggregation#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.TopMetricsAggregationDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -119,9 +119,9 @@ public readonly partial struct ChunkingSettingsDescriptor
 	}
 
 	/// <include file="ChunkingSettings.g.xml" path="doc/member[@key='_types.mapping.ChunkingSettings#separators']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor Separators(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor Separators(params string[]? values)
 	{
-		Instance.Separators = [.. values];
+		Instance.Separators = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -133,13 +133,8 @@ public readonly partial struct ChunkingSettingsDescriptor
 	}
 
 	[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-	internal static Elastic.Clients.Elasticsearch.Mapping.ChunkingSettings Build(System.Action<Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor>? action)
+	internal static Elastic.Clients.Elasticsearch.Mapping.ChunkingSettings Build(System.Action<Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor> action)
 	{
-		if (action is null)
-		{
-			return new Elastic.Clients.Elasticsearch.Mapping.ChunkingSettings(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance);
-		}
-
 		var builder = new Elastic.Clients.Elasticsearch.Mapping.ChunkingSettingsDescriptor(new Elastic.Clients.Elasticsearch.Mapping.ChunkingSettings(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance));
 		action.Invoke(builder);
 		return builder.Instance;

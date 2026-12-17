@@ -26,7 +26,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 /// <include file="SmartcnSentenceTokenizer.g.xml" path="doc/member[@key='_types.analysis.SmartcnSentenceTokenizer']/*"/>
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.SmartcnSentenceTokenizer']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.SmartcnSentenceTokenizerConverter))]
-public sealed partial class SmartcnSentenceTokenizer : Elastic.Clients.Elasticsearch.Analysis.ITokenizer
+public sealed partial class SmartcnSentenceTokenizer : Elastic.Clients.Elasticsearch.Analysis.ITokenizerDefinition
 {
 	public SmartcnSentenceTokenizer()
 	{

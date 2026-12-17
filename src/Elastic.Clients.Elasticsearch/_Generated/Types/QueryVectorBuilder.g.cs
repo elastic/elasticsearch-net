@@ -96,6 +96,7 @@ public readonly partial struct QueryVectorBuilderDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.QueryVectorBuilderDescriptor(Elastic.Clients.Elasticsearch.QueryVectorBuilder instance) => new Elastic.Clients.Elasticsearch.QueryVectorBuilderDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryVectorBuilder(Elastic.Clients.Elasticsearch.QueryVectorBuilderDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryVectorBuilderDescriptor Embedding(Elastic.Clients.Elasticsearch.Embedding? value)
 	{
 		Instance.Embedding = value;
@@ -108,6 +109,7 @@ public readonly partial struct QueryVectorBuilderDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryVectorBuilderDescriptor Lookup(Elastic.Clients.Elasticsearch.LookupQueryVectorBuilder? value)
 	{
 		Instance.Lookup = value;
@@ -120,6 +122,7 @@ public readonly partial struct QueryVectorBuilderDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryVectorBuilderDescriptor TextEmbedding(Elastic.Clients.Elasticsearch.TextEmbedding? value)
 	{
 		Instance.TextEmbedding = value;

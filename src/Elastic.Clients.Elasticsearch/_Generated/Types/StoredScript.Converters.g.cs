@@ -47,7 +47,7 @@ public sealed partial class StoredScriptConverter : System.Text.Json.Serializati
 				continue;
 			}
 
-			if (propSource.TryReadProperty(ref reader, options, PropSource, null))
+			if (propSource.TryReadProperty(ref reader, options, PropSource, static string (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadValueEx<string>(o, typeof(Elastic.Clients.Elasticsearch.Serialization.JsonTextMarker))!))
 			{
 				continue;
 			}
@@ -75,7 +75,7 @@ public sealed partial class StoredScriptConverter : System.Text.Json.Serializati
 		writer.WriteStartObject();
 		writer.WriteProperty(options, PropLanguage, value.Language, null, null);
 		writer.WriteProperty(options, PropOptions, value.Options, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.Collections.Generic.IDictionary<string, string>? v) => w.WriteDictionaryValue<string, string>(o, v, null, null));
-		writer.WriteProperty(options, PropSource, value.Source, null, null);
+		writer.WriteProperty(options, PropSource, value.Source, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, string v) => w.WriteValueEx<string>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.JsonTextMarker)));
 		writer.WriteEndObject();
 	}
 }

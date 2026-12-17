@@ -175,9 +175,9 @@ public readonly partial struct PutAutoFollowPatternRequestDescriptor
 	}
 
 	/// <include file="PutAutoFollowPatternRequest.g.xml" path="doc/member[@key='ccr.put_auto_follow_pattern.Request#leader_index_exclusion_patterns']/*"/>
-	public Elastic.Clients.Elasticsearch.CrossClusterReplication.PutAutoFollowPatternRequestDescriptor LeaderIndexExclusionPatterns(params string[] values)
+	public Elastic.Clients.Elasticsearch.CrossClusterReplication.PutAutoFollowPatternRequestDescriptor LeaderIndexExclusionPatterns(params string[]? values)
 	{
-		Instance.LeaderIndexExclusionPatterns = [.. values];
+		Instance.LeaderIndexExclusionPatterns = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -189,9 +189,9 @@ public readonly partial struct PutAutoFollowPatternRequestDescriptor
 	}
 
 	/// <include file="PutAutoFollowPatternRequest.g.xml" path="doc/member[@key='ccr.put_auto_follow_pattern.Request#leader_index_patterns']/*"/>
-	public Elastic.Clients.Elasticsearch.CrossClusterReplication.PutAutoFollowPatternRequestDescriptor LeaderIndexPatterns(params string[] values)
+	public Elastic.Clients.Elasticsearch.CrossClusterReplication.PutAutoFollowPatternRequestDescriptor LeaderIndexPatterns(params string[]? values)
 	{
-		Instance.LeaderIndexPatterns = [.. values];
+		Instance.LeaderIndexPatterns = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -217,6 +217,7 @@ public readonly partial struct PutAutoFollowPatternRequestDescriptor
 	}
 
 	/// <include file="PutAutoFollowPatternRequest.g.xml" path="doc/member[@key='ccr.put_auto_follow_pattern.Request#max_read_request_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.PutAutoFollowPatternRequestDescriptor MaxReadRequestSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxReadRequestSize = value;
@@ -245,6 +246,7 @@ public readonly partial struct PutAutoFollowPatternRequestDescriptor
 	}
 
 	/// <include file="PutAutoFollowPatternRequest.g.xml" path="doc/member[@key='ccr.put_auto_follow_pattern.Request#max_write_buffer_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.PutAutoFollowPatternRequestDescriptor MaxWriteBufferSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxWriteBufferSize = value;
@@ -266,6 +268,7 @@ public readonly partial struct PutAutoFollowPatternRequestDescriptor
 	}
 
 	/// <include file="PutAutoFollowPatternRequest.g.xml" path="doc/member[@key='ccr.put_auto_follow_pattern.Request#max_write_request_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.PutAutoFollowPatternRequestDescriptor MaxWriteRequestSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxWriteRequestSize = value;
@@ -294,6 +297,7 @@ public readonly partial struct PutAutoFollowPatternRequestDescriptor
 	}
 
 	/// <include file="PutAutoFollowPatternRequest.g.xml" path="doc/member[@key='ccr.put_auto_follow_pattern.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.PutAutoFollowPatternRequestDescriptor Settings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Settings = value;
@@ -364,6 +368,7 @@ public readonly partial struct PutAutoFollowPatternRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CrossClusterReplication.PutAutoFollowPatternRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

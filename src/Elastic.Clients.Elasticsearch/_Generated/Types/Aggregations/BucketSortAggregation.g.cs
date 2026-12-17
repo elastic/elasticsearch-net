@@ -92,6 +92,7 @@ public readonly partial struct BucketSortAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="BucketSortAggregation.g.xml" path="doc/member[@key='_types.aggregations.BucketSortAggregation#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.BucketSortAggregationDescriptor<TDocument> Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -99,9 +100,10 @@ public readonly partial struct BucketSortAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="BucketSortAggregation.g.xml" path="doc/member[@key='_types.aggregations.BucketSortAggregation#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.BucketSortAggregationDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.BucketSortAggregationDescriptor<TDocument> Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -174,6 +176,7 @@ public readonly partial struct BucketSortAggregationDescriptor
 	}
 
 	/// <include file="BucketSortAggregation.g.xml" path="doc/member[@key='_types.aggregations.BucketSortAggregation#sort']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.BucketSortAggregationDescriptor Sort(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.SortOptions>? value)
 	{
 		Instance.Sort = value;
@@ -181,9 +184,10 @@ public readonly partial struct BucketSortAggregationDescriptor
 	}
 
 	/// <include file="BucketSortAggregation.g.xml" path="doc/member[@key='_types.aggregations.BucketSortAggregation#sort']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.BucketSortAggregationDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.BucketSortAggregationDescriptor Sort(params Elastic.Clients.Elasticsearch.SortOptions[]? values)
 	{
-		Instance.Sort = [.. values];
+		Instance.Sort = values is null ? null : [.. values];
 		return this;
 	}
 

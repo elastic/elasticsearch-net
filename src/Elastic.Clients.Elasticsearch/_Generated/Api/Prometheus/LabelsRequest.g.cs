@@ -137,9 +137,9 @@ public readonly partial struct LabelsRequestDescriptor
 	}
 
 	/// <include file="LabelsRequest.g.xml" path="doc/member[@key='prometheus.labels.Request#match[]']/*"/>
-	public Elastic.Clients.Elasticsearch.Prometheus.LabelsRequestDescriptor Match(params string[] values)
+	public Elastic.Clients.Elasticsearch.Prometheus.LabelsRequestDescriptor Match(params string[]? values)
 	{
-		Instance.Match = [.. values];
+		Instance.Match = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -198,6 +198,7 @@ public readonly partial struct LabelsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Prometheus.LabelsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -265,9 +266,9 @@ public readonly partial struct LabelsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="LabelsRequest.g.xml" path="doc/member[@key='prometheus.labels.Request#match[]']/*"/>
-	public Elastic.Clients.Elasticsearch.Prometheus.LabelsRequestDescriptor<TDocument> Match(params string[] values)
+	public Elastic.Clients.Elasticsearch.Prometheus.LabelsRequestDescriptor<TDocument> Match(params string[]? values)
 	{
-		Instance.Match = [.. values];
+		Instance.Match = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -326,6 +327,7 @@ public readonly partial struct LabelsRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Prometheus.LabelsRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

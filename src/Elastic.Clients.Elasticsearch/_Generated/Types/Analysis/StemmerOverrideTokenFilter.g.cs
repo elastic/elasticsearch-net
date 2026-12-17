@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.StemmerOverrideTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.StemmerOverrideTokenFilterConverter))]
-public sealed partial class StemmerOverrideTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class StemmerOverrideTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public StemmerOverrideTokenFilter()
 	{
@@ -76,9 +76,9 @@ public readonly partial struct StemmerOverrideTokenFilterDescriptor
 	}
 
 	/// <include file="StemmerOverrideTokenFilter.g.xml" path="doc/member[@key='_types.analysis.StemmerOverrideTokenFilter#rules']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.StemmerOverrideTokenFilterDescriptor Rules(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.StemmerOverrideTokenFilterDescriptor Rules(params string[]? values)
 	{
-		Instance.Rules = [.. values];
+		Instance.Rules = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -114,9 +114,9 @@ public readonly partial struct GetUserProfileRequestDescriptor
 	}
 
 	/// <include file="GetUserProfileRequest.g.xml" path="doc/member[@key='security.get_user_profile.Request#data']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.GetUserProfileRequestDescriptor Data(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.GetUserProfileRequestDescriptor Data(params string[]? values)
 	{
-		Instance.Data = [.. values];
+		Instance.Data = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -163,6 +163,7 @@ public readonly partial struct GetUserProfileRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.GetUserProfileRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

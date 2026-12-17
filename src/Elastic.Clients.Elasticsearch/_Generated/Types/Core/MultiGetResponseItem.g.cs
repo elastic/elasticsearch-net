@@ -35,6 +35,8 @@ public sealed partial class MultiGetResponseItem<TDocument> : Elastic.Clients.El
 	{
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.Core.MGet.MultiGetResponseItem<TDocument>(Elastic.Clients.Elasticsearch.Core.Get.GetResult<TDocument> value) => new Elastic.Clients.Elasticsearch.Core.MGet.MultiGetResponseItem<TDocument>(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Core.MGet.MultiGetResponseItem<TDocument>(Elastic.Clients.Elasticsearch.Core.MGet.MultiGetError value) => new Elastic.Clients.Elasticsearch.Core.MGet.MultiGetResponseItem<TDocument>(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Core.MGet.MultiGetResponseItem<TDocument>?(Elastic.Clients.Elasticsearch.Core.Get.GetResult<TDocument>? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Core.MGet.MultiGetResponseItem<TDocument>(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Core.MGet.MultiGetResponseItem<TDocument>?(Elastic.Clients.Elasticsearch.Core.MGet.MultiGetError? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Core.MGet.MultiGetResponseItem<TDocument>(value);
 }

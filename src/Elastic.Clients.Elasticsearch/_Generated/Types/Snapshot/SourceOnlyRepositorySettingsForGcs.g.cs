@@ -82,8 +82,8 @@ public readonly partial struct SourceOnlyRepositorySettingsForGcsDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Snapshot.SourceOnlyRepositorySettingsForGcsDescriptor(Elastic.Clients.Elasticsearch.Snapshot.SourceOnlyRepositorySettingsForGcs instance) => new Elastic.Clients.Elasticsearch.Snapshot.SourceOnlyRepositorySettingsForGcsDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Snapshot.SourceOnlyRepositorySettingsForGcs(Elastic.Clients.Elasticsearch.Snapshot.SourceOnlyRepositorySettingsForGcsDescriptor descriptor) => descriptor.Instance;
 
-	[System.Obsolete("Deprecated in '6.3.0'.")]
 	/// <include file="SourceOnlyRepositorySettingsForGcs.g.xml" path="doc/member[@key='snapshot._types.SourceOnlyRepositorySettingsForGcs#application_name']/*"/>
+	[System.Obsolete("Deprecated in '6.3.0'.")]
 	public Elastic.Clients.Elasticsearch.Snapshot.SourceOnlyRepositorySettingsForGcsDescriptor ApplicationName(string? value)
 	{
 		Instance.ApplicationName = value;

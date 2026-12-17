@@ -145,6 +145,7 @@ public readonly partial struct PutDataSourceRequestDescriptor
 	}
 
 	/// <include file="PutDataSourceRequest.g.xml" path="doc/member[@key='esql.put_data_source.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Esql.PutDataSourceRequestDescriptor Settings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Settings = value;
@@ -222,6 +223,7 @@ public readonly partial struct PutDataSourceRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Esql.PutDataSourceRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

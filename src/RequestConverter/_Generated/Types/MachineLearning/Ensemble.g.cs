@@ -50,7 +50,7 @@ public partial class Ensemble : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorParams("TrainedModels", TrainedModels, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.MachineLearning.TrainedModel>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("TrainedModels", TrainedModels, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.MachineLearning.TrainedModel>"); w.Write("()"); });
 			}
 		}
 		else

@@ -28,14 +28,14 @@ namespace Elastic.Clients.Elasticsearch.DataRecovery;
 public sealed partial class Recovery
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-	public Recovery(Elastic.Clients.Elasticsearch.DataRecovery.RecoveryMode destinationMode, System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.RecoveryFailure> failures, System.Collections.Generic.IReadOnlyDictionary<string, object> metadata, Elastic.Clients.Elasticsearch.DataRecovery.RecoveryProgress progress, string recoveryId, Elastic.Clients.Elasticsearch.DataRecovery.Point recoveryPoint, System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.ResolvedRecoverySource> sources, System.DateTimeOffset startedAt, Elastic.Clients.Elasticsearch.DataRecovery.RecoveryRunStatus status, int totalFailureCount)
+	public Recovery(string backupId, Elastic.Clients.Elasticsearch.DataRecovery.RecoveryMode destinationMode, System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.RecoveryFailure> failures, System.Collections.Generic.IReadOnlyDictionary<string, object> metadata, Elastic.Clients.Elasticsearch.DataRecovery.RecoveryProgress progress, string recoveryId, System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.ResolvedRecoverySource> sources, System.DateTimeOffset startedAt, Elastic.Clients.Elasticsearch.DataRecovery.RecoveryRunStatus status, int totalFailureCount)
 	{
+		BackupId = backupId;
 		DestinationMode = destinationMode;
 		Failures = failures;
 		Metadata = metadata;
 		Progress = progress;
 		RecoveryId = recoveryId;
-		RecoveryPoint = recoveryPoint;
 		Sources = sources;
 		StartedAt = startedAt;
 		Status = status;
@@ -51,6 +51,9 @@ public sealed partial class Recovery
 	{
 		_ = sentinel;
 	}
+
+	/// <include file="Recovery.g.xml" path="doc/member[@key='data_recovery._types.Recovery#backup_id']/*"/>
+	public required string BackupId { get; set; }
 
 	/// <include file="Recovery.g.xml" path="doc/member[@key='data_recovery._types.Recovery#completed_at']/*"/>
 	public System.DateTimeOffset? CompletedAt { get; set; }
@@ -70,11 +73,11 @@ public sealed partial class Recovery
 	/// <include file="Recovery.g.xml" path="doc/member[@key='data_recovery._types.Recovery#recovery_id']/*"/>
 	public required string RecoveryId { get; set; }
 
-	/// <include file="Recovery.g.xml" path="doc/member[@key='data_recovery._types.Recovery#recovery_point']/*"/>
-	public required Elastic.Clients.Elasticsearch.DataRecovery.Point RecoveryPoint { get; set; }
-
 	/// <include file="Recovery.g.xml" path="doc/member[@key='data_recovery._types.Recovery#rename_strategy']/*"/>
 	public Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategy? RenameStrategy { get; set; }
+
+	/// <include file="Recovery.g.xml" path="doc/member[@key='data_recovery._types.Recovery#requested_sources']/*"/>
+	public System.Collections.Generic.IReadOnlyCollection<string>? RequestedSources { get; set; }
 
 	/// <include file="Recovery.g.xml" path="doc/member[@key='data_recovery._types.Recovery#sources']/*"/>
 	public required System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.ResolvedRecoverySource> Sources { get; set; }

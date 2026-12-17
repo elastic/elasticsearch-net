@@ -101,6 +101,7 @@ public readonly partial struct UpdateTrainedModelDeploymentRequestDescriptor
 	}
 
 	/// <include file="UpdateTrainedModelDeploymentRequest.g.xml" path="doc/member[@key='ml.update_trained_model_deployment.Request#adaptive_allocations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateTrainedModelDeploymentRequestDescriptor AdaptiveAllocations(Elastic.Clients.Elasticsearch.MachineLearning.AdaptiveAllocationsSettings? value)
 	{
 		Instance.AdaptiveAllocations = value;
@@ -164,6 +165,7 @@ public readonly partial struct UpdateTrainedModelDeploymentRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateTrainedModelDeploymentRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

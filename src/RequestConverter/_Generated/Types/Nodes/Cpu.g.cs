@@ -44,7 +44,7 @@ public partial class Cpu : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("double");
 			writer.Write(">()");
-			writer.WriteBlockList(LoadAverage, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write("d"); w.Write(" }"); });
+			writer.WriteBlockList(LoadAverage, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("d"); }); w.Write(" }"); });
 		}
 
 		if (Percent is not null)

@@ -31,7 +31,7 @@ public partial class Suggester : RequestConverter.ICodeFormattable
 		{
 			if (Suggesters is not null)
 			{
-				writer.WriteFluentDescriptorCall("Suggesters", (w) => { w.WriteFluentDictionaryAdds("Add", Suggesters, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+				writer.WriteFluentDescriptorCall("Suggesters", (w) => { w.WriteFluentDictionaryAdds("Add", Suggesters, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 			}
 
 			if (Text is not null)
@@ -52,7 +52,7 @@ public partial class Suggester : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Core.Search.FieldSuggester");
 				writer.Write(">()");
-				writer.WriteBlockList(Suggesters, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(Suggesters, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			if (Text is not null)

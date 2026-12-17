@@ -36,12 +36,12 @@ public partial class SortOptions : RequestConverter.ICodeFormattable
 
 			if (Field is not null)
 			{
-				writer.WriteFluentDescriptorCall("Field", (w) => { Field.FormatCode(w); }, (w) => { Field.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Field", (w) => { Field.FormatCode(w); }, true);
 			}
 
 			if (GeoDistance is not null)
 			{
-				writer.WriteFluentDescriptorCall("GeoDistance", (w) => { GeoDistance.FormatCode(w); }, (w) => { GeoDistance.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("GeoDistance", (w) => { GeoDistance.FormatCode(w); }, true);
 			}
 
 			if (Score is not null)
@@ -51,7 +51,7 @@ public partial class SortOptions : RequestConverter.ICodeFormattable
 
 			if (Script is not null)
 			{
-				writer.WriteFluentDescriptorCall("Script", (w) => { Script.FormatCode(w); }, (w) => { Script.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Script", (w) => { Script.FormatCode(w); }, true);
 			}
 		}
 		else

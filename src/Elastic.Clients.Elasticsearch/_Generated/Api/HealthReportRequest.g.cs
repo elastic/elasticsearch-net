@@ -110,9 +110,9 @@ public readonly partial struct HealthReportRequestDescriptor
 	}
 
 	/// <include file="HealthReportRequest.g.xml" path="doc/member[@key='_global.health_report.Request#feature']/*"/>
-	public Elastic.Clients.Elasticsearch.HealthReportRequestDescriptor Feature(params string[] values)
+	public Elastic.Clients.Elasticsearch.HealthReportRequestDescriptor Feature(params string[]? values)
 	{
-		Instance.Feature = [.. values];
+		Instance.Feature = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -185,6 +185,7 @@ public readonly partial struct HealthReportRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.HealthReportRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

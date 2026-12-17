@@ -100,21 +100,23 @@ public readonly partial struct RegionPolicyDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Inference.RegionPolicyDescriptor AllowedGeos(params string[] values)
+	public Elastic.Clients.Elasticsearch.Inference.RegionPolicyDescriptor AllowedGeos(params string[]? values)
 	{
-		Instance.AllowedGeos = [.. values];
+		Instance.AllowedGeos = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.RegionPolicyDescriptor AllowedRegions(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Inference.CspRegion>? value)
 	{
 		Instance.AllowedRegions = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Inference.RegionPolicyDescriptor AllowedRegions(params Elastic.Clients.Elasticsearch.Inference.CspRegion[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Inference.RegionPolicyDescriptor AllowedRegions(params Elastic.Clients.Elasticsearch.Inference.CspRegion[]? values)
 	{
-		Instance.AllowedRegions = [.. values];
+		Instance.AllowedRegions = values is null ? null : [.. values];
 		return this;
 	}
 

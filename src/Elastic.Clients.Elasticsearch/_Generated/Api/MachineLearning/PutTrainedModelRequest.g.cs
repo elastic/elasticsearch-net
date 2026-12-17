@@ -160,6 +160,7 @@ public readonly partial struct PutTrainedModelRequestDescriptor
 	}
 
 	/// <include file="PutTrainedModelRequest.g.xml" path="doc/member[@key='ml.put_trained_model.Request#definition']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor Definition(Elastic.Clients.Elasticsearch.MachineLearning.Definition? value)
 	{
 		Instance.Definition = value;
@@ -181,6 +182,7 @@ public readonly partial struct PutTrainedModelRequestDescriptor
 	}
 
 	/// <include file="PutTrainedModelRequest.g.xml" path="doc/member[@key='ml.put_trained_model.Request#inference_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor InferenceConfig(Elastic.Clients.Elasticsearch.MachineLearning.InferenceConfigCreate? value)
 	{
 		Instance.InferenceConfig = value;
@@ -202,6 +204,7 @@ public readonly partial struct PutTrainedModelRequestDescriptor
 	}
 
 	/// <include file="PutTrainedModelRequest.g.xml" path="doc/member[@key='ml.put_trained_model.Request#input']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor Input(Elastic.Clients.Elasticsearch.MachineLearning.Input? value)
 	{
 		Instance.Input = value;
@@ -244,6 +247,7 @@ public readonly partial struct PutTrainedModelRequestDescriptor
 	}
 
 	/// <include file="PutTrainedModelRequest.g.xml" path="doc/member[@key='ml.put_trained_model.Request#prefix_strings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor PrefixStrings(Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelPrefixStrings? value)
 	{
 		Instance.PrefixStrings = value;
@@ -272,9 +276,9 @@ public readonly partial struct PutTrainedModelRequestDescriptor
 	}
 
 	/// <include file="PutTrainedModelRequest.g.xml" path="doc/member[@key='ml.put_trained_model.Request#tags']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor Tags(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor Tags(params string[]? values)
 	{
-		Instance.Tags = [.. values];
+		Instance.Tags = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -321,6 +325,7 @@ public readonly partial struct PutTrainedModelRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -389,6 +394,7 @@ public readonly partial struct PutTrainedModelRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTrainedModelRequest.g.xml" path="doc/member[@key='ml.put_trained_model.Request#definition']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor<TDocument> Definition(Elastic.Clients.Elasticsearch.MachineLearning.Definition? value)
 	{
 		Instance.Definition = value;
@@ -410,6 +416,7 @@ public readonly partial struct PutTrainedModelRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTrainedModelRequest.g.xml" path="doc/member[@key='ml.put_trained_model.Request#inference_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor<TDocument> InferenceConfig(Elastic.Clients.Elasticsearch.MachineLearning.InferenceConfigCreate? value)
 	{
 		Instance.InferenceConfig = value;
@@ -424,6 +431,7 @@ public readonly partial struct PutTrainedModelRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTrainedModelRequest.g.xml" path="doc/member[@key='ml.put_trained_model.Request#input']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor<TDocument> Input(Elastic.Clients.Elasticsearch.MachineLearning.Input? value)
 	{
 		Instance.Input = value;
@@ -466,6 +474,7 @@ public readonly partial struct PutTrainedModelRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTrainedModelRequest.g.xml" path="doc/member[@key='ml.put_trained_model.Request#prefix_strings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor<TDocument> PrefixStrings(Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelPrefixStrings? value)
 	{
 		Instance.PrefixStrings = value;
@@ -494,9 +503,9 @@ public readonly partial struct PutTrainedModelRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTrainedModelRequest.g.xml" path="doc/member[@key='ml.put_trained_model.Request#tags']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor<TDocument> Tags(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor<TDocument> Tags(params string[]? values)
 	{
-		Instance.Tags = [.. values];
+		Instance.Tags = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -543,6 +552,7 @@ public readonly partial struct PutTrainedModelRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutTrainedModelRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -110,6 +110,7 @@ public readonly partial struct RegisteredDomainProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RegisteredDomainProcessor.g.xml" path="doc/member[@key='ingest._types.RegisteredDomainProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RegisteredDomainProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -145,6 +146,7 @@ public readonly partial struct RegisteredDomainProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RegisteredDomainProcessor.g.xml" path="doc/member[@key='ingest._types.RegisteredDomainProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RegisteredDomainProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -152,9 +154,10 @@ public readonly partial struct RegisteredDomainProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="RegisteredDomainProcessor.g.xml" path="doc/member[@key='ingest._types.RegisteredDomainProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RegisteredDomainProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.RegisteredDomainProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -243,6 +246,7 @@ public readonly partial struct RegisteredDomainProcessorDescriptor
 	}
 
 	/// <include file="RegisteredDomainProcessor.g.xml" path="doc/member[@key='ingest._types.RegisteredDomainProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RegisteredDomainProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -278,6 +282,7 @@ public readonly partial struct RegisteredDomainProcessorDescriptor
 	}
 
 	/// <include file="RegisteredDomainProcessor.g.xml" path="doc/member[@key='ingest._types.RegisteredDomainProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.RegisteredDomainProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -285,9 +290,10 @@ public readonly partial struct RegisteredDomainProcessorDescriptor
 	}
 
 	/// <include file="RegisteredDomainProcessor.g.xml" path="doc/member[@key='ingest._types.RegisteredDomainProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.RegisteredDomainProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.RegisteredDomainProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -33,7 +33,7 @@ public partial class EnrichSummary : RequestConverter.ICodeFormattable
 			writer.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Enrich.PolicyType,Elastic.Clients.Elasticsearch.Enrich.EnrichPolicy>");
 			Elastic.Clients.Elasticsearch.Enrich.PolicyTypeCodeFormatter.FormatCode(Config.Key, writer);
 			writer.Write(", ");
-			Config.Value.FormatCode(writer);
+			writer.WriteNullOr(Config.Value, (w, v) => { v.FormatCode(w); });
 			writer.Write(")");
 		}
 

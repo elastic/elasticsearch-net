@@ -36,7 +36,7 @@ public partial class RoleQuery : RequestConverter.ICodeFormattable
 
 			if (Exists is not null)
 			{
-				writer.WriteFluentDescriptorCall("Exists", (w) => { Exists.FormatCode(w); }, (w) => { Exists.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Exists", (w) => { Exists.FormatCode(w); }, true);
 			}
 
 			if (Ids is not null)
@@ -46,7 +46,7 @@ public partial class RoleQuery : RequestConverter.ICodeFormattable
 
 			if (Match is not null)
 			{
-				writer.WriteFluentDescriptorCall("Match", (w) => { Match.FormatCode(w); }, (w) => { Match.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Match", (w) => { Match.FormatCode(w); }, true);
 			}
 
 			if (MatchAll is not null)
@@ -56,7 +56,7 @@ public partial class RoleQuery : RequestConverter.ICodeFormattable
 
 			if (Prefix is not null)
 			{
-				writer.WriteFluentDescriptorCall("Prefix", (w) => { Prefix.FormatCode(w); }, (w) => { Prefix.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Prefix", (w) => { Prefix.FormatCode(w); }, true);
 			}
 
 			if (Range is not null)
@@ -66,22 +66,22 @@ public partial class RoleQuery : RequestConverter.ICodeFormattable
 
 			if (SimpleQueryString is not null)
 			{
-				writer.WriteFluentDescriptorCall("SimpleQueryString", (w) => { SimpleQueryString.FormatCode(w); }, (w) => { SimpleQueryString.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SimpleQueryString", (w) => { SimpleQueryString.FormatCode(w); }, true);
 			}
 
 			if (Term is not null)
 			{
-				writer.WriteFluentDescriptorCall("Term", (w) => { Term.FormatCode(w); }, (w) => { Term.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Term", (w) => { Term.FormatCode(w); }, true);
 			}
 
 			if (Terms is not null)
 			{
-				writer.WriteFluentDescriptorCall("Terms", (w) => { Terms.FormatCode(w); }, (w) => { Terms.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Terms", (w) => { Terms.FormatCode(w); }, true);
 			}
 
 			if (Wildcard is not null)
 			{
-				writer.WriteFluentDescriptorCall("Wildcard", (w) => { Wildcard.FormatCode(w); }, (w) => { Wildcard.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Wildcard", (w) => { Wildcard.FormatCode(w); }, true);
 			}
 		}
 		else

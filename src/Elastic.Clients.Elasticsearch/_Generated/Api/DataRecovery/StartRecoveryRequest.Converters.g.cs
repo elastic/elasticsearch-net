@@ -25,33 +25,33 @@ namespace Elastic.Clients.Elasticsearch.DataRecovery.Json;
 
 public sealed partial class StartRecoveryRequestConverter : System.Text.Json.Serialization.JsonConverter<Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequest>
 {
+	private static readonly System.Text.Json.JsonEncodedText PropBackupId = System.Text.Json.JsonEncodedText.Encode("backup_id"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropMetadata = System.Text.Json.JsonEncodedText.Encode("metadata"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropMode = System.Text.Json.JsonEncodedText.Encode("mode"u8);
-	private static readonly System.Text.Json.JsonEncodedText PropRecoveryPointEndTime = System.Text.Json.JsonEncodedText.Encode("recovery_point_end_time"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropRenameStrategy = System.Text.Json.JsonEncodedText.Encode("rename_strategy"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropSources = System.Text.Json.JsonEncodedText.Encode("sources"u8);
 
 	public override Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequest Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
+		LocalJsonValue<string> propBackupId = default;
 		LocalJsonValue<System.Collections.Generic.IDictionary<string, object>?> propMetadata = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.DataRecovery.RecoveryMode> propMode = default;
-		LocalJsonValue<System.DateTimeOffset> propRecoveryPointEndTime = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategy?> propRenameStrategy = default;
 		LocalJsonValue<System.Collections.Generic.ICollection<string>> propSources = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
+			if (propBackupId.TryReadProperty(ref reader, options, PropBackupId, null))
+			{
+				continue;
+			}
+
 			if (propMetadata.TryReadProperty(ref reader, options, PropMetadata, static System.Collections.Generic.IDictionary<string, object>? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadDictionaryValue<string, object>(o, null, static object (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadValueEx<object>(o, typeof(Elastic.Clients.Elasticsearch.Serialization.SourceMarker<object>))!)))
 			{
 				continue;
 			}
 
 			if (propMode.TryReadProperty(ref reader, options, PropMode, null))
-			{
-				continue;
-			}
-
-			if (propRecoveryPointEndTime.TryReadProperty(ref reader, options, PropRecoveryPointEndTime, static System.DateTimeOffset (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadValueEx<System.DateTimeOffset>(o, typeof(Elastic.Clients.Elasticsearch.Serialization.DateTimeMarker))))
 			{
 				continue;
 			}
@@ -78,9 +78,9 @@ public sealed partial class StartRecoveryRequestConverter : System.Text.Json.Ser
 		reader.ValidateToken(System.Text.Json.JsonTokenType.EndObject);
 		return new Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequest(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance)
 		{
+			BackupId = propBackupId.Value,
 			Metadata = propMetadata.Value,
 			Mode = propMode.Value,
-			RecoveryPointEndTime = propRecoveryPointEndTime.Value,
 			RenameStrategy = propRenameStrategy.Value,
 			Sources = propSources.Value
 		};
@@ -89,9 +89,9 @@ public sealed partial class StartRecoveryRequestConverter : System.Text.Json.Ser
 	public override void Write(System.Text.Json.Utf8JsonWriter writer, Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequest value, System.Text.Json.JsonSerializerOptions options)
 	{
 		writer.WriteStartObject();
+		writer.WriteProperty(options, PropBackupId, value.BackupId, null, null);
 		writer.WriteProperty(options, PropMetadata, value.Metadata, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.Collections.Generic.IDictionary<string, object>? v) => w.WriteDictionaryValue<string, object>(o, v, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, object v) => w.WriteValueEx<object>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.SourceMarker<object>))));
 		writer.WriteProperty(options, PropMode, value.Mode, null, null);
-		writer.WriteProperty(options, PropRecoveryPointEndTime, value.RecoveryPointEndTime, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.DateTimeOffset v) => w.WriteValueEx<System.DateTimeOffset>(o, v, typeof(Elastic.Clients.Elasticsearch.Serialization.DateTimeMarker)));
 		writer.WriteProperty(options, PropRenameStrategy, value.RenameStrategy, null, null);
 		writer.WriteProperty(options, PropSources, value.Sources, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.Collections.Generic.ICollection<string> v) => w.WriteCollectionValue<string>(o, v, null));
 		writer.WriteEndObject();

@@ -74,6 +74,7 @@ public readonly partial struct PhraseSuggestCollateDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggestCollate(Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggestCollateDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="PhraseSuggestCollate.g.xml" path="doc/member[@key='_global.search._types.PhraseSuggestCollate#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.PhraseSuggestCollateDescriptor Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;

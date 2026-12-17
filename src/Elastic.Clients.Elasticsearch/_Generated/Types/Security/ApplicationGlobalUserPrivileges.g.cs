@@ -62,6 +62,7 @@ public readonly partial struct ApplicationGlobalUserPrivilegesDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.ApplicationGlobalUserPrivileges(Elastic.Clients.Elasticsearch.Security.ApplicationGlobalUserPrivilegesDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="ApplicationGlobalUserPrivileges.g.xml" path="doc/member[@key='security._types.ApplicationGlobalUserPrivileges#manage']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.ApplicationGlobalUserPrivilegesDescriptor Manage(Elastic.Clients.Elasticsearch.Security.ManageUserPrivileges? value)
 	{
 		Instance.Manage = value;

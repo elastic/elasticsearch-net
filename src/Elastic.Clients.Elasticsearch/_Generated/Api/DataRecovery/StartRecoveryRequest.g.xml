@@ -4,11 +4,15 @@
 Start a recovery.
 </para>
 <para>
-Start recovering indices and data streams from a recovery point.
+Start recovering indices and data streams from a backup.
 This API is intended for internal operator use.
-Depending on the mode, the sources are either replaced with their state at the recovery point, over the data that currently exists,
+Depending on the mode, the sources are either replaced with their state at the backup, over the data that currently exists,
 or recovered under new names.
 The recovery runs in the background, so the API returns with a <c>202 Accepted</c> status once it has started.
+</para></summary></member>
+  <member key="data_recovery.start_recovery.Request#backup_id"><summary><para>
+The identifier of the backup to recover from.
+An <c>id</c> returned when listing backups can be passed back as it is.
 </para></summary></member>
   <member key="data_recovery.start_recovery.Request#master_timeout"><summary><para>
 The period to wait for the master node.
@@ -20,10 +24,6 @@ Custom metadata for the recovery.
 </para></summary></member>
   <member key="data_recovery.start_recovery.Request#mode"><summary><para>
 How to recover the sources: <c>replace</c> recovers them in place, over the data that currently exists, and <c>rename</c> recovers them under new names.
-</para></summary></member>
-  <member key="data_recovery.start_recovery.Request#recovery_point_end_time"><summary><para>
-The exact end time of the recovery point to recover from, as a date or epoch milliseconds.
-An <c>end_time</c> returned when listing recovery points can be passed back as it is.
 </para></summary></member>
   <member key="data_recovery.start_recovery.Request#rename_strategy"><summary><para>
 How to derive the new name of each recovered source from its name.

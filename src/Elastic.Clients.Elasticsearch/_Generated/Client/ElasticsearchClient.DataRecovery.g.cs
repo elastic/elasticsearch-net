@@ -36,6 +36,64 @@ public partial class DataRecoveryNamespacedClient : Elastic.Clients.Elasticsearc
 	{
 	}
 
+	/// <include file="../Api/DataRecovery/GetBackupsRequest.g.xml" path="doc/member[@key='data_recovery.get_backups.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_backups.Request']/*"/>
+	public virtual Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsResponse GetBackups(Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequest request)
+	{
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequestParameters>(request);
+	}
+
+	/// <include file="../Api/DataRecovery/GetBackupsRequest.g.xml" path="doc/member[@key='data_recovery.get_backups.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_backups.Request']/*"/>
+	public virtual Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsResponse GetBackups()
+	{
+		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequestDescriptor();
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequestParameters>(request);
+	}
+
+	/// <include file="../Api/DataRecovery/GetBackupsRequest.g.xml" path="doc/member[@key='data_recovery.get_backups.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_backups.Request']/*"/>
+	public virtual Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsResponse GetBackups(System.Action<Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequestDescriptor> action)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequestDescriptor();
+		action.Invoke(builder);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequest<Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequestParameters>(request);
+	}
+
+	/// <include file="../Api/DataRecovery/GetBackupsRequest.g.xml" path="doc/member[@key='data_recovery.get_backups.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_backups.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsResponse> GetBackupsAsync(Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequest request, System.Threading.CancellationToken cancellationToken = default)
+	{
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/DataRecovery/GetBackupsRequest.g.xml" path="doc/member[@key='data_recovery.get_backups.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_backups.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsResponse> GetBackupsAsync(System.Threading.CancellationToken cancellationToken = default)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequestDescriptor();
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequestParameters>(request, cancellationToken);
+	}
+
+	/// <include file="../Api/DataRecovery/GetBackupsRequest.g.xml" path="doc/member[@key='data_recovery.get_backups.Request']/*"/>
+	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_backups.Request']/*"/>
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsResponse> GetBackupsAsync(System.Action<Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequestDescriptor> action, System.Threading.CancellationToken cancellationToken = default)
+	{
+		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequestDescriptor();
+		action.Invoke(builder);
+		var request = builder.Instance;
+		request.BeforeRequest();
+		return DoRequestAsync<Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequestParameters>(request, cancellationToken);
+	}
+
 	/// <include file="../Api/DataRecovery/GetRecoveryRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery.Request']/*"/>
 	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery.Request']/*"/>
 	public virtual Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryResponse GetRecovery(Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryRequest request)
@@ -94,64 +152,6 @@ public partial class DataRecoveryNamespacedClient : Elastic.Clients.Elasticsearc
 		return DoRequestAsync<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryRequestParameters>(request, cancellationToken);
 	}
 
-	/// <include file="../Api/DataRecovery/GetRecoveryPointsRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_points.Request']/*"/>
-	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery_points.Request']/*"/>
-	public virtual Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsResponse GetRecoveryPoints(Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequest request)
-	{
-		request.BeforeRequest();
-		return DoRequest<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequestParameters>(request);
-	}
-
-	/// <include file="../Api/DataRecovery/GetRecoveryPointsRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_points.Request']/*"/>
-	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery_points.Request']/*"/>
-	public virtual Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsResponse GetRecoveryPoints()
-	{
-		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequestDescriptor();
-		var request = builder.Instance;
-		request.BeforeRequest();
-		return DoRequest<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequestParameters>(request);
-	}
-
-	/// <include file="../Api/DataRecovery/GetRecoveryPointsRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_points.Request']/*"/>
-	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery_points.Request']/*"/>
-	public virtual Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsResponse GetRecoveryPoints(System.Action<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequestDescriptor> action)
-	{
-		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequestDescriptor();
-		action.Invoke(builder);
-		var request = builder.Instance;
-		request.BeforeRequest();
-		return DoRequest<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequestParameters>(request);
-	}
-
-	/// <include file="../Api/DataRecovery/GetRecoveryPointsRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_points.Request']/*"/>
-	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery_points.Request']/*"/>
-	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsResponse> GetRecoveryPointsAsync(Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequest request, System.Threading.CancellationToken cancellationToken = default)
-	{
-		request.BeforeRequest();
-		return DoRequestAsync<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequestParameters>(request, cancellationToken);
-	}
-
-	/// <include file="../Api/DataRecovery/GetRecoveryPointsRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_points.Request']/*"/>
-	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery_points.Request']/*"/>
-	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsResponse> GetRecoveryPointsAsync(System.Threading.CancellationToken cancellationToken = default)
-	{
-		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequestDescriptor();
-		var request = builder.Instance;
-		request.BeforeRequest();
-		return DoRequestAsync<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequestParameters>(request, cancellationToken);
-	}
-
-	/// <include file="../Api/DataRecovery/GetRecoveryPointsRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_points.Request']/*"/>
-	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery_points.Request']/*"/>
-	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsResponse> GetRecoveryPointsAsync(System.Action<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequestDescriptor> action, System.Threading.CancellationToken cancellationToken = default)
-	{
-		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequestDescriptor();
-		action.Invoke(builder);
-		var request = builder.Instance;
-		request.BeforeRequest();
-		return DoRequestAsync<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequestParameters>(request, cancellationToken);
-	}
-
 	/// <include file="../Api/DataRecovery/GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
 	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
 	public virtual Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesResponse GetRecoverySources(Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest request)
@@ -162,9 +162,9 @@ public partial class DataRecoveryNamespacedClient : Elastic.Clients.Elasticsearc
 
 	/// <include file="../Api/DataRecovery/GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
 	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
-	public virtual Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesResponse GetRecoverySources()
+	public virtual Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesResponse GetRecoverySources(string backupId)
 	{
-		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor();
+		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor(backupId);
 		var request = builder.Instance;
 		request.BeforeRequest();
 		return DoRequest<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestParameters>(request);
@@ -172,9 +172,9 @@ public partial class DataRecoveryNamespacedClient : Elastic.Clients.Elasticsearc
 
 	/// <include file="../Api/DataRecovery/GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
 	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
-	public virtual Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesResponse GetRecoverySources(System.Action<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor> action)
+	public virtual Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesResponse GetRecoverySources(string backupId, System.Action<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor> action)
 	{
-		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor();
+		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor(backupId);
 		action.Invoke(builder);
 		var request = builder.Instance;
 		request.BeforeRequest();
@@ -191,9 +191,9 @@ public partial class DataRecoveryNamespacedClient : Elastic.Clients.Elasticsearc
 
 	/// <include file="../Api/DataRecovery/GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
 	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
-	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesResponse> GetRecoverySourcesAsync(System.Threading.CancellationToken cancellationToken = default)
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesResponse> GetRecoverySourcesAsync(string backupId, System.Threading.CancellationToken cancellationToken = default)
 	{
-		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor();
+		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor(backupId);
 		var request = builder.Instance;
 		request.BeforeRequest();
 		return DoRequestAsync<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesResponse, Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestParameters>(request, cancellationToken);
@@ -201,9 +201,9 @@ public partial class DataRecoveryNamespacedClient : Elastic.Clients.Elasticsearc
 
 	/// <include file="../Api/DataRecovery/GetRecoverySourcesRequest.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
 	/// <include file="../SpecReferences.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Request']/*"/>
-	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesResponse> GetRecoverySourcesAsync(System.Action<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor> action, System.Threading.CancellationToken cancellationToken = default)
+	public virtual System.Threading.Tasks.Task<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesResponse> GetRecoverySourcesAsync(string backupId, System.Action<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor> action, System.Threading.CancellationToken cancellationToken = default)
 	{
-		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor();
+		var builder = new Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequestDescriptor(backupId);
 		action.Invoke(builder);
 		var request = builder.Instance;
 		request.BeforeRequest();

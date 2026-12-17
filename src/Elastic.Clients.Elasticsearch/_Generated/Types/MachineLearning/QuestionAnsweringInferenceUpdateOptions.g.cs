@@ -108,6 +108,7 @@ public readonly partial struct QuestionAnsweringInferenceUpdateOptionsDescriptor
 	}
 
 	/// <include file="QuestionAnsweringInferenceUpdateOptions.g.xml" path="doc/member[@key='ml._types.QuestionAnsweringInferenceUpdateOptions#tokenization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.QuestionAnsweringInferenceUpdateOptionsDescriptor Tokenization(Elastic.Clients.Elasticsearch.MachineLearning.NlpTokenizationUpdateOptions? value)
 	{
 		Instance.Tokenization = value;

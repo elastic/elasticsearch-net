@@ -36,7 +36,7 @@ public partial class RegionPolicy : RequestConverter.ICodeFormattable
 
 			if (AllowedRegions is not null)
 			{
-				writer.WriteFluentDescriptorParams("AllowedRegions", AllowedRegions, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Inference.CspRegion>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("AllowedRegions", AllowedRegions, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Inference.CspRegion>"); w.Write("()"); });
 			}
 		}
 		else

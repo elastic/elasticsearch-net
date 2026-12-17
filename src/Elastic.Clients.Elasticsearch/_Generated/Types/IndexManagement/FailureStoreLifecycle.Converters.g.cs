@@ -31,7 +31,7 @@ public sealed partial class FailureStoreLifecycleConverter : System.Text.Json.Se
 	public override Elastic.Clients.Elasticsearch.IndexManagement.FailureStoreLifecycle Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
-		LocalJsonValue<Elastic.Clients.Elasticsearch.Duration?> propDataRetention = default;
+		LocalJsonValue<string?> propDataRetention = default;
 		LocalJsonValue<bool?> propEnabled = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{

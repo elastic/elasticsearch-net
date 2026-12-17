@@ -45,6 +45,11 @@ public partial class StartRecoveryRequest : RequestConverter.IClientCallFormatta
 				MasterTimeout.FormatCode(writer);
 			}
 
+			{
+				initializer.Property("BackupId");
+				writer.WriteString(BackupId);
+			}
+
 			if (Metadata is not null)
 			{
 				initializer.Property("Metadata");
@@ -55,17 +60,12 @@ public partial class StartRecoveryRequest : RequestConverter.IClientCallFormatta
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			{
 				initializer.Property("Mode");
 				Elastic.Clients.Elasticsearch.DataRecovery.RecoveryModeCodeFormatter.FormatCode(Mode, writer);
-			}
-
-			{
-				initializer.Property("RecoveryPointEndTime");
-				writer.WriteValue(RecoveryPointEndTime);
 			}
 
 			if (RenameStrategy is not null)
@@ -95,17 +95,17 @@ public partial class StartRecoveryRequest : RequestConverter.IClientCallFormatta
 			writer.WriteFluentCall("MasterTimeout", (w) => { MasterTimeout.FormatCode(w); });
 		}
 
+		{
+			writer.WriteFluentCall("BackupId", (w) => { w.WriteString(BackupId); });
+		}
+
 		if (Metadata is not null)
 		{
-			writer.WriteFluentCall("Metadata", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+			writer.WriteFluentCall("Metadata", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 		}
 
 		{
 			writer.WriteFluentCall("Mode", (w) => { Elastic.Clients.Elasticsearch.DataRecovery.RecoveryModeCodeFormatter.FormatCode(Mode, w); });
-		}
-
-		{
-			writer.WriteFluentCall("RecoveryPointEndTime", (w) => { w.WriteValue(RecoveryPointEndTime); });
 		}
 
 		if (RenameStrategy is not null)

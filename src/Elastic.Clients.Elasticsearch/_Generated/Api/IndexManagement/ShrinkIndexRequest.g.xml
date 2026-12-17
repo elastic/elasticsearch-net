@@ -91,7 +91,14 @@ The index must not contain more than 2,147,483,519 documents in total across all
 The node handling the shrink process must have sufficient free disk space to accommodate a second copy of the existing index.
 </para>
 </item>
-</list></summary></member>
+</list>
+<para>
+<strong>Security requirements for aliases</strong>
+</para>
+<para>
+If the request body defines <c>aliases</c>, you need the <c>manage</c> index privilege on each of those aliases and on the target index.
+Your permissions on each alias must be a subset of your permissions on the target index.
+</para></summary></member>
   <member key="indices.shrink.Request#aliases"><summary><para>
 The key is the alias name.
 Index alias names support date math.

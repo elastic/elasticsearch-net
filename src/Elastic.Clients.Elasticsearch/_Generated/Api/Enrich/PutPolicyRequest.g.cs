@@ -116,6 +116,7 @@ public readonly partial struct PutPolicyRequestDescriptor
 	}
 
 	/// <include file="PutPolicyRequest.g.xml" path="doc/member[@key='enrich.put_policy.Request#geo_match']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Enrich.PutPolicyRequestDescriptor GeoMatch(Elastic.Clients.Elasticsearch.Enrich.EnrichPolicy? value)
 	{
 		Instance.GeoMatch = value;
@@ -137,6 +138,7 @@ public readonly partial struct PutPolicyRequestDescriptor
 	}
 
 	/// <include file="PutPolicyRequest.g.xml" path="doc/member[@key='enrich.put_policy.Request#match']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Enrich.PutPolicyRequestDescriptor Match(Elastic.Clients.Elasticsearch.Enrich.EnrichPolicy? value)
 	{
 		Instance.Match = value;
@@ -158,6 +160,7 @@ public readonly partial struct PutPolicyRequestDescriptor
 	}
 
 	/// <include file="PutPolicyRequest.g.xml" path="doc/member[@key='enrich.put_policy.Request#range']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Enrich.PutPolicyRequestDescriptor Range(Elastic.Clients.Elasticsearch.Enrich.EnrichPolicy? value)
 	{
 		Instance.Range = value;
@@ -221,6 +224,7 @@ public readonly partial struct PutPolicyRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Enrich.PutPolicyRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -275,6 +279,7 @@ public readonly partial struct PutPolicyRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutPolicyRequest.g.xml" path="doc/member[@key='enrich.put_policy.Request#geo_match']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Enrich.PutPolicyRequestDescriptor<TDocument> GeoMatch(Elastic.Clients.Elasticsearch.Enrich.EnrichPolicy? value)
 	{
 		Instance.GeoMatch = value;
@@ -289,6 +294,7 @@ public readonly partial struct PutPolicyRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutPolicyRequest.g.xml" path="doc/member[@key='enrich.put_policy.Request#match']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Enrich.PutPolicyRequestDescriptor<TDocument> Match(Elastic.Clients.Elasticsearch.Enrich.EnrichPolicy? value)
 	{
 		Instance.Match = value;
@@ -303,6 +309,7 @@ public readonly partial struct PutPolicyRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutPolicyRequest.g.xml" path="doc/member[@key='enrich.put_policy.Request#range']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Enrich.PutPolicyRequestDescriptor<TDocument> Range(Elastic.Clients.Elasticsearch.Enrich.EnrichPolicy? value)
 	{
 		Instance.Range = value;
@@ -359,6 +366,7 @@ public readonly partial struct PutPolicyRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Enrich.PutPolicyRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

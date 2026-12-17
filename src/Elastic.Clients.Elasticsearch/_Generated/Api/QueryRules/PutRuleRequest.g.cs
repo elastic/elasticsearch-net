@@ -77,6 +77,8 @@ public sealed partial class PutRuleRequest : Elastic.Clients.Elasticsearch.Reque
 
 	/// <include file="PutRuleRequest.g.xml" path="doc/member[@key='query_rules.put_rule.Request#criteria']/*"/>
 	public required System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryRules.QueryRuleCriteria> Criteria { get; set; }
+
+	/// <include file="PutRuleRequest.g.xml" path="doc/member[@key='query_rules.put_rule.Request#priority']/*"/>
 	public int? Priority { get; set; }
 
 	/// <include file="PutRuleRequest.g.xml" path="doc/member[@key='query_rules.put_rule.Request#type']/*"/>
@@ -173,6 +175,7 @@ public readonly partial struct PutRuleRequestDescriptor
 		return this;
 	}
 
+	/// <include file="PutRuleRequest.g.xml" path="doc/member[@key='query_rules.put_rule.Request#priority']/*"/>
 	public Elastic.Clients.Elasticsearch.QueryRules.PutRuleRequestDescriptor Priority(int? value)
 	{
 		Instance.Priority = value;
@@ -229,6 +232,7 @@ public readonly partial struct PutRuleRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryRules.PutRuleRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

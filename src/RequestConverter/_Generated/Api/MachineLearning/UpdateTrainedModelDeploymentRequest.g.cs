@@ -74,7 +74,7 @@ public partial class UpdateTrainedModelDeploymentRequest : RequestConverter.ICli
 		using var _chainIndent = writer.Indent();
 		if (AdaptiveAllocations is not null)
 		{
-			writer.WriteFluentDescriptorCall("AdaptiveAllocations", (w) => { AdaptiveAllocations.FormatCode(w); }, (w) => { AdaptiveAllocations.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("AdaptiveAllocations", (w) => { AdaptiveAllocations.FormatCode(w); }, true);
 		}
 
 		if (NumberOfAllocations is not null)

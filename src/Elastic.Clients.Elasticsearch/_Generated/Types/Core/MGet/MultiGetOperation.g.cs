@@ -113,6 +113,7 @@ public readonly partial struct MultiGetOperationDescriptor<TDocument>
 	}
 
 	/// <include file="MultiGetOperation.g.xml" path="doc/member[@key='_global.mget.Operation#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MGet.MultiGetOperationDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;
@@ -210,6 +211,7 @@ public readonly partial struct MultiGetOperationDescriptor
 	}
 
 	/// <include file="MultiGetOperation.g.xml" path="doc/member[@key='_global.mget.Operation#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.MGet.MultiGetOperationDescriptor Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfig? value)
 	{
 		Instance.Source = value;

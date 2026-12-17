@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.SynonymGraphTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.SynonymGraphTokenFilterConverter))]
-public sealed partial class SynonymGraphTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class SynonymGraphTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public SynonymGraphTokenFilter()
 	{
@@ -114,9 +114,9 @@ public readonly partial struct SynonymGraphTokenFilterDescriptor
 	}
 
 	/// <include file="SynonymGraphTokenFilter.g.xml" path="doc/member[@key='_types.analysis.SynonymGraphTokenFilter#synonyms']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.SynonymGraphTokenFilterDescriptor Synonyms(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.SynonymGraphTokenFilterDescriptor Synonyms(params string[]? values)
 	{
-		Instance.Synonyms = [.. values];
+		Instance.Synonyms = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -135,9 +135,9 @@ public readonly partial struct SynonymGraphTokenFilterDescriptor
 	}
 
 	/// <include file="SynonymGraphTokenFilter.g.xml" path="doc/member[@key='_types.analysis.SynonymGraphTokenFilter#synonyms_set']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.SynonymGraphTokenFilterDescriptor SynonymsSet(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.SynonymGraphTokenFilterDescriptor SynonymsSet(params string[]? values)
 	{
-		Instance.SynonymsSet = [.. values];
+		Instance.SynonymsSet = values is null ? null : [.. values];
 		return this;
 	}
 

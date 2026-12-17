@@ -180,14 +180,14 @@ public readonly partial struct PutDatafeedRequestDescriptor
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'.")]
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'.")]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -202,6 +202,7 @@ public readonly partial struct PutDatafeedRequestDescriptor
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -251,6 +252,7 @@ public readonly partial struct PutDatafeedRequestDescriptor
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#chunking_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor ChunkingConfig(Elastic.Clients.Elasticsearch.MachineLearning.ChunkingConfig? value)
 	{
 		Instance.ChunkingConfig = value;
@@ -265,6 +267,7 @@ public readonly partial struct PutDatafeedRequestDescriptor
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#delayed_data_check_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor DelayedDataCheckConfig(Elastic.Clients.Elasticsearch.MachineLearning.DelayedDataCheckConfig? value)
 	{
 		Instance.DelayedDataCheckConfig = value;
@@ -285,6 +288,7 @@ public readonly partial struct PutDatafeedRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor Headers(System.Collections.Generic.IDictionary<string, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Headers = value;
@@ -325,6 +329,7 @@ public readonly partial struct PutDatafeedRequestDescriptor
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#indices_options']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor IndicesOptions(Elastic.Clients.Elasticsearch.IndicesOptions? value)
 	{
 		Instance.IndicesOptions = value;
@@ -374,6 +379,7 @@ public readonly partial struct PutDatafeedRequestDescriptor
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -402,6 +408,7 @@ public readonly partial struct PutDatafeedRequestDescriptor
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -472,6 +479,7 @@ public readonly partial struct PutDatafeedRequestDescriptor
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -556,6 +564,7 @@ public readonly partial struct PutDatafeedRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -617,14 +626,14 @@ public readonly partial struct PutDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'.")]
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'.")]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor<TDocument> IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -639,6 +648,7 @@ public readonly partial struct PutDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#aggregations']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor<TDocument> Aggregations(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Aggregations.Aggregation>? value)
 	{
 		Instance.Aggregations = value;
@@ -674,6 +684,7 @@ public readonly partial struct PutDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#chunking_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor<TDocument> ChunkingConfig(Elastic.Clients.Elasticsearch.MachineLearning.ChunkingConfig? value)
 	{
 		Instance.ChunkingConfig = value;
@@ -688,6 +699,7 @@ public readonly partial struct PutDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#delayed_data_check_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor<TDocument> DelayedDataCheckConfig(Elastic.Clients.Elasticsearch.MachineLearning.DelayedDataCheckConfig? value)
 	{
 		Instance.DelayedDataCheckConfig = value;
@@ -708,6 +720,7 @@ public readonly partial struct PutDatafeedRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor<TDocument> Headers(System.Collections.Generic.IDictionary<string, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Headers = value;
@@ -748,6 +761,7 @@ public readonly partial struct PutDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#indices_options']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor<TDocument> IndicesOptions(Elastic.Clients.Elasticsearch.IndicesOptions? value)
 	{
 		Instance.IndicesOptions = value;
@@ -797,6 +811,7 @@ public readonly partial struct PutDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -818,6 +833,7 @@ public readonly partial struct PutDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -867,6 +883,7 @@ public readonly partial struct PutDatafeedRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutDatafeedRequest.g.xml" path="doc/member[@key='ml.put_datafeed.Request#script_fields']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor<TDocument> ScriptFields(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.ScriptField>? value)
 	{
 		Instance.ScriptFields = value;
@@ -951,6 +968,7 @@ public readonly partial struct PutDatafeedRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutDatafeedRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

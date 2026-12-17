@@ -41,7 +41,7 @@ public partial class AddAction : RequestConverter.ICodeFormattable
 
 			if (Filter is not null)
 			{
-				writer.WriteFluentDescriptorCall("Filter", (w) => { Filter.FormatCode(w); }, (w) => { Filter.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Filter", (w) => { Filter.FormatCode(w); }, true);
 			}
 
 			if (Index is not null)
@@ -67,11 +67,6 @@ public partial class AddAction : RequestConverter.ICodeFormattable
 			if (IsWriteIndex is not null)
 			{
 				writer.WriteFluentCall("IsWriteIndex", (w) => { w.WriteValue(IsWriteIndex.Value); });
-			}
-
-			if (MustExist is not null)
-			{
-				writer.WriteFluentCall("MustExist", (w) => { w.WriteValue(MustExist.Value); });
 			}
 
 			if (Routing is not null)
@@ -133,12 +128,6 @@ public partial class AddAction : RequestConverter.ICodeFormattable
 			{
 				initializer.Property("IsWriteIndex");
 				writer.WriteValue(IsWriteIndex.Value);
-			}
-
-			if (MustExist is not null)
-			{
-				initializer.Property("MustExist");
-				writer.WriteValue(MustExist.Value);
 			}
 
 			if (Routing is not null)

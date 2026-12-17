@@ -86,6 +86,7 @@ public readonly partial struct TestDataSourceConnectionRequestDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Esql.TestDataSourceConnectionRequest(Elastic.Clients.Elasticsearch.Esql.TestDataSourceConnectionRequestDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="TestDataSourceConnectionRequest.g.xml" path="doc/member[@key='esql.test_data_source_connection.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Esql.TestDataSourceConnectionRequestDescriptor Settings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Settings = value;
@@ -163,6 +164,7 @@ public readonly partial struct TestDataSourceConnectionRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Esql.TestDataSourceConnectionRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

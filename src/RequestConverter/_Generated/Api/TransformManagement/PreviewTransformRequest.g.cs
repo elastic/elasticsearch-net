@@ -152,7 +152,7 @@ public partial class PreviewTransformRequest : RequestConverter.IClientCallForma
 
 		if (Latest is not null)
 		{
-			writer.WriteFluentDescriptorCall("Latest", (w) => { Latest.FormatCode(w); }, (w) => { Latest.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Latest", (w) => { Latest.FormatCode(w); }, true);
 		}
 
 		if (Pivot is not null)
@@ -162,7 +162,7 @@ public partial class PreviewTransformRequest : RequestConverter.IClientCallForma
 
 		if (RetentionPolicy is not null)
 		{
-			writer.WriteFluentDescriptorCall("RetentionPolicy", (w) => { RetentionPolicy.FormatCode(w); }, (w) => { RetentionPolicy.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("RetentionPolicy", (w) => { RetentionPolicy.FormatCode(w); }, true);
 		}
 
 		if (Settings is not null)
@@ -172,12 +172,12 @@ public partial class PreviewTransformRequest : RequestConverter.IClientCallForma
 
 		if (Source is not null)
 		{
-			writer.WriteFluentDescriptorCall("Source", (w) => { Source.FormatCode(w); }, (w) => { Source.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Source", (w) => { Source.FormatCode(w); }, true);
 		}
 
 		if (Sync is not null)
 		{
-			writer.WriteFluentDescriptorCall("Sync", (w) => { Sync.FormatCode(w); }, (w) => { Sync.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Sync", (w) => { Sync.FormatCode(w); }, true);
 		}
 	}
 }

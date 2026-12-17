@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.HyphenationDecompounderTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.HyphenationDecompounderTokenFilterConverter))]
-public sealed partial class HyphenationDecompounderTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class HyphenationDecompounderTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 	public HyphenationDecompounderTokenFilter(string hyphenationPatternsPath)
@@ -158,9 +158,9 @@ public readonly partial struct HyphenationDecompounderTokenFilterDescriptor
 	}
 
 	/// <include file="HyphenationDecompounderTokenFilter.g.xml" path="doc/member[@key='_types.analysis.HyphenationDecompounderTokenFilter#word_list']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.HyphenationDecompounderTokenFilterDescriptor WordList(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.HyphenationDecompounderTokenFilterDescriptor WordList(params string[]? values)
 	{
-		Instance.WordList = [.. values];
+		Instance.WordList = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -76,7 +76,7 @@ public partial class EvaluateDataFrameRequest : RequestConverter.IClientCallForm
 	{
 		using var _chainIndent = writer.Indent();
 		{
-			writer.WriteFluentDescriptorCall("Evaluation", (w) => { Evaluation.FormatCode(w); }, (w) => { Evaluation.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Evaluation", (w) => { Evaluation.FormatCode(w); }, true);
 		}
 
 		{
@@ -85,7 +85,7 @@ public partial class EvaluateDataFrameRequest : RequestConverter.IClientCallForm
 
 		if (Query is not null)
 		{
-			writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, (w) => { Query.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, true);
 		}
 	}
 }

@@ -90,6 +90,7 @@ public readonly partial struct FailProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="FailProcessor.g.xml" path="doc/member[@key='ingest._types.FailProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.FailProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -125,6 +126,7 @@ public readonly partial struct FailProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="FailProcessor.g.xml" path="doc/member[@key='ingest._types.FailProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.FailProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -132,9 +134,10 @@ public readonly partial struct FailProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="FailProcessor.g.xml" path="doc/member[@key='ingest._types.FailProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.FailProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.FailProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -195,6 +198,7 @@ public readonly partial struct FailProcessorDescriptor
 	}
 
 	/// <include file="FailProcessor.g.xml" path="doc/member[@key='ingest._types.FailProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.FailProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -230,6 +234,7 @@ public readonly partial struct FailProcessorDescriptor
 	}
 
 	/// <include file="FailProcessor.g.xml" path="doc/member[@key='ingest._types.FailProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.FailProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -237,9 +242,10 @@ public readonly partial struct FailProcessorDescriptor
 	}
 
 	/// <include file="FailProcessor.g.xml" path="doc/member[@key='ingest._types.FailProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.FailProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.FailProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -25,6 +25,16 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 
 - [1. `WaitForActiveShards` is a URL parameter](#1-wait-for-active-shards)
 - [2. Removed `Q(string, IStringable)` overload of request types](#2-query-string-overload)
+- [3. `ChoiceDecisionQuestionDescriptor.Choices` takes a builder of nullable strings](#3-choices-builder)
+- [4. Removed `RetentionPolicy()` and `ChunkingSettings()` setters](#4-removed-parameterless-setters)
+- [5. Tokenizers, token filters and char filters are a name or a definition](#5-analysis-component-unions)
+- [6. A `null` converted into a named union leaves the field out](#6-named-union-null)
+- [7. `IndexSettings.AutoExpandReplicas` is a `ValueOrNull<string>?`](#7-auto-expand-replicas)
+- [8. `GrantApiKey.RoleDescriptors` is one map of role descriptors](#8-grant-api-key-role-descriptors)
+- [9. The search failures of the by-query responses are `PaginatedSearchFailure`](#9-paginated-search-failure)
+- [10. The lifecycle retention properties are strings](#10-lifecycle-retention-strings)
+- [11. Removed `MustExist` from the add and remove index alias actions](#11-alias-must-exist)
+- [12. The data recovery APIs name a recovery point a backup](#12-data-recovery-backups)
 
 ### Breaking changes
 
@@ -43,6 +53,242 @@ The parameterless `GetString()` is removed. Use `Value`, which holds the same te
 **Impact**: Low.
 
 The protected method `Q(string, IStringable)` of the request base class `Request<TParameters>` is removed. A class that derives from a request type and calls it binds to `Q(string, object?)` after a recompile. A `WaitForActiveShards` argument needs no change, because the transport formats it through `IUrlParameter` and the query value stays the same. For an argument of a type of your own that implements `IStringable`, the transport formats the value without a call to `IStringable.GetString()`, so pass `value.GetString()` to keep the query value. A derived class compiled against an earlier version of the client fails with a `MissingMethodException` until it is recompiled.
+
+#### 3. `ChoiceDecisionQuestionDescriptor.Choices` takes a builder of nullable strings [3-choices-builder]
+
+**Impact**: Low.
+
+The setter `ChoiceDecisionQuestionDescriptor.Choices(Action<...>)` takes a `FluentDictionaryOfStringNullableString`,
+which builds the `IDictionary<string, string?>` of `ChoiceDecisionQuestion.Choices`. Code that names
+`FluentDictionaryOfStringString` there no longer compiles, and code compiled against an earlier version of the client
+fails with a `MissingMethodException` at that call until it is recompiled. A call with a lambda compiles without a
+change.
+
+#### 4. Removed `RetentionPolicy()` and `ChunkingSettings()` setters [4-removed-parameterless-setters]
+
+**Impact**: Low.
+
+`UpdateTransformRequestDescriptor` and `UpdateTransformRequestDescriptor<TDocument>` lose the setter with no parameter
+`RetentionPolicy()`, and `SemanticTextPropertyDescriptor` and `SemanticTextPropertyDescriptor<TDocument>` lose
+`ChunkingSettings()`. Each call of `RetentionPolicy()` threw a `NullReferenceException`. `ChunkingSettings()` built
+chunking settings with the required members `MaxChunkSize` and `Strategy` unset, a mapping that Elasticsearch rejects
+with status 400.
+
+The action parameter of `RetentionPolicy(Action<...>)` and of `ChunkingSettings(Action<...>)` no longer accepts `null`.
+In a project with nullable annotations a nullable action gets the warning CS8604, and a `null` action throws a
+`NullReferenceException`. Pass an action that sets the members of the retention policy or of the chunking settings. Code
+compiled against an earlier version of the client fails with a `MissingMethodException` at a call of a removed setter
+until it is recompiled.
+
+#### 5. Tokenizers, token filters and char filters are a name or a definition [5-analysis-component-unions]
+
+**Impact**: High.
+
+The analyze request, the categorization analyzer of a machine learning job and the custom analyzer of the
+`categorize_text` aggregation take each tokenizer, token filter and char filter by name or by definition, as
+Elasticsearch accepts them. The classes `Tokenizer`, `TokenFilter` and `CharFilter` of the namespace
+`Elastic.Clients.Elasticsearch.Analysis` hold a name or a definition. A JSON string reads as a name and a JSON object as
+a definition. A job whose categorization analyzer names its tokenizer, such as the analyzer that Elasticsearch gives a
+job with a categorization field and no analyzer of its own (`"tokenizer": "ml_standard"`), made the read of the job
+throw a `JsonException`. The client now reads the names.
+
+The definitions keep the names of the Elasticsearch specification, so the types and members of the three families carry
+`Definition` after the family name:
+
+- `ITokenizer`, `ITokenFilter` and `ICharFilter` become `ITokenizerDefinition`, `ITokenFilterDefinition` and
+  `ICharFilterDefinition`.
+- The dictionary types `Tokenizers`, `TokenFilters` and `CharFilters` become `TokenizerDefinitions`,
+  `TokenFilterDefinitions` and `CharFilterDefinitions`, and their descriptors `TokenizersDescriptor`,
+  `TokenFiltersDescriptor` and `CharFiltersDescriptor` become `TokenizerDefinitionsDescriptor`,
+  `TokenFilterDefinitionsDescriptor` and `CharFilterDefinitionsDescriptor`.
+- The plugin carriers `UnknownTokenizer`, `UnknownTokenFilter` and `UnknownCharFilter` become
+  `UnknownTokenizerDefinition`, `UnknownTokenFilterDefinition` and `UnknownCharFilterDefinition`.
+- The lookups `TryGetTokenizer(string, out ITokenizer)` and `TryGetTokenizer<T>` of the dictionaries become
+  `TryGetTokenizerDefinition(string, out ITokenizerDefinition)` and `TryGetTokenizerDefinition<T>`, and the same holds
+  for `TryGetTokenFilter` and `TryGetCharFilter`.
+- The public converters of the namespace `Elastic.Clients.Elasticsearch.Analysis.Json` follow their types:
+  `ITokenizerConverter`, `TokenizersConverter` and `UnknownTokenizerConverter` become `ITokenizerDefinitionConverter`,
+  `TokenizerDefinitionsConverter` and `UnknownTokenizerDefinitionConverter`, and the same holds for the token filters
+  and the char filters.
+
+A variant method carries the full name of its variant class, such as `StandardTokenizer(...)` in place of
+`Standard(...)` and `LowercaseTokenFilter(...)` in place of `Lowercase(...)`. In the index settings,
+`.Tokenizers(t => t.Standard("t1"))` becomes `.Tokenizers(t => t.StandardTokenizer("t1"))`. The factories
+`TokenizerFactory`, `TokenFilterFactory` and `CharFilterFactory` build a name with `Name(...)` or a definition with
+`Definition(...)`, and the variant methods move to `TokenizerDefinitionFactory`, `TokenFilterDefinitionFactory` and
+`CharFilterDefinitionFactory`: `.Tokenizer(t => t.Standard())` becomes
+`.Tokenizer(t => t.Definition(d => d.StandardTokenizer()))`, and `.Filter(f => f.Lowercase())` becomes
+`.Filter(f => f.Definition(d => d.LowercaseTokenFilter()))`.
+
+The properties change their types:
+
+| Type | Property | Earlier type | New type |
+|---|---|---|---|
+| `AnalyzeIndexRequest`, `CategorizationAnalyzerDefinition` | `Tokenizer` | `ITokenizer?` | `Tokenizer?` |
+| `AnalyzeIndexRequest`, `CategorizationAnalyzerDefinition` | `Filter` | `ICollection<ITokenFilter>?` | `ICollection<TokenFilter>?` |
+| `AnalyzeIndexRequest`, `CategorizationAnalyzerDefinition` | `CharFilter` | `ICollection<ICharFilter>?` | `ICollection<CharFilter>?` |
+| `CustomCategorizeTextAnalyzer` | `Tokenizer` | `string?` | `Tokenizer?` |
+| `CustomCategorizeTextAnalyzer` | `Filter` | `ICollection<string>?` | `ICollection<TokenFilter>?` |
+| `CustomCategorizeTextAnalyzer` | `CharFilter` | `ICollection<string>?` | `ICollection<CharFilter>?` |
+| `IndexSettingsAnalysis` | `Tokenizers` | `Tokenizers?` | `TokenizerDefinitions?` |
+| `IndexSettingsAnalysis` | `TokenFilters` | `TokenFilters?` | `TokenFilterDefinitions?` |
+| `IndexSettingsAnalysis` | `CharFilters` | `CharFilters?` | `CharFilterDefinitions?` |
+
+The descriptors of the first three types take `Tokenizer?` or `Func<TokenizerFactory, Tokenizer>` for the tokenizer,
+and a collection, `params TokenFilter[]` or `params Func<TokenFilterFactory, TokenFilter>[]` for the token filters, and
+the same for the char filters. The descriptor of `IndexSettingsAnalysis` keeps its method names and takes the renamed
+dictionary types and descriptors.
+
+A string, a variant class and a collection expression of both assign to these properties without a change, as in
+`Tokenizer = "standard"`, `Tokenizer = new StandardTokenizer()` or `Filter = ["lowercase", new StopTokenFilter()]`.
+These forms need a change:
+
+- A read of a property as an interface or a string, as in `ITokenizer t = request.Tokenizer`. A `Tokenizer` holds a
+  name in `Value1` or a definition in `Value2`, and its `Tag` is `UnionTag.T1` for a name and `UnionTag.T2` for a
+  definition.
+- An assignment of a `List<ITokenFilter>` or a `string[]` variable. Convert each item, as in
+  `names.Select(x => new TokenFilter(x)).ToList()`.
+- An assignment of a value that has no implicit conversion: a value whose static type is a definition interface, a
+  plugin carrier such as `UnknownTokenFilterDefinition`, and a class of your own that you register for a plugin
+  variant. Pass such a value to the constructor, as in `Filter = [new TokenFilter(value)]`.
+- The registration of a plugin variant: `settings.Variants.Register<ITokenFilter, T>(...)` becomes
+  `Register<ITokenFilterDefinition, T>(...)`, and the class `T` implements `ITokenFilterDefinition`.
+
+Some calls on the collections of these properties compile and behave differently. `Contains`, `Remove` and `IndexOf`
+with a string or a variant class find no entry, because the argument converts to a new `TokenFilter` or `CharFilter`,
+which compares by reference. `analyzer.Filter.Remove("lowercase")` returns `false` and leaves the entry. Find the entry
+through `Tag` and `Value1` for a name or `Value2` for a definition, then pass the entry you found:
+
+```csharp
+var lowercase = analyzer.Filter.First(x => x.Tag == UnionTag.T1 && x.Value1 == "lowercase");
+analyzer.Filter.Remove(lowercase);
+```
+
+`OfType<StopTokenFilter>()` and the like on these collections find nothing, because each entry is a `TokenFilter`.
+`analyzer.Filter.Select(x => x.Value2).OfType<StopTokenFilter>()` finds the definitions.
+
+A compiler before C# 13 does not order overloads by priority. With such a compiler, the calls `Filter()`,
+`CharFilter()` and `Tokenizer(null)` of `CustomCategorizeTextAnalyzerDescriptor` report CS0121, because each property
+has a setter for a value and a setter for a factory. `Filter(Array.Empty<TokenFilter>())`,
+`CharFilter(Array.Empty<CharFilter>())` and `Tokenizer((Tokenizer?)null)` compile.
+
+Code compiled against an earlier version of the client that uses a renamed type or member, or a property or setter of
+these types, fails with a `TypeLoadException` or a `MissingMethodException` until it is recompiled.
+
+#### 6. A `null` converted into a named union leaves the field out [6-named-union-null]
+
+**Impact**: Low.
+
+A property typed as a named union, such as `ByteSize`, `Fuzziness`, `GeoLocation`, `MinimumShouldMatch` or
+`BucketsPath`, takes a value of one of its types through an implicit conversion. A `null` of such a type, such as a
+`string` variable that is `null`, now converts to `null`, so the property stays unset and the request leaves the field
+out. Earlier versions of the client sent the JSON `null`. An index settings update resets a setting whose value is the
+JSON `null` to its default, so code that reset a setting this way, such as `Translog.FlushThresholdSize = size` with a
+`null` `size`, now leaves the setting as it is. Construct the union to send the `null`:
+`FlushThresholdSize = new ByteSize((string)null!)`. In a project with nullable annotations the conversions take a
+nullable value: assigning a `string?` to a nullable property no longer gets the warning CS8604, and assigning the
+result to a variable that is not nullable gets CS8600.
+
+#### 7. `IndexSettings.AutoExpandReplicas` is a `ValueOrNull<string>?` [7-auto-expand-replicas]
+
+**Impact**: Low.
+
+The property `IndexSettings.AutoExpandReplicas` is a `ValueOrNull<string>?`, which tells the JSON `null`
+(`ValueOrNull.Null`) apart from an unset property. A settings update that sends `ValueOrNull.Null` resets the setting to
+its default. A JSON `null` for the field reads as `ValueOrNull.Null`, where it read as an unset property. An assignment
+of a `string`, of a `string?` variable and of `null` compiles without a change and means what it meant. So do a read
+into a `string?`, `==` and `!=` with a `string`, a test for `null` and a string interpolation.
+
+These uses change:
+
+- A member access through the property fails with CS1061, as in `settings.AutoExpandReplicas?.Length`. Convert to
+  `string?` first, or read `.Value`.
+- A pattern on the property fails: `is string s` with CS8121 and `is "0-1"` with CS9135.
+- A conditional expression between the property and a `string` fails with CS0172 where it has no target type.
+- `Equals` with a `string` compiles and gives `false`, where it gave `true`. Compare with `==`.
+- A boxed value is the wrapper, so after `object o = settings.AutoExpandReplicas`, `o is string` is `false`.
+- The operator `??` with a `string` on its right side gives a `ValueOrNull<string>`, so a `var` declaration takes the
+  type of the wrapper.
+
+`IndexSettingsDescriptor` and `IndexSettingsDescriptor<TDocument>` keep `AutoExpandReplicas(string?)` and gain
+`AutoExpandReplicas(ValueOrNull<string>?)`. With `LangVersion` 12 or lower, `.AutoExpandReplicas(null)` and
+`.AutoExpandReplicas(default)` fail with CS0121, because the compiler ignores the overload priority of the new setter. A
+`string` variable that is `null` compiles. Code compiled against an earlier version of the client fails with a
+`MissingMethodException` at a read or a write of the property until it is recompiled.
+
+#### 8. `GrantApiKey.RoleDescriptors` is one map of role descriptors [8-grant-api-key-role-descriptors]
+
+**Impact**: Low.
+
+`GrantApiKey.RoleDescriptors` is an `IDictionary<string, RoleDescriptor>?`, where it was a list of such maps.
+Elasticsearch accepts one object keyed by the role name and rejects an array with status 400, so a request that set the
+list failed before. Code that assigns a list of maps no longer compiles. In `GrantApiKeyDescriptor` and
+`GrantApiKeyDescriptor<TDocument>`, the setter `RoleDescriptors(...)` takes one map or one action that builds it, and
+the `params` setters of maps and of actions are gone. `AddRoleDescriptor(...)` adds one entry. Code compiled against an
+earlier version of the client fails with a `MissingMethodException` at a read or a write of the property until it is
+recompiled.
+
+#### 9. The search failures of the by-query responses are `PaginatedSearchFailure` [9-paginated-search-failure]
+
+**Impact**: Low.
+
+`Failures` of `DeleteByQueryResponse`, `ReindexResponse`, `UpdateByQueryResponse` and `ReindexTaskResult` is an
+`IReadOnlyCollection<Union<BulkIndexByScrollFailure, PaginatedSearchFailure>>?`, where its second arm was
+`ShardFailure`. Elasticsearch writes the `status` of these search failures as a number, which `ShardFailure.Status`, a
+`string?`, could not read, so the client threw on each such response that held a search failure.
+`PaginatedSearchFailure` has the required members `Reason` and `Status`, an `int`, and the optional members `Index`,
+`Node` and `Shard`. It has no `Primary`.
+
+Code that reads the second arm as a `ShardFailure` no longer compiles. Code compiled against an earlier version of the
+client fails with a `MissingMethodException` at a read of `Failures` until it is recompiled.
+
+#### 10. The lifecycle retention properties are strings [10-lifecycle-retention-strings]
+
+**Impact**: Low.
+
+The retention properties of the data stream lifecycle and of the failure store lifecycle are a `string?`, where they
+were a `Duration?`: `DataRetention`, `EffectiveRetention` and `FrozenAfter` of `DataStreamLifecycle` and
+`DataStreamLifecycleWithRollover`, `DataRetention` of `FailureStoreLifecycle`, `FailureStoreLifecycleTemplate` and
+`PutDataLifecycleRequest`, and `DefaultRetention` and `MaxRetention` of `GlobalRetention`. Elasticsearch reads and
+writes each of these fields as a duration text such as `7d` and rejects a number. The setters of the descriptors take a
+`string?` too.
+
+An assignment of a text such as `"7d"` compiles without a change. An assignment of a `TimeSpan`, of a number of
+milliseconds or of a `Duration` no longer compiles, and neither does a read into a `Duration`. Pass a duration text, and
+assign a text that you read to a `Duration` to get its `TimeSpan` with `ToTimeSpan()`. Code compiled against an earlier
+version of the client fails with a `MissingMethodException` at a read or a write of these properties until it is
+recompiled.
+
+#### 11. Removed `MustExist` from the add and remove index alias actions [11-alias-must-exist]
+
+**Impact**: Low.
+
+`AddAction` and `RemoveIndexAction` of the alias update request lose the property `MustExist`, and
+`AddActionDescriptor`, `AddActionDescriptor<TDocument>` and `RemoveIndexActionDescriptor` lose the setter
+`MustExist(bool?)`. Elasticsearch rejects `must_exist` on these actions with the error `[must_exist] is unsupported for
+[...]`, so a request that set it failed. `RemoveAction` keeps `MustExist`. Remove the assignment or the call. Code
+compiled against an earlier version of the client fails with a `MissingMethodException` at a read or a write of the
+property until it is recompiled.
+
+#### 12. The data recovery APIs name a recovery point a backup [12-data-recovery-backups]
+
+**Impact**: Low.
+
+The data recovery APIs of Elasticsearch Serverless identify the state to recover from as a backup:
+
+- `GetRecoveryPoints` and `GetRecoveryPointsAsync` of the data recovery namespace become `GetBackups` and
+  `GetBackupsAsync` on the path `_data_recovery/backups`, with the types `GetBackupsRequest`,
+  `GetBackupsRequestDescriptor`, `GetBackupsRequestParameters` and `GetBackupsResponse`. The response lists `Backups`,
+  where it listed `RecoveryPoints`.
+- `GetRecoverySources` takes the id of a backup, on the path `_data_recovery/backups/{backup_id}/sources`. Its query
+  parameter `Expression` becomes `SourcePatterns`, and `RecoveryPointEndTime` is gone.
+- `GetRecoverySourcesResponse` and `StartRecoveryResponse` hold a `Backup`, where they held a `RecoveryPoint`.
+- The type `Point` becomes `Backup` and gains the required member `Id`.
+- `Recovery` and `GetRecoveryResponse` hold a `BackupId`, where they held a `RecoveryPoint`.
+- `StartRecoveryRequest` takes a `BackupId` in place of `RecoveryPointEndTime`.
+
+Code compiled against an earlier version of the client fails with a `TypeLoadException` or a `MissingMethodException`
+at a use of a renamed type or member until it is recompiled.
 
 ## 9.6.0 [elasticsearch-net-client-960-breaking-changes]
 

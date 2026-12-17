@@ -119,9 +119,9 @@ public readonly partial struct NodesUsageRequestDescriptor
 	}
 
 	/// <include file="NodesUsageRequest.g.xml" path="doc/member[@key='nodes.usage.Request#metric']/*"/>
-	public Elastic.Clients.Elasticsearch.Nodes.NodesUsageRequestDescriptor Metric(params Elastic.Clients.Elasticsearch.Nodes.NodesUsageMetric[] values)
+	public Elastic.Clients.Elasticsearch.Nodes.NodesUsageRequestDescriptor Metric(params Elastic.Clients.Elasticsearch.Nodes.NodesUsageMetric[]? values)
 	{
-		Instance.Metric = [.. values];
+		Instance.Metric = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -187,6 +187,7 @@ public readonly partial struct NodesUsageRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Nodes.NodesUsageRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

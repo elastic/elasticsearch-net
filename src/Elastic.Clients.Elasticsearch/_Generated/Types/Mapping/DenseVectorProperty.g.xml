@@ -30,10 +30,28 @@ be derived from the similarity, in a way that ensures scores are positive and th
 to a higher ranking.
 </para>
 <para>
-Defaults to <c>l2_norm</c> when <c>element_type</c> is <c>bit</c> otherwise defaults to <c>cosine</c>.
+Defaults to:
 </para>
+<list type="bullet">
+<item>
 <para>
-<c>bit</c> vectors only support <c>l2_norm</c> as their similarity metric.
+<c>l2_norm</c> when <c>element_type</c> is <c>bit</c>.
+</para>
+</item>
+<item>
+<para>
+<c>dot_product</c> when <c>element_type</c> is <c>byte</c> and the index type is <c>bbq_disk</c>.
+</para>
+</item>
+<item>
+<para>
+<c>cosine</c> otherwise.
+</para>
+</item>
+</list>
+<para>
+<c>bit</c> vectors only support <c>l2_norm</c> as their similarity metric. <c>byte</c> vectors with the <c>bbq_disk</c> index type
+do not support <c>cosine</c>.
 </para>
 <para>
 This parameter can only be specified when <c>index</c> is <c>true</c>.

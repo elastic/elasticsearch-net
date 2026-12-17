@@ -130,9 +130,9 @@ public readonly partial struct ShardStoresRequestDescriptor
 	}
 
 	/// <include file="ShardStoresRequest.g.xml" path="doc/member[@key='indices.shard_stores.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.ShardStoresRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.ShardStoresRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -151,9 +151,9 @@ public readonly partial struct ShardStoresRequestDescriptor
 	}
 
 	/// <include file="ShardStoresRequest.g.xml" path="doc/member[@key='indices.shard_stores.Request#status']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.ShardStoresRequestDescriptor Status(params Elastic.Clients.Elasticsearch.IndexManagement.ShardStoreStatus[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.ShardStoresRequestDescriptor Status(params Elastic.Clients.Elasticsearch.IndexManagement.ShardStoreStatus[]? values)
 	{
-		Instance.Status = [.. values];
+		Instance.Status = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -205,6 +205,7 @@ public readonly partial struct ShardStoresRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.ShardStoresRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -265,9 +266,9 @@ public readonly partial struct ShardStoresRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ShardStoresRequest.g.xml" path="doc/member[@key='indices.shard_stores.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.ShardStoresRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.ShardStoresRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -286,9 +287,9 @@ public readonly partial struct ShardStoresRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ShardStoresRequest.g.xml" path="doc/member[@key='indices.shard_stores.Request#status']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.ShardStoresRequestDescriptor<TDocument> Status(params Elastic.Clients.Elasticsearch.IndexManagement.ShardStoreStatus[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.ShardStoresRequestDescriptor<TDocument> Status(params Elastic.Clients.Elasticsearch.IndexManagement.ShardStoreStatus[]? values)
 	{
-		Instance.Status = [.. values];
+		Instance.Status = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -340,6 +341,7 @@ public readonly partial struct ShardStoresRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.ShardStoresRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

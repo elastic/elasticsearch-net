@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.NGramTokenizer']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.NGramTokenizerConverter))]
-public sealed partial class NGramTokenizer : Elastic.Clients.Elasticsearch.Analysis.ITokenizer
+public sealed partial class NGramTokenizer : Elastic.Clients.Elasticsearch.Analysis.ITokenizerDefinition
 {
 	public NGramTokenizer()
 	{
@@ -91,9 +91,9 @@ public readonly partial struct NGramTokenizerDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.NGramTokenizerDescriptor TokenChars(params Elastic.Clients.Elasticsearch.Analysis.TokenChar[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.NGramTokenizerDescriptor TokenChars(params Elastic.Clients.Elasticsearch.Analysis.TokenChar[]? values)
 	{
-		Instance.TokenChars = [.. values];
+		Instance.TokenChars = values is null ? null : [.. values];
 		return this;
 	}
 

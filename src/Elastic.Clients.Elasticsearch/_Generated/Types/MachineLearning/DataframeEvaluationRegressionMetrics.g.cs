@@ -71,6 +71,7 @@ public readonly partial struct DataframeEvaluationRegressionMetricsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationRegressionMetrics(Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationRegressionMetricsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="DataframeEvaluationRegressionMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationRegressionMetrics#huber']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationRegressionMetricsDescriptor Huber(Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationRegressionMetricsHuber? value)
 	{
 		Instance.Huber = value;
@@ -92,6 +93,7 @@ public readonly partial struct DataframeEvaluationRegressionMetricsDescriptor
 	}
 
 	/// <include file="DataframeEvaluationRegressionMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationRegressionMetrics#mse']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationRegressionMetricsDescriptor Mse(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Mse = value;
@@ -120,6 +122,7 @@ public readonly partial struct DataframeEvaluationRegressionMetricsDescriptor
 	}
 
 	/// <include file="DataframeEvaluationRegressionMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationRegressionMetrics#msle']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationRegressionMetricsDescriptor Msle(Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationRegressionMetricsMsle? value)
 	{
 		Instance.Msle = value;
@@ -141,6 +144,7 @@ public readonly partial struct DataframeEvaluationRegressionMetricsDescriptor
 	}
 
 	/// <include file="DataframeEvaluationRegressionMetrics.g.xml" path="doc/member[@key='ml._types.DataframeEvaluationRegressionMetrics#r_squared']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.DataframeEvaluationRegressionMetricsDescriptor RSquared(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.RSquared = value;

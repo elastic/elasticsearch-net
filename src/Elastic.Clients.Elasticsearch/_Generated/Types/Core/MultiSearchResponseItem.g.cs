@@ -35,6 +35,8 @@ public sealed partial class MultiSearchResponseItem<TDocument> : Elastic.Clients
 	{
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchResponseItem<TDocument>(Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchItem<TDocument> value) => new Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchResponseItem<TDocument>(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchResponseItem<TDocument>(Elastic.Clients.Elasticsearch.ErrorResponseBase value) => new Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchResponseItem<TDocument>(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchResponseItem<TDocument>?(Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchItem<TDocument>? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchResponseItem<TDocument>(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchResponseItem<TDocument>?(Elastic.Clients.Elasticsearch.ErrorResponseBase? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchResponseItem<TDocument>(value);
 }

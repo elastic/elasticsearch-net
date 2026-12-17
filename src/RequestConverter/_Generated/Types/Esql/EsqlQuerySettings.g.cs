@@ -44,6 +44,11 @@ public partial class EsqlQuerySettings : RequestConverter.ICodeFormattable
 				writer.WriteFluentCall("Exemplars", (w) => { if (Exemplars.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1) { w.WriteValue(Exemplars.Value1); } else { Exemplars.Value2.FormatCode(w); } });
 			}
 
+			if (ParamAnyValue is not null)
+			{
+				writer.WriteFluentCall("ParamAnyValue", (w) => { w.WriteString(ParamAnyValue); });
+			}
+
 			if (ProjectRouting is not null)
 			{
 				writer.WriteFluentCall("ProjectRouting", (w) => { w.WriteString(ProjectRouting); });
@@ -102,6 +107,12 @@ public partial class EsqlQuerySettings : RequestConverter.ICodeFormattable
 				{
 					Exemplars.Value2.FormatCode(writer);
 				}
+			}
+
+			if (ParamAnyValue is not null)
+			{
+				initializer.Property("ParamAnyValue");
+				writer.WriteString(ParamAnyValue);
 			}
 
 			if (ProjectRouting is not null)

@@ -72,6 +72,7 @@ public readonly partial struct AnalysisLimitsDescriptor
 	}
 
 	/// <include file="AnalysisLimits.g.xml" path="doc/member[@key='ml._types.AnalysisLimits#model_memory_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.AnalysisLimitsDescriptor ModelMemoryLimit(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.ModelMemoryLimit = value;

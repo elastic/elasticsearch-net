@@ -23,130 +23,30 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Analysis;
 
-public partial interface ITokenizer : RequestConverter.ICodeFormattable
+public partial class Tokenizer : RequestConverter.ICodeFormattable
 {
-	void RequestConverter.ICodeFormattable.FormatCode(RequestConverter.CodeWriter writer)
+	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		if (this is Elastic.Clients.Elasticsearch.Analysis.CharGroupTokenizer c1)
+		if (Tag == Elastic.Clients.Elasticsearch.UnionTag.T1)
 		{
-			c1.FormatCode(writer);
+			writer.WriteString(Value1);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.ClassicTokenizer c2)
+		if (Tag == Elastic.Clients.Elasticsearch.UnionTag.T2)
 		{
-			c2.FormatCode(writer);
+			if (Value2 is Elastic.Clients.Elasticsearch.Analysis.CharGroupTokenizer or Elastic.Clients.Elasticsearch.Analysis.ClassicTokenizer or Elastic.Clients.Elasticsearch.Analysis.EdgeNGramTokenizer or Elastic.Clients.Elasticsearch.Analysis.IcuTokenizer or Elastic.Clients.Elasticsearch.Analysis.KeywordTokenizer or Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizer or Elastic.Clients.Elasticsearch.Analysis.LetterTokenizer or Elastic.Clients.Elasticsearch.Analysis.LowercaseTokenizer or Elastic.Clients.Elasticsearch.Analysis.NGramTokenizer or Elastic.Clients.Elasticsearch.Analysis.NoriTokenizer or Elastic.Clients.Elasticsearch.Analysis.PathHierarchyTokenizer or Elastic.Clients.Elasticsearch.Analysis.PatternTokenizer or Elastic.Clients.Elasticsearch.Analysis.SimplePatternTokenizer or Elastic.Clients.Elasticsearch.Analysis.SimplePatternSplitTokenizer or Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizer or Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizer or Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer or Elastic.Clients.Elasticsearch.Analysis.ThaiTokenizer or Elastic.Clients.Elasticsearch.Analysis.UaxEmailUrlTokenizer or Elastic.Clients.Elasticsearch.Analysis.WhitespaceTokenizer)
+			{
+				Value2.FormatCode(writer);
+				return;
+			}
+
+			writer.Write("new ");
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.Tokenizer");
+			writer.Write("(");
+			Value2.FormatCode(writer);
+			writer.Write(")");
 			return;
 		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.EdgeNGramTokenizer c3)
-		{
-			c3.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.IcuTokenizer c4)
-		{
-			c4.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.KeywordTokenizer c5)
-		{
-			c5.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizer c6)
-		{
-			c6.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.LetterTokenizer c7)
-		{
-			c7.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.LowercaseTokenizer c8)
-		{
-			c8.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.NGramTokenizer c9)
-		{
-			c9.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.NoriTokenizer c10)
-		{
-			c10.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.PathHierarchyTokenizer c11)
-		{
-			c11.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.PatternTokenizer c12)
-		{
-			c12.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SimplePatternTokenizer c13)
-		{
-			c13.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SimplePatternSplitTokenizer c14)
-		{
-			c14.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizer c15)
-		{
-			c15.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizer c16)
-		{
-			c16.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer c17)
-		{
-			c17.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.ThaiTokenizer c18)
-		{
-			c18.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.UaxEmailUrlTokenizer c19)
-		{
-			c19.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.WhitespaceTokenizer c20)
-		{
-			c20.FormatCode(writer);
-			return;
-		}
-
-		throw new System.InvalidOperationException("Unhandled variant type '" + (this?.GetType().FullName ?? "null") + "'.");
 	}
 }

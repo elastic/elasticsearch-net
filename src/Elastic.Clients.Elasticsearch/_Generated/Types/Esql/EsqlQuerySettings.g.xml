@@ -21,6 +21,13 @@ Currently, only <c>_meta.bucket</c> is added for columns corresponding to the <c
 When enabled, a <c>TS ... | STATS</c> or <c>PROMQL</c> query is not executed. Instead, exemplars considered relevant to the query are returned.
 It can be a boolean that toggles exemplars with default settings, or a map that enables them with custom settings.
 </para></summary></member>
+  <member key="esql._types.EsqlQuerySettings#param_any_value"><summary><para>
+The value of a query parameter that stands for "Any", so that a condition that uses it matches everything.
+It must not be empty.
+</para>
+<para>
+Refer to the linked documentation for details on where it is applicable.
+</para></summary></member>
   <member key="esql._types.EsqlQuerySettings#project_routing"><summary><para>
 Limits the scope of a cross-project search (CPS) to specific projects before query execution, based on a Lucene query expression evaluated against project tags.
 Excluded projects are not queried, which can reduce cost and latency.

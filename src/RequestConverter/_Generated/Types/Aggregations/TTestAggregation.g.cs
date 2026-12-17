@@ -31,12 +31,12 @@ public partial class TTestAggregation : RequestConverter.ICodeFormattable
 		{
 			if (A is not null)
 			{
-				writer.WriteFluentDescriptorCall("A", (w) => { A.FormatCode(w); }, (w) => { A.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("A", (w) => { A.FormatCode(w); }, true);
 			}
 
 			if (B is not null)
 			{
-				writer.WriteFluentDescriptorCall("B", (w) => { B.FormatCode(w); }, (w) => { B.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("B", (w) => { B.FormatCode(w); }, true);
 			}
 
 			if (Type is not null)

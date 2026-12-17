@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.CommonGramsTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.CommonGramsTokenFilterConverter))]
-public sealed partial class CommonGramsTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class CommonGramsTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public CommonGramsTokenFilter()
 	{
@@ -82,9 +82,9 @@ public readonly partial struct CommonGramsTokenFilterDescriptor
 	}
 
 	/// <include file="CommonGramsTokenFilter.g.xml" path="doc/member[@key='_types.analysis.CommonGramsTokenFilter#common_words']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.CommonGramsTokenFilterDescriptor CommonWords(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.CommonGramsTokenFilterDescriptor CommonWords(params string[]? values)
 	{
-		Instance.CommonWords = [.. values];
+		Instance.CommonWords = values is null ? null : [.. values];
 		return this;
 	}
 

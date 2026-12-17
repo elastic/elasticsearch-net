@@ -60,9 +60,9 @@ internal static class ApiUrlLookup
 	internal static ApiUrls DanglingIndicesDeleteDanglingIndex = new ApiUrls(new[] { "_dangling/{index_uuid}" });
 	internal static ApiUrls DanglingIndicesImportDanglingIndex = new ApiUrls(new[] { "_dangling/{index_uuid}" });
 	internal static ApiUrls DanglingIndicesListDanglingIndices = new ApiUrls(new[] { "_dangling" });
+	internal static ApiUrls DataRecoveryGetBackups = new ApiUrls(new[] { "_data_recovery/backups" });
 	internal static ApiUrls DataRecoveryGetRecovery = new ApiUrls(new[] { "_data_recovery/recoveries/{recovery_id}" });
-	internal static ApiUrls DataRecoveryGetRecoveryPoints = new ApiUrls(new[] { "_data_recovery/points" });
-	internal static ApiUrls DataRecoveryGetRecoverySources = new ApiUrls(new[] { "_data_recovery/sources" });
+	internal static ApiUrls DataRecoveryGetRecoverySources = new ApiUrls(new[] { "_data_recovery/backups/{backup_id}/sources" });
 	internal static ApiUrls DataRecoveryGetRpoSeries = new ApiUrls(new[] { "_data_recovery/rpo" });
 	internal static ApiUrls DataRecoveryListRecoveries = new ApiUrls(new[] { "_data_recovery/recoveries" });
 	internal static ApiUrls DataRecoveryStartRecovery = new ApiUrls(new[] { "_data_recovery/recoveries" });

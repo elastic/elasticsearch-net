@@ -122,9 +122,9 @@ public readonly partial struct ListRequestDescriptor
 	}
 
 	/// <include file="ListRequest.g.xml" path="doc/member[@key='tasks.list.Request#actions']/*"/>
-	public Elastic.Clients.Elasticsearch.Tasks.ListRequestDescriptor Actions(params string[] values)
+	public Elastic.Clients.Elasticsearch.Tasks.ListRequestDescriptor Actions(params string[]? values)
 	{
-		Instance.Actions = [.. values];
+		Instance.Actions = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -218,6 +218,7 @@ public readonly partial struct ListRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Tasks.ListRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

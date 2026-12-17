@@ -103,6 +103,7 @@ public readonly partial struct FieldSortDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.FieldSortDescriptor<TDocument> Nested(Elastic.Clients.Elasticsearch.NestedSortValue? value)
 	{
 		Instance.Nested = value;
@@ -192,6 +193,7 @@ public readonly partial struct FieldSortDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.FieldSortDescriptor Nested(Elastic.Clients.Elasticsearch.NestedSortValue? value)
 	{
 		Instance.Nested = value;

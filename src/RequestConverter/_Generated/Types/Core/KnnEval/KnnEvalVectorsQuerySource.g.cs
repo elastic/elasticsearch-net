@@ -30,7 +30,7 @@ public partial class KnnEvalVectorsQuerySource : RequestConverter.ICodeFormattab
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
 			{
-				writer.WriteFluentDescriptorParams("Vectors", Vectors, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Core.KnnEval.KnnEvalQueryVector>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Vectors", Vectors, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Core.KnnEval.KnnEvalQueryVector>"); w.Write("()"); });
 			}
 		}
 		else

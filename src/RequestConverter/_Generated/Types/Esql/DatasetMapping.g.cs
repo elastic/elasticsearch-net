@@ -36,12 +36,12 @@ public partial class DatasetMapping : RequestConverter.ICodeFormattable
 
 			if (Id is not null)
 			{
-				writer.WriteFluentDescriptorCall("Id", (w) => { Id.FormatCode(w); }, (w) => { Id.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Id", (w) => { Id.FormatCode(w); }, true);
 			}
 
 			if (Properties is not null)
 			{
-				writer.WriteFluentDescriptorCall("Properties", (w) => { w.WriteFluentDictionaryAdds("Add", Properties, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+				writer.WriteFluentDescriptorCall("Properties", (w) => { w.WriteFluentDictionaryAdds("Add", Properties, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 			}
 		}
 		else
@@ -69,7 +69,7 @@ public partial class DatasetMapping : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Esql.DatasetFieldMapping");
 				writer.Write(">()");
-				writer.WriteBlockList(Properties, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(Properties, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			initializer.Dispose();

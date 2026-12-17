@@ -68,6 +68,7 @@ public readonly partial struct DateRangeExpressionDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.DateRangeExpression(Elastic.Clients.Elasticsearch.Aggregations.DateRangeExpressionDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="DateRangeExpression.g.xml" path="doc/member[@key='_types.aggregations.DateRangeExpression#from']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateRangeExpressionDescriptor From(Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath? value)
 	{
 		Instance.From = value;
@@ -89,6 +90,7 @@ public readonly partial struct DateRangeExpressionDescriptor
 	}
 
 	/// <include file="DateRangeExpression.g.xml" path="doc/member[@key='_types.aggregations.DateRangeExpression#to']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.DateRangeExpressionDescriptor To(Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath? value)
 	{
 		Instance.To = value;

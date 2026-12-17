@@ -159,6 +159,7 @@ public readonly partial struct PutDatasetRequestDescriptor
 	}
 
 	/// <include file="PutDatasetRequest.g.xml" path="doc/member[@key='esql.put_dataset.Request#mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Esql.PutDatasetRequestDescriptor Mappings(Elastic.Clients.Elasticsearch.Esql.DatasetMapping? value)
 	{
 		Instance.Mappings = value;
@@ -187,6 +188,7 @@ public readonly partial struct PutDatasetRequestDescriptor
 	}
 
 	/// <include file="PutDatasetRequest.g.xml" path="doc/member[@key='esql.put_dataset.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Esql.PutDatasetRequestDescriptor Settings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Settings = value;
@@ -257,6 +259,7 @@ public readonly partial struct PutDatasetRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Esql.PutDatasetRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -27,14 +27,12 @@ public sealed partial class RemoveIndexActionConverter : System.Text.Json.Serial
 {
 	private static readonly System.Text.Json.JsonEncodedText PropIndex = System.Text.Json.JsonEncodedText.Encode("index"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropIndices = System.Text.Json.JsonEncodedText.Encode("indices"u8);
-	private static readonly System.Text.Json.JsonEncodedText PropMustExist = System.Text.Json.JsonEncodedText.Encode("must_exist"u8);
 
 	public override Elastic.Clients.Elasticsearch.IndexManagement.RemoveIndexAction Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexName?> propIndex = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Indices?> propIndices = default;
-		LocalJsonValue<bool?> propMustExist = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
 			if (propIndex.TryReadProperty(ref reader, options, PropIndex, null))
@@ -43,11 +41,6 @@ public sealed partial class RemoveIndexActionConverter : System.Text.Json.Serial
 			}
 
 			if (propIndices.TryReadProperty(ref reader, options, PropIndices, null))
-			{
-				continue;
-			}
-
-			if (propMustExist.TryReadProperty(ref reader, options, PropMustExist, static bool? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<bool>(o)))
 			{
 				continue;
 			}
@@ -65,8 +58,7 @@ public sealed partial class RemoveIndexActionConverter : System.Text.Json.Serial
 		return new Elastic.Clients.Elasticsearch.IndexManagement.RemoveIndexAction(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance)
 		{
 			Index = propIndex.Value,
-			Indices = propIndices.Value,
-			MustExist = propMustExist.Value
+			Indices = propIndices.Value
 		};
 	}
 
@@ -75,7 +67,6 @@ public sealed partial class RemoveIndexActionConverter : System.Text.Json.Serial
 		writer.WriteStartObject();
 		writer.WriteProperty(options, PropIndex, value.Index, null, null);
 		writer.WriteProperty(options, PropIndices, value.Indices, null, null);
-		writer.WriteProperty(options, PropMustExist, value.MustExist, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteEndObject();
 	}
 }

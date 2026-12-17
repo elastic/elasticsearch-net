@@ -130,9 +130,9 @@ public readonly partial struct GetServiceAccountsRequestDescriptor
 	}
 
 	/// <include file="GetServiceAccountsRequest.g.xml" path="doc/member[@key='security.get_service_accounts.Request#type']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.GetServiceAccountsRequestDescriptor Type(params Elastic.Clients.Elasticsearch.Security.ServiceAccountType[] values)
+	public Elastic.Clients.Elasticsearch.Security.GetServiceAccountsRequestDescriptor Type(params Elastic.Clients.Elasticsearch.Security.ServiceAccountType[]? values)
 	{
-		Instance.Type = [.. values];
+		Instance.Type = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -191,6 +191,7 @@ public readonly partial struct GetServiceAccountsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.GetServiceAccountsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

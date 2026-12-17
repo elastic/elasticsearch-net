@@ -85,6 +85,7 @@ public readonly partial struct BoolQueryDescriptor<TDocument>
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor<TDocument> Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -92,9 +93,10 @@ public readonly partial struct BoolQueryDescriptor<TDocument>
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor<TDocument> Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -119,6 +121,7 @@ public readonly partial struct BoolQueryDescriptor<TDocument>
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#must']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor<TDocument> Must(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Must = value;
@@ -126,9 +129,10 @@ public readonly partial struct BoolQueryDescriptor<TDocument>
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#must']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor<TDocument> Must(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor<TDocument> Must(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Must = [.. values];
+		Instance.Must = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -146,6 +150,7 @@ public readonly partial struct BoolQueryDescriptor<TDocument>
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#must_not']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor<TDocument> MustNot(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.MustNot = value;
@@ -153,9 +158,10 @@ public readonly partial struct BoolQueryDescriptor<TDocument>
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#must_not']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor<TDocument> MustNot(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor<TDocument> MustNot(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.MustNot = [.. values];
+		Instance.MustNot = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -179,6 +185,7 @@ public readonly partial struct BoolQueryDescriptor<TDocument>
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#should']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor<TDocument> Should(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Should = value;
@@ -186,9 +193,10 @@ public readonly partial struct BoolQueryDescriptor<TDocument>
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#should']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor<TDocument> Should(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor<TDocument> Should(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Should = [.. values];
+		Instance.Should = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -247,6 +255,7 @@ public readonly partial struct BoolQueryDescriptor
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filter = value;
@@ -254,9 +263,10 @@ public readonly partial struct BoolQueryDescriptor
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#filter']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor Filter(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -294,6 +304,7 @@ public readonly partial struct BoolQueryDescriptor
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#must']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor Must(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Must = value;
@@ -301,9 +312,10 @@ public readonly partial struct BoolQueryDescriptor
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#must']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor Must(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor Must(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Must = [.. values];
+		Instance.Must = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -334,6 +346,7 @@ public readonly partial struct BoolQueryDescriptor
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#must_not']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor MustNot(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.MustNot = value;
@@ -341,9 +354,10 @@ public readonly partial struct BoolQueryDescriptor
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#must_not']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor MustNot(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor MustNot(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.MustNot = [.. values];
+		Instance.MustNot = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -380,6 +394,7 @@ public readonly partial struct BoolQueryDescriptor
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#should']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor Should(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Should = value;
@@ -387,9 +402,10 @@ public readonly partial struct BoolQueryDescriptor
 	}
 
 	/// <include file="BoolQuery.g.xml" path="doc/member[@key='_types.query_dsl.BoolQuery#should']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor Should(params Elastic.Clients.Elasticsearch.QueryDsl.Query[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.BoolQueryDescriptor Should(params Elastic.Clients.Elasticsearch.QueryDsl.Query[]? values)
 	{
-		Instance.Should = [.. values];
+		Instance.Should = values is null ? null : [.. values];
 		return this;
 	}
 

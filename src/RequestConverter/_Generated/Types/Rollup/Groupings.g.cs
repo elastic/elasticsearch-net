@@ -30,17 +30,17 @@ public partial class Groupings : RequestConverter.ICodeFormattable
 		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
 			{
-				writer.WriteFluentDescriptorCall("DateHistogram", (w) => { DateHistogram.FormatCode(w); }, (w) => { DateHistogram.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("DateHistogram", (w) => { DateHistogram.FormatCode(w); }, true);
 			}
 
 			if (Histogram is not null)
 			{
-				writer.WriteFluentDescriptorCall("Histogram", (w) => { Histogram.FormatCode(w); }, (w) => { Histogram.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Histogram", (w) => { Histogram.FormatCode(w); }, true);
 			}
 
 			if (Terms is not null)
 			{
-				writer.WriteFluentDescriptorCall("Terms", (w) => { Terms.FormatCode(w); }, (w) => { Terms.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Terms", (w) => { Terms.FormatCode(w); }, true);
 			}
 		}
 		else

@@ -31,12 +31,12 @@ public partial class TypeMapping : RequestConverter.ICodeFormattable
 		{
 			if (AllField is not null)
 			{
-				writer.WriteFluentDescriptorCall("AllField", (w) => { AllField.FormatCode(w); }, (w) => { AllField.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("AllField", (w) => { AllField.FormatCode(w); }, true);
 			}
 
 			if (DataStreamTimestamp is not null)
 			{
-				writer.WriteFluentDescriptorCall("DataStreamTimestamp", (w) => { DataStreamTimestamp.FormatCode(w); }, (w) => { DataStreamTimestamp.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("DataStreamTimestamp", (w) => { DataStreamTimestamp.FormatCode(w); }, true);
 			}
 
 			if (DateDetection is not null)
@@ -56,7 +56,7 @@ public partial class TypeMapping : RequestConverter.ICodeFormattable
 
 			if (DynamicTemplates is not null)
 			{
-				writer.WriteFluentDescriptorCall("DynamicTemplates", (w) => { w.WriteFluentDictionaryAdds("Add", DynamicTemplates, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+				writer.WriteFluentDescriptorCall("DynamicTemplates", (w) => { w.WriteFluentDictionaryAdds("Add", DynamicTemplates, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 			}
 
 			if (Enabled is not null)
@@ -66,17 +66,17 @@ public partial class TypeMapping : RequestConverter.ICodeFormattable
 
 			if (FieldNames is not null)
 			{
-				writer.WriteFluentDescriptorCall("FieldNames", (w) => { FieldNames.FormatCode(w); }, (w) => { FieldNames.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("FieldNames", (w) => { FieldNames.FormatCode(w); }, true);
 			}
 
 			if (IndexField is not null)
 			{
-				writer.WriteFluentDescriptorCall("IndexField", (w) => { IndexField.FormatCode(w); }, (w) => { IndexField.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("IndexField", (w) => { IndexField.FormatCode(w); }, true);
 			}
 
 			if (Meta is not null)
 			{
-				writer.WriteFluentCall("Meta", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+				writer.WriteFluentCall("Meta", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 			}
 
 			if (NumericDetection is not null)
@@ -86,22 +86,22 @@ public partial class TypeMapping : RequestConverter.ICodeFormattable
 
 			if (Properties is not null)
 			{
-				writer.WriteFluentDescriptorCall("Properties", (w) => { Properties.FormatCode(w); }, (w) => { Properties.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Properties", (w) => { Properties.FormatCode(w); }, true);
 			}
 
 			if (Routing is not null)
 			{
-				writer.WriteFluentDescriptorCall("Routing", (w) => { Routing.FormatCode(w); }, (w) => { Routing.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Routing", (w) => { Routing.FormatCode(w); }, true);
 			}
 
 			if (Runtime is not null)
 			{
-				writer.WriteFluentDescriptorCall("Runtime", (w) => { w.WriteFluentDictionaryAdds("Add", Runtime, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+				writer.WriteFluentDescriptorCall("Runtime", (w) => { w.WriteFluentDictionaryAdds("Add", Runtime, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 			}
 
 			if (Size is not null)
 			{
-				writer.WriteFluentDescriptorCall("Size", (w) => { Size.FormatCode(w); }, (w) => { Size.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Size", (w) => { Size.FormatCode(w); }, true);
 			}
 
 			if (Source is not null)
@@ -150,7 +150,7 @@ public partial class TypeMapping : RequestConverter.ICodeFormattable
 			if (DynamicTemplates is not null)
 			{
 				initializer.Property("DynamicTemplates");
-				writer.WriteInlineList(DynamicTemplates, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<string,Elastic.Clients.Elasticsearch.Mapping.DynamicTemplate>"); w.WriteString(item.Key); w.Write(", "); item.Value.FormatCode(w); w.Write(")"); });
+				writer.WriteInlineList(DynamicTemplates, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<string,Elastic.Clients.Elasticsearch.Mapping.DynamicTemplate>"); w.WriteString(item.Key); w.Write(", "); w.WriteNullOr(item.Value, (w, v) => { v.FormatCode(w); }); w.Write(")"); });
 			}
 
 			if (Enabled is not null)
@@ -181,7 +181,7 @@ public partial class TypeMapping : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Meta, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			if (NumericDetection is not null)
@@ -212,7 +212,7 @@ public partial class TypeMapping : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Mapping.RuntimeField");
 				writer.Write(">()");
-				writer.WriteBlockList(Runtime, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(Runtime, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			if (Size is not null)

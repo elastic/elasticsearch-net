@@ -149,6 +149,7 @@ public readonly partial struct InferTrainedModelRequestDescriptor
 	}
 
 	/// <include file="InferTrainedModelRequest.g.xml" path="doc/member[@key='ml.infer_trained_model.Request#inference_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.InferTrainedModelRequestDescriptor InferenceConfig(Elastic.Clients.Elasticsearch.MachineLearning.InferenceConfigUpdate? value)
 	{
 		Instance.InferenceConfig = value;
@@ -212,6 +213,7 @@ public readonly partial struct InferTrainedModelRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.InferTrainedModelRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -295,6 +297,7 @@ public readonly partial struct InferTrainedModelRequestDescriptor<TDocument>
 	}
 
 	/// <include file="InferTrainedModelRequest.g.xml" path="doc/member[@key='ml.infer_trained_model.Request#inference_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.InferTrainedModelRequestDescriptor<TDocument> InferenceConfig(Elastic.Clients.Elasticsearch.MachineLearning.InferenceConfigUpdate? value)
 	{
 		Instance.InferenceConfig = value;
@@ -351,6 +354,7 @@ public readonly partial struct InferTrainedModelRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.InferTrainedModelRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

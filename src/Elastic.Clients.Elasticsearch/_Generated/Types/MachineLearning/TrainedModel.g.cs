@@ -68,6 +68,7 @@ public readonly partial struct TrainedModelDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.TrainedModel(Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="TrainedModel.g.xml" path="doc/member[@key='ml.put_trained_model.TrainedModel#ensemble']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelDescriptor Ensemble(Elastic.Clients.Elasticsearch.MachineLearning.Ensemble? value)
 	{
 		Instance.Ensemble = value;
@@ -82,6 +83,7 @@ public readonly partial struct TrainedModelDescriptor
 	}
 
 	/// <include file="TrainedModel.g.xml" path="doc/member[@key='ml.put_trained_model.TrainedModel#tree']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelDescriptor Tree(Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelTree? value)
 	{
 		Instance.Tree = value;
@@ -96,6 +98,7 @@ public readonly partial struct TrainedModelDescriptor
 	}
 
 	/// <include file="TrainedModel.g.xml" path="doc/member[@key='ml.put_trained_model.TrainedModel#tree_node']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelDescriptor TreeNode(Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelTreeNode? value)
 	{
 		Instance.TreeNode = value;

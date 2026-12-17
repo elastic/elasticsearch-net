@@ -44,7 +44,7 @@ public partial class ModelSnapshotUpgrade : RequestConverter.ICodeFormattable
 			writer.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<string,Elastic.Clients.Elasticsearch.MachineLearning.DiscoveryNodeContent>");
 			writer.WriteString(Node.Value.Key);
 			writer.Write(", ");
-			Node.Value.Value.FormatCode(writer);
+			writer.WriteNullOr(Node.Value.Value, (w, v) => { v.FormatCode(w); });
 			writer.Write(")");
 		}
 

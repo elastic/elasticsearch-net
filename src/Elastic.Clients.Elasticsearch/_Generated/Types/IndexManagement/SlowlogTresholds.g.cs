@@ -61,6 +61,7 @@ public readonly partial struct SlowlogTresholdsDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.SlowlogTresholdsDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.SlowlogTresholds instance) => new Elastic.Clients.Elasticsearch.IndexManagement.SlowlogTresholdsDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.SlowlogTresholds(Elastic.Clients.Elasticsearch.IndexManagement.SlowlogTresholdsDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SlowlogTresholdsDescriptor Fetch(Elastic.Clients.Elasticsearch.IndexManagement.SlowlogTresholdLevels? value)
 	{
 		Instance.Fetch = value;
@@ -79,6 +80,7 @@ public readonly partial struct SlowlogTresholdsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SlowlogTresholdsDescriptor Query(Elastic.Clients.Elasticsearch.IndexManagement.SlowlogTresholdLevels? value)
 	{
 		Instance.Query = value;

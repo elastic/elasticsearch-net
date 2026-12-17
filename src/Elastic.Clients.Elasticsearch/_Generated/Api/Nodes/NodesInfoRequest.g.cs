@@ -125,9 +125,9 @@ public readonly partial struct NodesInfoRequestDescriptor
 	}
 
 	/// <include file="NodesInfoRequest.g.xml" path="doc/member[@key='nodes.info.Request#metric']/*"/>
-	public Elastic.Clients.Elasticsearch.Nodes.NodesInfoRequestDescriptor Metric(params Elastic.Clients.Elasticsearch.Nodes.NodesInfoMetric[] values)
+	public Elastic.Clients.Elasticsearch.Nodes.NodesInfoRequestDescriptor Metric(params Elastic.Clients.Elasticsearch.Nodes.NodesInfoMetric[]? values)
 	{
-		Instance.Metric = [.. values];
+		Instance.Metric = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -200,6 +200,7 @@ public readonly partial struct NodesInfoRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Nodes.NodesInfoRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

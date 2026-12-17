@@ -113,6 +113,7 @@ public readonly partial struct BulkUpdateApiKeysRequestDescriptor
 	}
 
 	/// <include file="BulkUpdateApiKeysRequest.g.xml" path="doc/member[@key='security.bulk_update_api_keys.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.BulkUpdateApiKeysRequestDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -141,6 +142,7 @@ public readonly partial struct BulkUpdateApiKeysRequestDescriptor
 	}
 
 	/// <include file="BulkUpdateApiKeysRequest.g.xml" path="doc/member[@key='security.bulk_update_api_keys.Request#role_descriptors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.BulkUpdateApiKeysRequestDescriptor RoleDescriptors(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>? value)
 	{
 		Instance.RoleDescriptors = value;
@@ -259,6 +261,7 @@ public readonly partial struct BulkUpdateApiKeysRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.BulkUpdateApiKeysRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -314,6 +317,7 @@ public readonly partial struct BulkUpdateApiKeysRequestDescriptor<TDocument>
 	}
 
 	/// <include file="BulkUpdateApiKeysRequest.g.xml" path="doc/member[@key='security.bulk_update_api_keys.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.BulkUpdateApiKeysRequestDescriptor<TDocument> Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -342,6 +346,7 @@ public readonly partial struct BulkUpdateApiKeysRequestDescriptor<TDocument>
 	}
 
 	/// <include file="BulkUpdateApiKeysRequest.g.xml" path="doc/member[@key='security.bulk_update_api_keys.Request#role_descriptors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.BulkUpdateApiKeysRequestDescriptor<TDocument> RoleDescriptors(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>? value)
 	{
 		Instance.RoleDescriptors = value;
@@ -446,6 +451,7 @@ public readonly partial struct BulkUpdateApiKeysRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.BulkUpdateApiKeysRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

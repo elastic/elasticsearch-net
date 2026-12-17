@@ -136,6 +136,7 @@ public readonly partial struct GeoGridProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="GeoGridProcessor.g.xml" path="doc/member[@key='ingest._types.GeoGridProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.GeoGridProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -185,6 +186,7 @@ public readonly partial struct GeoGridProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="GeoGridProcessor.g.xml" path="doc/member[@key='ingest._types.GeoGridProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.GeoGridProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -192,9 +194,10 @@ public readonly partial struct GeoGridProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="GeoGridProcessor.g.xml" path="doc/member[@key='ingest._types.GeoGridProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.GeoGridProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.GeoGridProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -332,6 +335,7 @@ public readonly partial struct GeoGridProcessorDescriptor
 	}
 
 	/// <include file="GeoGridProcessor.g.xml" path="doc/member[@key='ingest._types.GeoGridProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.GeoGridProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -381,6 +385,7 @@ public readonly partial struct GeoGridProcessorDescriptor
 	}
 
 	/// <include file="GeoGridProcessor.g.xml" path="doc/member[@key='ingest._types.GeoGridProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.GeoGridProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -388,9 +393,10 @@ public readonly partial struct GeoGridProcessorDescriptor
 	}
 
 	/// <include file="GeoGridProcessor.g.xml" path="doc/member[@key='ingest._types.GeoGridProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.GeoGridProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.GeoGridProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -31,7 +31,7 @@ public partial class SemanticTextIndexOptions : RequestConverter.ICodeFormattabl
 		{
 			if (DenseVector is not null)
 			{
-				writer.WriteFluentDescriptorCall("DenseVector", (w) => { DenseVector.FormatCode(w); }, (w) => { DenseVector.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("DenseVector", (w) => { DenseVector.FormatCode(w); }, true);
 			}
 
 			if (SparseVector is not null)

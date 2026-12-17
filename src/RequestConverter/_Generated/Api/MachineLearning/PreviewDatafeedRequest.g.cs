@@ -111,7 +111,7 @@ public partial class PreviewDatafeedRequest : RequestConverter.IClientCallFormat
 
 		if (JobConfig is not null)
 		{
-			writer.WriteFluentDescriptorCall("JobConfig", (w) => { JobConfig.FormatCode(w); }, (w) => { JobConfig.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("JobConfig", (w) => { JobConfig.FormatCode(w); }, true);
 		}
 	}
 }

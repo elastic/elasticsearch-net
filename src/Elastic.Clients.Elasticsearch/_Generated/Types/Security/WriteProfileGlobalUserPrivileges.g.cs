@@ -62,6 +62,7 @@ public readonly partial struct WriteProfileGlobalUserPrivilegesDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.WriteProfileGlobalUserPrivileges(Elastic.Clients.Elasticsearch.Security.WriteProfileGlobalUserPrivilegesDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="WriteProfileGlobalUserPrivileges.g.xml" path="doc/member[@key='security._types.WriteProfileGlobalUserPrivileges#write']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.WriteProfileGlobalUserPrivilegesDescriptor Write(Elastic.Clients.Elasticsearch.Security.ManageUserPrivileges? value)
 	{
 		Instance.Write = value;

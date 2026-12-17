@@ -65,6 +65,7 @@ public readonly partial struct OpenAiTaskSettingsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Inference.OpenAITaskSettings(Elastic.Clients.Elasticsearch.Inference.OpenAiTaskSettingsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="OpenAITaskSettings.g.xml" path="doc/member[@key='inference._types.OpenAITaskSettings#headers']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.OpenAiTaskSettingsDescriptor Headers(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Headers = value;

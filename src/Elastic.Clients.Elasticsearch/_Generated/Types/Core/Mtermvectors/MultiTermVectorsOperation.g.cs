@@ -129,6 +129,7 @@ public readonly partial struct MultiTermVectorsOperationDescriptor<TDocument>
 	}
 
 	/// <include file="MultiTermVectorsOperation.g.xml" path="doc/member[@key='_global.mtermvectors.Operation#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Mtermvectors.MultiTermVectorsOperationDescriptor<TDocument> Filter(Elastic.Clients.Elasticsearch.Core.TermVectors.Filter? value)
 	{
 		Instance.Filter = value;
@@ -282,6 +283,7 @@ public readonly partial struct MultiTermVectorsOperationDescriptor
 	}
 
 	/// <include file="MultiTermVectorsOperation.g.xml" path="doc/member[@key='_global.mtermvectors.Operation#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Mtermvectors.MultiTermVectorsOperationDescriptor Filter(Elastic.Clients.Elasticsearch.Core.TermVectors.Filter? value)
 	{
 		Instance.Filter = value;

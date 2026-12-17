@@ -2,7 +2,8 @@
 <doc>
   <member key="_types.mapping.DenseVectorIndexOptionsType#bbq_disk"><summary><para>
 This utilizes the DiskBBQ algorithm, a version of Inverted Vector File (IVF) that uses BBQ to quantize vectors.
-Only supports <c>element_type</c> of <c>float</c>.
+Supports <c>element_type</c> of <c>float</c> and <c>bfloat16</c>, and <c>byte</c> on indices created in 9.7.0 or later.
+<c>byte</c> vectors with <c>bbq_disk</c> do not support <c>cosine</c> similarity.
 </para>
 <para>
 This not only significantly reduces memory usage, but also allows for indexing and searching of very large datasets that do not fit in memory.

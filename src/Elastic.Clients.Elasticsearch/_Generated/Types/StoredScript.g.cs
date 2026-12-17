@@ -79,6 +79,7 @@ public readonly partial struct StoredScriptDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.StoredScriptDescriptor Options(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Options = value;

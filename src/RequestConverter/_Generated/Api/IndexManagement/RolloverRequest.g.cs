@@ -23,91 +23,174 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.IndexManagement;
 
-public partial class RolloverRequest : RequestConverter.ICodeFormattable
+public partial class RolloverRequest : RequestConverter.IClientCallFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		using var _objectInitializer = writer.ForceObjectInitializer();
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequest", false);
+		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
-			initializer.Property("Alias");
+			if (writer.Options.UseStronglyTypedDocument)
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequestDescriptor<TDocument>");
+			}
+			else
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequestDescriptor");
+			}
+
+			writer.Write("(");
+			FormatDescriptorHeadArguments(writer);
+			writer.Write(")");
+			FormatDescriptorChain(writer);
+		}
+		else
+		{
+			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequest", false);
+			{
+				initializer.Property("Alias");
+				Alias.FormatCode(writer);
+			}
+
+			if (NewIndex is not null)
+			{
+				initializer.Property("NewIndex");
+				NewIndex.FormatCode(writer);
+			}
+
+			if (DryRun is not null)
+			{
+				initializer.Property("DryRun");
+				writer.WriteValue(DryRun.Value);
+			}
+
+			if (Lazy is not null)
+			{
+				initializer.Property("Lazy");
+				writer.WriteValue(Lazy.Value);
+			}
+
+			if (MasterTimeout is not null)
+			{
+				initializer.Property("MasterTimeout");
+				MasterTimeout.FormatCode(writer);
+			}
+
+			if (Timeout is not null)
+			{
+				initializer.Property("Timeout");
+				Timeout.FormatCode(writer);
+			}
+
+			if (WaitForActiveShards is not null)
+			{
+				initializer.Property("WaitForActiveShards");
+				WaitForActiveShards.FormatCode(writer);
+			}
+
+			if (Aliases is not null)
+			{
+				initializer.Property("Aliases");
+				writer.Write("new ");
+				writer.WriteTypeRef("System.Collections.Generic.Dictionary");
+				writer.Write("<");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.IndexName");
+				writer.Write(", ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.IndexManagement.Alias");
+				writer.Write(">()");
+				writer.WriteBlockList(Aliases, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
+			}
+
+			if (Conditions is not null)
+			{
+				initializer.Property("Conditions");
+				Conditions.FormatCode(writer);
+			}
+
+			if (Mappings is not null)
+			{
+				initializer.Property("Mappings");
+				Mappings.FormatCode(writer);
+			}
+
+			if (Settings is not null)
+			{
+				initializer.Property("Settings");
+				writer.Write("new ");
+				writer.WriteTypeRef("System.Collections.Generic.Dictionary");
+				writer.Write("<");
+				writer.WriteTypeRef("string");
+				writer.Write(", ");
+				writer.WriteTypeRef("object");
+				writer.Write(">()");
+				writer.WriteBlockList(Settings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
+			}
+
+			initializer.Dispose();
+		}
+	}
+
+	public void FormatDescriptorHeadArguments(RequestConverter.CodeWriter writer)
+	{
+		writer.WriteInlineArgumentLabel("alias");
+		{
+			using var _oi = writer.ForceObjectInitializer();
 			Alias.FormatCode(writer);
 		}
+	}
 
+	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
+	{
+		using var _chainIndent = writer.Indent();
 		if (NewIndex is not null)
 		{
-			initializer.Property("NewIndex");
-			NewIndex.FormatCode(writer);
+			writer.WriteFluentCall("NewIndex", (w) => { NewIndex.FormatCode(w); });
 		}
 
 		if (DryRun is not null)
 		{
-			initializer.Property("DryRun");
-			writer.WriteValue(DryRun.Value);
+			writer.WriteFluentCall("DryRun", (w) => { w.WriteValue(DryRun.Value); });
 		}
 
 		if (Lazy is not null)
 		{
-			initializer.Property("Lazy");
-			writer.WriteValue(Lazy.Value);
+			writer.WriteFluentCall("Lazy", (w) => { w.WriteValue(Lazy.Value); });
 		}
 
 		if (MasterTimeout is not null)
 		{
-			initializer.Property("MasterTimeout");
-			MasterTimeout.FormatCode(writer);
+			writer.WriteFluentCall("MasterTimeout", (w) => { MasterTimeout.FormatCode(w); });
 		}
 
 		if (Timeout is not null)
 		{
-			initializer.Property("Timeout");
-			Timeout.FormatCode(writer);
+			writer.WriteFluentCall("Timeout", (w) => { Timeout.FormatCode(w); });
 		}
 
 		if (WaitForActiveShards is not null)
 		{
-			initializer.Property("WaitForActiveShards");
-			WaitForActiveShards.FormatCode(writer);
+			writer.WriteFluentCall("WaitForActiveShards", (w) => { WaitForActiveShards.FormatCode(w); });
 		}
 
 		if (Aliases is not null)
 		{
-			initializer.Property("Aliases");
-			writer.Write("new ");
-			writer.WriteTypeRef("System.Collections.Generic.Dictionary");
-			writer.Write("<");
-			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.IndexName");
-			writer.Write(", ");
-			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.IndexManagement.Alias");
-			writer.Write(">()");
-			writer.WriteBlockList(Aliases, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+			writer.WriteFluentDescriptorCall("Aliases", (w) => { w.WriteFluentDictionaryAdds("Add", Aliases, (w, kvp) => { kvp.Key.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 		}
 
 		if (Conditions is not null)
 		{
-			initializer.Property("Conditions");
-			Conditions.FormatCode(writer);
+			writer.WriteFluentDescriptorCall("Conditions", (w) => { Conditions.FormatCode(w); });
 		}
 
 		if (Mappings is not null)
 		{
-			initializer.Property("Mappings");
-			Mappings.FormatCode(writer);
+			writer.WriteFluentDescriptorCall("Mappings", (w) => { Mappings.FormatCode(w); });
 		}
 
 		if (Settings is not null)
 		{
-			initializer.Property("Settings");
-			writer.Write("new ");
-			writer.WriteTypeRef("System.Collections.Generic.Dictionary");
-			writer.Write("<");
-			writer.WriteTypeRef("string");
-			writer.Write(", ");
-			writer.WriteTypeRef("object");
-			writer.Write(">()");
-			writer.WriteBlockList(Settings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+			writer.WriteFluentCall("Settings", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Settings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 		}
-
-		initializer.Dispose();
 	}
 }

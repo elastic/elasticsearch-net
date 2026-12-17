@@ -15,6 +15,12 @@ Defaults to <c>sentence</c> for the <c>unified</c> highlighter. Defaults to <c>c
 Controls which locale is used to search for sentence and word boundaries.
 This parameter takes a form of a language tag, for example: <c>"en-US"</c>, <c>"fr-FR"</c>, <c>"ja-JP"</c>.
 </para></summary></member>
+  <member key="_global.search._types.Highlight#fields"><summary><para>
+The fields to retrieve highlights for.
+You can use wildcards to specify fields.
+Elasticsearch highlights the fields in the order that they are sent, but JSON objects are unordered.
+To be explicit about the order in which the fields are highlighted, specify the fields as an array of objects with one field each.
+</para></summary></member>
   <member key="_global.search._types.Highlight#fragment_size"><summary><para>
 The size of the highlighted fragment in characters.
 </para></summary></member>

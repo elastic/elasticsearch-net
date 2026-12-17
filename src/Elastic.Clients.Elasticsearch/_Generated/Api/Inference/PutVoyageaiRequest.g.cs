@@ -138,6 +138,7 @@ public readonly partial struct PutVoyageaiRequestDescriptor
 	}
 
 	/// <include file="PutVoyageaiRequest.g.xml" path="doc/member[@key='inference.put_voyageai.Request#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutVoyageaiRequestDescriptor ChunkingSettings(Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;
@@ -173,6 +174,7 @@ public readonly partial struct PutVoyageaiRequestDescriptor
 	}
 
 	/// <include file="PutVoyageaiRequest.g.xml" path="doc/member[@key='inference.put_voyageai.Request#task_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutVoyageaiRequestDescriptor TaskSettings(Elastic.Clients.Elasticsearch.Inference.VoyageAITaskSettings? value)
 	{
 		Instance.TaskSettings = value;
@@ -236,6 +238,7 @@ public readonly partial struct PutVoyageaiRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutVoyageaiRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

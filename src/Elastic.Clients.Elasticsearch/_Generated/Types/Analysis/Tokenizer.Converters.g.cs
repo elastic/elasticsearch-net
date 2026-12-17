@@ -23,145 +23,37 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Analysis.Json;
 
-public sealed partial class ITokenizerConverter : System.Text.Json.Serialization.JsonConverter<Elastic.Clients.Elasticsearch.Analysis.ITokenizer>
+public sealed partial class TokenizerConverter : System.Text.Json.Serialization.JsonConverter<Elastic.Clients.Elasticsearch.Analysis.Tokenizer>
 {
-	private static readonly System.Text.Json.JsonEncodedText PropDiscriminator = System.Text.Json.JsonEncodedText.Encode("type");
-
-	public override Elastic.Clients.Elasticsearch.Analysis.ITokenizer Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
+	public override Elastic.Clients.Elasticsearch.Analysis.Tokenizer Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
-		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
-		var readerSnapshot = reader;
-		string? discriminator = null;
-		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
+		var selector = static (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => JsonUnionSelector.ByTokenType(ref r, o, Elastic.Clients.Elasticsearch.Serialization.JsonTokenTypes.String, Elastic.Clients.Elasticsearch.Serialization.JsonTokenTypes.StartObject);
+		return selector(ref reader, options) switch
 		{
-			if (reader.TryReadProperty(options, PropDiscriminator, ref discriminator, null))
-			{
-				break;
-			}
-
-			reader.SafeSkip();
-		}
-
-		reader = readerSnapshot;
-		return discriminator switch
-		{
-			"char_group" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.CharGroupTokenizer>(options, null),
-			"classic" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.ClassicTokenizer>(options, null),
-			"edge_ngram" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.EdgeNGramTokenizer>(options, null),
-			"icu_tokenizer" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.IcuTokenizer>(options, null),
-			"keyword" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.KeywordTokenizer>(options, null),
-			"kuromoji_tokenizer" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizer>(options, null),
-			"letter" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.LetterTokenizer>(options, null),
-			"lowercase" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.LowercaseTokenizer>(options, null),
-			"ngram" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.NGramTokenizer>(options, null),
-			"nori_tokenizer" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.NoriTokenizer>(options, null),
-			"path_hierarchy" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PathHierarchyTokenizer>(options, null),
-			"pattern" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.PatternTokenizer>(options, null),
-			"simple_pattern" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SimplePatternTokenizer>(options, null),
-			"simple_pattern_split" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SimplePatternSplitTokenizer>(options, null),
-			"smartcn_sentence" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizer>(options, null),
-			"smartcn_tokenizer" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizer>(options, null),
-			"standard" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer>(options, null),
-			"thai" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.ThaiTokenizer>(options, null),
-			"uax_url_email" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.UaxEmailUrlTokenizer>(options, null),
-			"whitespace" => reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.WhitespaceTokenizer>(options, null),
-			_ => ReadCustomVariant(ref reader, options, discriminator!)
+			1 => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(reader.ReadValue<string>(options, null)),
+			2 => new Elastic.Clients.Elasticsearch.Analysis.Tokenizer(reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.ITokenizerDefinition>(options, null)),
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Analysis.Tokenizer)}'.")
 		};
 	}
 
-	public override void Write(System.Text.Json.Utf8JsonWriter writer, Elastic.Clients.Elasticsearch.Analysis.ITokenizer value, System.Text.Json.JsonSerializerOptions options)
+	public override void Write(System.Text.Json.Utf8JsonWriter writer, Elastic.Clients.Elasticsearch.Analysis.Tokenizer value, System.Text.Json.JsonSerializerOptions options)
 	{
-		switch (value.Type)
+		switch (value.Tag)
 		{
-			case "char_group":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.CharGroupTokenizer)value, null);
-				break;
-			case "classic":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.ClassicTokenizer)value, null);
-				break;
-			case "edge_ngram":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.EdgeNGramTokenizer)value, null);
-				break;
-			case "icu_tokenizer":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.IcuTokenizer)value, null);
-				break;
-			case "keyword":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.KeywordTokenizer)value, null);
-				break;
-			case "kuromoji_tokenizer":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizer)value, null);
-				break;
-			case "letter":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.LetterTokenizer)value, null);
-				break;
-			case "lowercase":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.LowercaseTokenizer)value, null);
-				break;
-			case "ngram":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.NGramTokenizer)value, null);
-				break;
-			case "nori_tokenizer":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.NoriTokenizer)value, null);
-				break;
-			case "path_hierarchy":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.PathHierarchyTokenizer)value, null);
-				break;
-			case "pattern":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.PatternTokenizer)value, null);
-				break;
-			case "simple_pattern":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SimplePatternTokenizer)value, null);
-				break;
-			case "simple_pattern_split":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SimplePatternSplitTokenizer)value, null);
-				break;
-			case "smartcn_sentence":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SmartcnSentenceTokenizer)value, null);
-				break;
-			case "smartcn_tokenizer":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.SmartcnTokenizer)value, null);
-				break;
-			case "standard":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.StandardTokenizer)value, null);
-				break;
-			case "thai":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.ThaiTokenizer)value, null);
-				break;
-			case "uax_url_email":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.UaxEmailUrlTokenizer)value, null);
-				break;
-			case "whitespace":
-				writer.WriteValue(options, (Elastic.Clients.Elasticsearch.Analysis.WhitespaceTokenizer)value, null);
-				break;
+			case Elastic.Clients.Elasticsearch.UnionTag.T1:
+				{
+					writer.WriteValue(options, value.Value1, null);
+					break;
+				}
+
+			case Elastic.Clients.Elasticsearch.UnionTag.T2:
+				{
+					writer.WriteValue(options, value.Value2, null);
+					break;
+				}
+
 			default:
-				if (value is Elastic.Clients.Elasticsearch.Analysis.UnknownTokenizer custom)
-				{
-					writer.WriteValue(options, custom, null);
-					break;
-				}
-
-				if (options.TryGetContext<Elastic.Clients.Elasticsearch.IElasticsearchClientSettings>(out var settings) && settings.Variants.TryGetWriter<Elastic.Clients.Elasticsearch.Analysis.ITokenizer>(value.GetType(), out var variantWriter))
-				{
-					if (!string.Equals(value.Type, variantWriter.Discriminator, System.StringComparison.Ordinal))
-					{
-						throw new System.Text.Json.JsonException($"Variant of runtime type '{value.GetType().Name}' is registered for discriminator '{variantWriter.Discriminator}' but reports '{value.Type}' for type '{nameof(Elastic.Clients.Elasticsearch.Analysis.ITokenizer)}'.");
-					}
-
-					variantWriter.Write(writer, value, options);
-					break;
-				}
-
-				throw new System.Text.Json.JsonException($"Variant of runtime type '{value.GetType().Name}' with discriminator '{value.Type}' is not registered. Call settings.Variants.Register<{nameof(Elastic.Clients.Elasticsearch.Analysis.ITokenizer)}, T>(\"{value.Type}\") at startup.");
+				throw new System.InvalidOperationException($"Unrecognized tag value: {value.Tag}");
 		}
-	}
-
-	private static Elastic.Clients.Elasticsearch.Analysis.ITokenizer ReadCustomVariant(ref System.Text.Json.Utf8JsonReader reader, System.Text.Json.JsonSerializerOptions options, string discriminator)
-	{
-		if (options.TryGetContext<Elastic.Clients.Elasticsearch.IElasticsearchClientSettings>(out var settings) && settings.Variants.TryGetReader<Elastic.Clients.Elasticsearch.Analysis.ITokenizer>(discriminator, out var variantReader))
-		{
-			return variantReader(ref reader, options)!;
-		}
-
-		return reader.ReadValue<Elastic.Clients.Elasticsearch.Analysis.UnknownTokenizer>(options)!;
 	}
 }

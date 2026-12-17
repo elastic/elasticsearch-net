@@ -35,7 +35,7 @@ public partial class GeoLineAggregation : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Point", (w) => { Point.FormatCode(w); }, (w) => { Point.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Point", (w) => { Point.FormatCode(w); }, true);
 			}
 
 			if (Size is not null)
@@ -45,7 +45,7 @@ public partial class GeoLineAggregation : RequestConverter.ICodeFormattable
 
 			if (Sort is not null)
 			{
-				writer.WriteFluentDescriptorCall("Sort", (w) => { Sort.FormatCode(w); }, (w) => { Sort.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Sort", (w) => { Sort.FormatCode(w); }, true);
 			}
 
 			if (SortOrder is not null)

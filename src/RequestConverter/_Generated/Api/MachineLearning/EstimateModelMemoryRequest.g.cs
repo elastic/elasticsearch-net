@@ -64,7 +64,7 @@ public partial class EstimateModelMemoryRequest : RequestConverter.IClientCallFo
 				writer.Write(", ");
 				writer.WriteTypeRef("long");
 				writer.Write(">()");
-				writer.WriteBlockList(MaxBucketCardinality, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteValue(kvp.Value); w.Write("L"); w.Write(" }"); });
+				writer.WriteBlockList(MaxBucketCardinality, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("L"); }); w.Write(" }"); });
 			}
 
 			if (OverallCardinality is not null)
@@ -77,7 +77,7 @@ public partial class EstimateModelMemoryRequest : RequestConverter.IClientCallFo
 				writer.Write(", ");
 				writer.WriteTypeRef("long");
 				writer.Write(">()");
-				writer.WriteBlockList(OverallCardinality, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteValue(kvp.Value); w.Write("L"); w.Write(" }"); });
+				writer.WriteBlockList(OverallCardinality, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("L"); }); w.Write(" }"); });
 			}
 
 			initializer.Dispose();
@@ -93,17 +93,17 @@ public partial class EstimateModelMemoryRequest : RequestConverter.IClientCallFo
 		using var _chainIndent = writer.Indent();
 		if (AnalysisConfig is not null)
 		{
-			writer.WriteFluentDescriptorCall("AnalysisConfig", (w) => { AnalysisConfig.FormatCode(w); }, (w) => { AnalysisConfig.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("AnalysisConfig", (w) => { AnalysisConfig.FormatCode(w); }, true);
 		}
 
 		if (MaxBucketCardinality is not null)
 		{
-			writer.WriteFluentCall("MaxBucketCardinality", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("long"); w.Write(">()"); w.WriteBlockList(MaxBucketCardinality, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteValue(kvp.Value); w.Write("L"); w.Write(" }"); }); });
+			writer.WriteFluentCall("MaxBucketCardinality", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("long"); w.Write(">()"); w.WriteBlockList(MaxBucketCardinality, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("L"); }); w.Write(" }"); }); });
 		}
 
 		if (OverallCardinality is not null)
 		{
-			writer.WriteFluentCall("OverallCardinality", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("long"); w.Write(">()"); w.WriteBlockList(OverallCardinality, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteValue(kvp.Value); w.Write("L"); w.Write(" }"); }); });
+			writer.WriteFluentCall("OverallCardinality", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("long"); w.Write(">()"); w.WriteBlockList(OverallCardinality, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("L"); }); w.Write(" }"); }); });
 		}
 	}
 }

@@ -74,6 +74,7 @@ public readonly partial struct DataStreamFailureStoreTemplateDescriptor
 	}
 
 	/// <include file="DataStreamFailureStoreTemplate.g.xml" path="doc/member[@key='indices._types.DataStreamFailureStoreTemplate#lifecycle']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamFailureStoreTemplateDescriptor Lifecycle(Elastic.Clients.Elasticsearch.IndexManagement.FailureStoreLifecycleTemplate? value)
 	{
 		Instance.Lifecycle = value;

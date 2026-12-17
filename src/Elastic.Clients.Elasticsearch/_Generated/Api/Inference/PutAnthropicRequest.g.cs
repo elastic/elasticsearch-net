@@ -149,6 +149,7 @@ public readonly partial struct PutAnthropicRequestDescriptor
 	}
 
 	/// <include file="PutAnthropicRequest.g.xml" path="doc/member[@key='inference.put_anthropic.Request#task_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutAnthropicRequestDescriptor TaskSettings(Elastic.Clients.Elasticsearch.Inference.AnthropicTaskSettings? value)
 	{
 		Instance.TaskSettings = value;
@@ -205,6 +206,7 @@ public readonly partial struct PutAnthropicRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutAnthropicRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

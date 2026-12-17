@@ -92,7 +92,14 @@ The number of primary shards in the target index must be a divisor of the source
 The node handling the split process must have sufficient free disk space to accommodate a second copy of the existing index.
 </para>
 </item>
-</list></summary></member>
+</list>
+<para>
+<strong>Security requirements for aliases</strong>
+</para>
+<para>
+If the request body defines <c>aliases</c>, you need the <c>manage</c> index privilege on each of those aliases and on the target index.
+Your permissions on each alias must be a subset of your permissions on the target index.
+</para></summary></member>
   <member key="indices.split.Request#aliases"><summary><para>
 Aliases for the resulting index.
 </para></summary></member>
