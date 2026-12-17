@@ -116,9 +116,9 @@ public readonly partial struct CapabilitiesRequestDescriptor
 	}
 
 	/// <include file="CapabilitiesRequest.g.xml" path="doc/member[@key='_global.capabilities.Request#capabilities']/*"/>
-	public Elastic.Clients.Elasticsearch.CapabilitiesRequestDescriptor Capabilities(params string[] values)
+	public Elastic.Clients.Elasticsearch.CapabilitiesRequestDescriptor Capabilities(params string[]? values)
 	{
-		Instance.Capabilities = [.. values];
+		Instance.Capabilities = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -144,9 +144,9 @@ public readonly partial struct CapabilitiesRequestDescriptor
 	}
 
 	/// <include file="CapabilitiesRequest.g.xml" path="doc/member[@key='_global.capabilities.Request#parameters']/*"/>
-	public Elastic.Clients.Elasticsearch.CapabilitiesRequestDescriptor Parameters(params string[] values)
+	public Elastic.Clients.Elasticsearch.CapabilitiesRequestDescriptor Parameters(params string[]? values)
 	{
-		Instance.Parameters = [.. values];
+		Instance.Parameters = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -212,6 +212,7 @@ public readonly partial struct CapabilitiesRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.CapabilitiesRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

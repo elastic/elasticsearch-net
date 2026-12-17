@@ -129,9 +129,9 @@ public readonly partial struct KeyValueProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="KeyValueProcessor.g.xml" path="doc/member[@key='ingest._types.KeyValueProcessor#exclude_keys']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor<TDocument> ExcludeKeys(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor<TDocument> ExcludeKeys(params string[]? values)
 	{
-		Instance.ExcludeKeys = [.. values];
+		Instance.ExcludeKeys = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -157,6 +157,7 @@ public readonly partial struct KeyValueProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="KeyValueProcessor.g.xml" path="doc/member[@key='ingest._types.KeyValueProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -199,13 +200,14 @@ public readonly partial struct KeyValueProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="KeyValueProcessor.g.xml" path="doc/member[@key='ingest._types.KeyValueProcessor#include_keys']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor<TDocument> IncludeKeys(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor<TDocument> IncludeKeys(params string[]? values)
 	{
-		Instance.IncludeKeys = [.. values];
+		Instance.IncludeKeys = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="KeyValueProcessor.g.xml" path="doc/member[@key='ingest._types.KeyValueProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -213,9 +215,10 @@ public readonly partial struct KeyValueProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="KeyValueProcessor.g.xml" path="doc/member[@key='ingest._types.KeyValueProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -332,9 +335,9 @@ public readonly partial struct KeyValueProcessorDescriptor
 	}
 
 	/// <include file="KeyValueProcessor.g.xml" path="doc/member[@key='ingest._types.KeyValueProcessor#exclude_keys']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor ExcludeKeys(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor ExcludeKeys(params string[]? values)
 	{
-		Instance.ExcludeKeys = [.. values];
+		Instance.ExcludeKeys = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -360,6 +363,7 @@ public readonly partial struct KeyValueProcessorDescriptor
 	}
 
 	/// <include file="KeyValueProcessor.g.xml" path="doc/member[@key='ingest._types.KeyValueProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -402,13 +406,14 @@ public readonly partial struct KeyValueProcessorDescriptor
 	}
 
 	/// <include file="KeyValueProcessor.g.xml" path="doc/member[@key='ingest._types.KeyValueProcessor#include_keys']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor IncludeKeys(params string[] values)
+	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor IncludeKeys(params string[]? values)
 	{
-		Instance.IncludeKeys = [.. values];
+		Instance.IncludeKeys = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="KeyValueProcessor.g.xml" path="doc/member[@key='ingest._types.KeyValueProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -416,9 +421,10 @@ public readonly partial struct KeyValueProcessorDescriptor
 	}
 
 	/// <include file="KeyValueProcessor.g.xml" path="doc/member[@key='ingest._types.KeyValueProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.KeyValueProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

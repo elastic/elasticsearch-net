@@ -125,6 +125,7 @@ public readonly partial struct CircleProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="CircleProcessor.g.xml" path="doc/member[@key='ingest._types.CircleProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.CircleProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -160,6 +161,7 @@ public readonly partial struct CircleProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="CircleProcessor.g.xml" path="doc/member[@key='ingest._types.CircleProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.CircleProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -167,9 +169,10 @@ public readonly partial struct CircleProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="CircleProcessor.g.xml" path="doc/member[@key='ingest._types.CircleProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.CircleProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.CircleProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -272,6 +275,7 @@ public readonly partial struct CircleProcessorDescriptor
 	}
 
 	/// <include file="CircleProcessor.g.xml" path="doc/member[@key='ingest._types.CircleProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.CircleProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -307,6 +311,7 @@ public readonly partial struct CircleProcessorDescriptor
 	}
 
 	/// <include file="CircleProcessor.g.xml" path="doc/member[@key='ingest._types.CircleProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.CircleProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -314,9 +319,10 @@ public readonly partial struct CircleProcessorDescriptor
 	}
 
 	/// <include file="CircleProcessor.g.xml" path="doc/member[@key='ingest._types.CircleProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.CircleProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.CircleProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

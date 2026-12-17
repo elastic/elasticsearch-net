@@ -135,6 +135,7 @@ public readonly partial struct PutLlamaRequestDescriptor
 	}
 
 	/// <include file="PutLlamaRequest.g.xml" path="doc/member[@key='inference.put_llama.Request#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutLlamaRequestDescriptor ChunkingSettings(Elastic.Clients.Elasticsearch.Inference.InferenceChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;
@@ -212,6 +213,7 @@ public readonly partial struct PutLlamaRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutLlamaRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

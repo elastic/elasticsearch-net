@@ -159,6 +159,7 @@ public readonly partial struct DynamicPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicPropertyDescriptor<TDocument> FielddataFrequencyFilter(Elastic.Clients.Elasticsearch.IndexManagement.FielddataFrequencyFilter? value)
 	{
 		Instance.FielddataFrequencyFilter = value;
@@ -171,6 +172,7 @@ public readonly partial struct DynamicPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicPropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -219,6 +221,7 @@ public readonly partial struct DynamicPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicPropertyDescriptor<TDocument> IndexPrefixes(Elastic.Clients.Elasticsearch.Mapping.TextIndexPrefixes? value)
 	{
 		Instance.IndexPrefixes = value;
@@ -244,6 +247,7 @@ public readonly partial struct DynamicPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="DynamicProperty.g.xml" path="doc/member[@key='_types.mapping.DynamicProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicPropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -301,6 +305,7 @@ public readonly partial struct DynamicPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicPropertyDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -313,6 +318,7 @@ public readonly partial struct DynamicPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicPropertyDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -479,6 +485,7 @@ public readonly partial struct DynamicPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicPropertyDescriptor FielddataFrequencyFilter(Elastic.Clients.Elasticsearch.IndexManagement.FielddataFrequencyFilter? value)
 	{
 		Instance.FielddataFrequencyFilter = value;
@@ -491,6 +498,7 @@ public readonly partial struct DynamicPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicPropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -545,6 +553,7 @@ public readonly partial struct DynamicPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicPropertyDescriptor IndexPrefixes(Elastic.Clients.Elasticsearch.Mapping.TextIndexPrefixes? value)
 	{
 		Instance.IndexPrefixes = value;
@@ -570,6 +579,7 @@ public readonly partial struct DynamicPropertyDescriptor
 	}
 
 	/// <include file="DynamicProperty.g.xml" path="doc/member[@key='_types.mapping.DynamicProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicPropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -627,6 +637,7 @@ public readonly partial struct DynamicPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicPropertyDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -645,6 +656,7 @@ public readonly partial struct DynamicPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicPropertyDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

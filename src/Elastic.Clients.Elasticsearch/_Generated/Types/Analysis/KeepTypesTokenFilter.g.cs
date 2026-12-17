@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.KeepTypesTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.KeepTypesTokenFilterConverter))]
-public sealed partial class KeepTypesTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class KeepTypesTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 	public KeepTypesTokenFilter(System.Collections.Generic.ICollection<string> types)

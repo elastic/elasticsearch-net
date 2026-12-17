@@ -114,6 +114,7 @@ public readonly partial struct ConvertProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="ConvertProcessor.g.xml" path="doc/member[@key='ingest._types.ConvertProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.ConvertProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -149,6 +150,7 @@ public readonly partial struct ConvertProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="ConvertProcessor.g.xml" path="doc/member[@key='ingest._types.ConvertProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.ConvertProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -156,9 +158,10 @@ public readonly partial struct ConvertProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="ConvertProcessor.g.xml" path="doc/member[@key='ingest._types.ConvertProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.ConvertProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.ConvertProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -254,6 +257,7 @@ public readonly partial struct ConvertProcessorDescriptor
 	}
 
 	/// <include file="ConvertProcessor.g.xml" path="doc/member[@key='ingest._types.ConvertProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.ConvertProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -289,6 +293,7 @@ public readonly partial struct ConvertProcessorDescriptor
 	}
 
 	/// <include file="ConvertProcessor.g.xml" path="doc/member[@key='ingest._types.ConvertProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.ConvertProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -296,9 +301,10 @@ public readonly partial struct ConvertProcessorDescriptor
 	}
 
 	/// <include file="ConvertProcessor.g.xml" path="doc/member[@key='ingest._types.ConvertProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.ConvertProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.ConvertProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

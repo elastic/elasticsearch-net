@@ -31,8 +31,8 @@ public sealed partial class GlobalRetentionConverter : System.Text.Json.Serializ
 	public override Elastic.Clients.Elasticsearch.IndexManagement.GlobalRetention Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
-		LocalJsonValue<Elastic.Clients.Elasticsearch.Duration?> propDefaultRetention = default;
-		LocalJsonValue<Elastic.Clients.Elasticsearch.Duration?> propMaxRetention = default;
+		LocalJsonValue<string?> propDefaultRetention = default;
+		LocalJsonValue<string?> propMaxRetention = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
 			if (propDefaultRetention.TryReadProperty(ref reader, options, PropDefaultRetention, null))

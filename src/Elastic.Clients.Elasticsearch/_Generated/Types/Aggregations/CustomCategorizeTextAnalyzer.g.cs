@@ -37,9 +37,9 @@ public sealed partial class CustomCategorizeTextAnalyzer
 		_ = sentinel;
 	}
 
-	public System.Collections.Generic.ICollection<string>? CharFilter { get; set; }
-	public System.Collections.Generic.ICollection<string>? Filter { get; set; }
-	public string? Tokenizer { get; set; }
+	public System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Analysis.CharFilter>? CharFilter { get; set; }
+	public System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Analysis.TokenFilter>? Filter { get; set; }
+	public Elastic.Clients.Elasticsearch.Analysis.Tokenizer? Tokenizer { get; set; }
 }
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.aggregations.CustomCategorizeTextAnalyzer']/*"/>
@@ -62,33 +62,68 @@ public readonly partial struct CustomCategorizeTextAnalyzerDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor(Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzer instance) => new Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzer(Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor descriptor) => descriptor.Instance;
 
-	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor CharFilter(System.Collections.Generic.ICollection<string>? value)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor CharFilter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Analysis.CharFilter>? value)
 	{
 		Instance.CharFilter = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor CharFilter(params string[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor CharFilter(params Elastic.Clients.Elasticsearch.Analysis.CharFilter[]? values)
 	{
-		Instance.CharFilter = [.. values];
+		Instance.CharFilter = values is null ? null : [.. values];
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor Filter(System.Collections.Generic.ICollection<string>? value)
+	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor CharFilter(params System.Func<Elastic.Clients.Elasticsearch.Analysis.CharFilterFactory, Elastic.Clients.Elasticsearch.Analysis.CharFilter>[] actions)
+	{
+		var items = new System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Analysis.CharFilter>();
+		foreach (var action in actions)
+		{
+			items.Add(Elastic.Clients.Elasticsearch.Analysis.CharFilterFactory.Build(action));
+		}
+
+		Instance.CharFilter = items;
+		return this;
+	}
+
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor Filter(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Analysis.TokenFilter>? value)
 	{
 		Instance.Filter = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor Filter(params string[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor Filter(params Elastic.Clients.Elasticsearch.Analysis.TokenFilter[]? values)
 	{
-		Instance.Filter = [.. values];
+		Instance.Filter = values is null ? null : [.. values];
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor Tokenizer(string? value)
+	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor Filter(params System.Func<Elastic.Clients.Elasticsearch.Analysis.TokenFilterFactory, Elastic.Clients.Elasticsearch.Analysis.TokenFilter>[] actions)
+	{
+		var items = new System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Analysis.TokenFilter>();
+		foreach (var action in actions)
+		{
+			items.Add(Elastic.Clients.Elasticsearch.Analysis.TokenFilterFactory.Build(action));
+		}
+
+		Instance.Filter = items;
+		return this;
+	}
+
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor Tokenizer(Elastic.Clients.Elasticsearch.Analysis.Tokenizer? value)
 	{
 		Instance.Tokenizer = value;
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzerDescriptor Tokenizer(System.Func<Elastic.Clients.Elasticsearch.Analysis.TokenizerFactory, Elastic.Clients.Elasticsearch.Analysis.Tokenizer> action)
+	{
+		Instance.Tokenizer = Elastic.Clients.Elasticsearch.Analysis.TokenizerFactory.Build(action);
 		return this;
 	}
 

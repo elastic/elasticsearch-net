@@ -76,6 +76,7 @@ public readonly partial struct CountedKeywordPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CountedKeywordPropertyDescriptor<TDocument> Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -101,6 +102,7 @@ public readonly partial struct CountedKeywordPropertyDescriptor<TDocument>
 	}
 
 	/// <include file="CountedKeywordProperty.g.xml" path="doc/member[@key='_types.mapping.CountedKeywordProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CountedKeywordPropertyDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -128,6 +130,7 @@ public readonly partial struct CountedKeywordPropertyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CountedKeywordPropertyDescriptor<TDocument> Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;
@@ -186,6 +189,7 @@ public readonly partial struct CountedKeywordPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CountedKeywordPropertyDescriptor Fields(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Fields = value;
@@ -217,6 +221,7 @@ public readonly partial struct CountedKeywordPropertyDescriptor
 	}
 
 	/// <include file="CountedKeywordProperty.g.xml" path="doc/member[@key='_types.mapping.CountedKeywordProperty#meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CountedKeywordPropertyDescriptor Meta(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Meta = value;
@@ -244,6 +249,7 @@ public readonly partial struct CountedKeywordPropertyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.CountedKeywordPropertyDescriptor Properties(Elastic.Clients.Elasticsearch.Mapping.Properties? value)
 	{
 		Instance.Properties = value;

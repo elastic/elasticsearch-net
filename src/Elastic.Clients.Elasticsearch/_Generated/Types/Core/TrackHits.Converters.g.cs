@@ -32,7 +32,7 @@ public sealed partial class TrackHitsConverter : System.Text.Json.Serialization.
 		{
 			1 => new Elastic.Clients.Elasticsearch.Core.Search.TrackHits(reader.ReadValue<bool>(options, null)),
 			2 => new Elastic.Clients.Elasticsearch.Core.Search.TrackHits(reader.ReadValue<int>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Core.Search.TrackHits)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Core.Search.TrackHits)}'.")
 		};
 	}
 

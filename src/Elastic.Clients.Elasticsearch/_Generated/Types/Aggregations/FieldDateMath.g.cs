@@ -36,7 +36,8 @@ public sealed partial class FieldDateMath : Elastic.Clients.Elasticsearch.Union<
 	{
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath(Elastic.Clients.Elasticsearch.DateMath value) => new Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath?(Elastic.Clients.Elasticsearch.DateMath? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath(value);
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath(long value) => new Elastic.Clients.Elasticsearch.Aggregations.FieldDateMath(value);
 }
 

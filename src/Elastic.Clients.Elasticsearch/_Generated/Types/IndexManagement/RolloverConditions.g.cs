@@ -101,6 +101,7 @@ public readonly partial struct RolloverConditionsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverConditionsDescriptor MaxPrimaryShardSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxPrimaryShardSize = value;
@@ -119,16 +120,17 @@ public readonly partial struct RolloverConditionsDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '9.3.0'.")]
 	/// <include file="RolloverConditions.g.xml" path="doc/member[@key='indices.rollover.RolloverConditions#max_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	[System.Obsolete("Deprecated in '9.3.0'.")]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverConditionsDescriptor MaxSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxSize = value;
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '9.3.0'.")]
 	/// <include file="RolloverConditions.g.xml" path="doc/member[@key='indices.rollover.RolloverConditions#max_size']/*"/>
+	[System.Obsolete("Deprecated in '9.3.0'.")]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverConditionsDescriptor MaxSize(System.Func<Elastic.Clients.Elasticsearch.ByteSizeFactory, Elastic.Clients.Elasticsearch.ByteSize> action)
 	{
 		Instance.MaxSize = Elastic.Clients.Elasticsearch.ByteSizeFactory.Build(action);
@@ -159,6 +161,7 @@ public readonly partial struct RolloverConditionsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverConditionsDescriptor MinPrimaryShardSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MinPrimaryShardSize = value;
@@ -177,6 +180,7 @@ public readonly partial struct RolloverConditionsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverConditionsDescriptor MinSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MinSize = value;

@@ -37,6 +37,6 @@ public sealed partial class GlobalRetention
 		_ = sentinel;
 	}
 
-	public Elastic.Clients.Elasticsearch.Duration? DefaultRetention { get; set; }
-	public Elastic.Clients.Elasticsearch.Duration? MaxRetention { get; set; }
+	public string? DefaultRetention { get; set; }
+	public string? MaxRetention { get; set; }
 }

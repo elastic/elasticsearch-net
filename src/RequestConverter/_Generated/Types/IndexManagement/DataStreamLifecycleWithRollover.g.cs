@@ -31,7 +31,7 @@ public partial class DataStreamLifecycleWithRollover : RequestConverter.ICodeFor
 		if (DataRetention is not null)
 		{
 			initializer.Property("DataRetention");
-			DataRetention.FormatCode(writer);
+			writer.WriteString(DataRetention);
 		}
 
 		if (Downsampling is not null)
@@ -49,7 +49,7 @@ public partial class DataStreamLifecycleWithRollover : RequestConverter.ICodeFor
 		if (EffectiveRetention is not null)
 		{
 			initializer.Property("EffectiveRetention");
-			EffectiveRetention.FormatCode(writer);
+			writer.WriteString(EffectiveRetention);
 		}
 
 		if (Enabled is not null)
@@ -61,7 +61,7 @@ public partial class DataStreamLifecycleWithRollover : RequestConverter.ICodeFor
 		if (FrozenAfter is not null)
 		{
 			initializer.Property("FrozenAfter");
-			FrozenAfter.FormatCode(writer);
+			writer.WriteString(FrozenAfter);
 		}
 
 		if (RetentionDeterminedBy is not null)

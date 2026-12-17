@@ -34,7 +34,7 @@ public partial class QueryRule : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorParams("Criteria", Criteria, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.QueryRules.QueryRuleCriteria>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("Criteria", Criteria, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.QueryRules.QueryRuleCriteria>"); w.Write("()"); });
 			}
 
 			if (Priority is not null)

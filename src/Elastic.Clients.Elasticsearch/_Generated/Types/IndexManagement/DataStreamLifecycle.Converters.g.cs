@@ -36,12 +36,12 @@ public sealed partial class DataStreamLifecycleConverter : System.Text.Json.Seri
 	public override Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycle Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
-		LocalJsonValue<Elastic.Clients.Elasticsearch.Duration?> propDataRetention = default;
+		LocalJsonValue<string?> propDataRetention = default;
 		LocalJsonValue<System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound>?> propDownsampling = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.SamplingMethod?> propDownsamplingMethod = default;
-		LocalJsonValue<Elastic.Clients.Elasticsearch.Duration?> propEffectiveRetention = default;
+		LocalJsonValue<string?> propEffectiveRetention = default;
 		LocalJsonValue<bool?> propEnabled = default;
-		LocalJsonValue<Elastic.Clients.Elasticsearch.Duration?> propFrozenAfter = default;
+		LocalJsonValue<string?> propFrozenAfter = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.IndexManagement.RetentionSource?> propRetentionDeterminedBy = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{

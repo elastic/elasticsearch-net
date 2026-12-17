@@ -86,8 +86,8 @@ public readonly partial struct GetLicenseRequestDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.LicenseManagement.GetLicenseRequestDescriptor(Elastic.Clients.Elasticsearch.LicenseManagement.GetLicenseRequest instance) => new Elastic.Clients.Elasticsearch.LicenseManagement.GetLicenseRequestDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.LicenseManagement.GetLicenseRequest(Elastic.Clients.Elasticsearch.LicenseManagement.GetLicenseRequestDescriptor descriptor) => descriptor.Instance;
 
-	[System.Obsolete("Deprecated in '7.6.0'.")]
 	/// <include file="GetLicenseRequest.g.xml" path="doc/member[@key='license.get.Request#accept_enterprise']/*"/>
+	[System.Obsolete("Deprecated in '7.6.0'.")]
 	public Elastic.Clients.Elasticsearch.LicenseManagement.GetLicenseRequestDescriptor AcceptEnterprise(bool? value = true)
 	{
 		Instance.AcceptEnterprise = value;
@@ -149,6 +149,7 @@ public readonly partial struct GetLicenseRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.LicenseManagement.GetLicenseRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

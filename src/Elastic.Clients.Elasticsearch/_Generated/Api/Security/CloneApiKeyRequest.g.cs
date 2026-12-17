@@ -118,6 +118,7 @@ public readonly partial struct CloneApiKeyRequestDescriptor
 	}
 
 	/// <include file="CloneApiKeyRequest.g.xml" path="doc/member[@key='security.clone_api_key.Request#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.CloneApiKeyRequestDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -195,6 +196,7 @@ public readonly partial struct CloneApiKeyRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.CloneApiKeyRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

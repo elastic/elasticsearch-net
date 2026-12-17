@@ -55,7 +55,7 @@ public partial class Highlight : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorCall("Fields", (w) => { w.WriteFluentDictionaryAdds("Add", Fields, (w, kvp) => { kvp.Key.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+				writer.WriteFluentCall("Fields", (w) => { if (Fields.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1) { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Core.Search.HighlightField"); w.Write(">()"); w.WriteBlockList(Fields.Value1, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); }); } else { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field,Elastic.Clients.Elasticsearch.Core.Search.HighlightField>"); w.Write("[] "); w.WriteInlineList(Fields.Value2, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field,Elastic.Clients.Elasticsearch.Core.Search.HighlightField>"); item.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(item.Value, (w, v) => { v.FormatCode(w); }); w.Write(")"); }, "{ ", " }", ", "); } });
 			}
 
 			if (ForceSource is not null)
@@ -80,7 +80,7 @@ public partial class Highlight : RequestConverter.ICodeFormattable
 
 			if (HighlightQuery is not null)
 			{
-				writer.WriteFluentDescriptorCall("HighlightQuery", (w) => { HighlightQuery.FormatCode(w); }, (w) => { HighlightQuery.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("HighlightQuery", (w) => { HighlightQuery.FormatCode(w); }, true);
 			}
 
 			if (MaxAnalyzedOffset is not null)
@@ -105,7 +105,7 @@ public partial class Highlight : RequestConverter.ICodeFormattable
 
 			if (Options is not null)
 			{
-				writer.WriteFluentCall("Options", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Options, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+				writer.WriteFluentCall("Options", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(Options, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 			}
 
 			if (Order is not null)
@@ -178,7 +178,24 @@ public partial class Highlight : RequestConverter.ICodeFormattable
 
 			{
 				initializer.Property("Fields");
-				writer.WriteInlineList(Fields, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field,Elastic.Clients.Elasticsearch.Core.Search.HighlightField>"); item.Key.FormatCode(w); w.Write(", "); item.Value.FormatCode(w); w.Write(")"); });
+				if (Fields.Tag == Elastic.Clients.Elasticsearch.UnionTag.T1)
+				{
+					writer.Write("new ");
+					writer.WriteTypeRef("System.Collections.Generic.Dictionary");
+					writer.Write("<");
+					writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Field");
+					writer.Write(", ");
+					writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Core.Search.HighlightField");
+					writer.Write(">()");
+					writer.WriteBlockList(Fields.Value1, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
+				}
+				else
+				{
+					writer.Write("new ");
+					writer.WriteTypeRef("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field,Elastic.Clients.Elasticsearch.Core.Search.HighlightField>");
+					writer.Write("[] ");
+					writer.WriteInlineList(Fields.Value2, (w, item) => { w.WriteArgsConstructorStart("System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field,Elastic.Clients.Elasticsearch.Core.Search.HighlightField>"); item.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(item.Value, (w, v) => { v.FormatCode(w); }); w.Write(")"); }, "{ ", " }", ", ");
+				}
 			}
 
 			if (ForceSource is not null)
@@ -245,7 +262,7 @@ public partial class Highlight : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(Options, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(Options, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			if (Order is not null)

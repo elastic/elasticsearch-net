@@ -23,40 +23,30 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch.Analysis;
 
-public partial interface ICharFilter : RequestConverter.ICodeFormattable
+public partial class CharFilter : RequestConverter.ICodeFormattable
 {
-	void RequestConverter.ICodeFormattable.FormatCode(RequestConverter.CodeWriter writer)
+	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		if (this is Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilter c1)
+		if (Tag == Elastic.Clients.Elasticsearch.UnionTag.T1)
 		{
-			c1.FormatCode(writer);
+			writer.WriteString(Value1);
 			return;
 		}
 
-		if (this is Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationCharFilter c2)
+		if (Tag == Elastic.Clients.Elasticsearch.UnionTag.T2)
 		{
-			c2.FormatCode(writer);
+			if (Value2 is Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilter or Elastic.Clients.Elasticsearch.Analysis.IcuNormalizationCharFilter or Elastic.Clients.Elasticsearch.Analysis.KuromojiIterationMarkCharFilter or Elastic.Clients.Elasticsearch.Analysis.MappingCharFilter or Elastic.Clients.Elasticsearch.Analysis.PatternReplaceCharFilter)
+			{
+				Value2.FormatCode(writer);
+				return;
+			}
+
+			writer.Write("new ");
+			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Analysis.CharFilter");
+			writer.Write("(");
+			Value2.FormatCode(writer);
+			writer.Write(")");
 			return;
 		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.KuromojiIterationMarkCharFilter c3)
-		{
-			c3.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.MappingCharFilter c4)
-		{
-			c4.FormatCode(writer);
-			return;
-		}
-
-		if (this is Elastic.Clients.Elasticsearch.Analysis.PatternReplaceCharFilter c5)
-		{
-			c5.FormatCode(writer);
-			return;
-		}
-
-		throw new System.InvalidOperationException("Unhandled variant type '" + (this?.GetType().FullName ?? "null") + "'.");
 	}
 }

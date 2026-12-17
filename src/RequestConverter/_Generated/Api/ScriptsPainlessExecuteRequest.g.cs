@@ -84,7 +84,7 @@ public partial class ScriptsPainlessExecuteRequest : RequestConverter.IClientCal
 
 		if (ContextSetup is not null)
 		{
-			writer.WriteFluentDescriptorCall("ContextSetup", (w) => { ContextSetup.FormatCode(w); }, (w) => { ContextSetup.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("ContextSetup", (w) => { ContextSetup.FormatCode(w); }, true);
 		}
 
 		if (Script is not null)

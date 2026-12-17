@@ -153,6 +153,7 @@ public readonly partial struct DynamicTemplateDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument>(Elastic.Clients.Elasticsearch.Mapping.DynamicTemplate instance) => new Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Mapping.DynamicTemplate(Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> Mapping(Elastic.Clients.Elasticsearch.Mapping.IProperty? value)
 	{
 		Instance.Mapping = value;
@@ -165,6 +166,7 @@ public readonly partial struct DynamicTemplateDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> Runtime(Elastic.Clients.Elasticsearch.Mapping.RuntimeField? value)
 	{
 		Instance.Runtime = value;
@@ -183,9 +185,9 @@ public readonly partial struct DynamicTemplateDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> Match(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> Match(params string[]? values)
 	{
-		Instance.Match = [.. values];
+		Instance.Match = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -195,9 +197,9 @@ public readonly partial struct DynamicTemplateDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> MatchMappingType(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> MatchMappingType(params string[]? values)
 	{
-		Instance.MatchMappingType = [.. values];
+		Instance.MatchMappingType = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -213,9 +215,9 @@ public readonly partial struct DynamicTemplateDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> PathMatch(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> PathMatch(params string[]? values)
 	{
-		Instance.PathMatch = [.. values];
+		Instance.PathMatch = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -225,9 +227,9 @@ public readonly partial struct DynamicTemplateDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> PathUnmatch(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> PathUnmatch(params string[]? values)
 	{
-		Instance.PathUnmatch = [.. values];
+		Instance.PathUnmatch = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -237,9 +239,9 @@ public readonly partial struct DynamicTemplateDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> Unmatch(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> Unmatch(params string[]? values)
 	{
-		Instance.Unmatch = [.. values];
+		Instance.Unmatch = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -249,9 +251,9 @@ public readonly partial struct DynamicTemplateDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> UnmatchMappingType(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor<TDocument> UnmatchMappingType(params string[]? values)
 	{
-		Instance.UnmatchMappingType = [.. values];
+		Instance.UnmatchMappingType = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -283,6 +285,7 @@ public readonly partial struct DynamicTemplateDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor(Elastic.Clients.Elasticsearch.Mapping.DynamicTemplate instance) => new Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Mapping.DynamicTemplate(Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor Mapping(Elastic.Clients.Elasticsearch.Mapping.IProperty? value)
 	{
 		Instance.Mapping = value;
@@ -301,6 +304,7 @@ public readonly partial struct DynamicTemplateDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor Runtime(Elastic.Clients.Elasticsearch.Mapping.RuntimeField? value)
 	{
 		Instance.Runtime = value;
@@ -325,9 +329,9 @@ public readonly partial struct DynamicTemplateDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor Match(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor Match(params string[]? values)
 	{
-		Instance.Match = [.. values];
+		Instance.Match = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -337,9 +341,9 @@ public readonly partial struct DynamicTemplateDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor MatchMappingType(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor MatchMappingType(params string[]? values)
 	{
-		Instance.MatchMappingType = [.. values];
+		Instance.MatchMappingType = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -355,9 +359,9 @@ public readonly partial struct DynamicTemplateDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor PathMatch(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor PathMatch(params string[]? values)
 	{
-		Instance.PathMatch = [.. values];
+		Instance.PathMatch = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -367,9 +371,9 @@ public readonly partial struct DynamicTemplateDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor PathUnmatch(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor PathUnmatch(params string[]? values)
 	{
-		Instance.PathUnmatch = [.. values];
+		Instance.PathUnmatch = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -379,9 +383,9 @@ public readonly partial struct DynamicTemplateDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor Unmatch(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor Unmatch(params string[]? values)
 	{
-		Instance.Unmatch = [.. values];
+		Instance.Unmatch = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -391,9 +395,9 @@ public readonly partial struct DynamicTemplateDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor UnmatchMappingType(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.DynamicTemplateDescriptor UnmatchMappingType(params string[]? values)
 	{
-		Instance.UnmatchMappingType = [.. values];
+		Instance.UnmatchMappingType = values is null ? null : [.. values];
 		return this;
 	}
 

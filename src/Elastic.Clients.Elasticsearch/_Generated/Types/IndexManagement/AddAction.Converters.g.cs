@@ -33,7 +33,6 @@ public sealed partial class AddActionConverter : System.Text.Json.Serialization.
 	private static readonly System.Text.Json.JsonEncodedText PropIndices = System.Text.Json.JsonEncodedText.Encode("indices"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropIsHidden = System.Text.Json.JsonEncodedText.Encode("is_hidden"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropIsWriteIndex = System.Text.Json.JsonEncodedText.Encode("is_write_index"u8);
-	private static readonly System.Text.Json.JsonEncodedText PropMustExist = System.Text.Json.JsonEncodedText.Encode("must_exist"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropRouting = System.Text.Json.JsonEncodedText.Encode("routing"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropSearchRouting = System.Text.Json.JsonEncodedText.Encode("search_routing"u8);
 
@@ -48,7 +47,6 @@ public sealed partial class AddActionConverter : System.Text.Json.Serialization.
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Indices?> propIndices = default;
 		LocalJsonValue<bool?> propIsHidden = default;
 		LocalJsonValue<bool?> propIsWriteIndex = default;
-		LocalJsonValue<bool?> propMustExist = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Routing?> propRouting = default;
 		LocalJsonValue<Elastic.Clients.Elasticsearch.Routing?> propSearchRouting = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
@@ -93,11 +91,6 @@ public sealed partial class AddActionConverter : System.Text.Json.Serialization.
 				continue;
 			}
 
-			if (propMustExist.TryReadProperty(ref reader, options, PropMustExist, static bool? (ref System.Text.Json.Utf8JsonReader r, System.Text.Json.JsonSerializerOptions o) => r.ReadNullableValue<bool>(o)))
-			{
-				continue;
-			}
-
 			if (propRouting.TryReadProperty(ref reader, options, PropRouting, null))
 			{
 				continue;
@@ -128,7 +121,6 @@ public sealed partial class AddActionConverter : System.Text.Json.Serialization.
 			Indices = propIndices.Value,
 			IsHidden = propIsHidden.Value,
 			IsWriteIndex = propIsWriteIndex.Value,
-			MustExist = propMustExist.Value,
 			Routing = propRouting.Value,
 			SearchRouting = propSearchRouting.Value
 		};
@@ -145,7 +137,6 @@ public sealed partial class AddActionConverter : System.Text.Json.Serialization.
 		writer.WriteProperty(options, PropIndices, value.Indices, null, null);
 		writer.WriteProperty(options, PropIsHidden, value.IsHidden, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropIsWriteIndex, value.IsWriteIndex, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
-		writer.WriteProperty(options, PropMustExist, value.MustExist, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, bool? v) => w.WriteNullableValue<bool>(o, v));
 		writer.WriteProperty(options, PropRouting, value.Routing, null, null);
 		writer.WriteProperty(options, PropSearchRouting, value.SearchRouting, null, null);
 		writer.WriteEndObject();

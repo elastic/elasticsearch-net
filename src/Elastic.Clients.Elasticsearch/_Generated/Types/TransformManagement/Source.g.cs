@@ -91,6 +91,7 @@ public readonly partial struct SourceDescriptor<TDocument>
 	}
 
 	/// <include file="Source.g.xml" path="doc/member[@key='transform._types.Source#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.SourceDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -105,6 +106,7 @@ public readonly partial struct SourceDescriptor<TDocument>
 	}
 
 	/// <include file="Source.g.xml" path="doc/member[@key='transform._types.Source#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.SourceDescriptor<TDocument> RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;
@@ -197,6 +199,7 @@ public readonly partial struct SourceDescriptor
 	}
 
 	/// <include file="Source.g.xml" path="doc/member[@key='transform._types.Source#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.SourceDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -218,6 +221,7 @@ public readonly partial struct SourceDescriptor
 	}
 
 	/// <include file="Source.g.xml" path="doc/member[@key='transform._types.Source#runtime_mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.SourceDescriptor RuntimeMappings(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.Mapping.RuntimeField>? value)
 	{
 		Instance.RuntimeMappings = value;

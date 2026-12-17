@@ -83,7 +83,7 @@ public partial class DocumentExtractionRequest : RequestConverter.IClientCallFor
 		}
 
 		{
-			writer.WriteFluentDescriptorParams("Input", Input, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Inference.DocumentExtractionContentObject>"); w.Write("()"); });
+			writer.WriteFluentDescriptorParams("Input", Input, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Inference.DocumentExtractionContentObject>"); w.Write("()"); });
 		}
 
 		if (TaskSettings is not null)

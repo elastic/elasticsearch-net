@@ -41,7 +41,17 @@ public partial class IndexSettings : RequestConverter.ICodeFormattable
 
 			if (AutoExpandReplicas is not null)
 			{
-				writer.WriteFluentCall("AutoExpandReplicas", (w) => { w.WriteString(AutoExpandReplicas); });
+				if (AutoExpandReplicas.Value.IsSet)
+				{
+					if (AutoExpandReplicas.Value.IsNull)
+					{
+						writer.WriteFluentCall("AutoExpandReplicas", (w) => { w.WriteTypeRef("Elastic.Clients.Elasticsearch.ValueOrNull"); w.Write(".Null"); });
+					}
+					else
+					{
+						writer.WriteFluentCall("AutoExpandReplicas", (w) => { w.WriteString(AutoExpandReplicas.Value.Value); });
+					}
+				}
 			}
 
 			if (Blocks is not null)
@@ -106,7 +116,7 @@ public partial class IndexSettings : RequestConverter.ICodeFormattable
 
 			if (IndexingPressure is not null)
 			{
-				writer.WriteFluentDescriptorCall("IndexingPressure", (w) => { IndexingPressure.FormatCode(w); }, (w) => { IndexingPressure.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("IndexingPressure", (w) => { IndexingPressure.FormatCode(w); }, true);
 			}
 
 			if (IndexingSlowlog is not null)
@@ -211,7 +221,7 @@ public partial class IndexSettings : RequestConverter.ICodeFormattable
 
 			if (OtherSettings is not null)
 			{
-				writer.WriteFluentCall("OtherSettings", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(OtherSettings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); }); });
+				writer.WriteFluentCall("OtherSettings", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("string"); w.Write(", "); w.WriteTypeRef("object"); w.Write(">()"); w.WriteBlockList(OtherSettings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); }); });
 			}
 
 			if (Priority is not null)
@@ -231,7 +241,7 @@ public partial class IndexSettings : RequestConverter.ICodeFormattable
 
 			if (QueryString is not null)
 			{
-				writer.WriteFluentDescriptorCall("QueryString", (w) => { QueryString.FormatCode(w); }, (w) => { QueryString.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("QueryString", (w) => { QueryString.FormatCode(w); }, true);
 			}
 
 			if (RefreshInterval is not null)
@@ -271,7 +281,7 @@ public partial class IndexSettings : RequestConverter.ICodeFormattable
 
 			if (Similarity is not null)
 			{
-				writer.WriteFluentDescriptorCall("Similarity", (w) => { Similarity.FormatCode(w); }, (w) => { Similarity.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Similarity", (w) => { Similarity.FormatCode(w); }, true);
 			}
 
 			if (SoftDeletes is not null)
@@ -341,8 +351,19 @@ public partial class IndexSettings : RequestConverter.ICodeFormattable
 
 			if (AutoExpandReplicas is not null)
 			{
-				initializer.Property("AutoExpandReplicas");
-				writer.WriteString(AutoExpandReplicas);
+				if (AutoExpandReplicas.Value.IsSet)
+				{
+					initializer.Property("AutoExpandReplicas");
+					if (AutoExpandReplicas.Value.IsNull)
+					{
+						writer.WriteTypeRef("Elastic.Clients.Elasticsearch.ValueOrNull");
+						writer.Write(".Null");
+					}
+					else
+					{
+						writer.WriteString(AutoExpandReplicas.Value.Value);
+					}
+				}
 			}
 
 			if (Blocks is not null)
@@ -581,7 +602,7 @@ public partial class IndexSettings : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("object");
 				writer.Write(">()");
-				writer.WriteBlockList(OtherSettings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+				writer.WriteBlockList(OtherSettings, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 			}
 
 			if (Priority is not null)

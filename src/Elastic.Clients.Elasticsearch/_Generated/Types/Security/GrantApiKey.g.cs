@@ -51,7 +51,7 @@ public sealed partial class GrantApiKey
 	public required Elastic.Clients.Elasticsearch.Name Name { get; set; }
 
 	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
-	public System.Collections.Generic.ICollection<System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>>? RoleDescriptors { get; set; }
+	public System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>? RoleDescriptors { get; set; }
 }
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey']/*"/>
@@ -82,6 +82,7 @@ public readonly partial struct GrantApiKeyDescriptor<TDocument>
 	}
 
 	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor<TDocument> Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -116,29 +117,65 @@ public readonly partial struct GrantApiKeyDescriptor<TDocument>
 	}
 
 	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor<TDocument> RoleDescriptors(System.Collections.Generic.ICollection<System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>>? value)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor<TDocument> RoleDescriptors(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>? value)
 	{
 		Instance.RoleDescriptors = value;
 		return this;
 	}
 
 	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor<TDocument> RoleDescriptors(params System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>[] values)
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor<TDocument> RoleDescriptors()
 	{
-		Instance.RoleDescriptors = [.. values];
+		Instance.RoleDescriptors = Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor<TDocument>.Build(null);
 		return this;
 	}
 
 	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor<TDocument> RoleDescriptors(params System.Action<Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor<TDocument>>?[] actions)
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor<TDocument> RoleDescriptors(System.Action<Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor<TDocument>>? action)
 	{
-		var items = new System.Collections.Generic.List<System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>>();
-		foreach (var action in actions)
+		Instance.RoleDescriptors = Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor<TDocument>.Build(action);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor<TDocument> AddRoleDescriptor(string key, Elastic.Clients.Elasticsearch.Security.RoleDescriptor value)
+	{
+		Instance.RoleDescriptors ??= new System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>();
+		Instance.RoleDescriptors.Add(key, value);
+		return this;
+	}
+
+	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor<TDocument> RoleDescriptors(string key)
+	{
+		Instance.RoleDescriptors = new System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor> { { key, Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument>.Build(null) } };
+		return this;
+	}
+
+	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor<TDocument> RoleDescriptors(params string[] keys)
+	{
+		var items = new System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>();
+		foreach (var key in keys)
 		{
-			items.Add(Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor<TDocument>.Build(action));
+			items.Add(key, Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument>.Build(null));
 		}
 
 		Instance.RoleDescriptors = items;
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor<TDocument> AddRoleDescriptor(string key)
+	{
+		Instance.RoleDescriptors ??= new System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>();
+		Instance.RoleDescriptors.Add(key, Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument>.Build(null));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor<TDocument> AddRoleDescriptor(string key, System.Action<Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument>>? action)
+	{
+		Instance.RoleDescriptors ??= new System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>();
+		Instance.RoleDescriptors.Add(key, Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument>.Build(action));
 		return this;
 	}
 
@@ -179,6 +216,7 @@ public readonly partial struct GrantApiKeyDescriptor
 	}
 
 	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -213,42 +251,79 @@ public readonly partial struct GrantApiKeyDescriptor
 	}
 
 	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor RoleDescriptors(System.Collections.Generic.ICollection<System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>>? value)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor RoleDescriptors(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>? value)
 	{
 		Instance.RoleDescriptors = value;
 		return this;
 	}
 
 	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor RoleDescriptors(params System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>[] values)
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor RoleDescriptors()
 	{
-		Instance.RoleDescriptors = [.. values];
+		Instance.RoleDescriptors = Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor.Build(null);
 		return this;
 	}
 
 	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor RoleDescriptors(params System.Action<Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor>?[] actions)
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor RoleDescriptors(System.Action<Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor>? action)
 	{
-		var items = new System.Collections.Generic.List<System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>>();
-		foreach (var action in actions)
+		Instance.RoleDescriptors = Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor.Build(action);
+		return this;
+	}
+
+	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor RoleDescriptors<T>(System.Action<Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor<T>>? action)
+	{
+		Instance.RoleDescriptors = Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor<T>.Build(action);
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor AddRoleDescriptor(string key, Elastic.Clients.Elasticsearch.Security.RoleDescriptor value)
+	{
+		Instance.RoleDescriptors ??= new System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>();
+		Instance.RoleDescriptors.Add(key, value);
+		return this;
+	}
+
+	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor RoleDescriptors(string key)
+	{
+		Instance.RoleDescriptors = new System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor> { { key, Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor.Build(null) } };
+		return this;
+	}
+
+	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor RoleDescriptors(params string[] keys)
+	{
+		var items = new System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>();
+		foreach (var key in keys)
 		{
-			items.Add(Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor.Build(action));
+			items.Add(key, Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor.Build(null));
 		}
 
 		Instance.RoleDescriptors = items;
 		return this;
 	}
 
-	/// <include file="GrantApiKey.g.xml" path="doc/member[@key='security.grant_api_key.GrantApiKey#role_descriptors']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor RoleDescriptors<T>(params System.Action<Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor<T>>?[] actions)
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor AddRoleDescriptor(string key)
 	{
-		var items = new System.Collections.Generic.List<System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>>();
-		foreach (var action in actions)
-		{
-			items.Add(Elastic.Clients.Elasticsearch.Fluent.FluentDictionaryOfStringRoleDescriptor<T>.Build(action));
-		}
+		Instance.RoleDescriptors ??= new System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>();
+		Instance.RoleDescriptors.Add(key, Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor.Build(null));
+		return this;
+	}
 
-		Instance.RoleDescriptors = items;
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor AddRoleDescriptor(string key, System.Action<Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor>? action)
+	{
+		Instance.RoleDescriptors ??= new System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>();
+		Instance.RoleDescriptors.Add(key, Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor.Build(action));
+		return this;
+	}
+
+	public Elastic.Clients.Elasticsearch.Security.GrantApiKeyDescriptor AddRoleDescriptor<T>(string key, System.Action<Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<T>>? action)
+	{
+		Instance.RoleDescriptors ??= new System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Security.RoleDescriptor>();
+		Instance.RoleDescriptors.Add(key, Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<T>.Build(action));
 		return this;
 	}
 

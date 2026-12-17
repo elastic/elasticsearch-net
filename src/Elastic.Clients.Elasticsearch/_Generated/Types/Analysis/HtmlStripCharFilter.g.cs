@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.HtmlStripCharFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.HtmlStripCharFilterConverter))]
-public sealed partial class HtmlStripCharFilter : Elastic.Clients.Elasticsearch.Analysis.ICharFilter
+public sealed partial class HtmlStripCharFilter : Elastic.Clients.Elasticsearch.Analysis.ICharFilterDefinition
 {
 	public HtmlStripCharFilter()
 	{
@@ -70,9 +70,9 @@ public readonly partial struct HtmlStripCharFilterDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilterDescriptor EscapedTags(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.HtmlStripCharFilterDescriptor EscapedTags(params string[]? values)
 	{
-		Instance.EscapedTags = [.. values];
+		Instance.EscapedTags = values is null ? null : [.. values];
 		return this;
 	}
 

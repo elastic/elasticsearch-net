@@ -97,6 +97,7 @@ public readonly partial struct RangeAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="RangeAggregation.g.xml" path="doc/member[@key='_types.aggregations.RangeAggregation#ranges']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.RangeAggregationDescriptor<TDocument> Ranges(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Aggregations.AggregationRange>? value)
 	{
 		Instance.Ranges = value;
@@ -104,9 +105,10 @@ public readonly partial struct RangeAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="RangeAggregation.g.xml" path="doc/member[@key='_types.aggregations.RangeAggregation#ranges']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.RangeAggregationDescriptor<TDocument> Ranges(params Elastic.Clients.Elasticsearch.Aggregations.AggregationRange[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.RangeAggregationDescriptor<TDocument> Ranges(params Elastic.Clients.Elasticsearch.Aggregations.AggregationRange[]? values)
 	{
-		Instance.Ranges = [.. values];
+		Instance.Ranges = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -123,6 +125,7 @@ public readonly partial struct RangeAggregationDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.RangeAggregationDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -203,6 +206,7 @@ public readonly partial struct RangeAggregationDescriptor
 	}
 
 	/// <include file="RangeAggregation.g.xml" path="doc/member[@key='_types.aggregations.RangeAggregation#ranges']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.RangeAggregationDescriptor Ranges(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Aggregations.AggregationRange>? value)
 	{
 		Instance.Ranges = value;
@@ -210,9 +214,10 @@ public readonly partial struct RangeAggregationDescriptor
 	}
 
 	/// <include file="RangeAggregation.g.xml" path="doc/member[@key='_types.aggregations.RangeAggregation#ranges']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.RangeAggregationDescriptor Ranges(params Elastic.Clients.Elasticsearch.Aggregations.AggregationRange[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.RangeAggregationDescriptor Ranges(params Elastic.Clients.Elasticsearch.Aggregations.AggregationRange[]? values)
 	{
-		Instance.Ranges = [.. values];
+		Instance.Ranges = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -229,6 +234,7 @@ public readonly partial struct RangeAggregationDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.RangeAggregationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

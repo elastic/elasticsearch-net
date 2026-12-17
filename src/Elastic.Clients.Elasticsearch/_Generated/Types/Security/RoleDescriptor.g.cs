@@ -90,6 +90,7 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.RoleDescriptor(Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#applications']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> Applications(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges>? value)
 	{
 		Instance.Applications = value;
@@ -97,9 +98,10 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#applications']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> Applications(params Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> Applications(params Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges[]? values)
 	{
-		Instance.Applications = [.. values];
+		Instance.Applications = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -124,9 +126,9 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#cluster']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> Cluster(params Elastic.Clients.Elasticsearch.Security.ClusterPrivilege[] values)
+	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> Cluster(params Elastic.Clients.Elasticsearch.Security.ClusterPrivilege[]? values)
 	{
-		Instance.Cluster = [.. values];
+		Instance.Cluster = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -138,6 +140,7 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#global']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> Global(Elastic.Clients.Elasticsearch.Security.GlobalPrivilege? value)
 	{
 		Instance.Global = value;
@@ -159,6 +162,7 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#indices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> Indices(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.IndicesPrivileges>? value)
 	{
 		Instance.Indices = value;
@@ -166,9 +170,10 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#indices']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> Indices(params Elastic.Clients.Elasticsearch.Security.IndicesPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> Indices(params Elastic.Clients.Elasticsearch.Security.IndicesPrivileges[]? values)
 	{
-		Instance.Indices = [.. values];
+		Instance.Indices = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -186,6 +191,7 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -214,6 +220,7 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#remote_cluster']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> RemoteCluster(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges>? value)
 	{
 		Instance.RemoteCluster = value;
@@ -221,9 +228,10 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#remote_cluster']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> RemoteCluster(params Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> RemoteCluster(params Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges[]? values)
 	{
-		Instance.RemoteCluster = [.. values];
+		Instance.RemoteCluster = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -241,6 +249,7 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#remote_indices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> RemoteIndices(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges>? value)
 	{
 		Instance.RemoteIndices = value;
@@ -248,9 +257,10 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#remote_indices']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> RemoteIndices(params Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> RemoteIndices(params Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges[]? values)
 	{
-		Instance.RemoteIndices = [.. values];
+		Instance.RemoteIndices = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -268,6 +278,7 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#restriction']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> Restriction(Elastic.Clients.Elasticsearch.Security.Restriction? value)
 	{
 		Instance.Restriction = value;
@@ -289,12 +300,13 @@ public readonly partial struct RoleDescriptorDescriptor<TDocument>
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#run_as']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> RunAs(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> RunAs(params string[]? values)
 	{
-		Instance.RunAs = [.. values];
+		Instance.RunAs = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor<TDocument> TransientMetadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.TransientMetadata = value;
@@ -355,6 +367,7 @@ public readonly partial struct RoleDescriptorDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.RoleDescriptor(Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#applications']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor Applications(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges>? value)
 	{
 		Instance.Applications = value;
@@ -362,9 +375,10 @@ public readonly partial struct RoleDescriptorDescriptor
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#applications']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor Applications(params Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor Applications(params Elastic.Clients.Elasticsearch.Security.ApplicationPrivileges[]? values)
 	{
-		Instance.Applications = [.. values];
+		Instance.Applications = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -389,9 +403,9 @@ public readonly partial struct RoleDescriptorDescriptor
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#cluster']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor Cluster(params Elastic.Clients.Elasticsearch.Security.ClusterPrivilege[] values)
+	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor Cluster(params Elastic.Clients.Elasticsearch.Security.ClusterPrivilege[]? values)
 	{
-		Instance.Cluster = [.. values];
+		Instance.Cluster = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -403,6 +417,7 @@ public readonly partial struct RoleDescriptorDescriptor
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#global']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor Global(Elastic.Clients.Elasticsearch.Security.GlobalPrivilege? value)
 	{
 		Instance.Global = value;
@@ -424,6 +439,7 @@ public readonly partial struct RoleDescriptorDescriptor
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#indices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor Indices(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.IndicesPrivileges>? value)
 	{
 		Instance.Indices = value;
@@ -431,9 +447,10 @@ public readonly partial struct RoleDescriptorDescriptor
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#indices']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor Indices(params Elastic.Clients.Elasticsearch.Security.IndicesPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor Indices(params Elastic.Clients.Elasticsearch.Security.IndicesPrivileges[]? values)
 	{
-		Instance.Indices = [.. values];
+		Instance.Indices = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -464,6 +481,7 @@ public readonly partial struct RoleDescriptorDescriptor
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#metadata']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor Metadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Metadata = value;
@@ -492,6 +510,7 @@ public readonly partial struct RoleDescriptorDescriptor
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#remote_cluster']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor RemoteCluster(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges>? value)
 	{
 		Instance.RemoteCluster = value;
@@ -499,9 +518,10 @@ public readonly partial struct RoleDescriptorDescriptor
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#remote_cluster']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor RemoteCluster(params Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor RemoteCluster(params Elastic.Clients.Elasticsearch.Security.RemoteClusterPrivileges[]? values)
 	{
-		Instance.RemoteCluster = [.. values];
+		Instance.RemoteCluster = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -519,6 +539,7 @@ public readonly partial struct RoleDescriptorDescriptor
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#remote_indices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor RemoteIndices(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges>? value)
 	{
 		Instance.RemoteIndices = value;
@@ -526,9 +547,10 @@ public readonly partial struct RoleDescriptorDescriptor
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#remote_indices']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor RemoteIndices(params Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor RemoteIndices(params Elastic.Clients.Elasticsearch.Security.RemoteIndicesPrivileges[]? values)
 	{
-		Instance.RemoteIndices = [.. values];
+		Instance.RemoteIndices = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -559,6 +581,7 @@ public readonly partial struct RoleDescriptorDescriptor
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#restriction']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor Restriction(Elastic.Clients.Elasticsearch.Security.Restriction? value)
 	{
 		Instance.Restriction = value;
@@ -580,12 +603,13 @@ public readonly partial struct RoleDescriptorDescriptor
 	}
 
 	/// <include file="RoleDescriptor.g.xml" path="doc/member[@key='security._types.RoleDescriptor#run_as']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor RunAs(params string[] values)
+	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor RunAs(params string[]? values)
 	{
-		Instance.RunAs = [.. values];
+		Instance.RunAs = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.RoleDescriptorDescriptor TransientMetadata(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.TransientMetadata = value;

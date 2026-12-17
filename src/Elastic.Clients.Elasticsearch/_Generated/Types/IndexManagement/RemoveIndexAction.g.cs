@@ -42,9 +42,6 @@ public sealed partial class RemoveIndexAction
 
 	/// <include file="RemoveIndexAction.g.xml" path="doc/member[@key='indices.update_aliases.RemoveIndexAction#indices']/*"/>
 	public Elastic.Clients.Elasticsearch.Indices? Indices { get; set; }
-
-	/// <include file="RemoveIndexAction.g.xml" path="doc/member[@key='indices.update_aliases.RemoveIndexAction#must_exist']/*"/>
-	public bool? MustExist { get; set; }
 }
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='indices.update_aliases.RemoveIndexAction']/*"/>
@@ -78,13 +75,6 @@ public readonly partial struct RemoveIndexActionDescriptor
 	public Elastic.Clients.Elasticsearch.IndexManagement.RemoveIndexActionDescriptor Indices(Elastic.Clients.Elasticsearch.Indices? value)
 	{
 		Instance.Indices = value;
-		return this;
-	}
-
-	/// <include file="RemoveIndexAction.g.xml" path="doc/member[@key='indices.update_aliases.RemoveIndexAction#must_exist']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.RemoveIndexActionDescriptor MustExist(bool? value = true)
-	{
-		Instance.MustExist = value;
 		return this;
 	}
 

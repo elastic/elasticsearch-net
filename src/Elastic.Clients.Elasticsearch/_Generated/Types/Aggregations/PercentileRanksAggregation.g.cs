@@ -99,6 +99,7 @@ public readonly partial struct PercentileRanksAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="PercentileRanksAggregation.g.xml" path="doc/member[@key='_types.aggregations.PercentileRanksAggregation#hdr']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.PercentileRanksAggregationDescriptor<TDocument> Hdr(Elastic.Clients.Elasticsearch.Aggregations.HdrMethod? value)
 	{
 		Instance.Hdr = value;
@@ -126,6 +127,7 @@ public readonly partial struct PercentileRanksAggregationDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.PercentileRanksAggregationDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -145,6 +147,7 @@ public readonly partial struct PercentileRanksAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="PercentileRanksAggregation.g.xml" path="doc/member[@key='_types.aggregations.PercentileRanksAggregation#tdigest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.PercentileRanksAggregationDescriptor<TDocument> TDigest(Elastic.Clients.Elasticsearch.Aggregations.TDigest? value)
 	{
 		Instance.TDigest = value;
@@ -227,6 +230,7 @@ public readonly partial struct PercentileRanksAggregationDescriptor
 	}
 
 	/// <include file="PercentileRanksAggregation.g.xml" path="doc/member[@key='_types.aggregations.PercentileRanksAggregation#hdr']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.PercentileRanksAggregationDescriptor Hdr(Elastic.Clients.Elasticsearch.Aggregations.HdrMethod? value)
 	{
 		Instance.Hdr = value;
@@ -254,6 +258,7 @@ public readonly partial struct PercentileRanksAggregationDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.PercentileRanksAggregationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -273,6 +278,7 @@ public readonly partial struct PercentileRanksAggregationDescriptor
 	}
 
 	/// <include file="PercentileRanksAggregation.g.xml" path="doc/member[@key='_types.aggregations.PercentileRanksAggregation#tdigest']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.PercentileRanksAggregationDescriptor TDigest(Elastic.Clients.Elasticsearch.Aggregations.TDigest? value)
 	{
 		Instance.TDigest = value;

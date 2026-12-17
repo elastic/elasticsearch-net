@@ -78,6 +78,7 @@ public readonly partial struct LearningToRankDescriptor
 	}
 
 	/// <include file="LearningToRank.g.xml" path="doc/member[@key='_global.search._types.LearningToRank#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.LearningToRankDescriptor Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;

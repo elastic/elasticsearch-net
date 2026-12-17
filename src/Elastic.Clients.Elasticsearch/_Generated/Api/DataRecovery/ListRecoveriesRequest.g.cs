@@ -151,9 +151,9 @@ public readonly partial struct ListRecoveriesRequestDescriptor
 	}
 
 	/// <include file="ListRecoveriesRequest.g.xml" path="doc/member[@key='data_recovery.list_recoveries.Request#status']/*"/>
-	public Elastic.Clients.Elasticsearch.DataRecovery.ListRecoveriesRequestDescriptor Status(params Elastic.Clients.Elasticsearch.DataRecovery.RecoveryRunStatus[] values)
+	public Elastic.Clients.Elasticsearch.DataRecovery.ListRecoveriesRequestDescriptor Status(params Elastic.Clients.Elasticsearch.DataRecovery.RecoveryRunStatus[]? values)
 	{
-		Instance.Status = [.. values];
+		Instance.Status = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -205,6 +205,7 @@ public readonly partial struct ListRecoveriesRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.DataRecovery.ListRecoveriesRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

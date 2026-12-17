@@ -156,7 +156,7 @@ public partial class StartTrainedModelDeploymentRequest : RequestConverter.IClie
 
 		if (AdaptiveAllocations is not null)
 		{
-			writer.WriteFluentDescriptorCall("AdaptiveAllocations", (w) => { AdaptiveAllocations.FormatCode(w); }, (w) => { AdaptiveAllocations.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("AdaptiveAllocations", (w) => { AdaptiveAllocations.FormatCode(w); }, true);
 		}
 	}
 }

@@ -42,7 +42,7 @@ public sealed partial class IndexSettings
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#analyze']/*"/>
 	public Elastic.Clients.Elasticsearch.IndexManagement.SettingsAnalyze? Analyze { get; set; }
-	public string? AutoExpandReplicas { get; set; }
+	public Elastic.Clients.Elasticsearch.ValueOrNull<string>? AutoExpandReplicas { get; set; }
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingBlocks? Blocks { get; set; }
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexCheckOnStartup? CheckOnStartup { get; set; }
 	public string? Codec { get; set; }
@@ -130,6 +130,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument>(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings instance) => new Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Analysis(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysis? value)
 	{
 		Instance.Analysis = value;
@@ -149,6 +150,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 	}
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#analyze']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Analyze(Elastic.Clients.Elasticsearch.IndexManagement.SettingsAnalyze? value)
 	{
 		Instance.Analyze = value;
@@ -175,6 +177,14 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(2)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> AutoExpandReplicas(Elastic.Clients.Elasticsearch.ValueOrNull<string>? value)
+	{
+		Instance.AutoExpandReplicas = value;
+		return this;
+	}
+
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Blocks(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingBlocks? value)
 	{
 		Instance.Blocks = value;
@@ -247,6 +257,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Highlight(Elastic.Clients.Elasticsearch.IndexManagement.SettingsHighlight? value)
 	{
 		Instance.Highlight = value;
@@ -265,6 +276,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Index(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Index = value;
@@ -284,6 +296,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 	}
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#indexing_pressure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> IndexingPressure(Elastic.Clients.Elasticsearch.IndexManagement.IndexingPressure? value)
 	{
 		Instance.IndexingPressure = value;
@@ -297,6 +310,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> IndexingSlowlog(Elastic.Clients.Elasticsearch.IndexManagement.IndexingSlowlogSettings? value)
 	{
 		Instance.IndexingSlowlog = value;
@@ -315,6 +329,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Lifecycle(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsLifecycle? value)
 	{
 		Instance.Lifecycle = value;
@@ -340,6 +355,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 	}
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#mapping']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Mapping(Elastic.Clients.Elasticsearch.IndexManagement.MappingLimitSettings? value)
 	{
 		Instance.Mapping = value;
@@ -426,6 +442,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Merge(Elastic.Clients.Elasticsearch.IndexManagement.Merge? value)
 	{
 		Instance.Merge = value;
@@ -468,6 +485,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> OtherSettings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.OtherSettings = value;
@@ -505,6 +523,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Queries(Elastic.Clients.Elasticsearch.IndexManagement.Queries? value)
 	{
 		Instance.Queries = value;
@@ -523,6 +542,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> QueryString(Elastic.Clients.Elasticsearch.IndexManagement.SettingsQueryString? value)
 	{
 		Instance.QueryString = value;
@@ -541,6 +561,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Requests(Elastic.Clients.Elasticsearch.IndexManagement.Requests? value)
 	{
 		Instance.Requests = value;
@@ -559,6 +580,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Routing(Elastic.Clients.Elasticsearch.IndexManagement.IndexRouting? value)
 	{
 		Instance.Routing = value;
@@ -589,12 +611,13 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> RoutingPath(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> RoutingPath(params string[]? values)
 	{
-		Instance.RoutingPath = [.. values];
+		Instance.RoutingPath = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Search(Elastic.Clients.Elasticsearch.IndexManagement.SettingsSearch? value)
 	{
 		Instance.Search = value;
@@ -613,6 +636,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Settings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Settings = value;
@@ -632,6 +656,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 	}
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#similarity']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Similarity(Elastic.Clients.Elasticsearch.IndexManagement.SettingsSimilarities? value)
 	{
 		Instance.Similarity = value;
@@ -645,6 +670,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> SoftDeletes(Elastic.Clients.Elasticsearch.IndexManagement.SoftDeletes? value)
 	{
 		Instance.SoftDeletes = value;
@@ -663,6 +689,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Sort(Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSort? value)
 	{
 		Instance.Sort = value;
@@ -682,6 +709,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 	}
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#store']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Store(Elastic.Clients.Elasticsearch.IndexManagement.Storage? value)
 	{
 		Instance.Store = value;
@@ -702,6 +730,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> TimeSeries(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsTimeSeries? value)
 	{
 		Instance.TimeSeries = value;
@@ -726,6 +755,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Translog(Elastic.Clients.Elasticsearch.IndexManagement.Translog? value)
 	{
 		Instance.Translog = value;
@@ -744,6 +774,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Unassigned(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsUnassigned? value)
 	{
 		Instance.Unassigned = value;
@@ -774,6 +805,7 @@ public readonly partial struct IndexSettingsDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor<TDocument> Version(Elastic.Clients.Elasticsearch.IndexManagement.IndexVersioning? value)
 	{
 		Instance.Version = value;
@@ -827,6 +859,7 @@ public readonly partial struct IndexSettingsDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings instance) => new Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Analysis(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysis? value)
 	{
 		Instance.Analysis = value;
@@ -846,6 +879,7 @@ public readonly partial struct IndexSettingsDescriptor
 	}
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#analyze']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Analyze(Elastic.Clients.Elasticsearch.IndexManagement.SettingsAnalyze? value)
 	{
 		Instance.Analyze = value;
@@ -872,6 +906,14 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(2)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor AutoExpandReplicas(Elastic.Clients.Elasticsearch.ValueOrNull<string>? value)
+	{
+		Instance.AutoExpandReplicas = value;
+		return this;
+	}
+
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Blocks(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingBlocks? value)
 	{
 		Instance.Blocks = value;
@@ -944,6 +986,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Highlight(Elastic.Clients.Elasticsearch.IndexManagement.SettingsHighlight? value)
 	{
 		Instance.Highlight = value;
@@ -962,6 +1005,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Index(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Index = value;
@@ -987,6 +1031,7 @@ public readonly partial struct IndexSettingsDescriptor
 	}
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#indexing_pressure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor IndexingPressure(Elastic.Clients.Elasticsearch.IndexManagement.IndexingPressure? value)
 	{
 		Instance.IndexingPressure = value;
@@ -1000,6 +1045,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor IndexingSlowlog(Elastic.Clients.Elasticsearch.IndexManagement.IndexingSlowlogSettings? value)
 	{
 		Instance.IndexingSlowlog = value;
@@ -1018,6 +1064,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Lifecycle(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsLifecycle? value)
 	{
 		Instance.Lifecycle = value;
@@ -1043,6 +1090,7 @@ public readonly partial struct IndexSettingsDescriptor
 	}
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#mapping']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Mapping(Elastic.Clients.Elasticsearch.IndexManagement.MappingLimitSettings? value)
 	{
 		Instance.Mapping = value;
@@ -1129,6 +1177,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Merge(Elastic.Clients.Elasticsearch.IndexManagement.Merge? value)
 	{
 		Instance.Merge = value;
@@ -1171,6 +1220,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor OtherSettings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.OtherSettings = value;
@@ -1208,6 +1258,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Queries(Elastic.Clients.Elasticsearch.IndexManagement.Queries? value)
 	{
 		Instance.Queries = value;
@@ -1226,6 +1277,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor QueryString(Elastic.Clients.Elasticsearch.IndexManagement.SettingsQueryString? value)
 	{
 		Instance.QueryString = value;
@@ -1244,6 +1296,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Requests(Elastic.Clients.Elasticsearch.IndexManagement.Requests? value)
 	{
 		Instance.Requests = value;
@@ -1262,6 +1315,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Routing(Elastic.Clients.Elasticsearch.IndexManagement.IndexRouting? value)
 	{
 		Instance.Routing = value;
@@ -1292,12 +1346,13 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor RoutingPath(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor RoutingPath(params string[]? values)
 	{
-		Instance.RoutingPath = [.. values];
+		Instance.RoutingPath = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Search(Elastic.Clients.Elasticsearch.IndexManagement.SettingsSearch? value)
 	{
 		Instance.Search = value;
@@ -1316,6 +1371,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Settings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Settings = value;
@@ -1341,6 +1397,7 @@ public readonly partial struct IndexSettingsDescriptor
 	}
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#similarity']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Similarity(Elastic.Clients.Elasticsearch.IndexManagement.SettingsSimilarities? value)
 	{
 		Instance.Similarity = value;
@@ -1354,6 +1411,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor SoftDeletes(Elastic.Clients.Elasticsearch.IndexManagement.SoftDeletes? value)
 	{
 		Instance.SoftDeletes = value;
@@ -1372,6 +1430,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Sort(Elastic.Clients.Elasticsearch.IndexManagement.IndexSegmentSort? value)
 	{
 		Instance.Sort = value;
@@ -1397,6 +1456,7 @@ public readonly partial struct IndexSettingsDescriptor
 	}
 
 	/// <include file="IndexSettings.g.xml" path="doc/member[@key='indices._types.IndexSettings#store']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Store(Elastic.Clients.Elasticsearch.IndexManagement.Storage? value)
 	{
 		Instance.Store = value;
@@ -1417,6 +1477,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor TimeSeries(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsTimeSeries? value)
 	{
 		Instance.TimeSeries = value;
@@ -1447,6 +1508,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Translog(Elastic.Clients.Elasticsearch.IndexManagement.Translog? value)
 	{
 		Instance.Translog = value;
@@ -1465,6 +1527,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Unassigned(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsUnassigned? value)
 	{
 		Instance.Unassigned = value;
@@ -1495,6 +1558,7 @@ public readonly partial struct IndexSettingsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsDescriptor Version(Elastic.Clients.Elasticsearch.IndexManagement.IndexVersioning? value)
 	{
 		Instance.Version = value;

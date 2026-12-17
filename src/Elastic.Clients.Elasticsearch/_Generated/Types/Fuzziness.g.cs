@@ -36,7 +36,8 @@ public sealed partial class Fuzziness : Elastic.Clients.Elasticsearch.Union<stri
 	{
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.Fuzziness(string value) => new Elastic.Clients.Elasticsearch.Fuzziness(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Fuzziness?(string? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Fuzziness(value);
 	public static implicit operator Elastic.Clients.Elasticsearch.Fuzziness(int value) => new Elastic.Clients.Elasticsearch.Fuzziness(value);
 }
 

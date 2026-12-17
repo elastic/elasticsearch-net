@@ -26,7 +26,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 /// <include file="PolishStemTokenFilter.g.xml" path="doc/member[@key='_types.analysis.PolishStemTokenFilter']/*"/>
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.PolishStemTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.PolishStemTokenFilterConverter))]
-public sealed partial class PolishStemTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class PolishStemTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public PolishStemTokenFilter()
 	{

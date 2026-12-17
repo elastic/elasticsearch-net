@@ -96,6 +96,7 @@ public readonly partial struct SmoothingModelDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Core.Search.SmoothingModelDescriptor(Elastic.Clients.Elasticsearch.Core.Search.SmoothingModel instance) => new Elastic.Clients.Elasticsearch.Core.Search.SmoothingModelDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Core.Search.SmoothingModel(Elastic.Clients.Elasticsearch.Core.Search.SmoothingModelDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.SmoothingModelDescriptor Laplace(Elastic.Clients.Elasticsearch.Core.Search.LaplaceSmoothingModel? value)
 	{
 		Instance.Laplace = value;
@@ -108,6 +109,7 @@ public readonly partial struct SmoothingModelDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.SmoothingModelDescriptor LinearInterpolation(Elastic.Clients.Elasticsearch.Core.Search.LinearInterpolationSmoothingModel? value)
 	{
 		Instance.LinearInterpolation = value;
@@ -120,6 +122,7 @@ public readonly partial struct SmoothingModelDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.SmoothingModelDescriptor StupidBackoff(Elastic.Clients.Elasticsearch.Core.Search.StupidBackoffSmoothingModel? value)
 	{
 		Instance.StupidBackoff = value;

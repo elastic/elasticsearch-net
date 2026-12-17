@@ -46,8 +46,14 @@ public sealed partial class EnrichPolicy
 	}
 
 	public string? ElasticsearchVersion { get; set; }
+
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#enrich_fields']/*"/>
 	public required Elastic.Clients.Elasticsearch.Fields EnrichFields { get; set; }
+
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#indices']/*"/>
 	public required Elastic.Clients.Elasticsearch.Indices Indices { get; set; }
+
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#match_field']/*"/>
 	public required Elastic.Clients.Elasticsearch.Field MatchField { get; set; }
 	public Elastic.Clients.Elasticsearch.Name? Name { get; set; }
 	public Elastic.Clients.Elasticsearch.QueryDsl.Query? Query { get; set; }
@@ -79,30 +85,35 @@ public readonly partial struct EnrichPolicyDescriptor<TDocument>
 		return this;
 	}
 
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#enrich_fields']/*"/>
 	public Elastic.Clients.Elasticsearch.Enrich.EnrichPolicyDescriptor<TDocument> EnrichFields(Elastic.Clients.Elasticsearch.Fields value)
 	{
 		Instance.EnrichFields = value;
 		return this;
 	}
 
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#enrich_fields']/*"/>
 	public Elastic.Clients.Elasticsearch.Enrich.EnrichPolicyDescriptor<TDocument> EnrichFields(params System.Linq.Expressions.Expression<System.Func<TDocument, object?>>[] value)
 	{
 		Instance.EnrichFields = value;
 		return this;
 	}
 
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#indices']/*"/>
 	public Elastic.Clients.Elasticsearch.Enrich.EnrichPolicyDescriptor<TDocument> Indices(Elastic.Clients.Elasticsearch.Indices value)
 	{
 		Instance.Indices = value;
 		return this;
 	}
 
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#match_field']/*"/>
 	public Elastic.Clients.Elasticsearch.Enrich.EnrichPolicyDescriptor<TDocument> MatchField(Elastic.Clients.Elasticsearch.Field value)
 	{
 		Instance.MatchField = value;
 		return this;
 	}
 
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#match_field']/*"/>
 	public Elastic.Clients.Elasticsearch.Enrich.EnrichPolicyDescriptor<TDocument> MatchField(System.Linq.Expressions.Expression<System.Func<TDocument, object?>> value)
 	{
 		Instance.MatchField = value;
@@ -115,6 +126,7 @@ public readonly partial struct EnrichPolicyDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Enrich.EnrichPolicyDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -162,30 +174,35 @@ public readonly partial struct EnrichPolicyDescriptor
 		return this;
 	}
 
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#enrich_fields']/*"/>
 	public Elastic.Clients.Elasticsearch.Enrich.EnrichPolicyDescriptor EnrichFields(Elastic.Clients.Elasticsearch.Fields value)
 	{
 		Instance.EnrichFields = value;
 		return this;
 	}
 
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#enrich_fields']/*"/>
 	public Elastic.Clients.Elasticsearch.Enrich.EnrichPolicyDescriptor EnrichFields<T>(params System.Linq.Expressions.Expression<System.Func<T, object?>>[] value)
 	{
 		Instance.EnrichFields = value;
 		return this;
 	}
 
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#indices']/*"/>
 	public Elastic.Clients.Elasticsearch.Enrich.EnrichPolicyDescriptor Indices(Elastic.Clients.Elasticsearch.Indices value)
 	{
 		Instance.Indices = value;
 		return this;
 	}
 
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#match_field']/*"/>
 	public Elastic.Clients.Elasticsearch.Enrich.EnrichPolicyDescriptor MatchField(Elastic.Clients.Elasticsearch.Field value)
 	{
 		Instance.MatchField = value;
 		return this;
 	}
 
+	/// <include file="EnrichPolicy.g.xml" path="doc/member[@key='enrich._types.Policy#match_field']/*"/>
 	public Elastic.Clients.Elasticsearch.Enrich.EnrichPolicyDescriptor MatchField<T>(System.Linq.Expressions.Expression<System.Func<T, object?>> value)
 	{
 		Instance.MatchField = value;
@@ -198,6 +215,7 @@ public readonly partial struct EnrichPolicyDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Enrich.EnrichPolicyDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;

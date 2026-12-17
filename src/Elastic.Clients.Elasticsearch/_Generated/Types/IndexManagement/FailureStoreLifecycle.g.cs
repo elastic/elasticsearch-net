@@ -39,7 +39,7 @@ public sealed partial class FailureStoreLifecycle
 	}
 
 	/// <include file="FailureStoreLifecycle.g.xml" path="doc/member[@key='indices._types.FailureStoreLifecycle#data_retention']/*"/>
-	public Elastic.Clients.Elasticsearch.Duration? DataRetention { get; set; }
+	public string? DataRetention { get; set; }
 
 	/// <include file="FailureStoreLifecycle.g.xml" path="doc/member[@key='indices._types.FailureStoreLifecycle#enabled']/*"/>
 	public bool? Enabled { get; set; }
@@ -67,7 +67,7 @@ public readonly partial struct FailureStoreLifecycleDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.FailureStoreLifecycle(Elastic.Clients.Elasticsearch.IndexManagement.FailureStoreLifecycleDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="FailureStoreLifecycle.g.xml" path="doc/member[@key='indices._types.FailureStoreLifecycle#data_retention']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.FailureStoreLifecycleDescriptor DataRetention(Elastic.Clients.Elasticsearch.Duration? value)
+	public Elastic.Clients.Elasticsearch.IndexManagement.FailureStoreLifecycleDescriptor DataRetention(string? value)
 	{
 		Instance.DataRetention = value;
 		return this;

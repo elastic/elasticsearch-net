@@ -65,6 +65,7 @@ public readonly partial struct ChunkRescorerDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.ChunkRescorer(Elastic.Clients.Elasticsearch.ChunkRescorerDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="ChunkRescorer.g.xml" path="doc/member[@key='_types.ChunkRescorer#chunking_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ChunkRescorerDescriptor ChunkingSettings(Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettings? value)
 	{
 		Instance.ChunkingSettings = value;

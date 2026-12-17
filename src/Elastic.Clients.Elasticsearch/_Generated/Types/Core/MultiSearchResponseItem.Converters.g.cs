@@ -48,7 +48,7 @@ public sealed partial class MultiSearchResponseItemConverter<TDocument> : System
 		{
 			1 => new Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchResponseItem<TDocument>(reader.ReadValue<Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchItem<TDocument>>(options, null)),
 			2 => new Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchResponseItem<TDocument>(reader.ReadValue<Elastic.Clients.Elasticsearch.ErrorResponseBase>(options, null)),
-			_ => throw new System.InvalidOperationException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchResponseItem<TDocument>)}")
+			_ => throw new System.Text.Json.JsonException($"Failed to select a union variant for type '{nameof(Elastic.Clients.Elasticsearch.Core.MSearch.MultiSearchResponseItem<TDocument>)}'.")
 		};
 	}
 

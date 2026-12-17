@@ -88,6 +88,7 @@ public readonly partial struct IndicesPrivilegesDescriptor<TDocument>
 	}
 
 	/// <include file="IndicesPrivileges.g.xml" path="doc/member[@key='security._types.IndicesPrivileges#field_security']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.IndicesPrivilegesDescriptor<TDocument> FieldSecurity(Elastic.Clients.Elasticsearch.Security.FieldSecurity? value)
 	{
 		Instance.FieldSecurity = value;
@@ -180,6 +181,7 @@ public readonly partial struct IndicesPrivilegesDescriptor
 	}
 
 	/// <include file="IndicesPrivileges.g.xml" path="doc/member[@key='security._types.IndicesPrivileges#field_security']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.IndicesPrivilegesDescriptor FieldSecurity(Elastic.Clients.Elasticsearch.Security.FieldSecurity? value)
 	{
 		Instance.FieldSecurity = value;

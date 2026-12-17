@@ -69,6 +69,7 @@ public readonly partial struct GlobalPrivilegeDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Security.GlobalPrivilegeDescriptor(Elastic.Clients.Elasticsearch.Security.GlobalPrivilege instance) => new Elastic.Clients.Elasticsearch.Security.GlobalPrivilegeDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Security.GlobalPrivilege(Elastic.Clients.Elasticsearch.Security.GlobalPrivilegeDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.GlobalPrivilegeDescriptor Application(Elastic.Clients.Elasticsearch.Security.ApplicationGlobalUserPrivileges? value)
 	{
 		Instance.Application = value;
@@ -88,6 +89,7 @@ public readonly partial struct GlobalPrivilegeDescriptor
 	}
 
 	/// <include file="GlobalPrivilege.g.xml" path="doc/member[@key='security._types.GlobalPrivilege#data_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.GlobalPrivilegeDescriptor DataSource(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Security.DataSourcePrivileges>? value)
 	{
 		Instance.DataSource = value;
@@ -95,9 +97,10 @@ public readonly partial struct GlobalPrivilegeDescriptor
 	}
 
 	/// <include file="GlobalPrivilege.g.xml" path="doc/member[@key='security._types.GlobalPrivilege#data_source']/*"/>
-	public Elastic.Clients.Elasticsearch.Security.GlobalPrivilegeDescriptor DataSource(params Elastic.Clients.Elasticsearch.Security.DataSourcePrivileges[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Security.GlobalPrivilegeDescriptor DataSource(params Elastic.Clients.Elasticsearch.Security.DataSourcePrivileges[]? values)
 	{
-		Instance.DataSource = [.. values];
+		Instance.DataSource = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -115,6 +118,7 @@ public readonly partial struct GlobalPrivilegeDescriptor
 	}
 
 	/// <include file="GlobalPrivilege.g.xml" path="doc/member[@key='security._types.GlobalPrivilege#profile']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.GlobalPrivilegeDescriptor Profile(Elastic.Clients.Elasticsearch.Security.WriteProfileGlobalUserPrivileges? value)
 	{
 		Instance.Profile = value;
@@ -136,6 +140,7 @@ public readonly partial struct GlobalPrivilegeDescriptor
 	}
 
 	/// <include file="GlobalPrivilege.g.xml" path="doc/member[@key='security._types.GlobalPrivilege#role']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.GlobalPrivilegeDescriptor Role(Elastic.Clients.Elasticsearch.Security.ManageRolesGlobalUserPrivileges? value)
 	{
 		Instance.Role = value;

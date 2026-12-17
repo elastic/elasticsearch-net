@@ -75,6 +75,7 @@ public readonly partial struct PassThroughInferenceOptionsDescriptor
 	}
 
 	/// <include file="PassThroughInferenceOptions.g.xml" path="doc/member[@key='ml._types.PassThroughInferenceOptions#tokenization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PassThroughInferenceOptionsDescriptor Tokenization(Elastic.Clients.Elasticsearch.MachineLearning.TokenizationConfig? value)
 	{
 		Instance.Tokenization = value;
@@ -88,6 +89,7 @@ public readonly partial struct PassThroughInferenceOptionsDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PassThroughInferenceOptionsDescriptor Vocabulary(Elastic.Clients.Elasticsearch.MachineLearning.Vocabulary? value)
 	{
 		Instance.Vocabulary = value;

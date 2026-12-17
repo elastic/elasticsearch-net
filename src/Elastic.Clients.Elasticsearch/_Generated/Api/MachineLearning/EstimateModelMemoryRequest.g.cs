@@ -83,6 +83,7 @@ public readonly partial struct EstimateModelMemoryRequestDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.EstimateModelMemoryRequest(Elastic.Clients.Elasticsearch.MachineLearning.EstimateModelMemoryRequestDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="EstimateModelMemoryRequest.g.xml" path="doc/member[@key='ml.estimate_model_memory.Request#analysis_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EstimateModelMemoryRequestDescriptor AnalysisConfig(Elastic.Clients.Elasticsearch.MachineLearning.AnalysisConfig? value)
 	{
 		Instance.AnalysisConfig = value;
@@ -104,6 +105,7 @@ public readonly partial struct EstimateModelMemoryRequestDescriptor
 	}
 
 	/// <include file="EstimateModelMemoryRequest.g.xml" path="doc/member[@key='ml.estimate_model_memory.Request#max_bucket_cardinality']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EstimateModelMemoryRequestDescriptor MaxBucketCardinality(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, long>? value)
 	{
 		Instance.MaxBucketCardinality = value;
@@ -146,6 +148,7 @@ public readonly partial struct EstimateModelMemoryRequestDescriptor
 	}
 
 	/// <include file="EstimateModelMemoryRequest.g.xml" path="doc/member[@key='ml.estimate_model_memory.Request#overall_cardinality']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EstimateModelMemoryRequestDescriptor OverallCardinality(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, long>? value)
 	{
 		Instance.OverallCardinality = value;
@@ -235,6 +238,7 @@ public readonly partial struct EstimateModelMemoryRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EstimateModelMemoryRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -269,6 +273,7 @@ public readonly partial struct EstimateModelMemoryRequestDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.MachineLearning.EstimateModelMemoryRequest(Elastic.Clients.Elasticsearch.MachineLearning.EstimateModelMemoryRequestDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="EstimateModelMemoryRequest.g.xml" path="doc/member[@key='ml.estimate_model_memory.Request#analysis_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EstimateModelMemoryRequestDescriptor<TDocument> AnalysisConfig(Elastic.Clients.Elasticsearch.MachineLearning.AnalysisConfig? value)
 	{
 		Instance.AnalysisConfig = value;
@@ -283,6 +288,7 @@ public readonly partial struct EstimateModelMemoryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="EstimateModelMemoryRequest.g.xml" path="doc/member[@key='ml.estimate_model_memory.Request#max_bucket_cardinality']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EstimateModelMemoryRequestDescriptor<TDocument> MaxBucketCardinality(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, long>? value)
 	{
 		Instance.MaxBucketCardinality = value;
@@ -318,6 +324,7 @@ public readonly partial struct EstimateModelMemoryRequestDescriptor<TDocument>
 	}
 
 	/// <include file="EstimateModelMemoryRequest.g.xml" path="doc/member[@key='ml.estimate_model_memory.Request#overall_cardinality']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EstimateModelMemoryRequestDescriptor<TDocument> OverallCardinality(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Field, long>? value)
 	{
 		Instance.OverallCardinality = value;
@@ -400,6 +407,7 @@ public readonly partial struct EstimateModelMemoryRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EstimateModelMemoryRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

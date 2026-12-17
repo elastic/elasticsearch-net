@@ -77,7 +77,7 @@ public partial class PutSearchApplicationRequest : RequestConverter.IClientCallF
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("SearchApplication", (w) => { SearchApplication.FormatCode(w); }, (w) => { SearchApplication.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("SearchApplication", (w) => { SearchApplication.FormatCode(w); }, true);
 		}
 	}
 }

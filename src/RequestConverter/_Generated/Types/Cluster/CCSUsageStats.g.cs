@@ -37,7 +37,7 @@ public partial class CCSUsageStats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("int");
 			writer.Write(">()");
-			writer.WriteBlockList(Clients, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Clients, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); }); w.Write(" }"); });
 		}
 
 		{
@@ -49,7 +49,7 @@ public partial class CCSUsageStats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Cluster.CCSUsageClusterStats");
 			writer.Write(">()");
-			writer.WriteBlockList(Clusters, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+			writer.WriteBlockList(Clusters, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 		}
 
 		{
@@ -61,7 +61,7 @@ public partial class CCSUsageStats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("int");
 			writer.Write(">()");
-			writer.WriteBlockList(FailureReasons, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(FailureReasons, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); }); w.Write(" }"); });
 		}
 
 		{
@@ -73,7 +73,7 @@ public partial class CCSUsageStats : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("int");
 			writer.Write(">()");
-			writer.WriteBlockList(Features, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Features, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); }); w.Write(" }"); });
 		}
 
 		{

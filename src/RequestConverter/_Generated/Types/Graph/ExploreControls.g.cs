@@ -31,7 +31,7 @@ public partial class ExploreControls : RequestConverter.ICodeFormattable
 		{
 			if (SampleDiversity is not null)
 			{
-				writer.WriteFluentDescriptorCall("SampleDiversity", (w) => { SampleDiversity.FormatCode(w); }, (w) => { SampleDiversity.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SampleDiversity", (w) => { SampleDiversity.FormatCode(w); }, true);
 			}
 
 			if (SampleSize is not null)

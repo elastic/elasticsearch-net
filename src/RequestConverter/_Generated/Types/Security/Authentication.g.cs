@@ -38,7 +38,7 @@ public partial class Authentication : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("string");
 			writer.Write(">()");
-			writer.WriteBlockList(ApiKey, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(ApiKey, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); });
 		}
 
 		{
@@ -80,7 +80,7 @@ public partial class Authentication : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("object");
 			writer.Write(">()");
-			writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 		}
 
 		{
@@ -98,7 +98,7 @@ public partial class Authentication : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("string");
 			writer.Write(">()");
-			writer.WriteBlockList(Token, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteString(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Token, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteString(v); }); w.Write(" }"); });
 		}
 
 		{

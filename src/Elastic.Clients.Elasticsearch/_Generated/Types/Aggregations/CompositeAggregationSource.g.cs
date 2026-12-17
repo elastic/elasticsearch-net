@@ -98,6 +98,7 @@ public readonly partial struct CompositeAggregationSourceDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor<TDocument>(Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSource instance) => new Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSource(Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor<TDocument> DateHistogram(Elastic.Clients.Elasticsearch.Aggregations.CompositeDateHistogramAggregation? value)
 	{
 		Instance.DateHistogram = value;
@@ -116,6 +117,7 @@ public readonly partial struct CompositeAggregationSourceDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor<TDocument> GeotileGrid(Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregation? value)
 	{
 		Instance.GeotileGrid = value;
@@ -134,6 +136,7 @@ public readonly partial struct CompositeAggregationSourceDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor<TDocument> Histogram(Elastic.Clients.Elasticsearch.Aggregations.CompositeHistogramAggregation? value)
 	{
 		Instance.Histogram = value;
@@ -146,6 +149,7 @@ public readonly partial struct CompositeAggregationSourceDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor<TDocument> Terms(Elastic.Clients.Elasticsearch.Aggregations.CompositeTermsAggregation? value)
 	{
 		Instance.Terms = value;
@@ -192,6 +196,7 @@ public readonly partial struct CompositeAggregationSourceDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor(Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSource instance) => new Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSource(Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor DateHistogram(Elastic.Clients.Elasticsearch.Aggregations.CompositeDateHistogramAggregation? value)
 	{
 		Instance.DateHistogram = value;
@@ -216,6 +221,7 @@ public readonly partial struct CompositeAggregationSourceDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor GeotileGrid(Elastic.Clients.Elasticsearch.Aggregations.CompositeGeoTileGridAggregation? value)
 	{
 		Instance.GeotileGrid = value;
@@ -240,6 +246,7 @@ public readonly partial struct CompositeAggregationSourceDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor Histogram(Elastic.Clients.Elasticsearch.Aggregations.CompositeHistogramAggregation? value)
 	{
 		Instance.Histogram = value;
@@ -258,6 +265,7 @@ public readonly partial struct CompositeAggregationSourceDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.CompositeAggregationSourceDescriptor Terms(Elastic.Clients.Elasticsearch.Aggregations.CompositeTermsAggregation? value)
 	{
 		Instance.Terms = value;

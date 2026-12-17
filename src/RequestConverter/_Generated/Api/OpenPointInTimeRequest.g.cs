@@ -171,7 +171,7 @@ public partial class OpenPointInTimeRequest : RequestConverter.IClientCallFormat
 
 		if (IndexFilter is not null)
 		{
-			writer.WriteFluentDescriptorCall("IndexFilter", (w) => { IndexFilter.FormatCode(w); }, (w) => { IndexFilter.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("IndexFilter", (w) => { IndexFilter.FormatCode(w); }, true);
 		}
 
 		if (ProjectRouting is not null)

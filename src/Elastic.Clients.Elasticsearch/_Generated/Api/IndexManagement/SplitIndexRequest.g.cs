@@ -149,6 +149,7 @@ public readonly partial struct SplitIndexRequestDescriptor
 	}
 
 	/// <include file="SplitIndexRequest.g.xml" path="doc/member[@key='indices.split.Request#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SplitIndexRequestDescriptor Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -225,6 +226,7 @@ public readonly partial struct SplitIndexRequestDescriptor
 	}
 
 	/// <include file="SplitIndexRequest.g.xml" path="doc/member[@key='indices.split.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SplitIndexRequestDescriptor Settings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Settings = value;
@@ -295,6 +297,7 @@ public readonly partial struct SplitIndexRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SplitIndexRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -370,6 +373,7 @@ public readonly partial struct SplitIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SplitIndexRequest.g.xml" path="doc/member[@key='indices.split.Request#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SplitIndexRequestDescriptor<TDocument> Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -432,6 +436,7 @@ public readonly partial struct SplitIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SplitIndexRequest.g.xml" path="doc/member[@key='indices.split.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SplitIndexRequestDescriptor<TDocument> Settings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Settings = value;
@@ -502,6 +507,7 @@ public readonly partial struct SplitIndexRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SplitIndexRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

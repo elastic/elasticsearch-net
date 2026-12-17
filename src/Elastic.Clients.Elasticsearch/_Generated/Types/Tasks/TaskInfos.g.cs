@@ -35,6 +35,8 @@ public sealed partial class TaskInfos : Elastic.Clients.Elasticsearch.Union<Syst
 	{
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.Tasks.TaskInfos(Elastic.Clients.Elasticsearch.Tasks.TaskInfo[] value) => new Elastic.Clients.Elasticsearch.Tasks.TaskInfos(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Tasks.TaskInfos(System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Tasks.ParentTaskInfo> value) => new Elastic.Clients.Elasticsearch.Tasks.TaskInfos(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Tasks.TaskInfos?(Elastic.Clients.Elasticsearch.Tasks.TaskInfo[]? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Tasks.TaskInfos(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Tasks.TaskInfos?(System.Collections.Generic.Dictionary<string, Elastic.Clients.Elasticsearch.Tasks.ParentTaskInfo>? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Tasks.TaskInfos(value);
 }

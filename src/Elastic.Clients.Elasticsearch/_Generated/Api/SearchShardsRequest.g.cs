@@ -154,9 +154,9 @@ public readonly partial struct SearchShardsRequestDescriptor
 	}
 
 	/// <include file="SearchShardsRequest.g.xml" path="doc/member[@key='_global.search_shards.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchShardsRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.SearchShardsRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -196,9 +196,9 @@ public readonly partial struct SearchShardsRequestDescriptor
 	}
 
 	/// <include file="SearchShardsRequest.g.xml" path="doc/member[@key='_global.search_shards.Request#_slice']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchShardsRequestDescriptor RouteSlice(params string[] values)
+	public Elastic.Clients.Elasticsearch.SearchShardsRequestDescriptor RouteSlice(params string[]? values)
 	{
-		Instance.RouteSlice = [.. values];
+		Instance.RouteSlice = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -257,6 +257,7 @@ public readonly partial struct SearchShardsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchShardsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -317,9 +318,9 @@ public readonly partial struct SearchShardsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchShardsRequest.g.xml" path="doc/member[@key='_global.search_shards.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchShardsRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.SearchShardsRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -359,9 +360,9 @@ public readonly partial struct SearchShardsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchShardsRequest.g.xml" path="doc/member[@key='_global.search_shards.Request#_slice']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchShardsRequestDescriptor<TDocument> RouteSlice(params string[] values)
+	public Elastic.Clients.Elasticsearch.SearchShardsRequestDescriptor<TDocument> RouteSlice(params string[]? values)
 	{
-		Instance.RouteSlice = [.. values];
+		Instance.RouteSlice = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -420,6 +421,7 @@ public readonly partial struct SearchShardsRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchShardsRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

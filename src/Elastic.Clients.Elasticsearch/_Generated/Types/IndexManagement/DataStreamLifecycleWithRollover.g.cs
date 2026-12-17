@@ -39,7 +39,7 @@ public sealed partial class DataStreamLifecycleWithRollover
 	}
 
 	/// <include file="DataStreamLifecycleWithRollover.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycleWithRollover#data_retention']/*"/>
-	public Elastic.Clients.Elasticsearch.Duration? DataRetention { get; set; }
+	public string? DataRetention { get; set; }
 
 	/// <include file="DataStreamLifecycleWithRollover.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycleWithRollover#downsampling']/*"/>
 	public System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound>? Downsampling { get; set; }
@@ -48,13 +48,13 @@ public sealed partial class DataStreamLifecycleWithRollover
 	public Elastic.Clients.Elasticsearch.IndexManagement.SamplingMethod? DownsamplingMethod { get; set; }
 
 	/// <include file="DataStreamLifecycleWithRollover.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycleWithRollover#effective_retention']/*"/>
-	public Elastic.Clients.Elasticsearch.Duration? EffectiveRetention { get; set; }
+	public string? EffectiveRetention { get; set; }
 
 	/// <include file="DataStreamLifecycleWithRollover.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycleWithRollover#enabled']/*"/>
 	public bool? Enabled { get; set; }
 
 	/// <include file="DataStreamLifecycleWithRollover.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycleWithRollover#frozen_after']/*"/>
-	public Elastic.Clients.Elasticsearch.Duration? FrozenAfter { get; set; }
+	public string? FrozenAfter { get; set; }
 
 	/// <include file="DataStreamLifecycleWithRollover.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycleWithRollover#retention_determined_by']/*"/>
 	public Elastic.Clients.Elasticsearch.IndexManagement.RetentionSource? RetentionDeterminedBy { get; set; }

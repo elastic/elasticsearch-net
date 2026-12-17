@@ -136,6 +136,7 @@ public readonly partial struct S3RepositorySettingsDescriptor
 	}
 
 	/// <include file="S3RepositorySettings.g.xml" path="doc/member[@key='snapshot._types.S3RepositorySettings#buffer_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.S3RepositorySettingsDescriptor BufferSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.BufferSize = value;
@@ -157,6 +158,7 @@ public readonly partial struct S3RepositorySettingsDescriptor
 	}
 
 	/// <include file="S3RepositorySettings.g.xml" path="doc/member[@key='snapshot._types.S3RepositorySettings#chunk_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.S3RepositorySettingsDescriptor ChunkSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.ChunkSize = value;
@@ -213,6 +215,7 @@ public readonly partial struct S3RepositorySettingsDescriptor
 	}
 
 	/// <include file="S3RepositorySettings.g.xml" path="doc/member[@key='snapshot._types.S3RepositorySettings#max_restore_bytes_per_sec']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.S3RepositorySettingsDescriptor MaxRestoreBytesPerSec(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxRestoreBytesPerSec = value;
@@ -227,6 +230,7 @@ public readonly partial struct S3RepositorySettingsDescriptor
 	}
 
 	/// <include file="S3RepositorySettings.g.xml" path="doc/member[@key='snapshot._types.S3RepositorySettings#max_snapshot_bytes_per_sec']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.S3RepositorySettingsDescriptor MaxSnapshotBytesPerSec(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxSnapshotBytesPerSec = value;

@@ -68,7 +68,8 @@ public sealed partial class GeoBounds : Elastic.Clients.Elasticsearch.Core.IComp
 		return false;
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.GeoBounds(Elastic.Clients.Elasticsearch.CoordsGeoBounds coordinates) => GeoBounds.Coordinates(coordinates);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(coordinates))]
+	public static implicit operator Elastic.Clients.Elasticsearch.GeoBounds?(Elastic.Clients.Elasticsearch.CoordsGeoBounds? coordinates) => coordinates is null ? null : GeoBounds.Coordinates(coordinates);
 
 	internal GeoBounds(Elastic.Clients.Elasticsearch.TopLeftBottomRightGeoBounds variant) : this(Kind.TopLeftBottomRight, variant)
 	{
@@ -90,7 +91,8 @@ public sealed partial class GeoBounds : Elastic.Clients.Elasticsearch.Core.IComp
 		return false;
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.GeoBounds(Elastic.Clients.Elasticsearch.TopLeftBottomRightGeoBounds topLeftBottomRight) => GeoBounds.TopLeftBottomRight(topLeftBottomRight);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(topLeftBottomRight))]
+	public static implicit operator Elastic.Clients.Elasticsearch.GeoBounds?(Elastic.Clients.Elasticsearch.TopLeftBottomRightGeoBounds? topLeftBottomRight) => topLeftBottomRight is null ? null : GeoBounds.TopLeftBottomRight(topLeftBottomRight);
 
 	internal GeoBounds(Elastic.Clients.Elasticsearch.TopRightBottomLeftGeoBounds variant) : this(Kind.TopRightBottomLeft, variant)
 	{
@@ -112,7 +114,8 @@ public sealed partial class GeoBounds : Elastic.Clients.Elasticsearch.Core.IComp
 		return false;
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.GeoBounds(Elastic.Clients.Elasticsearch.TopRightBottomLeftGeoBounds topRightBottomLeft) => GeoBounds.TopRightBottomLeft(topRightBottomLeft);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(topRightBottomLeft))]
+	public static implicit operator Elastic.Clients.Elasticsearch.GeoBounds?(Elastic.Clients.Elasticsearch.TopRightBottomLeftGeoBounds? topRightBottomLeft) => topRightBottomLeft is null ? null : GeoBounds.TopRightBottomLeft(topRightBottomLeft);
 
 	internal GeoBounds(Elastic.Clients.Elasticsearch.WktGeoBounds variant) : this(Kind.Wkt, variant)
 	{
@@ -134,7 +137,8 @@ public sealed partial class GeoBounds : Elastic.Clients.Elasticsearch.Core.IComp
 		return false;
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.GeoBounds(Elastic.Clients.Elasticsearch.WktGeoBounds wkt) => GeoBounds.Wkt(wkt);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(wkt))]
+	public static implicit operator Elastic.Clients.Elasticsearch.GeoBounds?(Elastic.Clients.Elasticsearch.WktGeoBounds? wkt) => wkt is null ? null : GeoBounds.Wkt(wkt);
 }
 
 public readonly partial struct GeoBoundsFactory

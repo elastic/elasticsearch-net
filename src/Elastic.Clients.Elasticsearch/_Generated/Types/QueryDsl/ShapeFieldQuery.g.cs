@@ -68,6 +68,7 @@ public readonly partial struct ShapeFieldQueryDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.ShapeFieldQuery(Elastic.Clients.Elasticsearch.QueryDsl.ShapeFieldQueryDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="ShapeFieldQuery.g.xml" path="doc/member[@key='_types.query_dsl.ShapeFieldQuery#indexed_shape']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.ShapeFieldQueryDescriptor<TDocument> IndexedShape(Elastic.Clients.Elasticsearch.QueryDsl.FieldLookup? value)
 	{
 		Instance.IndexedShape = value;
@@ -130,6 +131,7 @@ public readonly partial struct ShapeFieldQueryDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.ShapeFieldQuery(Elastic.Clients.Elasticsearch.QueryDsl.ShapeFieldQueryDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="ShapeFieldQuery.g.xml" path="doc/member[@key='_types.query_dsl.ShapeFieldQuery#indexed_shape']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.ShapeFieldQueryDescriptor IndexedShape(Elastic.Clients.Elasticsearch.QueryDsl.FieldLookup? value)
 	{
 		Instance.IndexedShape = value;

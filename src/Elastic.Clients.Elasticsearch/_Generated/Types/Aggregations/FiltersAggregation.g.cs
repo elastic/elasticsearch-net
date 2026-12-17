@@ -71,6 +71,7 @@ public readonly partial struct FiltersAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.FiltersAggregation(Elastic.Clients.Elasticsearch.Aggregations.FiltersAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="FiltersAggregation.g.xml" path="doc/member[@key='_types.aggregations.FiltersAggregation#filters']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.FiltersAggregationDescriptor<TDocument> Filters(Elastic.Clients.Elasticsearch.Aggregations.Buckets<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filters = value;
@@ -133,6 +134,7 @@ public readonly partial struct FiltersAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.FiltersAggregation(Elastic.Clients.Elasticsearch.Aggregations.FiltersAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="FiltersAggregation.g.xml" path="doc/member[@key='_types.aggregations.FiltersAggregation#filters']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.FiltersAggregationDescriptor Filters(Elastic.Clients.Elasticsearch.Aggregations.Buckets<Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filters = value;

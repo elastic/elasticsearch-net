@@ -66,6 +66,7 @@ public readonly partial struct GeoShapeFieldQueryDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.GeoShapeFieldQuery(Elastic.Clients.Elasticsearch.QueryDsl.GeoShapeFieldQueryDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="GeoShapeFieldQuery.g.xml" path="doc/member[@key='_types.query_dsl.GeoShapeFieldQuery#indexed_shape']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.GeoShapeFieldQueryDescriptor<TDocument> IndexedShape(Elastic.Clients.Elasticsearch.QueryDsl.FieldLookup? value)
 	{
 		Instance.IndexedShape = value;
@@ -127,6 +128,7 @@ public readonly partial struct GeoShapeFieldQueryDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.GeoShapeFieldQuery(Elastic.Clients.Elasticsearch.QueryDsl.GeoShapeFieldQueryDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="GeoShapeFieldQuery.g.xml" path="doc/member[@key='_types.query_dsl.GeoShapeFieldQuery#indexed_shape']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.GeoShapeFieldQueryDescriptor IndexedShape(Elastic.Clients.Elasticsearch.QueryDsl.FieldLookup? value)
 	{
 		Instance.IndexedShape = value;

@@ -65,7 +65,7 @@ public partial class PutDataLifecycleRequest : RequestConverter.IClientCallForma
 			if (DataRetention is not null)
 			{
 				initializer.Property("DataRetention");
-				DataRetention.FormatCode(writer);
+				writer.WriteString(DataRetention);
 			}
 
 			if (Downsampling is not null)
@@ -119,12 +119,12 @@ public partial class PutDataLifecycleRequest : RequestConverter.IClientCallForma
 
 		if (DataRetention is not null)
 		{
-			writer.WriteFluentCall("DataRetention", (w) => { DataRetention.FormatCode(w); });
+			writer.WriteFluentCall("DataRetention", (w) => { w.WriteString(DataRetention); });
 		}
 
 		if (Downsampling is not null)
 		{
-			writer.WriteFluentDescriptorParams("Downsampling", Downsampling, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound>"); w.Write("()"); });
+			writer.WriteFluentDescriptorParams("Downsampling", Downsampling, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound>"); w.Write("()"); });
 		}
 
 		if (DownsamplingMethod is not null)

@@ -117,9 +117,9 @@ public readonly partial struct PercolateQueryDescriptor<TDocument>
 	}
 
 	/// <include file="PercolateQuery.g.xml" path="doc/member[@key='_types.query_dsl.PercolateQuery#documents']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.PercolateQueryDescriptor<TDocument> Documents(params object[] values)
+	public Elastic.Clients.Elasticsearch.QueryDsl.PercolateQueryDescriptor<TDocument> Documents(params object[]? values)
 	{
-		Instance.Documents = [.. values];
+		Instance.Documents = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -236,9 +236,9 @@ public readonly partial struct PercolateQueryDescriptor
 	}
 
 	/// <include file="PercolateQuery.g.xml" path="doc/member[@key='_types.query_dsl.PercolateQuery#documents']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryDsl.PercolateQueryDescriptor Documents(params object[] values)
+	public Elastic.Clients.Elasticsearch.QueryDsl.PercolateQueryDescriptor Documents(params object[]? values)
 	{
-		Instance.Documents = [.. values];
+		Instance.Documents = values is null ? null : [.. values];
 		return this;
 	}
 

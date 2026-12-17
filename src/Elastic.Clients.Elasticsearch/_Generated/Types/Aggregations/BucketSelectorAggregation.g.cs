@@ -92,6 +92,7 @@ public readonly partial struct BucketSelectorAggregationDescriptor
 	}
 
 	/// <include file="BucketSelectorAggregation.g.xml" path="doc/member[@key='_types.aggregations.BucketSelectorAggregation#script']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.BucketSelectorAggregationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

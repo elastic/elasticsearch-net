@@ -121,6 +121,7 @@ public readonly partial struct DissectProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="DissectProcessor.g.xml" path="doc/member[@key='ingest._types.DissectProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DissectProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -156,6 +157,7 @@ public readonly partial struct DissectProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="DissectProcessor.g.xml" path="doc/member[@key='ingest._types.DissectProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DissectProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -163,9 +165,10 @@ public readonly partial struct DissectProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="DissectProcessor.g.xml" path="doc/member[@key='ingest._types.DissectProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.DissectProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.DissectProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -254,6 +257,7 @@ public readonly partial struct DissectProcessorDescriptor
 	}
 
 	/// <include file="DissectProcessor.g.xml" path="doc/member[@key='ingest._types.DissectProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DissectProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -289,6 +293,7 @@ public readonly partial struct DissectProcessorDescriptor
 	}
 
 	/// <include file="DissectProcessor.g.xml" path="doc/member[@key='ingest._types.DissectProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.DissectProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -296,9 +301,10 @@ public readonly partial struct DissectProcessorDescriptor
 	}
 
 	/// <include file="DissectProcessor.g.xml" path="doc/member[@key='ingest._types.DissectProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.DissectProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.DissectProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

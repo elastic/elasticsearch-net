@@ -41,12 +41,12 @@ public partial class Actions : RequestConverter.ICodeFormattable
 
 			if (Downsample is not null)
 			{
-				writer.WriteFluentDescriptorCall("Downsample", (w) => { Downsample.FormatCode(w); }, (w) => { Downsample.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Downsample", (w) => { Downsample.FormatCode(w); }, true);
 			}
 
 			if (Forcemerge is not null)
 			{
-				writer.WriteFluentDescriptorCall("Forcemerge", (w) => { Forcemerge.FormatCode(w); }, (w) => { Forcemerge.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Forcemerge", (w) => { Forcemerge.FormatCode(w); }, true);
 			}
 #pragma warning disable CS0618
 			if (Freeze is not null)
@@ -71,7 +71,7 @@ public partial class Actions : RequestConverter.ICodeFormattable
 
 			if (SearchableSnapshot is not null)
 			{
-				writer.WriteFluentDescriptorCall("SearchableSnapshot", (w) => { SearchableSnapshot.FormatCode(w); }, (w) => { SearchableSnapshot.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("SearchableSnapshot", (w) => { SearchableSnapshot.FormatCode(w); }, true);
 			}
 
 			if (SetPriority is not null)
@@ -91,7 +91,7 @@ public partial class Actions : RequestConverter.ICodeFormattable
 
 			if (WaitForSnapshot is not null)
 			{
-				writer.WriteFluentDescriptorCall("WaitForSnapshot", (w) => { WaitForSnapshot.FormatCode(w); }, (w) => { WaitForSnapshot.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("WaitForSnapshot", (w) => { WaitForSnapshot.FormatCode(w); }, true);
 			}
 		}
 		else

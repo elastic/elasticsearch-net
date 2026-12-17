@@ -44,7 +44,7 @@ public partial class TrainedModelTree : RequestConverter.ICodeFormattable
 			}
 
 			{
-				writer.WriteFluentDescriptorParams("TreeStructure", TreeStructure, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelTreeNode>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("TreeStructure", TreeStructure, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.MachineLearning.TrainedModelTreeNode>"); w.Write("()"); });
 			}
 		}
 		else

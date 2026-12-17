@@ -26,7 +26,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 /// <include file="SmartcnWordTokenFilter.g.xml" path="doc/member[@key='_types.analysis.SmartcnWordTokenFilter']/*"/>
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.SmartcnWordTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.SmartcnWordTokenFilterConverter))]
-public sealed partial class SmartcnWordTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class SmartcnWordTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public SmartcnWordTokenFilter()
 	{

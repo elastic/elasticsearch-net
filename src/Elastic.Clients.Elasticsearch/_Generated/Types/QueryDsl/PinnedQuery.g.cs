@@ -100,15 +100,17 @@ public readonly partial struct PinnedQueryDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor<TDocument>(Elastic.Clients.Elasticsearch.QueryDsl.PinnedQuery instance) => new Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.PinnedQuery(Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor<TDocument> Docs(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.PinnedDoc>? value)
 	{
 		Instance.Docs = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor<TDocument> Docs(params Elastic.Clients.Elasticsearch.QueryDsl.PinnedDoc[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor<TDocument> Docs(params Elastic.Clients.Elasticsearch.QueryDsl.PinnedDoc[]? values)
 	{
-		Instance.Docs = [.. values];
+		Instance.Docs = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -130,9 +132,9 @@ public readonly partial struct PinnedQueryDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor<TDocument> Ids(params Elastic.Clients.Elasticsearch.Id[] values)
+	public Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor<TDocument> Ids(params Elastic.Clients.Elasticsearch.Id[]? values)
 	{
-		Instance.Ids = [.. values];
+		Instance.Ids = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -188,15 +190,17 @@ public readonly partial struct PinnedQueryDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor(Elastic.Clients.Elasticsearch.QueryDsl.PinnedQuery instance) => new Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.QueryDsl.PinnedQuery(Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor Docs(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.QueryDsl.PinnedDoc>? value)
 	{
 		Instance.Docs = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor Docs(params Elastic.Clients.Elasticsearch.QueryDsl.PinnedDoc[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor Docs(params Elastic.Clients.Elasticsearch.QueryDsl.PinnedDoc[]? values)
 	{
-		Instance.Docs = [.. values];
+		Instance.Docs = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -218,9 +222,9 @@ public readonly partial struct PinnedQueryDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor Ids(params Elastic.Clients.Elasticsearch.Id[] values)
+	public Elastic.Clients.Elasticsearch.QueryDsl.PinnedQueryDescriptor Ids(params Elastic.Clients.Elasticsearch.Id[]? values)
 	{
-		Instance.Ids = [.. values];
+		Instance.Ids = values is null ? null : [.. values];
 		return this;
 	}
 

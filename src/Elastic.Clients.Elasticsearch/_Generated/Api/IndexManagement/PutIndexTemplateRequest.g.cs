@@ -177,13 +177,14 @@ public readonly partial struct PutIndexTemplateRequestDescriptor
 	}
 
 	/// <include file="PutIndexTemplateRequest.g.xml" path="doc/member[@key='indices.put_index_template.Request#composed_of']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor ComposedOf(params Elastic.Clients.Elasticsearch.Name[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor ComposedOf(params Elastic.Clients.Elasticsearch.Name[]? values)
 	{
-		Instance.ComposedOf = [.. values];
+		Instance.ComposedOf = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="PutIndexTemplateRequest.g.xml" path="doc/member[@key='indices.put_index_template.Request#data_stream']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor DataStream(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamVisibility? value)
 	{
 		Instance.DataStream = value;
@@ -219,9 +220,9 @@ public readonly partial struct PutIndexTemplateRequestDescriptor
 	}
 
 	/// <include file="PutIndexTemplateRequest.g.xml" path="doc/member[@key='indices.put_index_template.Request#ignore_missing_component_templates']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor IgnoreMissingComponentTemplates(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor IgnoreMissingComponentTemplates(params string[]? values)
 	{
-		Instance.IgnoreMissingComponentTemplates = [.. values];
+		Instance.IgnoreMissingComponentTemplates = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -233,6 +234,7 @@ public readonly partial struct PutIndexTemplateRequestDescriptor
 	}
 
 	/// <include file="PutIndexTemplateRequest.g.xml" path="doc/member[@key='indices.put_index_template.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -268,6 +270,7 @@ public readonly partial struct PutIndexTemplateRequestDescriptor
 	}
 
 	/// <include file="PutIndexTemplateRequest.g.xml" path="doc/member[@key='indices.put_index_template.Request#template']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor Template(Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMapping? value)
 	{
 		Instance.Template = value;
@@ -345,6 +348,7 @@ public readonly partial struct PutIndexTemplateRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -427,13 +431,14 @@ public readonly partial struct PutIndexTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutIndexTemplateRequest.g.xml" path="doc/member[@key='indices.put_index_template.Request#composed_of']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor<TDocument> ComposedOf(params Elastic.Clients.Elasticsearch.Name[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor<TDocument> ComposedOf(params Elastic.Clients.Elasticsearch.Name[]? values)
 	{
-		Instance.ComposedOf = [.. values];
+		Instance.ComposedOf = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="PutIndexTemplateRequest.g.xml" path="doc/member[@key='indices.put_index_template.Request#data_stream']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor<TDocument> DataStream(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamVisibility? value)
 	{
 		Instance.DataStream = value;
@@ -469,9 +474,9 @@ public readonly partial struct PutIndexTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutIndexTemplateRequest.g.xml" path="doc/member[@key='indices.put_index_template.Request#ignore_missing_component_templates']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor<TDocument> IgnoreMissingComponentTemplates(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor<TDocument> IgnoreMissingComponentTemplates(params string[]? values)
 	{
-		Instance.IgnoreMissingComponentTemplates = [.. values];
+		Instance.IgnoreMissingComponentTemplates = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -483,6 +488,7 @@ public readonly partial struct PutIndexTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutIndexTemplateRequest.g.xml" path="doc/member[@key='indices.put_index_template.Request#_meta']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor<TDocument> Meta(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Meta = value;
@@ -518,6 +524,7 @@ public readonly partial struct PutIndexTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutIndexTemplateRequest.g.xml" path="doc/member[@key='indices.put_index_template.Request#template']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor<TDocument> Template(Elastic.Clients.Elasticsearch.IndexManagement.IndexTemplateMapping? value)
 	{
 		Instance.Template = value;
@@ -588,6 +595,7 @@ public readonly partial struct PutIndexTemplateRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutIndexTemplateRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

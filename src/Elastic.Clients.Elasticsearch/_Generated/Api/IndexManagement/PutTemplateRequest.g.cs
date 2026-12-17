@@ -151,6 +151,7 @@ public readonly partial struct PutTemplateRequestDescriptor
 	}
 
 	/// <include file="PutTemplateRequest.g.xml" path="doc/member[@key='indices.put_template.Request#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequestDescriptor Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -234,13 +235,14 @@ public readonly partial struct PutTemplateRequestDescriptor
 	}
 
 	/// <include file="PutTemplateRequest.g.xml" path="doc/member[@key='indices.put_template.Request#index_patterns']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequestDescriptor IndexPatterns(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequestDescriptor IndexPatterns(params string[]? values)
 	{
-		Instance.IndexPatterns = [.. values];
+		Instance.IndexPatterns = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="PutTemplateRequest.g.xml" path="doc/member[@key='indices.put_template.Request#mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequestDescriptor Mappings(Elastic.Clients.Elasticsearch.Mapping.TypeMapping? value)
 	{
 		Instance.Mappings = value;
@@ -276,6 +278,7 @@ public readonly partial struct PutTemplateRequestDescriptor
 	}
 
 	/// <include file="PutTemplateRequest.g.xml" path="doc/member[@key='indices.put_template.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequestDescriptor Settings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Settings = value;
@@ -353,6 +356,7 @@ public readonly partial struct PutTemplateRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -421,6 +425,7 @@ public readonly partial struct PutTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTemplateRequest.g.xml" path="doc/member[@key='indices.put_template.Request#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequestDescriptor<TDocument> Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -490,13 +495,14 @@ public readonly partial struct PutTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTemplateRequest.g.xml" path="doc/member[@key='indices.put_template.Request#index_patterns']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequestDescriptor<TDocument> IndexPatterns(params string[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequestDescriptor<TDocument> IndexPatterns(params string[]? values)
 	{
-		Instance.IndexPatterns = [.. values];
+		Instance.IndexPatterns = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="PutTemplateRequest.g.xml" path="doc/member[@key='indices.put_template.Request#mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequestDescriptor<TDocument> Mappings(Elastic.Clients.Elasticsearch.Mapping.TypeMapping? value)
 	{
 		Instance.Mappings = value;
@@ -525,6 +531,7 @@ public readonly partial struct PutTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutTemplateRequest.g.xml" path="doc/member[@key='indices.put_template.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequestDescriptor<TDocument> Settings(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettings? value)
 	{
 		Instance.Settings = value;
@@ -595,6 +602,7 @@ public readonly partial struct PutTemplateRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.PutTemplateRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

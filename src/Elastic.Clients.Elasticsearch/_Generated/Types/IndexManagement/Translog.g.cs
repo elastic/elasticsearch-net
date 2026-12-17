@@ -76,6 +76,7 @@ public readonly partial struct TranslogDescriptor
 	}
 
 	/// <include file="Translog.g.xml" path="doc/member[@key='indices._types.Translog#flush_threshold_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.TranslogDescriptor FlushThresholdSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.FlushThresholdSize = value;
@@ -89,6 +90,7 @@ public readonly partial struct TranslogDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.TranslogDescriptor Retention(Elastic.Clients.Elasticsearch.IndexManagement.TranslogRetention? value)
 	{
 		Instance.Retention = value;

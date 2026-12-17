@@ -35,7 +35,8 @@ public sealed partial class Percentage : Elastic.Clients.Elasticsearch.Union<str
 	{
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.Percentage(string value) => new Elastic.Clients.Elasticsearch.Percentage(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Percentage?(string? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Percentage(value);
 	public static implicit operator Elastic.Clients.Elasticsearch.Percentage(float value) => new Elastic.Clients.Elasticsearch.Percentage(value);
 }
 

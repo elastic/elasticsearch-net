@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="_types.PaginatedSearchFailure"><summary><para>
+A search failure of a delete by query, reindex or update by query request.
+</para>
+<para>
+The <c>index</c>, <c>node</c> and <c>shard</c> properties are absent when the failure has no shard information.
+</para></summary></member>
+  <member key="_types.PaginatedSearchFailure#status"><summary><para>
+The HTTP status code of the failure.
+</para></summary></member>
+</doc>

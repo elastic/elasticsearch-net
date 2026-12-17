@@ -137,6 +137,7 @@ public readonly partial struct JsonProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="JsonProcessor.g.xml" path="doc/member[@key='ingest._types.JsonProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.JsonProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -165,6 +166,7 @@ public readonly partial struct JsonProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="JsonProcessor.g.xml" path="doc/member[@key='ingest._types.JsonProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.JsonProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -172,9 +174,10 @@ public readonly partial struct JsonProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="JsonProcessor.g.xml" path="doc/member[@key='ingest._types.JsonProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.JsonProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.JsonProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -284,6 +287,7 @@ public readonly partial struct JsonProcessorDescriptor
 	}
 
 	/// <include file="JsonProcessor.g.xml" path="doc/member[@key='ingest._types.JsonProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.JsonProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -312,6 +316,7 @@ public readonly partial struct JsonProcessorDescriptor
 	}
 
 	/// <include file="JsonProcessor.g.xml" path="doc/member[@key='ingest._types.JsonProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.JsonProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -319,9 +324,10 @@ public readonly partial struct JsonProcessorDescriptor
 	}
 
 	/// <include file="JsonProcessor.g.xml" path="doc/member[@key='ingest._types.JsonProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.JsonProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.JsonProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

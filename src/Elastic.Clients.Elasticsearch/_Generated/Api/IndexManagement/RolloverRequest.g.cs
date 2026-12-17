@@ -191,6 +191,7 @@ public readonly partial struct RolloverRequestDescriptor
 	}
 
 	/// <include file="RolloverRequest.g.xml" path="doc/member[@key='indices.rollover.Request#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequestDescriptor Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -267,6 +268,7 @@ public readonly partial struct RolloverRequestDescriptor
 	}
 
 	/// <include file="RolloverRequest.g.xml" path="doc/member[@key='indices.rollover.Request#conditions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequestDescriptor Conditions(Elastic.Clients.Elasticsearch.IndexManagement.RolloverConditions? value)
 	{
 		Instance.Conditions = value;
@@ -288,6 +290,7 @@ public readonly partial struct RolloverRequestDescriptor
 	}
 
 	/// <include file="RolloverRequest.g.xml" path="doc/member[@key='indices.rollover.Request#mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequestDescriptor Mappings(Elastic.Clients.Elasticsearch.Mapping.TypeMapping? value)
 	{
 		Instance.Mappings = value;
@@ -316,6 +319,7 @@ public readonly partial struct RolloverRequestDescriptor
 	}
 
 	/// <include file="RolloverRequest.g.xml" path="doc/member[@key='indices.rollover.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequestDescriptor Settings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Settings = value;
@@ -386,6 +390,7 @@ public readonly partial struct RolloverRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -480,6 +485,7 @@ public readonly partial struct RolloverRequestDescriptor<TDocument>
 	}
 
 	/// <include file="RolloverRequest.g.xml" path="doc/member[@key='indices.rollover.Request#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequestDescriptor<TDocument> Aliases(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.IndexName, Elastic.Clients.Elasticsearch.IndexManagement.Alias>? value)
 	{
 		Instance.Aliases = value;
@@ -542,6 +548,7 @@ public readonly partial struct RolloverRequestDescriptor<TDocument>
 	}
 
 	/// <include file="RolloverRequest.g.xml" path="doc/member[@key='indices.rollover.Request#conditions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequestDescriptor<TDocument> Conditions(Elastic.Clients.Elasticsearch.IndexManagement.RolloverConditions? value)
 	{
 		Instance.Conditions = value;
@@ -563,6 +570,7 @@ public readonly partial struct RolloverRequestDescriptor<TDocument>
 	}
 
 	/// <include file="RolloverRequest.g.xml" path="doc/member[@key='indices.rollover.Request#mappings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequestDescriptor<TDocument> Mappings(Elastic.Clients.Elasticsearch.Mapping.TypeMapping? value)
 	{
 		Instance.Mappings = value;
@@ -584,6 +592,7 @@ public readonly partial struct RolloverRequestDescriptor<TDocument>
 	}
 
 	/// <include file="RolloverRequest.g.xml" path="doc/member[@key='indices.rollover.Request#settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequestDescriptor<TDocument> Settings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Settings = value;
@@ -654,6 +663,7 @@ public readonly partial struct RolloverRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.RolloverRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

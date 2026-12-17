@@ -98,6 +98,7 @@ public readonly partial struct CustomServiceSettingsDescriptor
 	}
 
 	/// <include file="CustomServiceSettings.g.xml" path="doc/member[@key='inference._types.CustomServiceSettings#headers']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.CustomServiceSettingsDescriptor Headers(System.Collections.Generic.IDictionary<string, string>? value)
 	{
 		Instance.Headers = value;
@@ -126,6 +127,7 @@ public readonly partial struct CustomServiceSettingsDescriptor
 	}
 
 	/// <include file="CustomServiceSettings.g.xml" path="doc/member[@key='inference._types.CustomServiceSettings#input_type']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.CustomServiceSettingsDescriptor InputType(System.Collections.Generic.IDictionary<Elastic.Clients.Elasticsearch.Inference.CustomServiceInputType, string>? value)
 	{
 		Instance.InputType = value;
@@ -161,9 +163,9 @@ public readonly partial struct CustomServiceSettingsDescriptor
 	}
 
 	/// <include file="CustomServiceSettings.g.xml" path="doc/member[@key='inference._types.CustomServiceSettings#query_parameters']/*"/>
-	public Elastic.Clients.Elasticsearch.Inference.CustomServiceSettingsDescriptor QueryParameters(params System.Collections.Generic.ICollection<string>[] values)
+	public Elastic.Clients.Elasticsearch.Inference.CustomServiceSettingsDescriptor QueryParameters(params System.Collections.Generic.ICollection<string>[]? values)
 	{
-		Instance.QueryParameters = [.. values];
+		Instance.QueryParameters = values is null ? null : [.. values];
 		return this;
 	}
 

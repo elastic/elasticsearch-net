@@ -88,6 +88,7 @@ public readonly partial struct GroupingsDescriptor<TDocument>
 	}
 
 	/// <include file="Groupings.g.xml" path="doc/member[@key='rollup._types.Groupings#histogram']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<TDocument> Histogram(Elastic.Clients.Elasticsearch.Rollup.HistogramGrouping? value)
 	{
 		Instance.Histogram = value;
@@ -102,6 +103,7 @@ public readonly partial struct GroupingsDescriptor<TDocument>
 	}
 
 	/// <include file="Groupings.g.xml" path="doc/member[@key='rollup._types.Groupings#terms']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor<TDocument> Terms(Elastic.Clients.Elasticsearch.Rollup.TermsGrouping? value)
 	{
 		Instance.Terms = value;
@@ -166,6 +168,7 @@ public readonly partial struct GroupingsDescriptor
 	}
 
 	/// <include file="Groupings.g.xml" path="doc/member[@key='rollup._types.Groupings#histogram']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor Histogram(Elastic.Clients.Elasticsearch.Rollup.HistogramGrouping? value)
 	{
 		Instance.Histogram = value;
@@ -187,6 +190,7 @@ public readonly partial struct GroupingsDescriptor
 	}
 
 	/// <include file="Groupings.g.xml" path="doc/member[@key='rollup._types.Groupings#terms']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.GroupingsDescriptor Terms(Elastic.Clients.Elasticsearch.Rollup.TermsGrouping? value)
 	{
 		Instance.Terms = value;

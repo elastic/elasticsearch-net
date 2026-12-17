@@ -37,6 +37,9 @@ public sealed partial class GetRecoveryResponse : Elastic.Transport.Products.Ela
 		_ = sentinel;
 	}
 
+	/// <include file="GetRecoveryResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery.Response#backup_id']/*"/>
+	public required string BackupId { get; set; }
+
 	/// <include file="GetRecoveryResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery.Response#completed_at']/*"/>
 	public System.DateTimeOffset? CompletedAt { get; set; }
 
@@ -55,11 +58,11 @@ public sealed partial class GetRecoveryResponse : Elastic.Transport.Products.Ela
 	/// <include file="GetRecoveryResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery.Response#recovery_id']/*"/>
 	public required string RecoveryId { get; set; }
 
-	/// <include file="GetRecoveryResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery.Response#recovery_point']/*"/>
-	public required Elastic.Clients.Elasticsearch.DataRecovery.Point RecoveryPoint { get; set; }
-
 	/// <include file="GetRecoveryResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery.Response#rename_strategy']/*"/>
 	public Elastic.Clients.Elasticsearch.DataRecovery.RenameStrategy? RenameStrategy { get; set; }
+
+	/// <include file="GetRecoveryResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery.Response#requested_sources']/*"/>
+	public System.Collections.Generic.IReadOnlyCollection<string>? RequestedSources { get; set; }
 
 	/// <include file="GetRecoveryResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery.Response#sources']/*"/>
 	public required System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.ResolvedRecoverySource> Sources { get; set; }

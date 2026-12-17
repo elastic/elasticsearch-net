@@ -125,7 +125,7 @@ public partial class ExplainDataFrameAnalyticsRequest : RequestConverter.IClient
 
 		if (Analysis is not null)
 		{
-			writer.WriteFluentDescriptorCall("Analysis", (w) => { Analysis.FormatCode(w); }, (w) => { Analysis.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Analysis", (w) => { Analysis.FormatCode(w); }, true);
 		}
 
 		if (AnalyzedFields is not null)
@@ -140,7 +140,7 @@ public partial class ExplainDataFrameAnalyticsRequest : RequestConverter.IClient
 
 		if (Dest is not null)
 		{
-			writer.WriteFluentDescriptorCall("Dest", (w) => { Dest.FormatCode(w); }, (w) => { Dest.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Dest", (w) => { Dest.FormatCode(w); }, true);
 		}
 
 		if (MaxNumThreads is not null)
@@ -155,7 +155,7 @@ public partial class ExplainDataFrameAnalyticsRequest : RequestConverter.IClient
 
 		if (Source is not null)
 		{
-			writer.WriteFluentDescriptorCall("Source", (w) => { Source.FormatCode(w); }, (w) => { Source.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Source", (w) => { Source.FormatCode(w); }, true);
 		}
 	}
 }

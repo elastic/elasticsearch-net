@@ -245,6 +245,7 @@ public readonly partial struct ExplainRequestDescriptor
 	}
 
 	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam? value)
 	{
 		Instance.Source = value;
@@ -308,6 +309,7 @@ public readonly partial struct ExplainRequestDescriptor
 	}
 
 	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -371,6 +373,7 @@ public readonly partial struct ExplainRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -508,6 +511,7 @@ public readonly partial struct ExplainRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#_source']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor<TDocument> Source(Elastic.Clients.Elasticsearch.Core.Search.SourceConfigParam? value)
 	{
 		Instance.Source = value;
@@ -564,6 +568,7 @@ public readonly partial struct ExplainRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ExplainRequest.g.xml" path="doc/member[@key='_global.explain.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -620,6 +625,7 @@ public readonly partial struct ExplainRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.ExplainRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

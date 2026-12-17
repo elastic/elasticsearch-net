@@ -79,6 +79,7 @@ public readonly partial struct IpRangeAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="IpRangeAggregation.g.xml" path="doc/member[@key='_types.aggregations.IpRangeAggregation#ranges']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.IpRangeAggregationDescriptor<TDocument> Ranges(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Aggregations.IpRangeAggregationRange>? value)
 	{
 		Instance.Ranges = value;
@@ -86,9 +87,10 @@ public readonly partial struct IpRangeAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="IpRangeAggregation.g.xml" path="doc/member[@key='_types.aggregations.IpRangeAggregation#ranges']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.IpRangeAggregationDescriptor<TDocument> Ranges(params Elastic.Clients.Elasticsearch.Aggregations.IpRangeAggregationRange[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.IpRangeAggregationDescriptor<TDocument> Ranges(params Elastic.Clients.Elasticsearch.Aggregations.IpRangeAggregationRange[]? values)
 	{
-		Instance.Ranges = [.. values];
+		Instance.Ranges = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -154,6 +156,7 @@ public readonly partial struct IpRangeAggregationDescriptor
 	}
 
 	/// <include file="IpRangeAggregation.g.xml" path="doc/member[@key='_types.aggregations.IpRangeAggregation#ranges']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.IpRangeAggregationDescriptor Ranges(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Aggregations.IpRangeAggregationRange>? value)
 	{
 		Instance.Ranges = value;
@@ -161,9 +164,10 @@ public readonly partial struct IpRangeAggregationDescriptor
 	}
 
 	/// <include file="IpRangeAggregation.g.xml" path="doc/member[@key='_types.aggregations.IpRangeAggregation#ranges']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.IpRangeAggregationDescriptor Ranges(params Elastic.Clients.Elasticsearch.Aggregations.IpRangeAggregationRange[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Aggregations.IpRangeAggregationDescriptor Ranges(params Elastic.Clients.Elasticsearch.Aggregations.IpRangeAggregationRange[]? values)
 	{
-		Instance.Ranges = [.. values];
+		Instance.Ranges = values is null ? null : [.. values];
 		return this;
 	}
 

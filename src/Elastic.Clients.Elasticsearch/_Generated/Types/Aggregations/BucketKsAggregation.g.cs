@@ -80,9 +80,9 @@ public readonly partial struct BucketKsAggregationDescriptor
 	}
 
 	/// <include file="BucketKsAggregation.g.xml" path="doc/member[@key='_types.aggregations.BucketKsAggregation#alternative']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.BucketKsAggregationDescriptor Alternative(params string[] values)
+	public Elastic.Clients.Elasticsearch.Aggregations.BucketKsAggregationDescriptor Alternative(params string[]? values)
 	{
-		Instance.Alternative = [.. values];
+		Instance.Alternative = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -101,9 +101,9 @@ public readonly partial struct BucketKsAggregationDescriptor
 	}
 
 	/// <include file="BucketKsAggregation.g.xml" path="doc/member[@key='_types.aggregations.BucketKsAggregation#fractions']/*"/>
-	public Elastic.Clients.Elasticsearch.Aggregations.BucketKsAggregationDescriptor Fractions(params double[] values)
+	public Elastic.Clients.Elasticsearch.Aggregations.BucketKsAggregationDescriptor Fractions(params double[]? values)
 	{
-		Instance.Fractions = [.. values];
+		Instance.Fractions = values is null ? null : [.. values];
 		return this;
 	}
 

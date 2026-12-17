@@ -36,7 +36,7 @@ public partial class MatrixStatsAggregation : RequestConverter.ICodeFormattable
 
 			if (Missing is not null)
 			{
-				writer.WriteFluentCall("Missing", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("double"); w.Write(">()"); w.WriteBlockList(Missing, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteValue(kvp.Value); w.Write("d"); w.Write(" }"); }); });
+				writer.WriteFluentCall("Missing", (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.Dictionary"); w.Write("<"); w.WriteTypeRef("Elastic.Clients.Elasticsearch.Field"); w.Write(", "); w.WriteTypeRef("double"); w.Write(">()"); w.WriteBlockList(Missing, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("d"); }); w.Write(" }"); }); });
 			}
 
 			if (Mode is not null)
@@ -63,7 +63,7 @@ public partial class MatrixStatsAggregation : RequestConverter.ICodeFormattable
 				writer.Write(", ");
 				writer.WriteTypeRef("double");
 				writer.Write(">()");
-				writer.WriteBlockList(Missing, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteValue(kvp.Value); w.Write("d"); w.Write(" }"); });
+				writer.WriteBlockList(Missing, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("d"); }); w.Write(" }"); });
 			}
 
 			if (Mode is not null)

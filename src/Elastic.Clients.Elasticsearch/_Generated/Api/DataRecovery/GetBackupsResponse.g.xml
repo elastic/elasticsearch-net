@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="data_recovery.get_backups.Response#backups"><summary><para>
+Backups in descending order by end time.
+</para></summary></member>
+</doc>

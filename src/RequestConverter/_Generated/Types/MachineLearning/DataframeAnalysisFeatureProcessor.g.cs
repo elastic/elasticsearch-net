@@ -31,27 +31,27 @@ public partial class DataframeAnalysisFeatureProcessor : RequestConverter.ICodeF
 		{
 			if (FrequencyEncoding is not null)
 			{
-				writer.WriteFluentDescriptorCall("FrequencyEncoding", (w) => { FrequencyEncoding.FormatCode(w); }, (w) => { FrequencyEncoding.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("FrequencyEncoding", (w) => { FrequencyEncoding.FormatCode(w); }, true);
 			}
 
 			if (MultiEncoding is not null)
 			{
-				writer.WriteFluentDescriptorCall("MultiEncoding", (w) => { MultiEncoding.FormatCode(w); }, (w) => { MultiEncoding.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("MultiEncoding", (w) => { MultiEncoding.FormatCode(w); }, true);
 			}
 
 			if (NGramEncoding is not null)
 			{
-				writer.WriteFluentDescriptorCall("NGramEncoding", (w) => { NGramEncoding.FormatCode(w); }, (w) => { NGramEncoding.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("NGramEncoding", (w) => { NGramEncoding.FormatCode(w); }, true);
 			}
 
 			if (OneHotEncoding is not null)
 			{
-				writer.WriteFluentDescriptorCall("OneHotEncoding", (w) => { OneHotEncoding.FormatCode(w); }, (w) => { OneHotEncoding.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("OneHotEncoding", (w) => { OneHotEncoding.FormatCode(w); }, true);
 			}
 
 			if (TargetMeanEncoding is not null)
 			{
-				writer.WriteFluentDescriptorCall("TargetMeanEncoding", (w) => { TargetMeanEncoding.FormatCode(w); }, (w) => { TargetMeanEncoding.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("TargetMeanEncoding", (w) => { TargetMeanEncoding.FormatCode(w); }, true);
 			}
 		}
 		else

@@ -95,6 +95,7 @@ public readonly partial struct SearchApplicationParametersDescriptor
 	}
 
 	/// <include file="SearchApplicationParameters.g.xml" path="doc/member[@key='search_application._types.SearchApplicationParameters#template']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchApplication.SearchApplicationParametersDescriptor Template(Elastic.Clients.Elasticsearch.SearchApplication.SearchApplicationTemplate? value)
 	{
 		Instance.Template = value;

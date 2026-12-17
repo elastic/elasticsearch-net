@@ -17,6 +17,6 @@ Data streams or indices for the action.
 Supports wildcards (<c>*</c>).
 </para></summary></member>
   <member key="indices.update_aliases.RemoveAction#must_exist"><summary><para>
-If <c>true</c>, the alias must exist to perform the action.
+If <c>true</c>, the request fails if the alias doesn't exist on the target, and none of the actions in the request are applied.
 </para></summary></member>
 </doc>

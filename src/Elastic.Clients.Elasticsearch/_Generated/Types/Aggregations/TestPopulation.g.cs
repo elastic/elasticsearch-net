@@ -86,6 +86,7 @@ public readonly partial struct TestPopulationDescriptor<TDocument>
 	}
 
 	/// <include file="TestPopulation.g.xml" path="doc/member[@key='_types.aggregations.TestPopulation#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TestPopulationDescriptor<TDocument> Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;
@@ -99,6 +100,7 @@ public readonly partial struct TestPopulationDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TestPopulationDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -161,6 +163,7 @@ public readonly partial struct TestPopulationDescriptor
 	}
 
 	/// <include file="TestPopulation.g.xml" path="doc/member[@key='_types.aggregations.TestPopulation#filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TestPopulationDescriptor Filter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Filter = value;
@@ -181,6 +184,7 @@ public readonly partial struct TestPopulationDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TestPopulationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

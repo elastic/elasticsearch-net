@@ -8,5 +8,7 @@ The status of the request: <c>success</c>.
 </para></summary></member>
   <member key="prometheus.metadata.Response#warnings"><summary><para>
 Warnings, such as a notice that the results were truncated because of <c>limit</c>.
+On Elasticsearch 9.7.0 and later, <c>esql.query.metrics_info_max_time_range</c> set below 24 hours also adds <c>metric metadata is limited to the most recent [1d] of the time range</c>.
+The bracketed value is the limit in effect.
 </para></summary></member>
 </doc>

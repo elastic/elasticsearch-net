@@ -149,6 +149,7 @@ public readonly partial struct DocumentExtractionRequestDescriptor
 	}
 
 	/// <include file="DocumentExtractionRequest.g.xml" path="doc/member[@key='inference.document_extraction.Request#task_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor TaskSettings(Elastic.Clients.Elasticsearch.Inference.DocumentExtractionTaskSettings? value)
 	{
 		Instance.TaskSettings = value;
@@ -212,6 +213,7 @@ public readonly partial struct DocumentExtractionRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.DocumentExtractionRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

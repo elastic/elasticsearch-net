@@ -47,7 +47,7 @@ public partial class RepositoryStatsShards : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("int");
 			writer.Write(">()");
-			writer.WriteBlockList(States, (w, kvp) => { w.Write("{ "); Elastic.Clients.Elasticsearch.Cluster.ShardStateCodeFormatter.FormatCode(kvp.Key, w); w.Write(", "); w.WriteValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(States, (w, kvp) => { w.Write("{ "); Elastic.Clients.Elasticsearch.Cluster.ShardStateCodeFormatter.FormatCode(kvp.Key, w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); }); w.Write(" }"); });
 		}
 
 		{

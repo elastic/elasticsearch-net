@@ -99,6 +99,7 @@ public readonly partial struct MessageDescriptor
 	}
 
 	/// <include file="Message.g.xml" path="doc/member[@key='inference._types.Message#reasoning_details']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.MessageDescriptor ReasoningDetails(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Inference.IReasoningDetail>? value)
 	{
 		Instance.ReasoningDetails = value;
@@ -106,9 +107,10 @@ public readonly partial struct MessageDescriptor
 	}
 
 	/// <include file="Message.g.xml" path="doc/member[@key='inference._types.Message#reasoning_details']/*"/>
-	public Elastic.Clients.Elasticsearch.Inference.MessageDescriptor ReasoningDetails(params Elastic.Clients.Elasticsearch.Inference.IReasoningDetail[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Inference.MessageDescriptor ReasoningDetails(params Elastic.Clients.Elasticsearch.Inference.IReasoningDetail[]? values)
 	{
-		Instance.ReasoningDetails = [.. values];
+		Instance.ReasoningDetails = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -140,6 +142,7 @@ public readonly partial struct MessageDescriptor
 	}
 
 	/// <include file="Message.g.xml" path="doc/member[@key='inference._types.Message#tool_calls']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.MessageDescriptor ToolCalls(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Inference.ToolCall>? value)
 	{
 		Instance.ToolCalls = value;
@@ -147,9 +150,10 @@ public readonly partial struct MessageDescriptor
 	}
 
 	/// <include file="Message.g.xml" path="doc/member[@key='inference._types.Message#tool_calls']/*"/>
-	public Elastic.Clients.Elasticsearch.Inference.MessageDescriptor ToolCalls(params Elastic.Clients.Elasticsearch.Inference.ToolCall[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Inference.MessageDescriptor ToolCalls(params Elastic.Clients.Elasticsearch.Inference.ToolCall[]? values)
 	{
-		Instance.ToolCalls = [.. values];
+		Instance.ToolCalls = values is null ? null : [.. values];
 		return this;
 	}
 

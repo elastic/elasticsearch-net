@@ -26,7 +26,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 /// <include file="SmartcnStopTokenFilter.g.xml" path="doc/member[@key='_types.analysis.SmartcnStopTokenFilter']/*"/>
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.SmartcnStopTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.SmartcnStopTokenFilterConverter))]
-public sealed partial class SmartcnStopTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class SmartcnStopTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public SmartcnStopTokenFilter()
 	{

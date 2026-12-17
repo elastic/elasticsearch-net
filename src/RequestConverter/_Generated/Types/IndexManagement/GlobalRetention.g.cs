@@ -31,13 +31,13 @@ public partial class GlobalRetention : RequestConverter.ICodeFormattable
 		if (DefaultRetention is not null)
 		{
 			initializer.Property("DefaultRetention");
-			DefaultRetention.FormatCode(writer);
+			writer.WriteString(DefaultRetention);
 		}
 
 		if (MaxRetention is not null)
 		{
 			initializer.Property("MaxRetention");
-			MaxRetention.FormatCode(writer);
+			writer.WriteString(MaxRetention);
 		}
 
 		initializer.Dispose();

@@ -126,6 +126,7 @@ public readonly partial struct SourceOnlyRepositorySettingsForS3Descriptor
 	}
 
 	/// <include file="SourceOnlyRepositorySettingsForS3.g.xml" path="doc/member[@key='snapshot._types.SourceOnlyRepositorySettingsForS3#buffer_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.SourceOnlyRepositorySettingsForS3Descriptor BufferSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.BufferSize = value;

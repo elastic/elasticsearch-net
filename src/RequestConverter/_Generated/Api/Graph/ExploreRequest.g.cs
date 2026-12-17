@@ -117,22 +117,22 @@ public partial class ExploreRequest : RequestConverter.IClientCallFormattable
 
 		if (Connections is not null)
 		{
-			writer.WriteFluentDescriptorCall("Connections", (w) => { Connections.FormatCode(w); }, (w) => { Connections.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Connections", (w) => { Connections.FormatCode(w); }, true);
 		}
 
 		if (Controls is not null)
 		{
-			writer.WriteFluentDescriptorCall("Controls", (w) => { Controls.FormatCode(w); }, (w) => { Controls.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Controls", (w) => { Controls.FormatCode(w); }, true);
 		}
 
 		if (Query is not null)
 		{
-			writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, (w) => { Query.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, true);
 		}
 
 		if (Vertices is not null)
 		{
-			writer.WriteFluentDescriptorParams("Vertices", Vertices, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Graph.VertexDefinition>"); w.Write("()"); });
+			writer.WriteFluentDescriptorParams("Vertices", Vertices, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Graph.VertexDefinition>"); w.Write("()"); });
 		}
 	}
 }

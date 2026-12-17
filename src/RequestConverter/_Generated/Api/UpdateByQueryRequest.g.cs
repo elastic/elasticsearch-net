@@ -23,245 +23,458 @@ using Elastic.Clients.Elasticsearch.Serialization;
 
 namespace Elastic.Clients.Elasticsearch;
 
-public partial class UpdateByQueryRequest : RequestConverter.ICodeFormattable
+public partial class UpdateByQueryRequest : RequestConverter.IClientCallFormattable
 {
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
-		using var _objectInitializer = writer.ForceObjectInitializer();
-		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.UpdateByQueryRequest", false);
+		if (writer.EffectiveSyntaxMode == RequestConverter.SyntaxMode.Descriptor)
 		{
-			initializer.Property("Indices");
+			if (writer.Options.UseStronglyTypedDocument)
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor<TDocument>");
+			}
+			else
+			{
+				writer.Write("new ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.UpdateByQueryRequestDescriptor");
+			}
+
+			writer.Write("(");
+			FormatDescriptorHeadArguments(writer);
+			writer.Write(")");
+			FormatDescriptorChain(writer);
+		}
+		else
+		{
+			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.UpdateByQueryRequest", false);
+			{
+				initializer.Property("Indices");
+				Indices.FormatCode(writer);
+			}
+
+			if (RouteSlice is not null)
+			{
+				initializer.Property("RouteSlice");
+				writer.WriteInlineList(RouteSlice, (w, item) => { w.WriteString(item); });
+			}
+
+			if (AllowNoIndices is not null)
+			{
+				initializer.Property("AllowNoIndices");
+				writer.WriteValue(AllowNoIndices.Value);
+			}
+
+			if (Analyzer is not null)
+			{
+				initializer.Property("Analyzer");
+				writer.WriteString(Analyzer);
+			}
+
+			if (AnalyzeWildcard is not null)
+			{
+				initializer.Property("AnalyzeWildcard");
+				writer.WriteValue(AnalyzeWildcard.Value);
+			}
+
+			if (DefaultOperator is not null)
+			{
+				initializer.Property("DefaultOperator");
+				Elastic.Clients.Elasticsearch.QueryDsl.OperatorCodeFormatter.FormatCode(DefaultOperator.Value, writer);
+			}
+
+			if (Df is not null)
+			{
+				initializer.Property("Df");
+				writer.WriteString(Df);
+			}
+
+			if (ExpandWildcards is not null)
+			{
+				initializer.Property("ExpandWildcards");
+				writer.WriteInlineList(ExpandWildcards, (w, item) => { Elastic.Clients.Elasticsearch.ExpandWildcardCodeFormatter.FormatCode(item, w); });
+			}
+
+			if (From is not null)
+			{
+				initializer.Property("From");
+				writer.WriteValue(From.Value);
+				writer.Write("L");
+			}
+
+			if (IgnoreUnavailable is not null)
+			{
+				initializer.Property("IgnoreUnavailable");
+				writer.WriteValue(IgnoreUnavailable.Value);
+			}
+
+			if (Lenient is not null)
+			{
+				initializer.Property("Lenient");
+				writer.WriteValue(Lenient.Value);
+			}
+
+			if (Pipeline is not null)
+			{
+				initializer.Property("Pipeline");
+				writer.WriteString(Pipeline);
+			}
+
+			if (Preference is not null)
+			{
+				initializer.Property("Preference");
+				writer.WriteString(Preference);
+			}
+
+			if (QueryLuceneSyntax is not null)
+			{
+				initializer.Property("QueryLuceneSyntax");
+				writer.WriteString(QueryLuceneSyntax);
+			}
+
+			if (Refresh is not null)
+			{
+				initializer.Property("Refresh");
+				writer.WriteValue(Refresh.Value);
+			}
+
+			if (RequestCache is not null)
+			{
+				initializer.Property("RequestCache");
+				writer.WriteValue(RequestCache.Value);
+			}
+
+			if (RequestsPerSecond is not null)
+			{
+				initializer.Property("RequestsPerSecond");
+				writer.WriteValue(RequestsPerSecond.Value);
+				writer.Write("f");
+			}
+
+			if (Routing is not null)
+			{
+				initializer.Property("Routing");
+				Routing.FormatCode(writer);
+			}
+
+			if (Scroll is not null)
+			{
+				initializer.Property("Scroll");
+				Scroll.FormatCode(writer);
+			}
+
+			if (ScrollSize is not null)
+			{
+				initializer.Property("ScrollSize");
+				writer.WriteValue(ScrollSize.Value);
+				writer.Write("L");
+			}
+
+			if (SearchTimeout is not null)
+			{
+				initializer.Property("SearchTimeout");
+				SearchTimeout.FormatCode(writer);
+			}
+
+			if (SearchType is not null)
+			{
+				initializer.Property("SearchType");
+				Elastic.Clients.Elasticsearch.SearchTypeCodeFormatter.FormatCode(SearchType.Value, writer);
+			}
+
+			if (Slices is not null)
+			{
+				initializer.Property("Slices");
+				Slices.FormatCode(writer);
+			}
+
+			if (Sort is not null)
+			{
+				initializer.Property("Sort");
+				writer.WriteInlineList(Sort, (w, item) => { w.WriteString(item); });
+			}
+
+			if (Stats is not null)
+			{
+				initializer.Property("Stats");
+				writer.WriteInlineList(Stats, (w, item) => { w.WriteString(item); });
+			}
+
+			if (TerminateAfter is not null)
+			{
+				initializer.Property("TerminateAfter");
+				writer.WriteValue(TerminateAfter.Value);
+				writer.Write("L");
+			}
+
+			if (Timeout is not null)
+			{
+				initializer.Property("Timeout");
+				Timeout.FormatCode(writer);
+			}
+
+			if (Version is not null)
+			{
+				initializer.Property("Version");
+				writer.WriteValue(Version.Value);
+			}
+
+			if (VersionType is not null)
+			{
+				initializer.Property("VersionType");
+				writer.WriteValue(VersionType.Value);
+			}
+
+			if (WaitForActiveShards is not null)
+			{
+				initializer.Property("WaitForActiveShards");
+				WaitForActiveShards.FormatCode(writer);
+			}
+
+			if (WaitForCompletion is not null)
+			{
+				initializer.Property("WaitForCompletion");
+				writer.WriteValue(WaitForCompletion.Value);
+			}
+
+			if (Conflicts is not null)
+			{
+				initializer.Property("Conflicts");
+				Elastic.Clients.Elasticsearch.ConflictsCodeFormatter.FormatCode(Conflicts.Value, writer);
+			}
+
+			if (MaxDocs is not null)
+			{
+				initializer.Property("MaxDocs");
+				writer.WriteValue(MaxDocs.Value);
+				writer.Write("L");
+			}
+
+			if (Query is not null)
+			{
+				initializer.Property("Query");
+				Query.FormatCode(writer);
+			}
+
+			if (RuntimeMappings is not null)
+			{
+				initializer.Property("RuntimeMappings");
+				writer.Write("new ");
+				writer.WriteTypeRef("System.Collections.Generic.Dictionary");
+				writer.Write("<");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Field");
+				writer.Write(", ");
+				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Mapping.RuntimeField");
+				writer.Write(">()");
+				writer.WriteBlockList(RuntimeMappings, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
+			}
+
+			if (Script is not null)
+			{
+				initializer.Property("Script");
+				Script.FormatCode(writer);
+			}
+
+			if (Slice is not null)
+			{
+				initializer.Property("Slice");
+				Slice.FormatCode(writer);
+			}
+
+			initializer.Dispose();
+		}
+	}
+
+	public void FormatDescriptorHeadArguments(RequestConverter.CodeWriter writer)
+	{
+		writer.WriteInlineArgumentLabel("indices");
+		{
+			using var _oi = writer.ForceObjectInitializer();
 			Indices.FormatCode(writer);
 		}
+	}
 
+	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
+	{
+		using var _chainIndent = writer.Indent();
 		if (RouteSlice is not null)
 		{
-			initializer.Property("RouteSlice");
-			writer.WriteInlineList(RouteSlice, (w, item) => { w.WriteString(item); });
+			writer.WriteFluentParams("RouteSlice", RouteSlice, (w, item) => { w.WriteString(item); });
 		}
 
 		if (AllowNoIndices is not null)
 		{
-			initializer.Property("AllowNoIndices");
-			writer.WriteValue(AllowNoIndices.Value);
+			writer.WriteFluentCall("AllowNoIndices", (w) => { w.WriteValue(AllowNoIndices.Value); });
 		}
 
 		if (Analyzer is not null)
 		{
-			initializer.Property("Analyzer");
-			writer.WriteString(Analyzer);
+			writer.WriteFluentCall("Analyzer", (w) => { w.WriteString(Analyzer); });
 		}
 
 		if (AnalyzeWildcard is not null)
 		{
-			initializer.Property("AnalyzeWildcard");
-			writer.WriteValue(AnalyzeWildcard.Value);
+			writer.WriteFluentCall("AnalyzeWildcard", (w) => { w.WriteValue(AnalyzeWildcard.Value); });
 		}
 
 		if (DefaultOperator is not null)
 		{
-			initializer.Property("DefaultOperator");
-			Elastic.Clients.Elasticsearch.QueryDsl.OperatorCodeFormatter.FormatCode(DefaultOperator.Value, writer);
+			writer.WriteFluentCall("DefaultOperator", (w) => { Elastic.Clients.Elasticsearch.QueryDsl.OperatorCodeFormatter.FormatCode(DefaultOperator.Value, w); });
 		}
 
 		if (Df is not null)
 		{
-			initializer.Property("Df");
-			writer.WriteString(Df);
+			writer.WriteFluentCall("Df", (w) => { w.WriteString(Df); });
 		}
 
 		if (ExpandWildcards is not null)
 		{
-			initializer.Property("ExpandWildcards");
-			writer.WriteInlineList(ExpandWildcards, (w, item) => { Elastic.Clients.Elasticsearch.ExpandWildcardCodeFormatter.FormatCode(item, w); });
+			writer.WriteFluentParams("ExpandWildcards", ExpandWildcards, (w, item) => { Elastic.Clients.Elasticsearch.ExpandWildcardCodeFormatter.FormatCode(item, w); });
 		}
 
 		if (From is not null)
 		{
-			initializer.Property("From");
-			writer.WriteValue(From.Value);
-			writer.Write("L");
+			writer.WriteFluentCall("From", (w) => { w.WriteValue(From.Value); w.Write("L"); });
 		}
 
 		if (IgnoreUnavailable is not null)
 		{
-			initializer.Property("IgnoreUnavailable");
-			writer.WriteValue(IgnoreUnavailable.Value);
+			writer.WriteFluentCall("IgnoreUnavailable", (w) => { w.WriteValue(IgnoreUnavailable.Value); });
 		}
 
 		if (Lenient is not null)
 		{
-			initializer.Property("Lenient");
-			writer.WriteValue(Lenient.Value);
+			writer.WriteFluentCall("Lenient", (w) => { w.WriteValue(Lenient.Value); });
 		}
 
 		if (Pipeline is not null)
 		{
-			initializer.Property("Pipeline");
-			writer.WriteString(Pipeline);
+			writer.WriteFluentCall("Pipeline", (w) => { w.WriteString(Pipeline); });
 		}
 
 		if (Preference is not null)
 		{
-			initializer.Property("Preference");
-			writer.WriteString(Preference);
+			writer.WriteFluentCall("Preference", (w) => { w.WriteString(Preference); });
 		}
 
 		if (QueryLuceneSyntax is not null)
 		{
-			initializer.Property("QueryLuceneSyntax");
-			writer.WriteString(QueryLuceneSyntax);
+			writer.WriteFluentCall("QueryLuceneSyntax", (w) => { w.WriteString(QueryLuceneSyntax); });
 		}
 
 		if (Refresh is not null)
 		{
-			initializer.Property("Refresh");
-			writer.WriteValue(Refresh.Value);
+			writer.WriteFluentCall("Refresh", (w) => { w.WriteValue(Refresh.Value); });
 		}
 
 		if (RequestCache is not null)
 		{
-			initializer.Property("RequestCache");
-			writer.WriteValue(RequestCache.Value);
+			writer.WriteFluentCall("RequestCache", (w) => { w.WriteValue(RequestCache.Value); });
 		}
 
 		if (RequestsPerSecond is not null)
 		{
-			initializer.Property("RequestsPerSecond");
-			writer.WriteValue(RequestsPerSecond.Value);
-			writer.Write("f");
+			writer.WriteFluentCall("RequestsPerSecond", (w) => { w.WriteValue(RequestsPerSecond.Value); w.Write("f"); });
 		}
 
 		if (Routing is not null)
 		{
-			initializer.Property("Routing");
-			Routing.FormatCode(writer);
+			writer.WriteFluentCall("Routing", (w) => { Routing.FormatCode(w); });
 		}
 
 		if (Scroll is not null)
 		{
-			initializer.Property("Scroll");
-			Scroll.FormatCode(writer);
+			writer.WriteFluentCall("Scroll", (w) => { Scroll.FormatCode(w); });
 		}
 
 		if (ScrollSize is not null)
 		{
-			initializer.Property("ScrollSize");
-			writer.WriteValue(ScrollSize.Value);
-			writer.Write("L");
+			writer.WriteFluentCall("ScrollSize", (w) => { w.WriteValue(ScrollSize.Value); w.Write("L"); });
 		}
 
 		if (SearchTimeout is not null)
 		{
-			initializer.Property("SearchTimeout");
-			SearchTimeout.FormatCode(writer);
+			writer.WriteFluentCall("SearchTimeout", (w) => { SearchTimeout.FormatCode(w); });
 		}
 
 		if (SearchType is not null)
 		{
-			initializer.Property("SearchType");
-			Elastic.Clients.Elasticsearch.SearchTypeCodeFormatter.FormatCode(SearchType.Value, writer);
+			writer.WriteFluentCall("SearchType", (w) => { Elastic.Clients.Elasticsearch.SearchTypeCodeFormatter.FormatCode(SearchType.Value, w); });
 		}
 
 		if (Slices is not null)
 		{
-			initializer.Property("Slices");
-			Slices.FormatCode(writer);
+			writer.WriteFluentCall("Slices", (w) => { Slices.FormatCode(w); });
 		}
 
 		if (Sort is not null)
 		{
-			initializer.Property("Sort");
-			writer.WriteInlineList(Sort, (w, item) => { w.WriteString(item); });
+			writer.WriteFluentParams("Sort", Sort, (w, item) => { w.WriteString(item); });
 		}
 
 		if (Stats is not null)
 		{
-			initializer.Property("Stats");
-			writer.WriteInlineList(Stats, (w, item) => { w.WriteString(item); });
+			writer.WriteFluentParams("Stats", Stats, (w, item) => { w.WriteString(item); });
 		}
 
 		if (TerminateAfter is not null)
 		{
-			initializer.Property("TerminateAfter");
-			writer.WriteValue(TerminateAfter.Value);
-			writer.Write("L");
+			writer.WriteFluentCall("TerminateAfter", (w) => { w.WriteValue(TerminateAfter.Value); w.Write("L"); });
 		}
 
 		if (Timeout is not null)
 		{
-			initializer.Property("Timeout");
-			Timeout.FormatCode(writer);
+			writer.WriteFluentCall("Timeout", (w) => { Timeout.FormatCode(w); });
 		}
 
 		if (Version is not null)
 		{
-			initializer.Property("Version");
-			writer.WriteValue(Version.Value);
+			writer.WriteFluentCall("Version", (w) => { w.WriteValue(Version.Value); });
 		}
 
 		if (VersionType is not null)
 		{
-			initializer.Property("VersionType");
-			writer.WriteValue(VersionType.Value);
+			writer.WriteFluentCall("VersionType", (w) => { w.WriteValue(VersionType.Value); });
 		}
 
 		if (WaitForActiveShards is not null)
 		{
-			initializer.Property("WaitForActiveShards");
-			WaitForActiveShards.FormatCode(writer);
+			writer.WriteFluentCall("WaitForActiveShards", (w) => { WaitForActiveShards.FormatCode(w); });
 		}
 
 		if (WaitForCompletion is not null)
 		{
-			initializer.Property("WaitForCompletion");
-			writer.WriteValue(WaitForCompletion.Value);
+			writer.WriteFluentCall("WaitForCompletion", (w) => { w.WriteValue(WaitForCompletion.Value); });
 		}
 
 		if (Conflicts is not null)
 		{
-			initializer.Property("Conflicts");
-			Elastic.Clients.Elasticsearch.ConflictsCodeFormatter.FormatCode(Conflicts.Value, writer);
+			writer.WriteFluentCall("Conflicts", (w) => { Elastic.Clients.Elasticsearch.ConflictsCodeFormatter.FormatCode(Conflicts.Value, w); });
 		}
 
 		if (MaxDocs is not null)
 		{
-			initializer.Property("MaxDocs");
-			writer.WriteValue(MaxDocs.Value);
-			writer.Write("L");
+			writer.WriteFluentCall("MaxDocs", (w) => { w.WriteValue(MaxDocs.Value); w.Write("L"); });
 		}
 
 		if (Query is not null)
 		{
-			initializer.Property("Query");
-			Query.FormatCode(writer);
+			writer.WriteFluentDescriptorCall("Query", (w) => { Query.FormatCode(w); }, true);
 		}
 
 		if (RuntimeMappings is not null)
 		{
-			initializer.Property("RuntimeMappings");
-			writer.Write("new ");
-			writer.WriteTypeRef("System.Collections.Generic.Dictionary");
-			writer.Write("<");
-			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Field");
-			writer.Write(", ");
-			writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Mapping.RuntimeField");
-			writer.Write(">()");
-			writer.WriteBlockList(RuntimeMappings, (w, kvp) => { w.Write("{ "); kvp.Key.FormatCode(w); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+			writer.WriteFluentDescriptorCall("RuntimeMappings", (w) => { w.WriteFluentDictionaryAdds("Add", RuntimeMappings, (w, kvp) => { kvp.Key.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 		}
 
 		if (Script is not null)
 		{
-			initializer.Property("Script");
-			Script.FormatCode(writer);
+			writer.WriteFluentDescriptorCall("Script", (w) => { Script.FormatCode(w); });
 		}
 
 		if (Slice is not null)
 		{
-			initializer.Property("Slice");
-			Slice.FormatCode(writer);
+			writer.WriteFluentDescriptorCall("Slice", (w) => { Slice.FormatCode(w); }, true);
 		}
-
-		initializer.Dispose();
 	}
 }

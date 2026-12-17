@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <member key="data_recovery._types.Backup#end_time"><summary><para>
+The time when creation of the backup completed.
+</para></summary></member>
+  <member key="data_recovery._types.Backup#id"><summary><para>
+The identifier of the backup.
+It is the end time of the backup in ISO 8601 basic format, for example <c>20261001T100013000Z</c>.
+</para></summary></member>
+  <member key="data_recovery._types.Backup#start_time"><summary><para>
+The time when creation of the backup started.
+</para></summary></member>
+</doc>

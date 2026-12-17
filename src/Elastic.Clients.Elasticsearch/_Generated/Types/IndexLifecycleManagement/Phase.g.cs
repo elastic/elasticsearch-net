@@ -61,6 +61,7 @@ public readonly partial struct PhaseDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PhaseDescriptor(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.Phase instance) => new Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PhaseDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexLifecycleManagement.Phase(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PhaseDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.PhaseDescriptor Actions(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.Actions? value)
 	{
 		Instance.Actions = value;

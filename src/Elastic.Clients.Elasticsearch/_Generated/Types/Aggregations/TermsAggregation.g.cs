@@ -176,6 +176,7 @@ public readonly partial struct TermsAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="TermsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TermsAggregation#order']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TermsAggregationDescriptor<TDocument> Order(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.SortOrder>>? value)
 	{
 		Instance.Order = value;
@@ -210,6 +211,7 @@ public readonly partial struct TermsAggregationDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TermsAggregationDescriptor<TDocument> Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;
@@ -372,6 +374,7 @@ public readonly partial struct TermsAggregationDescriptor
 	}
 
 	/// <include file="TermsAggregation.g.xml" path="doc/member[@key='_types.aggregations.TermsAggregation#order']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TermsAggregationDescriptor Order(System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<Elastic.Clients.Elasticsearch.Field, Elastic.Clients.Elasticsearch.SortOrder>>? value)
 	{
 		Instance.Order = value;
@@ -413,6 +416,7 @@ public readonly partial struct TermsAggregationDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.TermsAggregationDescriptor Script(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.Script = value;

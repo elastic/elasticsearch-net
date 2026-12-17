@@ -88,6 +88,7 @@ public readonly partial struct FieldCollapseDescriptor<TDocument>
 	}
 
 	/// <include file="FieldCollapse.g.xml" path="doc/member[@key='_global.search._types.FieldCollapse#inner_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.FieldCollapseDescriptor<TDocument> InnerHits(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.InnerHits>? value)
 	{
 		Instance.InnerHits = value;
@@ -95,9 +96,10 @@ public readonly partial struct FieldCollapseDescriptor<TDocument>
 	}
 
 	/// <include file="FieldCollapse.g.xml" path="doc/member[@key='_global.search._types.FieldCollapse#inner_hits']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.FieldCollapseDescriptor<TDocument> InnerHits(params Elastic.Clients.Elasticsearch.Core.Search.InnerHits[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.Search.FieldCollapseDescriptor<TDocument> InnerHits(params Elastic.Clients.Elasticsearch.Core.Search.InnerHits[]? values)
 	{
-		Instance.InnerHits = [.. values];
+		Instance.InnerHits = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -165,6 +167,7 @@ public readonly partial struct FieldCollapseDescriptor
 	}
 
 	/// <include file="FieldCollapse.g.xml" path="doc/member[@key='_global.search._types.FieldCollapse#inner_hits']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.Search.FieldCollapseDescriptor InnerHits(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Core.Search.InnerHits>? value)
 	{
 		Instance.InnerHits = value;
@@ -172,9 +175,10 @@ public readonly partial struct FieldCollapseDescriptor
 	}
 
 	/// <include file="FieldCollapse.g.xml" path="doc/member[@key='_global.search._types.FieldCollapse#inner_hits']/*"/>
-	public Elastic.Clients.Elasticsearch.Core.Search.FieldCollapseDescriptor InnerHits(params Elastic.Clients.Elasticsearch.Core.Search.InnerHits[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Core.Search.FieldCollapseDescriptor InnerHits(params Elastic.Clients.Elasticsearch.Core.Search.InnerHits[]? values)
 	{
-		Instance.InnerHits = [.. values];
+		Instance.InnerHits = values is null ? null : [.. values];
 		return this;
 	}
 

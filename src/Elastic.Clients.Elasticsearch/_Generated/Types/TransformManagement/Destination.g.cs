@@ -68,6 +68,7 @@ public readonly partial struct DestinationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.TransformManagement.Destination(Elastic.Clients.Elasticsearch.TransformManagement.DestinationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="Destination.g.xml" path="doc/member[@key='transform._types.Destination#aliases']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.DestinationDescriptor Aliases(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.TransformManagement.DestinationAlias>? value)
 	{
 		Instance.Aliases = value;
@@ -75,9 +76,10 @@ public readonly partial struct DestinationDescriptor
 	}
 
 	/// <include file="Destination.g.xml" path="doc/member[@key='transform._types.Destination#aliases']/*"/>
-	public Elastic.Clients.Elasticsearch.TransformManagement.DestinationDescriptor Aliases(params Elastic.Clients.Elasticsearch.TransformManagement.DestinationAlias[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.TransformManagement.DestinationDescriptor Aliases(params Elastic.Clients.Elasticsearch.TransformManagement.DestinationAlias[]? values)
 	{
-		Instance.Aliases = [.. values];
+		Instance.Aliases = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -117,6 +117,7 @@ public readonly partial struct SplitProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="SplitProcessor.g.xml" path="doc/member[@key='ingest._types.SplitProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.SplitProcessorDescriptor<TDocument> If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -152,6 +153,7 @@ public readonly partial struct SplitProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="SplitProcessor.g.xml" path="doc/member[@key='ingest._types.SplitProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.SplitProcessorDescriptor<TDocument> OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -159,9 +161,10 @@ public readonly partial struct SplitProcessorDescriptor<TDocument>
 	}
 
 	/// <include file="SplitProcessor.g.xml" path="doc/member[@key='ingest._types.SplitProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.SplitProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.SplitProcessorDescriptor<TDocument> OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -264,6 +267,7 @@ public readonly partial struct SplitProcessorDescriptor
 	}
 
 	/// <include file="SplitProcessor.g.xml" path="doc/member[@key='ingest._types.SplitProcessor#if']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.SplitProcessorDescriptor If(Elastic.Clients.Elasticsearch.Script? value)
 	{
 		Instance.If = value;
@@ -299,6 +303,7 @@ public readonly partial struct SplitProcessorDescriptor
 	}
 
 	/// <include file="SplitProcessor.g.xml" path="doc/member[@key='ingest._types.SplitProcessor#on_failure']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Ingest.SplitProcessorDescriptor OnFailure(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Ingest.Processor>? value)
 	{
 		Instance.OnFailure = value;
@@ -306,9 +311,10 @@ public readonly partial struct SplitProcessorDescriptor
 	}
 
 	/// <include file="SplitProcessor.g.xml" path="doc/member[@key='ingest._types.SplitProcessor#on_failure']/*"/>
-	public Elastic.Clients.Elasticsearch.Ingest.SplitProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Ingest.SplitProcessorDescriptor OnFailure(params Elastic.Clients.Elasticsearch.Ingest.Processor[]? values)
 	{
-		Instance.OnFailure = [.. values];
+		Instance.OnFailure = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -65,6 +65,7 @@ public readonly partial struct AdjacencyMatrixAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.AdjacencyMatrixAggregation(Elastic.Clients.Elasticsearch.Aggregations.AdjacencyMatrixAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="AdjacencyMatrixAggregation.g.xml" path="doc/member[@key='_types.aggregations.AdjacencyMatrixAggregation#filters']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.AdjacencyMatrixAggregationDescriptor<TDocument> Filters(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filters = value;
@@ -141,6 +142,7 @@ public readonly partial struct AdjacencyMatrixAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.AdjacencyMatrixAggregation(Elastic.Clients.Elasticsearch.Aggregations.AdjacencyMatrixAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="AdjacencyMatrixAggregation.g.xml" path="doc/member[@key='_types.aggregations.AdjacencyMatrixAggregation#filters']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.AdjacencyMatrixAggregationDescriptor Filters(System.Collections.Generic.IDictionary<string, Elastic.Clients.Elasticsearch.QueryDsl.Query>? value)
 	{
 		Instance.Filters = value;

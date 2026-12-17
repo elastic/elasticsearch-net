@@ -75,9 +75,9 @@ public readonly partial struct SourceFieldDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.SourceFieldDescriptor Excludes(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.SourceFieldDescriptor Excludes(params string[]? values)
 	{
-		Instance.Excludes = [.. values];
+		Instance.Excludes = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -87,9 +87,9 @@ public readonly partial struct SourceFieldDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Mapping.SourceFieldDescriptor Includes(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.SourceFieldDescriptor Includes(params string[]? values)
 	{
-		Instance.Includes = [.. values];
+		Instance.Includes = values is null ? null : [.. values];
 		return this;
 	}
 

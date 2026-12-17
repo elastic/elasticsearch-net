@@ -115,9 +115,9 @@ public readonly partial struct PutCalendarRequestDescriptor
 	}
 
 	/// <include file="PutCalendarRequest.g.xml" path="doc/member[@key='ml.put_calendar.Request#job_ids']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.PutCalendarRequestDescriptor JobIds(params Elastic.Clients.Elasticsearch.Id[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.PutCalendarRequestDescriptor JobIds(params Elastic.Clients.Elasticsearch.Id[]? values)
 	{
-		Instance.JobIds = [.. values];
+		Instance.JobIds = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -164,6 +164,7 @@ public readonly partial struct PutCalendarRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.PutCalendarRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -77,6 +77,7 @@ public readonly partial struct ExploreControlsDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Graph.ExploreControls(Elastic.Clients.Elasticsearch.Graph.ExploreControlsDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="ExploreControls.g.xml" path="doc/member[@key='graph._types.ExploreControls#sample_diversity']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.ExploreControlsDescriptor<TDocument> SampleDiversity(Elastic.Clients.Elasticsearch.Graph.SampleDiversity? value)
 	{
 		Instance.SampleDiversity = value;
@@ -141,6 +142,7 @@ public readonly partial struct ExploreControlsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Graph.ExploreControls(Elastic.Clients.Elasticsearch.Graph.ExploreControlsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="ExploreControls.g.xml" path="doc/member[@key='graph._types.ExploreControls#sample_diversity']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.ExploreControlsDescriptor SampleDiversity(Elastic.Clients.Elasticsearch.Graph.SampleDiversity? value)
 	{
 		Instance.SampleDiversity = value;

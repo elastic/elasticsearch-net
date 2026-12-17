@@ -157,6 +157,7 @@ public readonly partial struct PutJobRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor Headers(System.Collections.Generic.IDictionary<string, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Headers = value;
@@ -197,6 +198,7 @@ public readonly partial struct PutJobRequestDescriptor
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='rollup.put_job.Request#metrics']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor Metrics(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Rollup.FieldMetric>? value)
 	{
 		Instance.Metrics = value;
@@ -204,9 +206,10 @@ public readonly partial struct PutJobRequestDescriptor
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='rollup.put_job.Request#metrics']/*"/>
-	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor Metrics(params Elastic.Clients.Elasticsearch.Rollup.FieldMetric[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor Metrics(params Elastic.Clients.Elasticsearch.Rollup.FieldMetric[]? values)
 	{
-		Instance.Metrics = [.. values];
+		Instance.Metrics = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -300,6 +303,7 @@ public readonly partial struct PutJobRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -369,6 +373,7 @@ public readonly partial struct PutJobRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor<TDocument> Headers(System.Collections.Generic.IDictionary<string, System.Collections.Generic.ICollection<string>>? value)
 	{
 		Instance.Headers = value;
@@ -409,6 +414,7 @@ public readonly partial struct PutJobRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='rollup.put_job.Request#metrics']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor<TDocument> Metrics(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Rollup.FieldMetric>? value)
 	{
 		Instance.Metrics = value;
@@ -416,9 +422,10 @@ public readonly partial struct PutJobRequestDescriptor<TDocument>
 	}
 
 	/// <include file="PutJobRequest.g.xml" path="doc/member[@key='rollup.put_job.Request#metrics']/*"/>
-	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor<TDocument> Metrics(params Elastic.Clients.Elasticsearch.Rollup.FieldMetric[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor<TDocument> Metrics(params Elastic.Clients.Elasticsearch.Rollup.FieldMetric[]? values)
 	{
-		Instance.Metrics = [.. values];
+		Instance.Metrics = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -499,6 +506,7 @@ public readonly partial struct PutJobRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Rollup.PutJobRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

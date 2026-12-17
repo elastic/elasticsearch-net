@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.NoriTokenizer']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.NoriTokenizerConverter))]
-public sealed partial class NoriTokenizer : Elastic.Clients.Elasticsearch.Analysis.ITokenizer
+public sealed partial class NoriTokenizer : Elastic.Clients.Elasticsearch.Analysis.ITokenizerDefinition
 {
 	public NoriTokenizer()
 	{
@@ -91,9 +91,9 @@ public readonly partial struct NoriTokenizerDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.NoriTokenizerDescriptor UserDictionaryRules(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.NoriTokenizerDescriptor UserDictionaryRules(params string[]? values)
 	{
-		Instance.UserDictionaryRules = [.. values];
+		Instance.UserDictionaryRules = values is null ? null : [.. values];
 		return this;
 	}
 

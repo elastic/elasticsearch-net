@@ -66,7 +66,7 @@ public partial class CreateRoutingRequest : RequestConverter.IClientCallFormatta
 	{
 		using var _chainIndent = writer.Indent();
 		{
-			writer.WriteFluentDescriptorCall("Expressions", (w) => { Expressions.FormatCode(w); }, (w) => { Expressions.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("Expressions", (w) => { Expressions.FormatCode(w); }, true);
 		}
 	}
 }

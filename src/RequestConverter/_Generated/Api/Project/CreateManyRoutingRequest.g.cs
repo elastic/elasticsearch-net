@@ -48,7 +48,7 @@ public partial class CreateManyRoutingRequest : RequestConverter.IClientCallForm
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Project.ProjectRoutingExpression");
 				writer.Write(">()");
-				writer.WriteBlockList(Expressions, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(Expressions, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			initializer.Dispose();
@@ -63,7 +63,7 @@ public partial class CreateManyRoutingRequest : RequestConverter.IClientCallForm
 	{
 		using var _chainIndent = writer.Indent();
 		{
-			writer.WriteFluentDescriptorCall("Expressions", (w) => { w.WriteFluentDictionaryAdds("Add", Expressions, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+			writer.WriteFluentDescriptorCall("Expressions", (w) => { w.WriteFluentDictionaryAdds("Add", Expressions, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 		}
 	}
 }

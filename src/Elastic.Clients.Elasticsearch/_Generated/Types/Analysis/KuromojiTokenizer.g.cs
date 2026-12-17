@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.KuromojiTokenizer']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.KuromojiTokenizerConverter))]
-public sealed partial class KuromojiTokenizer : Elastic.Clients.Elasticsearch.Analysis.ITokenizer
+public sealed partial class KuromojiTokenizer : Elastic.Clients.Elasticsearch.Analysis.ITokenizerDefinition
 {
 	[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 	public KuromojiTokenizer(Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizationMode mode)
@@ -128,9 +128,9 @@ public readonly partial struct KuromojiTokenizerDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizerDescriptor UserDictionaryRules(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.KuromojiTokenizerDescriptor UserDictionaryRules(params string[]? values)
 	{
-		Instance.UserDictionaryRules = [.. values];
+		Instance.UserDictionaryRules = values is null ? null : [.. values];
 		return this;
 	}
 

@@ -25,24 +25,24 @@ namespace Elastic.Clients.Elasticsearch.DataRecovery.Json;
 
 public sealed partial class StartRecoveryResponseConverter : System.Text.Json.Serialization.JsonConverter<Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryResponse>
 {
+	private static readonly System.Text.Json.JsonEncodedText PropBackup = System.Text.Json.JsonEncodedText.Encode("backup"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropRecoveryId = System.Text.Json.JsonEncodedText.Encode("recovery_id"u8);
-	private static readonly System.Text.Json.JsonEncodedText PropRecoveryPoint = System.Text.Json.JsonEncodedText.Encode("recovery_point"u8);
 	private static readonly System.Text.Json.JsonEncodedText PropResolvedSources = System.Text.Json.JsonEncodedText.Encode("resolved_sources"u8);
 
 	public override Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryResponse Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
 	{
 		reader.ValidateToken(System.Text.Json.JsonTokenType.StartObject);
+		LocalJsonValue<Elastic.Clients.Elasticsearch.DataRecovery.Backup> propBackup = default;
 		LocalJsonValue<string> propRecoveryId = default;
-		LocalJsonValue<Elastic.Clients.Elasticsearch.DataRecovery.Point> propRecoveryPoint = default;
 		LocalJsonValue<System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.ResolvedRecoverySource>> propResolvedSources = default;
 		while (reader.Read() && reader.TokenType is System.Text.Json.JsonTokenType.PropertyName)
 		{
-			if (propRecoveryId.TryReadProperty(ref reader, options, PropRecoveryId, null))
+			if (propBackup.TryReadProperty(ref reader, options, PropBackup, null))
 			{
 				continue;
 			}
 
-			if (propRecoveryPoint.TryReadProperty(ref reader, options, PropRecoveryPoint, null))
+			if (propRecoveryId.TryReadProperty(ref reader, options, PropRecoveryId, null))
 			{
 				continue;
 			}
@@ -64,8 +64,8 @@ public sealed partial class StartRecoveryResponseConverter : System.Text.Json.Se
 		reader.ValidateToken(System.Text.Json.JsonTokenType.EndObject);
 		return new Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryResponse(Elastic.Clients.Elasticsearch.Serialization.JsonConstructorSentinel.Instance)
 		{
+			Backup = propBackup.Value,
 			RecoveryId = propRecoveryId.Value,
-			RecoveryPoint = propRecoveryPoint.Value,
 			ResolvedSources = propResolvedSources.Value
 		};
 	}
@@ -73,8 +73,8 @@ public sealed partial class StartRecoveryResponseConverter : System.Text.Json.Se
 	public override void Write(System.Text.Json.Utf8JsonWriter writer, Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryResponse value, System.Text.Json.JsonSerializerOptions options)
 	{
 		writer.WriteStartObject();
+		writer.WriteProperty(options, PropBackup, value.Backup, null, null);
 		writer.WriteProperty(options, PropRecoveryId, value.RecoveryId, null, null);
-		writer.WriteProperty(options, PropRecoveryPoint, value.RecoveryPoint, null, null);
 		writer.WriteProperty(options, PropResolvedSources, value.ResolvedSources, null, static (System.Text.Json.Utf8JsonWriter w, System.Text.Json.JsonSerializerOptions o, System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.ResolvedRecoverySource> v) => w.WriteCollectionValue<Elastic.Clients.Elasticsearch.DataRecovery.ResolvedRecoverySource>(o, v, null));
 		writer.WriteEndObject();
 	}

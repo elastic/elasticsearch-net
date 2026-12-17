@@ -89,6 +89,7 @@ public readonly partial struct ContextualAiServiceSettingsDescriptor
 	}
 
 	/// <include file="ContextualAIServiceSettings.g.xml" path="doc/member[@key='inference._types.ContextualAIServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.ContextualAiServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

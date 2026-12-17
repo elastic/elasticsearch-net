@@ -97,12 +97,12 @@ public partial class PostRequest : RequestConverter.IClientCallFormattable
 
 		if (License is not null)
 		{
-			writer.WriteFluentDescriptorCall("License", (w) => { License.FormatCode(w); }, (w) => { License.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("License", (w) => { License.FormatCode(w); }, true);
 		}
 
 		if (Licenses is not null)
 		{
-			writer.WriteFluentDescriptorParams("Licenses", Licenses, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.LicenseManagement.License>"); w.Write("()"); });
+			writer.WriteFluentDescriptorParams("Licenses", Licenses, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.LicenseManagement.License>"); w.Write("()"); });
 		}
 	}
 }

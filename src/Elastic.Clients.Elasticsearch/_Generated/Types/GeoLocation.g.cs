@@ -68,7 +68,8 @@ public partial class GeoLocation : Elastic.Clients.Elasticsearch.Core.IComplexUn
 		return false;
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.GeoLocation(Elastic.Clients.Elasticsearch.LatLonGeoLocation latitudeLongitude) => GeoLocation.LatitudeLongitude(latitudeLongitude);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(latitudeLongitude))]
+	public static implicit operator Elastic.Clients.Elasticsearch.GeoLocation?(Elastic.Clients.Elasticsearch.LatLonGeoLocation? latitudeLongitude) => latitudeLongitude is null ? null : GeoLocation.LatitudeLongitude(latitudeLongitude);
 
 	internal GeoLocation(Elastic.Clients.Elasticsearch.GeoHashLocation variant) : this(Kind.GeoHash, variant)
 	{
@@ -90,7 +91,8 @@ public partial class GeoLocation : Elastic.Clients.Elasticsearch.Core.IComplexUn
 		return false;
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.GeoLocation(Elastic.Clients.Elasticsearch.GeoHashLocation geoHash) => GeoLocation.GeoHash(geoHash);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(geoHash))]
+	public static implicit operator Elastic.Clients.Elasticsearch.GeoLocation?(Elastic.Clients.Elasticsearch.GeoHashLocation? geoHash) => geoHash is null ? null : GeoLocation.GeoHash(geoHash);
 
 	internal GeoLocation(System.Collections.Generic.ICollection<double> variant) : this(Kind.Coordinates, variant)
 	{
@@ -112,7 +114,8 @@ public partial class GeoLocation : Elastic.Clients.Elasticsearch.Core.IComplexUn
 		return false;
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.GeoLocation(double[] coordinates) => GeoLocation.Coordinates(coordinates);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(coordinates))]
+	public static implicit operator Elastic.Clients.Elasticsearch.GeoLocation?(double[]? coordinates) => coordinates is null ? null : GeoLocation.Coordinates(coordinates);
 
 	internal GeoLocation(string variant) : this(Kind.Text, variant)
 	{
@@ -134,7 +137,8 @@ public partial class GeoLocation : Elastic.Clients.Elasticsearch.Core.IComplexUn
 		return false;
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.GeoLocation(string text) => GeoLocation.Text(text);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(text))]
+	public static implicit operator Elastic.Clients.Elasticsearch.GeoLocation?(string? text) => text is null ? null : GeoLocation.Text(text);
 }
 
 public readonly partial struct GeoLocationFactory

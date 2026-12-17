@@ -25,7 +25,63 @@ namespace RequestConverter;
 
 internal static partial class RequestFactory
 {
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateDataRecoveryGetRecovery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateDataRecoveryGetBackups(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	{
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.DataRecovery.GetBackupsRequest>(serializer, body, "data_recovery.get_backups");
+		if (queryParameters is not null)
+		{
+			foreach (var parameter in queryParameters)
+			{
+				try
+				{
+					switch (parameter.Key.ToLowerInvariant())
+					{
+						case "end_time_before":
+							{
+								if (parameter.Value is string value)
+									request.EndTimeBefore = System.DateTimeOffset.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "master_timeout":
+							{
+								if (parameter.Value is string value)
+									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "size":
+							{
+								if (parameter.Value is string value)
+									request.Size = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "start_time_before":
+							{
+								if (parameter.Value is string value)
+									request.StartTimeBefore = System.DateTimeOffset.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						default:
+							{
+								unsupportedParameters.Add(parameter.Key);
+								continue;
+							}
+					}
+				}
+				catch (System.Exception e) when (IsValueParseFailure(e))
+				{
+					throw InvalidParameter("data_recovery.get_backups", parameter.Key, e);
+				}
+			}
+		}
+
+		return request;
+	}
+
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateDataRecoveryGetRecovery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryRequest>(serializer, body, "data_recovery.get_recovery");
 		if (pathParameters is not null)
@@ -58,58 +114,36 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateDataRecoveryGetRecoveryPoints(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateDataRecoveryGetRecoverySources(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoveryPointsRequest>(serializer, body, "data_recovery.get_recovery_points");
-		if (queryParameters is not null)
+		var request = DeserializeBody<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest>(serializer, body, "data_recovery.get_recovery_sources");
+		if (pathParameters is not null)
 		{
-			foreach (var parameter in queryParameters)
+			foreach (var parameter in pathParameters)
 			{
 				try
 				{
 					switch (parameter.Key.ToLowerInvariant())
 					{
-						case "end_time_before":
+						case "backup_id":
 							{
-								if (parameter.Value is string value)
-									request.EndTimeBefore = System.DateTimeOffset.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-								continue;
-							}
-
-						case "master_timeout":
-							{
-								if (parameter.Value is string value)
-									request.MasterTimeout = Elastic.Clients.Elasticsearch.Duration.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-								continue;
-							}
-
-						case "size":
-							{
-								if (parameter.Value is string value)
-									request.Size = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								request.BackupId = parameter.Value;
 								continue;
 							}
 
 						default:
 							{
-								unsupportedParameters.Add(parameter.Key);
-								continue;
+								throw UnknownPathParameter("data_recovery.get_recovery_sources", parameter.Key);
 							}
 					}
 				}
 				catch (System.Exception e) when (IsValueParseFailure(e))
 				{
-					throw InvalidParameter("data_recovery.get_recovery_points", parameter.Key, e);
+					throw InvalidParameter("data_recovery.get_recovery_sources", parameter.Key, e);
 				}
 			}
 		}
 
-		return request;
-	}
-
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateDataRecoveryGetRecoverySources(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
-	{
-		var request = DeserializeBody<Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest>(serializer, body, "data_recovery.get_recovery_sources");
 		if (queryParameters is not null)
 		{
 			foreach (var parameter in queryParameters)
@@ -118,21 +152,6 @@ internal static partial class RequestFactory
 				{
 					switch (parameter.Key.ToLowerInvariant())
 					{
-						case "expression":
-							{
-								if (parameter.Value is string value)
-								{
-									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
-									{
-										continue;
-									}
-
-									request.Expression = list.Select(x => x).ToList();
-								}
-
-								continue;
-							}
-
 						case "include_incomplete_sources":
 							{
 								if (parameter.Value is string value)
@@ -147,17 +166,25 @@ internal static partial class RequestFactory
 								continue;
 							}
 
-						case "recovery_point_end_time":
-							{
-								if (parameter.Value is string value)
-									request.RecoveryPointEndTime = System.DateTimeOffset.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-								continue;
-							}
-
 						case "size":
 							{
 								if (parameter.Value is string value)
 									request.Size = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+								continue;
+							}
+
+						case "source_patterns":
+							{
+								if (parameter.Value is string value)
+								{
+									if (Elastic.Clients.Elasticsearch.Extensions.IsNullOrEmptyCommaSeparatedList(value, out var list))
+									{
+										continue;
+									}
+
+									request.SourcePatterns = list.Select(x => x).ToList();
+								}
+
 								continue;
 							}
 
@@ -178,7 +205,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateDataRecoveryGetRpoSeries(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateDataRecoveryGetRpoSeries(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.DataRecovery.GetRpoSeriesRequest>(serializer, body, "data_recovery.get_rpo_series");
 		if (queryParameters is not null)
@@ -234,7 +261,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateDataRecoveryListRecoveries(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateDataRecoveryListRecoveries(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeBody<Elastic.Clients.Elasticsearch.DataRecovery.ListRecoveriesRequest>(serializer, body, "data_recovery.list_recoveries");
 		if (queryParameters is not null)
@@ -312,7 +339,7 @@ internal static partial class RequestFactory
 		return request;
 	}
 
-	private static Elastic.Clients.Elasticsearch.Requests.Request CreateDataRecoveryStartRecovery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string body, System.Collections.Generic.ICollection<string> unsupportedParameters)
+	private static Elastic.Clients.Elasticsearch.Requests.Request CreateDataRecoveryStartRecovery(Elastic.Transport.Serializer serializer, System.Collections.Generic.IReadOnlyDictionary<string, string>? pathParameters, System.Collections.Generic.IReadOnlyDictionary<string, string>? queryParameters, string? body, System.Collections.Generic.ICollection<string> unsupportedParameters)
 	{
 		var request = DeserializeRequiredBody<Elastic.Clients.Elasticsearch.DataRecovery.StartRecoveryRequest>(serializer, body, "data_recovery.start_recovery");
 		if (queryParameters is not null)

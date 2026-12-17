@@ -207,6 +207,7 @@ public readonly partial struct RepositoryAnalyzeRequestDescriptor
 	}
 
 	/// <include file="RepositoryAnalyzeRequest.g.xml" path="doc/member[@key='snapshot.repository_analyze.Request#max_blob_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.RepositoryAnalyzeRequestDescriptor MaxBlobSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxBlobSize = value;
@@ -221,6 +222,7 @@ public readonly partial struct RepositoryAnalyzeRequestDescriptor
 	}
 
 	/// <include file="RepositoryAnalyzeRequest.g.xml" path="doc/member[@key='snapshot.repository_analyze.Request#max_total_data_size']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.RepositoryAnalyzeRequestDescriptor MaxTotalDataSize(Elastic.Clients.Elasticsearch.ByteSize? value)
 	{
 		Instance.MaxTotalDataSize = value;
@@ -319,6 +321,7 @@ public readonly partial struct RepositoryAnalyzeRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Snapshot.RepositoryAnalyzeRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

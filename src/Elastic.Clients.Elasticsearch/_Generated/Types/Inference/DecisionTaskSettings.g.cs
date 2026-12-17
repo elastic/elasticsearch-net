@@ -64,6 +64,7 @@ public readonly partial struct DecisionTaskSettingsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Inference.DecisionTaskSettings(Elastic.Clients.Elasticsearch.Inference.DecisionTaskSettingsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="DecisionTaskSettings.g.xml" path="doc/member[@key='inference.decision.DecisionTaskSettings#questions']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.DecisionTaskSettingsDescriptor Questions(Elastic.Clients.Elasticsearch.Inference.DecisionQuestions? value)
 	{
 		Instance.Questions = value;

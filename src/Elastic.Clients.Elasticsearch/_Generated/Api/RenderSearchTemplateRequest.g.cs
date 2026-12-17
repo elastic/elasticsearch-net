@@ -98,6 +98,7 @@ public readonly partial struct RenderSearchTemplateRequestDescriptor
 	}
 
 	/// <include file="RenderSearchTemplateRequest.g.xml" path="doc/member[@key='_global.render_search_template.Request#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RenderSearchTemplateRequestDescriptor Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;
@@ -180,6 +181,7 @@ public readonly partial struct RenderSearchTemplateRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.RenderSearchTemplateRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

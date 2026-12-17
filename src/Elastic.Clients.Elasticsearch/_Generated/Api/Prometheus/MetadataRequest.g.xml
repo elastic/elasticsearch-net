@@ -4,7 +4,7 @@
 Get Prometheus metric metadata.
 </para>
 <para>
-Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.
+Get the type and unit of the metrics in time series data streams, over a 24-hour lookback unless <c>esql.query.metrics_info_max_time_range</c> is set below 24 hours on Elasticsearch 9.7.0 and later.
 The <c>help</c> field is always an empty string.
 The endpoint mirrors the Prometheus <c>/api/v1/metadata</c> endpoint, without <c>match[]</c>, <c>start</c> and <c>end</c>.
 </para></summary></member>

@@ -156,9 +156,9 @@ public readonly partial struct GetIndexRequestDescriptor
 	}
 
 	/// <include file="GetIndexRequest.g.xml" path="doc/member[@key='indices.get.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndexRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndexRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -170,9 +170,9 @@ public readonly partial struct GetIndexRequestDescriptor
 	}
 
 	/// <include file="GetIndexRequest.g.xml" path="doc/member[@key='indices.get.Request#features']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndexRequestDescriptor Features(params Elastic.Clients.Elasticsearch.IndexManagement.Feature[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndexRequestDescriptor Features(params Elastic.Clients.Elasticsearch.IndexManagement.Feature[]? values)
 	{
-		Instance.Features = [.. values];
+		Instance.Features = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -254,6 +254,7 @@ public readonly partial struct GetIndexRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndexRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -314,9 +315,9 @@ public readonly partial struct GetIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="GetIndexRequest.g.xml" path="doc/member[@key='indices.get.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndexRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndexRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -328,9 +329,9 @@ public readonly partial struct GetIndexRequestDescriptor<TDocument>
 	}
 
 	/// <include file="GetIndexRequest.g.xml" path="doc/member[@key='indices.get.Request#features']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndexRequestDescriptor<TDocument> Features(params Elastic.Clients.Elasticsearch.IndexManagement.Feature[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndexRequestDescriptor<TDocument> Features(params Elastic.Clients.Elasticsearch.IndexManagement.Feature[]? values)
 	{
-		Instance.Features = [.. values];
+		Instance.Features = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -412,6 +413,7 @@ public readonly partial struct GetIndexRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndexRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -31,17 +31,17 @@ public partial class TrainedModel : RequestConverter.ICodeFormattable
 		{
 			if (Ensemble is not null)
 			{
-				writer.WriteFluentDescriptorCall("Ensemble", (w) => { Ensemble.FormatCode(w); }, (w) => { Ensemble.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Ensemble", (w) => { Ensemble.FormatCode(w); }, true);
 			}
 
 			if (Tree is not null)
 			{
-				writer.WriteFluentDescriptorCall("Tree", (w) => { Tree.FormatCode(w); }, (w) => { Tree.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Tree", (w) => { Tree.FormatCode(w); }, true);
 			}
 
 			if (TreeNode is not null)
 			{
-				writer.WriteFluentDescriptorCall("TreeNode", (w) => { TreeNode.FormatCode(w); }, (w) => { TreeNode.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("TreeNode", (w) => { TreeNode.FormatCode(w); }, true);
 			}
 		}
 		else

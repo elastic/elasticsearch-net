@@ -60,6 +60,7 @@ public readonly partial struct MergeDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.MergeDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.Merge instance) => new Elastic.Clients.Elasticsearch.IndexManagement.MergeDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.Merge(Elastic.Clients.Elasticsearch.IndexManagement.MergeDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.MergeDescriptor Scheduler(Elastic.Clients.Elasticsearch.IndexManagement.MergeScheduler? value)
 	{
 		Instance.Scheduler = value;

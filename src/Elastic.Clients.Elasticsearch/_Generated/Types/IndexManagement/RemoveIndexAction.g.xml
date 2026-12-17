@@ -8,7 +8,4 @@ Supports wildcards (<c>*</c>).
 Data streams or indices for the action.
 Supports wildcards (<c>*</c>).
 </para></summary></member>
-  <member key="indices.update_aliases.RemoveIndexAction#must_exist"><summary><para>
-If <c>true</c>, the alias must exist to perform the action.
-</para></summary></member>
 </doc>

@@ -31,17 +31,17 @@ public partial class CustomCategorizeTextAnalyzer : RequestConverter.ICodeFormat
 		{
 			if (CharFilter is not null)
 			{
-				writer.WriteFluentParams("CharFilter", CharFilter, (w, item) => { w.WriteString(item); });
+				writer.WriteFluentCall("CharFilter", (w) => { w.WriteInlineList(CharFilter, (w, item) => { item.FormatCode(w); }); });
 			}
 
 			if (Filter is not null)
 			{
-				writer.WriteFluentParams("Filter", Filter, (w, item) => { w.WriteString(item); });
+				writer.WriteFluentCall("Filter", (w) => { w.WriteInlineList(Filter, (w, item) => { item.FormatCode(w); }); });
 			}
 
 			if (Tokenizer is not null)
 			{
-				writer.WriteFluentCall("Tokenizer", (w) => { w.WriteString(Tokenizer); });
+				writer.WriteFluentCall("Tokenizer", (w) => { Tokenizer.FormatCode(w); });
 			}
 		}
 		else
@@ -50,19 +50,19 @@ public partial class CustomCategorizeTextAnalyzer : RequestConverter.ICodeFormat
 			if (CharFilter is not null)
 			{
 				initializer.Property("CharFilter");
-				writer.WriteInlineList(CharFilter, (w, item) => { w.WriteString(item); });
+				writer.WriteInlineList(CharFilter, (w, item) => { item.FormatCode(w); });
 			}
 
 			if (Filter is not null)
 			{
 				initializer.Property("Filter");
-				writer.WriteInlineList(Filter, (w, item) => { w.WriteString(item); });
+				writer.WriteInlineList(Filter, (w, item) => { item.FormatCode(w); });
 			}
 
 			if (Tokenizer is not null)
 			{
 				initializer.Property("Tokenizer");
-				writer.WriteString(Tokenizer);
+				Tokenizer.FormatCode(writer);
 			}
 
 			initializer.Dispose();

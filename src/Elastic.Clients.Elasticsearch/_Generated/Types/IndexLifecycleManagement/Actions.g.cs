@@ -99,6 +99,7 @@ public readonly partial struct ActionsDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexLifecycleManagement.Actions(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#allocate']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor Allocate(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.AllocateAction? value)
 	{
 		Instance.Allocate = value;
@@ -120,6 +121,7 @@ public readonly partial struct ActionsDescriptor
 	}
 
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#delete']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor Delete(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.DeleteAction? value)
 	{
 		Instance.Delete = value;
@@ -141,6 +143,7 @@ public readonly partial struct ActionsDescriptor
 	}
 
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#downsample']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor Downsample(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.DownsampleAction? value)
 	{
 		Instance.Downsample = value;
@@ -155,6 +158,7 @@ public readonly partial struct ActionsDescriptor
 	}
 
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#forcemerge']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor Forcemerge(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ForceMergeAction? value)
 	{
 		Instance.Forcemerge = value;
@@ -168,24 +172,25 @@ public readonly partial struct ActionsDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.0.0'.")]
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#freeze']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	[System.Obsolete("Deprecated in '7.0.0'.")]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor Freeze(Elastic.Clients.Elasticsearch.EmptyObject? value)
 	{
 		Instance.Freeze = value;
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.0.0'.")]
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#freeze']/*"/>
+	[System.Obsolete("Deprecated in '7.0.0'.")]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor Freeze()
 	{
 		Instance.Freeze = Elastic.Clients.Elasticsearch.EmptyObjectDescriptor.Build(null);
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.0.0'.")]
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#freeze']/*"/>
+	[System.Obsolete("Deprecated in '7.0.0'.")]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor Freeze(System.Action<Elastic.Clients.Elasticsearch.EmptyObjectDescriptor>? action)
 	{
 		Instance.Freeze = Elastic.Clients.Elasticsearch.EmptyObjectDescriptor.Build(action);
@@ -193,6 +198,7 @@ public readonly partial struct ActionsDescriptor
 	}
 
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#migrate']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor Migrate(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.MigrateAction? value)
 	{
 		Instance.Migrate = value;
@@ -214,6 +220,7 @@ public readonly partial struct ActionsDescriptor
 	}
 
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#readonly']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor Readonly(Elastic.Clients.Elasticsearch.EmptyObject? value)
 	{
 		Instance.Readonly = value;
@@ -235,6 +242,7 @@ public readonly partial struct ActionsDescriptor
 	}
 
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#rollover']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor Rollover(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.RolloverAction? value)
 	{
 		Instance.Rollover = value;
@@ -256,6 +264,7 @@ public readonly partial struct ActionsDescriptor
 	}
 
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#searchable_snapshot']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor SearchableSnapshot(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.SearchableSnapshotAction? value)
 	{
 		Instance.SearchableSnapshot = value;
@@ -270,6 +279,7 @@ public readonly partial struct ActionsDescriptor
 	}
 
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#set_priority']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor SetPriority(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.SetPriorityAction? value)
 	{
 		Instance.SetPriority = value;
@@ -291,6 +301,7 @@ public readonly partial struct ActionsDescriptor
 	}
 
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#shrink']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor Shrink(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ShrinkAction? value)
 	{
 		Instance.Shrink = value;
@@ -312,6 +323,7 @@ public readonly partial struct ActionsDescriptor
 	}
 
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#unfollow']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor Unfollow(Elastic.Clients.Elasticsearch.EmptyObject? value)
 	{
 		Instance.Unfollow = value;
@@ -333,6 +345,7 @@ public readonly partial struct ActionsDescriptor
 	}
 
 	/// <include file="Actions.g.xml" path="doc/member[@key='ilm._types.Actions#wait_for_snapshot']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexLifecycleManagement.ActionsDescriptor WaitForSnapshot(Elastic.Clients.Elasticsearch.IndexLifecycleManagement.WaitForSnapshotAction? value)
 	{
 		Instance.WaitForSnapshot = value;

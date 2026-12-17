@@ -39,7 +39,7 @@ public sealed partial class DataStreamLifecycle
 	}
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#data_retention']/*"/>
-	public Elastic.Clients.Elasticsearch.Duration? DataRetention { get; set; }
+	public string? DataRetention { get; set; }
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#downsampling']/*"/>
 	public System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound>? Downsampling { get; set; }
@@ -48,13 +48,13 @@ public sealed partial class DataStreamLifecycle
 	public Elastic.Clients.Elasticsearch.IndexManagement.SamplingMethod? DownsamplingMethod { get; set; }
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#effective_retention']/*"/>
-	public Elastic.Clients.Elasticsearch.Duration? EffectiveRetention { get; set; }
+	public string? EffectiveRetention { get; set; }
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#enabled']/*"/>
 	public bool? Enabled { get; set; }
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#frozen_after']/*"/>
-	public Elastic.Clients.Elasticsearch.Duration? FrozenAfter { get; set; }
+	public string? FrozenAfter { get; set; }
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#retention_determined_by']/*"/>
 	public Elastic.Clients.Elasticsearch.IndexManagement.RetentionSource? RetentionDeterminedBy { get; set; }
@@ -82,13 +82,14 @@ public readonly partial struct DataStreamLifecycleDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycle(Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#data_retention']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor DataRetention(Elastic.Clients.Elasticsearch.Duration? value)
+	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor DataRetention(string? value)
 	{
 		Instance.DataRetention = value;
 		return this;
 	}
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#downsampling']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor Downsampling(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound>? value)
 	{
 		Instance.Downsampling = value;
@@ -96,9 +97,10 @@ public readonly partial struct DataStreamLifecycleDescriptor
 	}
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#downsampling']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor Downsampling(params Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor Downsampling(params Elastic.Clients.Elasticsearch.IndexManagement.DownsamplingRound[]? values)
 	{
-		Instance.Downsampling = [.. values];
+		Instance.Downsampling = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -123,7 +125,7 @@ public readonly partial struct DataStreamLifecycleDescriptor
 	}
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#effective_retention']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor EffectiveRetention(Elastic.Clients.Elasticsearch.Duration? value)
+	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor EffectiveRetention(string? value)
 	{
 		Instance.EffectiveRetention = value;
 		return this;
@@ -137,7 +139,7 @@ public readonly partial struct DataStreamLifecycleDescriptor
 	}
 
 	/// <include file="DataStreamLifecycle.g.xml" path="doc/member[@key='indices._types.DataStreamLifecycle#frozen_after']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor FrozenAfter(Elastic.Clients.Elasticsearch.Duration? value)
+	public Elastic.Clients.Elasticsearch.IndexManagement.DataStreamLifecycleDescriptor FrozenAfter(string? value)
 	{
 		Instance.FrozenAfter = value;
 		return this;

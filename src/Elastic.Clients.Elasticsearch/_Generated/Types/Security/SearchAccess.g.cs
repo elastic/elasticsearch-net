@@ -84,6 +84,7 @@ public readonly partial struct SearchAccessDescriptor<TDocument>
 	}
 
 	/// <include file="SearchAccess.g.xml" path="doc/member[@key='security._types.SearchAccess#field_security']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.SearchAccessDescriptor<TDocument> FieldSecurity(Elastic.Clients.Elasticsearch.Security.FieldSecurity? value)
 	{
 		Instance.FieldSecurity = value;
@@ -162,6 +163,7 @@ public readonly partial struct SearchAccessDescriptor
 	}
 
 	/// <include file="SearchAccess.g.xml" path="doc/member[@key='security._types.SearchAccess#field_security']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Security.SearchAccessDescriptor FieldSecurity(Elastic.Clients.Elasticsearch.Security.FieldSecurity? value)
 	{
 		Instance.FieldSecurity = value;

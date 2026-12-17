@@ -118,6 +118,7 @@ public readonly partial struct EvaluateDataFrameRequestDescriptor
 	}
 
 	/// <include file="EvaluateDataFrameRequest.g.xml" path="doc/member[@key='ml.evaluate_data_frame.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EvaluateDataFrameRequestDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -181,6 +182,7 @@ public readonly partial struct EvaluateDataFrameRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EvaluateDataFrameRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -236,6 +238,7 @@ public readonly partial struct EvaluateDataFrameRequestDescriptor<TDocument>
 	}
 
 	/// <include file="EvaluateDataFrameRequest.g.xml" path="doc/member[@key='ml.evaluate_data_frame.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EvaluateDataFrameRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -292,6 +295,7 @@ public readonly partial struct EvaluateDataFrameRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.EvaluateDataFrameRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

@@ -36,7 +36,7 @@ public partial class PhraseSuggester : RequestConverter.ICodeFormattable
 
 			if (Collate is not null)
 			{
-				writer.WriteFluentDescriptorCall("Collate", (w) => { Collate.FormatCode(w); }, (w) => { Collate.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Collate", (w) => { Collate.FormatCode(w); }, true);
 			}
 
 			if (Confidence is not null)
@@ -46,7 +46,7 @@ public partial class PhraseSuggester : RequestConverter.ICodeFormattable
 
 			if (DirectGenerator is not null)
 			{
-				writer.WriteFluentDescriptorParams("DirectGenerator", DirectGenerator, (w, item) => { item.FormatCode(w); }, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Core.Search.DirectGenerator>"); w.Write("()"); });
+				writer.WriteFluentDescriptorParams("DirectGenerator", DirectGenerator, (w, item) => { item.FormatCode(w); }, (w) => { w.Write("new "); w.WriteTypeRef("System.Collections.Generic.List<Elastic.Clients.Elasticsearch.Core.Search.DirectGenerator>"); w.Write("()"); });
 			}
 
 			{
@@ -65,7 +65,7 @@ public partial class PhraseSuggester : RequestConverter.ICodeFormattable
 
 			if (Highlight is not null)
 			{
-				writer.WriteFluentDescriptorCall("Highlight", (w) => { Highlight.FormatCode(w); }, (w) => { Highlight.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Highlight", (w) => { Highlight.FormatCode(w); }, true);
 			}
 
 			if (MaxErrors is not null)
@@ -95,7 +95,7 @@ public partial class PhraseSuggester : RequestConverter.ICodeFormattable
 
 			if (Smoothing is not null)
 			{
-				writer.WriteFluentDescriptorCall("Smoothing", (w) => { Smoothing.FormatCode(w); }, (w) => { Smoothing.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Smoothing", (w) => { Smoothing.FormatCode(w); }, true);
 			}
 
 			if (TokenLimit is not null)

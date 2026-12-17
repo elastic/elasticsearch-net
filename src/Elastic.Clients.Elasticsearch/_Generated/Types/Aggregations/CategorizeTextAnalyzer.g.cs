@@ -35,8 +35,10 @@ public sealed partial class CategorizeTextAnalyzer : Elastic.Clients.Elasticsear
 	{
 	}
 
-	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer(string value) => new Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer(value);
-	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer(Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzer value) => new Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer?(string? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer(value);
+	[return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(value))]
+	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer?(Elastic.Clients.Elasticsearch.Aggregations.CustomCategorizeTextAnalyzer? value) => value is null ? null : new Elastic.Clients.Elasticsearch.Aggregations.CategorizeTextAnalyzer(value);
 }
 
 public readonly partial struct CategorizeTextAnalyzerFactory

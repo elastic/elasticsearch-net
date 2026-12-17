@@ -38,7 +38,7 @@ public partial class ExtendedSectionSearchUsage : RequestConverter.ICodeFormatta
 			writer.Write(", ");
 			writer.WriteTypeRef("long");
 			writer.Write(">()");
-			writer.WriteBlockList(Sort, (w, kvp) => { w.Write("{ "); Elastic.Clients.Elasticsearch.Cluster.SortTypeCodeFormatter.FormatCode(kvp.Key, w); w.Write(", "); w.WriteValue(kvp.Value); w.Write("L"); w.Write(" }"); });
+			writer.WriteBlockList(Sort, (w, kvp) => { w.Write("{ "); Elastic.Clients.Elasticsearch.Cluster.SortTypeCodeFormatter.FormatCode(kvp.Key, w); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteValue(v); w.Write("L"); }); w.Write(" }"); });
 		}
 
 		initializer.Dispose();

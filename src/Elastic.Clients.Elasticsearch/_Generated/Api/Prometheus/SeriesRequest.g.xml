@@ -16,6 +16,17 @@ If you send the same parameter in both the query string and the form body, the A
   <member key="prometheus.series.Request#end"><summary><para>
 The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.
 Defaults to the current time.
+</para>
+<para>
+On Serverless and on Elasticsearch 9.7.0 and later, this value is the upper bound of the range.
+The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at <c>end</c>, or from <c>start</c> if <c>start</c> is later than one day before <c>end</c>.
+The limit does not move <c>end</c>.
+If this value is in the future, the limit is counted back from the current time instead.
+</para>
+<para>
+On Elasticsearch 9.7.0 and later, <c>esql.query.metrics_info_max_time_range</c> changes how far back from this value is read.
+To remove the limit, use a setting value of <c>-1</c>.
+<c>esql.query.metrics_info_max_time_range</c> is not available on Serverless.
 </para></summary></member>
   <member key="prometheus.series.Request#index"><summary><para>
 An index expression that restricts which indices are considered, for example <c>metrics-generic.prometheus-*</c>.
@@ -34,5 +45,16 @@ Repeated series selectors, for example <c>up{job="prometheus"}</c>. At least one
   <member key="prometheus.series.Request#start"><summary><para>
 The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.
 Defaults to 24 hours before <c>end</c>.
+</para>
+<para>
+On Serverless and on Elasticsearch 9.7.0 and later, this value is the lower bound of the range.
+If it is at most one day before <c>end</c>, the endpoint reads from this value.
+If it is earlier than that, the endpoint instead reads from one day before <c>end</c>, and the response includes a warning.
+The default of 24 hours before <c>end</c> is within that limit, so it is read in full.
+</para>
+<para>
+On Elasticsearch 9.7.0 and later, <c>esql.query.metrics_info_max_time_range</c> changes how far before <c>end</c> this value is honored.
+To remove the limit, use a setting value of <c>-1</c>.
+<c>esql.query.metrics_info_max_time_range</c> is not available on Serverless.
 </para></summary></member>
 </doc>

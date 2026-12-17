@@ -92,6 +92,7 @@ public readonly partial struct HuggingFaceServiceSettingsDescriptor
 	}
 
 	/// <include file="HuggingFaceServiceSettings.g.xml" path="doc/member[@key='inference._types.HuggingFaceServiceSettings#rate_limit']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.HuggingFaceServiceSettingsDescriptor RateLimit(Elastic.Clients.Elasticsearch.Inference.RateLimitSetting? value)
 	{
 		Instance.RateLimit = value;

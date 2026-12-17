@@ -178,9 +178,9 @@ public readonly partial struct GetIndicesSettingsRequestDescriptor
 	}
 
 	/// <include file="GetIndicesSettingsRequest.g.xml" path="doc/member[@key='indices.get_settings.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndicesSettingsRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndicesSettingsRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -205,8 +205,8 @@ public readonly partial struct GetIndicesSettingsRequestDescriptor
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '9.1.0'. This parameter is a no-op and settings are always retrieved locally.")]
 	/// <include file="GetIndicesSettingsRequest.g.xml" path="doc/member[@key='indices.get_settings.Request#local']/*"/>
+	[System.Obsolete("Deprecated in '9.1.0'. This parameter is a no-op and settings are always retrieved locally.")]
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndicesSettingsRequestDescriptor Local(bool? value = true)
 	{
 		Instance.Local = value;
@@ -268,6 +268,7 @@ public readonly partial struct GetIndicesSettingsRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndicesSettingsRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -345,9 +346,9 @@ public readonly partial struct GetIndicesSettingsRequestDescriptor<TDocument>
 	}
 
 	/// <include file="GetIndicesSettingsRequest.g.xml" path="doc/member[@key='indices.get_settings.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndicesSettingsRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndicesSettingsRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -372,8 +373,8 @@ public readonly partial struct GetIndicesSettingsRequestDescriptor<TDocument>
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '9.1.0'. This parameter is a no-op and settings are always retrieved locally.")]
 	/// <include file="GetIndicesSettingsRequest.g.xml" path="doc/member[@key='indices.get_settings.Request#local']/*"/>
+	[System.Obsolete("Deprecated in '9.1.0'. This parameter is a no-op and settings are always retrieved locally.")]
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndicesSettingsRequestDescriptor<TDocument> Local(bool? value = true)
 	{
 		Instance.Local = value;
@@ -435,6 +436,7 @@ public readonly partial struct GetIndicesSettingsRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.GetIndicesSettingsRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

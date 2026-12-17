@@ -51,7 +51,7 @@ public partial class InferenceConfigUpdate : RequestConverter.ICodeFormattable
 
 			if (QuestionAnswering is not null)
 			{
-				writer.WriteFluentDescriptorCall("QuestionAnswering", (w) => { QuestionAnswering.FormatCode(w); }, (w) => { QuestionAnswering.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("QuestionAnswering", (w) => { QuestionAnswering.FormatCode(w); }, true);
 			}
 
 			if (Regression is not null)
@@ -76,7 +76,7 @@ public partial class InferenceConfigUpdate : RequestConverter.ICodeFormattable
 
 			if (ZeroShotClassification is not null)
 			{
-				writer.WriteFluentDescriptorCall("ZeroShotClassification", (w) => { ZeroShotClassification.FormatCode(w); }, (w) => { ZeroShotClassification.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("ZeroShotClassification", (w) => { ZeroShotClassification.FormatCode(w); }, true);
 			}
 		}
 		else

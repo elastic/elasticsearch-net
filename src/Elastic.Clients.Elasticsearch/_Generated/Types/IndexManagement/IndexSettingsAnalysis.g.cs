@@ -38,10 +38,10 @@ public sealed partial class IndexSettingsAnalysis
 	}
 
 	public Elastic.Clients.Elasticsearch.Analysis.Analyzers? Analyzers { get; set; }
-	public Elastic.Clients.Elasticsearch.Analysis.CharFilters? CharFilters { get; set; }
+	public Elastic.Clients.Elasticsearch.Analysis.CharFilterDefinitions? CharFilters { get; set; }
 	public Elastic.Clients.Elasticsearch.Analysis.Normalizers? Normalizers { get; set; }
-	public Elastic.Clients.Elasticsearch.Analysis.TokenFilters? TokenFilters { get; set; }
-	public Elastic.Clients.Elasticsearch.Analysis.Tokenizers? Tokenizers { get; set; }
+	public Elastic.Clients.Elasticsearch.Analysis.TokenFilterDefinitions? TokenFilters { get; set; }
+	public Elastic.Clients.Elasticsearch.Analysis.TokenizerDefinitions? Tokenizers { get; set; }
 }
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='indices._types.IndexSettingsAnalysis']/*"/>
@@ -64,6 +64,7 @@ public readonly partial struct IndexSettingsAnalysisDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysis instance) => new Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysis(Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor Analyzers(Elastic.Clients.Elasticsearch.Analysis.Analyzers? value)
 	{
 		Instance.Analyzers = value;
@@ -76,18 +77,20 @@ public readonly partial struct IndexSettingsAnalysisDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor CharFilters(Elastic.Clients.Elasticsearch.Analysis.CharFilters? value)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor CharFilters(Elastic.Clients.Elasticsearch.Analysis.CharFilterDefinitions? value)
 	{
 		Instance.CharFilters = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor CharFilters(System.Action<Elastic.Clients.Elasticsearch.Analysis.CharFiltersDescriptor> action)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor CharFilters(System.Action<Elastic.Clients.Elasticsearch.Analysis.CharFilterDefinitionsDescriptor> action)
 	{
-		Instance.CharFilters = Elastic.Clients.Elasticsearch.Analysis.CharFiltersDescriptor.Build(action);
+		Instance.CharFilters = Elastic.Clients.Elasticsearch.Analysis.CharFilterDefinitionsDescriptor.Build(action);
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor Normalizers(Elastic.Clients.Elasticsearch.Analysis.Normalizers? value)
 	{
 		Instance.Normalizers = value;
@@ -100,27 +103,29 @@ public readonly partial struct IndexSettingsAnalysisDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor TokenFilters(Elastic.Clients.Elasticsearch.Analysis.TokenFilters? value)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor TokenFilters(Elastic.Clients.Elasticsearch.Analysis.TokenFilterDefinitions? value)
 	{
 		Instance.TokenFilters = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor TokenFilters(System.Action<Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor> action)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor TokenFilters(System.Action<Elastic.Clients.Elasticsearch.Analysis.TokenFilterDefinitionsDescriptor> action)
 	{
-		Instance.TokenFilters = Elastic.Clients.Elasticsearch.Analysis.TokenFiltersDescriptor.Build(action);
+		Instance.TokenFilters = Elastic.Clients.Elasticsearch.Analysis.TokenFilterDefinitionsDescriptor.Build(action);
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor Tokenizers(Elastic.Clients.Elasticsearch.Analysis.Tokenizers? value)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor Tokenizers(Elastic.Clients.Elasticsearch.Analysis.TokenizerDefinitions? value)
 	{
 		Instance.Tokenizers = value;
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor Tokenizers(System.Action<Elastic.Clients.Elasticsearch.Analysis.TokenizersDescriptor> action)
+	public Elastic.Clients.Elasticsearch.IndexManagement.IndexSettingsAnalysisDescriptor Tokenizers(System.Action<Elastic.Clients.Elasticsearch.Analysis.TokenizerDefinitionsDescriptor> action)
 	{
-		Instance.Tokenizers = Elastic.Clients.Elasticsearch.Analysis.TokenizersDescriptor.Build(action);
+		Instance.Tokenizers = Elastic.Clients.Elasticsearch.Analysis.TokenizerDefinitionsDescriptor.Build(action);
 		return this;
 	}
 

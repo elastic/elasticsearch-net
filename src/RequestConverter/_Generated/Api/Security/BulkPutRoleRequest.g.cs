@@ -63,7 +63,7 @@ public partial class BulkPutRoleRequest : RequestConverter.IClientCallFormattabl
 				writer.Write(", ");
 				writer.WriteTypeRef("Elastic.Clients.Elasticsearch.Security.RoleDescriptor");
 				writer.Write(">()");
-				writer.WriteBlockList(Roles, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); kvp.Value.FormatCode(w); w.Write(" }"); });
+				writer.WriteBlockList(Roles, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { v.FormatCode(w); }); w.Write(" }"); });
 			}
 
 			initializer.Dispose();
@@ -83,7 +83,7 @@ public partial class BulkPutRoleRequest : RequestConverter.IClientCallFormattabl
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("Roles", (w) => { w.WriteFluentDictionaryAdds("Add", Roles, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
+			writer.WriteFluentDescriptorCall("Roles", (w) => { w.WriteFluentDictionaryAdds("Add", Roles, (w, kvp) => { w.WriteString(kvp.Key); }, (w, kvp) => { kvp.Value.FormatCode(w); }); });
 		}
 	}
 }

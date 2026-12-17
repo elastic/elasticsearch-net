@@ -105,6 +105,7 @@ public readonly partial struct AnalysisConfigDescriptor<TDocument>
 	}
 
 	/// <include file="AnalysisConfig.g.xml" path="doc/member[@key='ml._types.AnalysisConfig#categorization_analyzer']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.AnalysisConfigDescriptor<TDocument> CategorizationAnalyzer(Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzer? value)
 	{
 		Instance.CategorizationAnalyzer = value;
@@ -140,9 +141,9 @@ public readonly partial struct AnalysisConfigDescriptor<TDocument>
 	}
 
 	/// <include file="AnalysisConfig.g.xml" path="doc/member[@key='ml._types.AnalysisConfig#categorization_filters']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.AnalysisConfigDescriptor<TDocument> CategorizationFilters(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.AnalysisConfigDescriptor<TDocument> CategorizationFilters(params string[]? values)
 	{
-		Instance.CategorizationFilters = [.. values];
+		Instance.CategorizationFilters = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -209,6 +210,7 @@ public readonly partial struct AnalysisConfigDescriptor<TDocument>
 	}
 
 	/// <include file="AnalysisConfig.g.xml" path="doc/member[@key='ml._types.AnalysisConfig#per_partition_categorization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.AnalysisConfigDescriptor<TDocument> PerPartitionCategorization(Elastic.Clients.Elasticsearch.MachineLearning.PerPartitionCategorization? value)
 	{
 		Instance.PerPartitionCategorization = value;
@@ -280,6 +282,7 @@ public readonly partial struct AnalysisConfigDescriptor
 	}
 
 	/// <include file="AnalysisConfig.g.xml" path="doc/member[@key='ml._types.AnalysisConfig#categorization_analyzer']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.AnalysisConfigDescriptor CategorizationAnalyzer(Elastic.Clients.Elasticsearch.MachineLearning.CategorizationAnalyzer? value)
 	{
 		Instance.CategorizationAnalyzer = value;
@@ -315,9 +318,9 @@ public readonly partial struct AnalysisConfigDescriptor
 	}
 
 	/// <include file="AnalysisConfig.g.xml" path="doc/member[@key='ml._types.AnalysisConfig#categorization_filters']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.AnalysisConfigDescriptor CategorizationFilters(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.AnalysisConfigDescriptor CategorizationFilters(params string[]? values)
 	{
-		Instance.CategorizationFilters = [.. values];
+		Instance.CategorizationFilters = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -397,6 +400,7 @@ public readonly partial struct AnalysisConfigDescriptor
 	}
 
 	/// <include file="AnalysisConfig.g.xml" path="doc/member[@key='ml._types.AnalysisConfig#per_partition_categorization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.AnalysisConfigDescriptor PerPartitionCategorization(Elastic.Clients.Elasticsearch.MachineLearning.PerPartitionCategorization? value)
 	{
 		Instance.PerPartitionCategorization = value;

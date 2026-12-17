@@ -110,6 +110,7 @@ public readonly partial struct SignificantTextAggregationDescriptor<TDocument>
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregation(Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor<TDocument> descriptor) => descriptor.Instance;
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#background_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor<TDocument> BackgroundFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.BackgroundFilter = value;
@@ -124,6 +125,7 @@ public readonly partial struct SignificantTextAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#chi_square']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor<TDocument> ChiSquare(Elastic.Clients.Elasticsearch.Aggregations.ChiSquareHeuristic? value)
 	{
 		Instance.ChiSquare = value;
@@ -173,6 +175,7 @@ public readonly partial struct SignificantTextAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#gnd']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor<TDocument> Gnd(Elastic.Clients.Elasticsearch.Aggregations.GoogleNormalizedDistanceHeuristic? value)
 	{
 		Instance.Gnd = value;
@@ -201,6 +204,7 @@ public readonly partial struct SignificantTextAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#jlh']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor<TDocument> Jlh(Elastic.Clients.Elasticsearch.EmptyObject? value)
 	{
 		Instance.Jlh = value;
@@ -229,6 +233,7 @@ public readonly partial struct SignificantTextAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#mutual_information']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor<TDocument> MutualInformation(Elastic.Clients.Elasticsearch.Aggregations.MutualInformationHeuristic? value)
 	{
 		Instance.MutualInformation = value;
@@ -250,6 +255,7 @@ public readonly partial struct SignificantTextAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#percentage']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor<TDocument> Percentage(Elastic.Clients.Elasticsearch.Aggregations.PercentageScoreHeuristic? value)
 	{
 		Instance.Percentage = value;
@@ -271,6 +277,7 @@ public readonly partial struct SignificantTextAggregationDescriptor<TDocument>
 	}
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#script_heuristic']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor<TDocument> ScriptHeuristic(Elastic.Clients.Elasticsearch.Aggregations.ScriptedHeuristic? value)
 	{
 		Instance.ScriptHeuristic = value;
@@ -354,6 +361,7 @@ public readonly partial struct SignificantTextAggregationDescriptor
 	public static implicit operator Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregation(Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor descriptor) => descriptor.Instance;
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#background_filter']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor BackgroundFilter(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.BackgroundFilter = value;
@@ -375,6 +383,7 @@ public readonly partial struct SignificantTextAggregationDescriptor
 	}
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#chi_square']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor ChiSquare(Elastic.Clients.Elasticsearch.Aggregations.ChiSquareHeuristic? value)
 	{
 		Instance.ChiSquare = value;
@@ -424,6 +433,7 @@ public readonly partial struct SignificantTextAggregationDescriptor
 	}
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#gnd']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor Gnd(Elastic.Clients.Elasticsearch.Aggregations.GoogleNormalizedDistanceHeuristic? value)
 	{
 		Instance.Gnd = value;
@@ -452,6 +462,7 @@ public readonly partial struct SignificantTextAggregationDescriptor
 	}
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#jlh']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor Jlh(Elastic.Clients.Elasticsearch.EmptyObject? value)
 	{
 		Instance.Jlh = value;
@@ -480,6 +491,7 @@ public readonly partial struct SignificantTextAggregationDescriptor
 	}
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#mutual_information']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor MutualInformation(Elastic.Clients.Elasticsearch.Aggregations.MutualInformationHeuristic? value)
 	{
 		Instance.MutualInformation = value;
@@ -501,6 +513,7 @@ public readonly partial struct SignificantTextAggregationDescriptor
 	}
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#percentage']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor Percentage(Elastic.Clients.Elasticsearch.Aggregations.PercentageScoreHeuristic? value)
 	{
 		Instance.Percentage = value;
@@ -522,6 +535,7 @@ public readonly partial struct SignificantTextAggregationDescriptor
 	}
 
 	/// <include file="SignificantTextAggregation.g.xml" path="doc/member[@key='_types.aggregations.SignificantTextAggregation#script_heuristic']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Aggregations.SignificantTextAggregationDescriptor ScriptHeuristic(Elastic.Clients.Elasticsearch.Aggregations.ScriptedHeuristic? value)
 	{
 		Instance.ScriptHeuristic = value;

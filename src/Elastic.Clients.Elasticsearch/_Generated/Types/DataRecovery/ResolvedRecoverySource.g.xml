@@ -4,7 +4,7 @@
 The name of the index or data stream that the source is recovered to.
 </para></summary></member>
   <member key="data_recovery._types.ResolvedRecoverySource#source"><summary><para>
-The name of the index or data stream in the recovery point.
+The name of the index or data stream in the backup.
 </para></summary></member>
   <member key="data_recovery._types.ResolvedRecoverySource#type"><summary><para>
 The type of the source.

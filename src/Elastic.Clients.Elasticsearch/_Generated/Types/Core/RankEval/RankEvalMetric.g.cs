@@ -64,6 +64,7 @@ public readonly partial struct RankEvalMetricDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricDescriptor(Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetric instance) => new Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetric(Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricDescriptor Dcg(Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricDiscountedCumulativeGain? value)
 	{
 		Instance.Dcg = value;
@@ -82,6 +83,7 @@ public readonly partial struct RankEvalMetricDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricDescriptor ExpectedReciprocalRank(Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricExpectedReciprocalRank? value)
 	{
 		Instance.ExpectedReciprocalRank = value;
@@ -94,6 +96,7 @@ public readonly partial struct RankEvalMetricDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricDescriptor MeanReciprocalRank(Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricMeanReciprocalRank? value)
 	{
 		Instance.MeanReciprocalRank = value;
@@ -112,6 +115,7 @@ public readonly partial struct RankEvalMetricDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricDescriptor Precision(Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricPrecision? value)
 	{
 		Instance.Precision = value;
@@ -130,6 +134,7 @@ public readonly partial struct RankEvalMetricDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricDescriptor Recall(Elastic.Clients.Elasticsearch.Core.RankEval.RankEvalMetricRecall? value)
 	{
 		Instance.Recall = value;

@@ -188,9 +188,9 @@ public readonly partial struct SearchTemplateRequestDescriptor
 	}
 
 	/// <include file="SearchTemplateRequest.g.xml" path="doc/member[@key='_global.search_template.Request#_slice']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor RouteSlice(params string[] values)
+	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor RouteSlice(params string[]? values)
 	{
-		Instance.RouteSlice = [.. values];
+		Instance.RouteSlice = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -216,14 +216,14 @@ public readonly partial struct SearchTemplateRequestDescriptor
 	}
 
 	/// <include file="SearchTemplateRequest.g.xml" path="doc/member[@key='_global.search_template.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'.")]
 	/// <include file="SearchTemplateRequest.g.xml" path="doc/member[@key='_global.search_template.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'.")]
 	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -294,6 +294,7 @@ public readonly partial struct SearchTemplateRequestDescriptor
 	}
 
 	/// <include file="SearchTemplateRequest.g.xml" path="doc/member[@key='_global.search_template.Request#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;
@@ -390,6 +391,7 @@ public readonly partial struct SearchTemplateRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -443,9 +445,9 @@ public readonly partial struct SearchTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchTemplateRequest.g.xml" path="doc/member[@key='_global.search_template.Request#_slice']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor<TDocument> RouteSlice(params string[] values)
+	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor<TDocument> RouteSlice(params string[]? values)
 	{
-		Instance.RouteSlice = [.. values];
+		Instance.RouteSlice = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -471,14 +473,14 @@ public readonly partial struct SearchTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchTemplateRequest.g.xml" path="doc/member[@key='_global.search_template.Request#expand_wildcards']/*"/>
-	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[] values)
+	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor<TDocument> ExpandWildcards(params Elastic.Clients.Elasticsearch.ExpandWildcard[]? values)
 	{
-		Instance.ExpandWildcards = [.. values];
+		Instance.ExpandWildcards = values is null ? null : [.. values];
 		return this;
 	}
 
-	[System.Obsolete("Deprecated in '7.16.0'.")]
 	/// <include file="SearchTemplateRequest.g.xml" path="doc/member[@key='_global.search_template.Request#ignore_throttled']/*"/>
+	[System.Obsolete("Deprecated in '7.16.0'.")]
 	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor<TDocument> IgnoreThrottled(bool? value = true)
 	{
 		Instance.IgnoreThrottled = value;
@@ -549,6 +551,7 @@ public readonly partial struct SearchTemplateRequestDescriptor<TDocument>
 	}
 
 	/// <include file="SearchTemplateRequest.g.xml" path="doc/member[@key='_global.search_template.Request#params']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor<TDocument> Params(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.Params = value;
@@ -645,6 +648,7 @@ public readonly partial struct SearchTemplateRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.SearchTemplateRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

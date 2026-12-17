@@ -98,6 +98,7 @@ public readonly partial struct PivotGroupByDescriptor<TDocument>
 	public static explicit operator Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor<TDocument>(Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupBy instance) => new Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor<TDocument>(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupBy(Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor<TDocument> descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor<TDocument> DateHistogram(Elastic.Clients.Elasticsearch.Aggregations.DateHistogramAggregation? value)
 	{
 		Instance.DateHistogram = value;
@@ -116,6 +117,7 @@ public readonly partial struct PivotGroupByDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor<TDocument> GeotileGrid(Elastic.Clients.Elasticsearch.Aggregations.GeotileGridAggregation? value)
 	{
 		Instance.GeotileGrid = value;
@@ -134,6 +136,7 @@ public readonly partial struct PivotGroupByDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor<TDocument> Histogram(Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregation? value)
 	{
 		Instance.Histogram = value;
@@ -152,6 +155,7 @@ public readonly partial struct PivotGroupByDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor<TDocument> Terms(Elastic.Clients.Elasticsearch.Aggregations.TermsAggregation? value)
 	{
 		Instance.Terms = value;
@@ -198,6 +202,7 @@ public readonly partial struct PivotGroupByDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor(Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupBy instance) => new Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupBy(Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor DateHistogram(Elastic.Clients.Elasticsearch.Aggregations.DateHistogramAggregation? value)
 	{
 		Instance.DateHistogram = value;
@@ -222,6 +227,7 @@ public readonly partial struct PivotGroupByDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor GeotileGrid(Elastic.Clients.Elasticsearch.Aggregations.GeotileGridAggregation? value)
 	{
 		Instance.GeotileGrid = value;
@@ -246,6 +252,7 @@ public readonly partial struct PivotGroupByDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor Histogram(Elastic.Clients.Elasticsearch.Aggregations.HistogramAggregation? value)
 	{
 		Instance.Histogram = value;
@@ -270,6 +277,7 @@ public readonly partial struct PivotGroupByDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.TransformManagement.PivotGroupByDescriptor Terms(Elastic.Clients.Elasticsearch.Aggregations.TermsAggregation? value)
 	{
 		Instance.Terms = value;

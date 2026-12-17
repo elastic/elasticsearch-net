@@ -95,9 +95,9 @@ public readonly partial struct QueryRuleCriteriaDescriptor
 	}
 
 	/// <include file="QueryRuleCriteria.g.xml" path="doc/member[@key='query_rules._types.QueryRuleCriteria#values']/*"/>
-	public Elastic.Clients.Elasticsearch.QueryRules.QueryRuleCriteriaDescriptor Values(params object[] values)
+	public Elastic.Clients.Elasticsearch.QueryRules.QueryRuleCriteriaDescriptor Values(params object[]? values)
 	{
-		Instance.Values = [.. values];
+		Instance.Values = values is null ? null : [.. values];
 		return this;
 	}
 

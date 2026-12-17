@@ -31,17 +31,17 @@ public partial class DataframeEvaluation : RequestConverter.ICodeFormattable
 		{
 			if (Classification is not null)
 			{
-				writer.WriteFluentDescriptorCall("Classification", (w) => { Classification.FormatCode(w); }, (w) => { Classification.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Classification", (w) => { Classification.FormatCode(w); }, true);
 			}
 
 			if (OutlierDetection is not null)
 			{
-				writer.WriteFluentDescriptorCall("OutlierDetection", (w) => { OutlierDetection.FormatCode(w); }, (w) => { OutlierDetection.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("OutlierDetection", (w) => { OutlierDetection.FormatCode(w); }, true);
 			}
 
 			if (Regression is not null)
 			{
-				writer.WriteFluentDescriptorCall("Regression", (w) => { Regression.FormatCode(w); }, (w) => { Regression.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Regression", (w) => { Regression.FormatCode(w); }, true);
 			}
 		}
 		else

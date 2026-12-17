@@ -28,6 +28,11 @@ public partial class Recovery : RequestConverter.ICodeFormattable
 	public void FormatCode(RequestConverter.CodeWriter writer)
 	{
 		var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.DataRecovery.Recovery", false);
+		{
+			initializer.Property("BackupId");
+			writer.WriteString(BackupId);
+		}
+
 		if (CompletedAt is not null)
 		{
 			initializer.Property("CompletedAt");
@@ -53,7 +58,7 @@ public partial class Recovery : RequestConverter.ICodeFormattable
 			writer.Write(", ");
 			writer.WriteTypeRef("object");
 			writer.Write(">()");
-			writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteObjectValue(kvp.Value); w.Write(" }"); });
+			writer.WriteBlockList(Metadata, (w, kvp) => { w.Write("{ "); w.WriteString(kvp.Key); w.Write(", "); w.WriteNullOr(kvp.Value, (w, v) => { w.WriteObjectValue(v); }); w.Write(" }"); });
 		}
 
 		{
@@ -66,15 +71,16 @@ public partial class Recovery : RequestConverter.ICodeFormattable
 			writer.WriteString(RecoveryId);
 		}
 
-		{
-			initializer.Property("RecoveryPoint");
-			RecoveryPoint.FormatCode(writer);
-		}
-
 		if (RenameStrategy is not null)
 		{
 			initializer.Property("RenameStrategy");
 			RenameStrategy.FormatCode(writer);
+		}
+
+		if (RequestedSources is not null)
+		{
+			initializer.Property("RequestedSources");
+			writer.WriteInlineList(RequestedSources, (w, item) => { w.WriteString(item); });
 		}
 
 		{

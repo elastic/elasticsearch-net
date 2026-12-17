@@ -39,10 +39,9 @@ public partial class GetRecoverySourcesRequest : RequestConverter.IClientCallFor
 		else
 		{
 			var initializer = writer.BeginObjectInitializer("Elastic.Clients.Elasticsearch.DataRecovery.GetRecoverySourcesRequest", false);
-			if (Expression is not null)
 			{
-				initializer.Property("Expression");
-				writer.WriteInlineList(Expression, (w, item) => { w.WriteString(item); });
+				initializer.Property("BackupId");
+				writer.WriteString(BackupId);
 			}
 
 			if (IncludeIncompleteSources is not null)
@@ -57,16 +56,16 @@ public partial class GetRecoverySourcesRequest : RequestConverter.IClientCallFor
 				MasterTimeout.FormatCode(writer);
 			}
 
-			if (RecoveryPointEndTime is not null)
-			{
-				initializer.Property("RecoveryPointEndTime");
-				writer.WriteValue(RecoveryPointEndTime.Value);
-			}
-
 			if (Size is not null)
 			{
 				initializer.Property("Size");
 				writer.WriteValue(Size.Value);
+			}
+
+			if (SourcePatterns is not null)
+			{
+				initializer.Property("SourcePatterns");
+				writer.WriteInlineList(SourcePatterns, (w, item) => { w.WriteString(item); });
 			}
 
 			initializer.Dispose();
@@ -75,16 +74,16 @@ public partial class GetRecoverySourcesRequest : RequestConverter.IClientCallFor
 
 	public void FormatDescriptorHeadArguments(RequestConverter.CodeWriter writer)
 	{
+		writer.WriteInlineArgumentLabel("backupId");
+		{
+			using var _oi = writer.ForceObjectInitializer();
+			writer.WriteString(BackupId);
+		}
 	}
 
 	public void FormatDescriptorChain(RequestConverter.CodeWriter writer)
 	{
 		using var _chainIndent = writer.Indent();
-		if (Expression is not null)
-		{
-			writer.WriteFluentParams("Expression", Expression, (w, item) => { w.WriteString(item); });
-		}
-
 		if (IncludeIncompleteSources is not null)
 		{
 			writer.WriteFluentCall("IncludeIncompleteSources", (w) => { w.WriteValue(IncludeIncompleteSources.Value); });
@@ -95,14 +94,14 @@ public partial class GetRecoverySourcesRequest : RequestConverter.IClientCallFor
 			writer.WriteFluentCall("MasterTimeout", (w) => { MasterTimeout.FormatCode(w); });
 		}
 
-		if (RecoveryPointEndTime is not null)
-		{
-			writer.WriteFluentCall("RecoveryPointEndTime", (w) => { w.WriteValue(RecoveryPointEndTime.Value); });
-		}
-
 		if (Size is not null)
 		{
 			writer.WriteFluentCall("Size", (w) => { w.WriteValue(Size.Value); });
+		}
+
+		if (SourcePatterns is not null)
+		{
+			writer.WriteFluentParams("SourcePatterns", SourcePatterns, (w, item) => { w.WriteString(item); });
 		}
 	}
 }

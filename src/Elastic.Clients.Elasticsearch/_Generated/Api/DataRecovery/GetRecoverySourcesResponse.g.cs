@@ -37,11 +37,11 @@ public sealed partial class GetRecoverySourcesResponse : Elastic.Transport.Produ
 		_ = sentinel;
 	}
 
+	/// <include file="GetRecoverySourcesResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Response#backup']/*"/>
+	public required Elastic.Clients.Elasticsearch.DataRecovery.Backup Backup { get; set; }
+
 	/// <include file="GetRecoverySourcesResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Response#has_more']/*"/>
 	public required bool HasMore { get; set; }
-
-	/// <include file="GetRecoverySourcesResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Response#recovery_point']/*"/>
-	public required Elastic.Clients.Elasticsearch.DataRecovery.Point RecoveryPoint { get; set; }
 
 	/// <include file="GetRecoverySourcesResponse.g.xml" path="doc/member[@key='data_recovery.get_recovery_sources.Response#sources']/*"/>
 	public required System.Collections.Generic.IReadOnlyCollection<Elastic.Clients.Elasticsearch.DataRecovery.RecoverySource> Sources { get; set; }

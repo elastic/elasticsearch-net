@@ -138,6 +138,7 @@ public readonly partial struct UpdateJobRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor AnalysisLimits(Elastic.Clients.Elasticsearch.MachineLearning.AnalysisMemoryLimit? value)
 	{
 		Instance.AnalysisLimits = value;
@@ -163,13 +164,14 @@ public readonly partial struct UpdateJobRequestDescriptor
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor CategorizationFilters(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor CategorizationFilters(params string[]? values)
 	{
-		Instance.CategorizationFilters = [.. values];
+		Instance.CategorizationFilters = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="UpdateJobRequest.g.xml" path="doc/member[@key='ml.update_job.Request#custom_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor CustomSettings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.CustomSettings = value;
@@ -212,6 +214,7 @@ public readonly partial struct UpdateJobRequestDescriptor
 	}
 
 	/// <include file="UpdateJobRequest.g.xml" path="doc/member[@key='ml.update_job.Request#detectors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor Detectors(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.MachineLearning.DetectorUpdate>? value)
 	{
 		Instance.Detectors = value;
@@ -219,9 +222,10 @@ public readonly partial struct UpdateJobRequestDescriptor
 	}
 
 	/// <include file="UpdateJobRequest.g.xml" path="doc/member[@key='ml.update_job.Request#detectors']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor Detectors(params Elastic.Clients.Elasticsearch.MachineLearning.DetectorUpdate[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor Detectors(params Elastic.Clients.Elasticsearch.MachineLearning.DetectorUpdate[]? values)
 	{
-		Instance.Detectors = [.. values];
+		Instance.Detectors = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -259,12 +263,13 @@ public readonly partial struct UpdateJobRequestDescriptor
 	}
 
 	/// <include file="UpdateJobRequest.g.xml" path="doc/member[@key='ml.update_job.Request#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor Groups(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor Groups(params string[]? values)
 	{
-		Instance.Groups = [.. values];
+		Instance.Groups = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor ModelPlotConfig(Elastic.Clients.Elasticsearch.MachineLearning.ModelPlotConfig? value)
 	{
 		Instance.ModelPlotConfig = value;
@@ -303,6 +308,7 @@ public readonly partial struct UpdateJobRequestDescriptor
 	}
 
 	/// <include file="UpdateJobRequest.g.xml" path="doc/member[@key='ml.update_job.Request#per_partition_categorization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor PerPartitionCategorization(Elastic.Clients.Elasticsearch.MachineLearning.PerPartitionCategorization? value)
 	{
 		Instance.PerPartitionCategorization = value;
@@ -380,6 +386,7 @@ public readonly partial struct UpdateJobRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -433,6 +440,7 @@ public readonly partial struct UpdateJobRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor<TDocument> AnalysisLimits(Elastic.Clients.Elasticsearch.MachineLearning.AnalysisMemoryLimit? value)
 	{
 		Instance.AnalysisLimits = value;
@@ -458,13 +466,14 @@ public readonly partial struct UpdateJobRequestDescriptor<TDocument>
 		return this;
 	}
 
-	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor<TDocument> CategorizationFilters(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor<TDocument> CategorizationFilters(params string[]? values)
 	{
-		Instance.CategorizationFilters = [.. values];
+		Instance.CategorizationFilters = values is null ? null : [.. values];
 		return this;
 	}
 
 	/// <include file="UpdateJobRequest.g.xml" path="doc/member[@key='ml.update_job.Request#custom_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor<TDocument> CustomSettings(System.Collections.Generic.IDictionary<string, object>? value)
 	{
 		Instance.CustomSettings = value;
@@ -507,6 +516,7 @@ public readonly partial struct UpdateJobRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateJobRequest.g.xml" path="doc/member[@key='ml.update_job.Request#detectors']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor<TDocument> Detectors(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.MachineLearning.DetectorUpdate>? value)
 	{
 		Instance.Detectors = value;
@@ -514,9 +524,10 @@ public readonly partial struct UpdateJobRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateJobRequest.g.xml" path="doc/member[@key='ml.update_job.Request#detectors']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor<TDocument> Detectors(params Elastic.Clients.Elasticsearch.MachineLearning.DetectorUpdate[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor<TDocument> Detectors(params Elastic.Clients.Elasticsearch.MachineLearning.DetectorUpdate[]? values)
 	{
-		Instance.Detectors = [.. values];
+		Instance.Detectors = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -541,12 +552,13 @@ public readonly partial struct UpdateJobRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateJobRequest.g.xml" path="doc/member[@key='ml.update_job.Request#groups']/*"/>
-	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor<TDocument> Groups(params string[] values)
+	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor<TDocument> Groups(params string[]? values)
 	{
-		Instance.Groups = [.. values];
+		Instance.Groups = values is null ? null : [.. values];
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor<TDocument> ModelPlotConfig(Elastic.Clients.Elasticsearch.MachineLearning.ModelPlotConfig? value)
 	{
 		Instance.ModelPlotConfig = value;
@@ -579,6 +591,7 @@ public readonly partial struct UpdateJobRequestDescriptor<TDocument>
 	}
 
 	/// <include file="UpdateJobRequest.g.xml" path="doc/member[@key='ml.update_job.Request#per_partition_categorization']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor<TDocument> PerPartitionCategorization(Elastic.Clients.Elasticsearch.MachineLearning.PerPartitionCategorization? value)
 	{
 		Instance.PerPartitionCategorization = value;
@@ -656,6 +669,7 @@ public readonly partial struct UpdateJobRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.MachineLearning.UpdateJobRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

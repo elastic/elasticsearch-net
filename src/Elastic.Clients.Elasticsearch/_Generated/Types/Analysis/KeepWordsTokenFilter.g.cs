@@ -25,7 +25,7 @@ namespace Elastic.Clients.Elasticsearch.Analysis;
 
 /// <include file="../../SpecReferences.xml" path="doc/member[@key='_types.analysis.KeepWordsTokenFilter']/*"/>
 [System.Text.Json.Serialization.JsonConverter(typeof(Elastic.Clients.Elasticsearch.Analysis.Json.KeepWordsTokenFilterConverter))]
-public sealed partial class KeepWordsTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilter
+public sealed partial class KeepWordsTokenFilter : Elastic.Clients.Elasticsearch.Analysis.ITokenFilterDefinition
 {
 	public KeepWordsTokenFilter()
 	{
@@ -79,9 +79,9 @@ public readonly partial struct KeepWordsTokenFilterDescriptor
 	}
 
 	/// <include file="KeepWordsTokenFilter.g.xml" path="doc/member[@key='_types.analysis.KeepWordsTokenFilter#keep_words']/*"/>
-	public Elastic.Clients.Elasticsearch.Analysis.KeepWordsTokenFilterDescriptor KeepWords(params string[] values)
+	public Elastic.Clients.Elasticsearch.Analysis.KeepWordsTokenFilterDescriptor KeepWords(params string[]? values)
 	{
-		Instance.KeepWords = [.. values];
+		Instance.KeepWords = values is null ? null : [.. values];
 		return this;
 	}
 

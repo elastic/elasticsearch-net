@@ -67,7 +67,7 @@ public partial class PutRegionPolicyRequest : RequestConverter.IClientCallFormat
 		}
 
 		{
-			writer.WriteFluentDescriptorCall("RegionPolicy", (w) => { RegionPolicy.FormatCode(w); }, (w) => { RegionPolicy.FormatCode(w); });
+			writer.WriteFluentDescriptorCall("RegionPolicy", (w) => { RegionPolicy.FormatCode(w); }, true);
 		}
 	}
 }

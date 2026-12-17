@@ -102,6 +102,7 @@ public readonly partial struct WeightedTokensQueryDescriptor<TDocument>
 	}
 
 	/// <include file="WeightedTokensQuery.g.xml" path="doc/member[@key='_types.query_dsl.WeightedTokensQuery#pruning_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.WeightedTokensQueryDescriptor<TDocument> PruningConfig(Elastic.Clients.Elasticsearch.TokenPruningConfig? value)
 	{
 		Instance.PruningConfig = value;
@@ -204,6 +205,7 @@ public readonly partial struct WeightedTokensQueryDescriptor
 	}
 
 	/// <include file="WeightedTokensQuery.g.xml" path="doc/member[@key='_types.query_dsl.WeightedTokensQuery#pruning_config']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.WeightedTokensQueryDescriptor PruningConfig(Elastic.Clients.Elasticsearch.TokenPruningConfig? value)
 	{
 		Instance.PruningConfig = value;

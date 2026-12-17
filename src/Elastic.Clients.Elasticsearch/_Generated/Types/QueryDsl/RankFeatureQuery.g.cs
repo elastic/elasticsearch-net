@@ -105,6 +105,7 @@ public readonly partial struct RankFeatureQueryDescriptor<TDocument>
 	}
 
 	/// <include file="RankFeatureQuery.g.xml" path="doc/member[@key='_types.query_dsl.RankFeatureQuery#linear']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureQueryDescriptor<TDocument> Linear(Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureFunctionLinear? value)
 	{
 		Instance.Linear = value;
@@ -126,6 +127,7 @@ public readonly partial struct RankFeatureQueryDescriptor<TDocument>
 	}
 
 	/// <include file="RankFeatureQuery.g.xml" path="doc/member[@key='_types.query_dsl.RankFeatureQuery#log']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureQueryDescriptor<TDocument> Log(Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureFunctionLogarithm? value)
 	{
 		Instance.Log = value;
@@ -146,6 +148,7 @@ public readonly partial struct RankFeatureQueryDescriptor<TDocument>
 	}
 
 	/// <include file="RankFeatureQuery.g.xml" path="doc/member[@key='_types.query_dsl.RankFeatureQuery#saturation']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureQueryDescriptor<TDocument> Saturation(Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureFunctionSaturation? value)
 	{
 		Instance.Saturation = value;
@@ -167,6 +170,7 @@ public readonly partial struct RankFeatureQueryDescriptor<TDocument>
 	}
 
 	/// <include file="RankFeatureQuery.g.xml" path="doc/member[@key='_types.query_dsl.RankFeatureQuery#sigmoid']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureQueryDescriptor<TDocument> Sigmoid(Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureFunctionSigmoid? value)
 	{
 		Instance.Sigmoid = value;
@@ -231,6 +235,7 @@ public readonly partial struct RankFeatureQueryDescriptor
 	}
 
 	/// <include file="RankFeatureQuery.g.xml" path="doc/member[@key='_types.query_dsl.RankFeatureQuery#linear']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureQueryDescriptor Linear(Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureFunctionLinear? value)
 	{
 		Instance.Linear = value;
@@ -252,6 +257,7 @@ public readonly partial struct RankFeatureQueryDescriptor
 	}
 
 	/// <include file="RankFeatureQuery.g.xml" path="doc/member[@key='_types.query_dsl.RankFeatureQuery#log']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureQueryDescriptor Log(Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureFunctionLogarithm? value)
 	{
 		Instance.Log = value;
@@ -272,6 +278,7 @@ public readonly partial struct RankFeatureQueryDescriptor
 	}
 
 	/// <include file="RankFeatureQuery.g.xml" path="doc/member[@key='_types.query_dsl.RankFeatureQuery#saturation']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureQueryDescriptor Saturation(Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureFunctionSaturation? value)
 	{
 		Instance.Saturation = value;
@@ -293,6 +300,7 @@ public readonly partial struct RankFeatureQueryDescriptor
 	}
 
 	/// <include file="RankFeatureQuery.g.xml" path="doc/member[@key='_types.query_dsl.RankFeatureQuery#sigmoid']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureQueryDescriptor Sigmoid(Elastic.Clients.Elasticsearch.QueryDsl.RankFeatureFunctionSigmoid? value)
 	{
 		Instance.Sigmoid = value;

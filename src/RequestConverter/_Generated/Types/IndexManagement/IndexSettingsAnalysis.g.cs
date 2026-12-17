@@ -31,27 +31,27 @@ public partial class IndexSettingsAnalysis : RequestConverter.ICodeFormattable
 		{
 			if (Analyzers is not null)
 			{
-				writer.WriteFluentDescriptorCall("Analyzers", (w) => { Analyzers.FormatCode(w); }, (w) => { Analyzers.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Analyzers", (w) => { Analyzers.FormatCode(w); }, true);
 			}
 
 			if (CharFilters is not null)
 			{
-				writer.WriteFluentDescriptorCall("CharFilters", (w) => { CharFilters.FormatCode(w); }, (w) => { CharFilters.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("CharFilters", (w) => { CharFilters.FormatCode(w); }, true);
 			}
 
 			if (Normalizers is not null)
 			{
-				writer.WriteFluentDescriptorCall("Normalizers", (w) => { Normalizers.FormatCode(w); }, (w) => { Normalizers.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Normalizers", (w) => { Normalizers.FormatCode(w); }, true);
 			}
 
 			if (TokenFilters is not null)
 			{
-				writer.WriteFluentDescriptorCall("TokenFilters", (w) => { TokenFilters.FormatCode(w); }, (w) => { TokenFilters.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("TokenFilters", (w) => { TokenFilters.FormatCode(w); }, true);
 			}
 
 			if (Tokenizers is not null)
 			{
-				writer.WriteFluentDescriptorCall("Tokenizers", (w) => { Tokenizers.FormatCode(w); }, (w) => { Tokenizers.FormatCode(w); });
+				writer.WriteFluentDescriptorCall("Tokenizers", (w) => { Tokenizers.FormatCode(w); }, true);
 			}
 		}
 		else

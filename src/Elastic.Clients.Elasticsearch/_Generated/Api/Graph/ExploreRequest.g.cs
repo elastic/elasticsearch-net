@@ -132,6 +132,7 @@ public readonly partial struct ExploreRequestDescriptor
 	}
 
 	/// <include file="ExploreRequest.g.xml" path="doc/member[@key='graph.explore.Request#connections']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor Connections(Elastic.Clients.Elasticsearch.Graph.Hop? value)
 	{
 		Instance.Connections = value;
@@ -153,6 +154,7 @@ public readonly partial struct ExploreRequestDescriptor
 	}
 
 	/// <include file="ExploreRequest.g.xml" path="doc/member[@key='graph.explore.Request#controls']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor Controls(Elastic.Clients.Elasticsearch.Graph.ExploreControls? value)
 	{
 		Instance.Controls = value;
@@ -174,6 +176,7 @@ public readonly partial struct ExploreRequestDescriptor
 	}
 
 	/// <include file="ExploreRequest.g.xml" path="doc/member[@key='graph.explore.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -195,6 +198,7 @@ public readonly partial struct ExploreRequestDescriptor
 	}
 
 	/// <include file="ExploreRequest.g.xml" path="doc/member[@key='graph.explore.Request#vertices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor Vertices(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Graph.VertexDefinition>? value)
 	{
 		Instance.Vertices = value;
@@ -202,9 +206,10 @@ public readonly partial struct ExploreRequestDescriptor
 	}
 
 	/// <include file="ExploreRequest.g.xml" path="doc/member[@key='graph.explore.Request#vertices']/*"/>
-	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor Vertices(params Elastic.Clients.Elasticsearch.Graph.VertexDefinition[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor Vertices(params Elastic.Clients.Elasticsearch.Graph.VertexDefinition[]? values)
 	{
-		Instance.Vertices = [.. values];
+		Instance.Vertices = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -277,6 +282,7 @@ public readonly partial struct ExploreRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;
@@ -337,6 +343,7 @@ public readonly partial struct ExploreRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ExploreRequest.g.xml" path="doc/member[@key='graph.explore.Request#connections']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor<TDocument> Connections(Elastic.Clients.Elasticsearch.Graph.Hop? value)
 	{
 		Instance.Connections = value;
@@ -351,6 +358,7 @@ public readonly partial struct ExploreRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ExploreRequest.g.xml" path="doc/member[@key='graph.explore.Request#controls']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor<TDocument> Controls(Elastic.Clients.Elasticsearch.Graph.ExploreControls? value)
 	{
 		Instance.Controls = value;
@@ -365,6 +373,7 @@ public readonly partial struct ExploreRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ExploreRequest.g.xml" path="doc/member[@key='graph.explore.Request#query']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor<TDocument> Query(Elastic.Clients.Elasticsearch.QueryDsl.Query? value)
 	{
 		Instance.Query = value;
@@ -379,6 +388,7 @@ public readonly partial struct ExploreRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ExploreRequest.g.xml" path="doc/member[@key='graph.explore.Request#vertices']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor<TDocument> Vertices(System.Collections.Generic.ICollection<Elastic.Clients.Elasticsearch.Graph.VertexDefinition>? value)
 	{
 		Instance.Vertices = value;
@@ -386,9 +396,10 @@ public readonly partial struct ExploreRequestDescriptor<TDocument>
 	}
 
 	/// <include file="ExploreRequest.g.xml" path="doc/member[@key='graph.explore.Request#vertices']/*"/>
-	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor<TDocument> Vertices(params Elastic.Clients.Elasticsearch.Graph.VertexDefinition[] values)
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
+	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor<TDocument> Vertices(params Elastic.Clients.Elasticsearch.Graph.VertexDefinition[]? values)
 	{
-		Instance.Vertices = [.. values];
+		Instance.Vertices = values is null ? null : [.. values];
 		return this;
 	}
 
@@ -448,6 +459,7 @@ public readonly partial struct ExploreRequestDescriptor<TDocument>
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Graph.ExploreRequestDescriptor<TDocument> RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

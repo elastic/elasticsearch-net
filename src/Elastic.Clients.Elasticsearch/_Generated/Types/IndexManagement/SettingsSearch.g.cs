@@ -61,6 +61,7 @@ public readonly partial struct SettingsSearchDescriptor
 	public static explicit operator Elastic.Clients.Elasticsearch.IndexManagement.SettingsSearchDescriptor(Elastic.Clients.Elasticsearch.IndexManagement.SettingsSearch instance) => new Elastic.Clients.Elasticsearch.IndexManagement.SettingsSearchDescriptor(instance);
 	public static implicit operator Elastic.Clients.Elasticsearch.IndexManagement.SettingsSearch(Elastic.Clients.Elasticsearch.IndexManagement.SettingsSearchDescriptor descriptor) => descriptor.Instance;
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SettingsSearchDescriptor Idle(Elastic.Clients.Elasticsearch.IndexManagement.SearchIdle? value)
 	{
 		Instance.Idle = value;
@@ -79,6 +80,7 @@ public readonly partial struct SettingsSearchDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.IndexManagement.SettingsSearchDescriptor Slowlog(Elastic.Clients.Elasticsearch.IndexManagement.SlowlogSettings? value)
 	{
 		Instance.Slowlog = value;

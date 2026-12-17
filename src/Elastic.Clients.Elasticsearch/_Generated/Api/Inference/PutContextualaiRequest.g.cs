@@ -149,6 +149,7 @@ public readonly partial struct PutContextualaiRequestDescriptor
 	}
 
 	/// <include file="PutContextualaiRequest.g.xml" path="doc/member[@key='inference.put_contextualai.Request#task_settings']/*"/>
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutContextualaiRequestDescriptor TaskSettings(Elastic.Clients.Elasticsearch.Inference.ContextualAITaskSettings? value)
 	{
 		Instance.TaskSettings = value;
@@ -212,6 +213,7 @@ public readonly partial struct PutContextualaiRequestDescriptor
 		return this;
 	}
 
+	[System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
 	public Elastic.Clients.Elasticsearch.Inference.PutContextualaiRequestDescriptor RequestConfiguration(Elastic.Transport.IRequestConfiguration? value)
 	{
 		Instance.RequestConfiguration = value;

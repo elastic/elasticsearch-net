@@ -112,9 +112,9 @@ public readonly partial struct ChunkRescorerChunkingSettingsDescriptor
 	}
 
 	/// <include file="ChunkRescorerChunkingSettings.g.xml" path="doc/member[@key='_types.mapping.ChunkRescorerChunkingSettings#separators']/*"/>
-	public Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettingsDescriptor Separators(params string[] values)
+	public Elastic.Clients.Elasticsearch.Mapping.ChunkRescorerChunkingSettingsDescriptor Separators(params string[]? values)
 	{
-		Instance.Separators = [.. values];
+		Instance.Separators = values is null ? null : [.. values];
 		return this;
 	}
 

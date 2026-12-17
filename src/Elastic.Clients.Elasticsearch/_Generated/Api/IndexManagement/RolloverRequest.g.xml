@@ -41,6 +41,15 @@ If you roll over an index alias that points to only one index, the API creates a
 NOTE: A rollover creates a new index and is subject to the <c>wait_for_active_shards</c> setting.
 </para>
 <para>
+<strong>Security requirements for the new index and its aliases</strong>
+</para>
+<para>
+If the request specifies the name of the new index, you also need the <c>create_index</c> index privilege on that name.
+If the request body defines <c>aliases</c>, you need the <c>manage</c> index privilege on each of those aliases, on the rollover target, and on the name of the new index when the request specifies one.
+Your permissions on each alias must be a subset of your permissions on the rollover target.
+If the request body defines <c>aliases</c>, the request is rejected if the rollover target is restricted by document level security or field level security.
+</para>
+<para>
 <strong>Increment index names for an alias</strong>
 </para>
 <para>
