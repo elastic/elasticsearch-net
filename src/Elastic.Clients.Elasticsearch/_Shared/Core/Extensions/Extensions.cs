@@ -61,9 +61,8 @@ internal static class Extensions
 		if (other == null)
 			return list;
 
-		var l = list.AsInstanceOrToListOrDefault();
-		l.Add(other);
-		return l;
+		// Always copy, `list` might be owned by the user.
+		return list.EagerConcat([other]);
 	}
 
 	internal static bool HasAny<T>(this IEnumerable<T> list) => list != null && list.Any();
