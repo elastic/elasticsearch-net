@@ -153,13 +153,11 @@ internal static class BoolQueryAndExtensions
 
 		if (leftContainer.HoldsOnlyShouldMusts && rightHasOnlyShoulds)
 		{
-			leftBool.Must = leftBool.Must.AddIfNotNull(rightContainer).ToArray();
-			query = leftContainer;
+			query = AppendShouldMust(leftBool, rightContainer);
 		}
 		else if (rightContainer.HoldsOnlyShouldMusts && leftHasOnlyShoulds)
 		{
-			rightBool.Must = rightBool.Must.AddIfNotNull(leftContainer).ToArray();
-			query = rightContainer;
+			query = AppendShouldMust(rightBool, leftContainer);
 		}
 		else
 		{
@@ -169,6 +167,22 @@ internal static class BoolQueryAndExtensions
 
 		return true;
 	}
+
+	private static Query AppendShouldMust(BoolQuery boolQuery, Query clause) =>
+		new()
+		{
+			HoldsOnlyShouldMusts = true,
+			Bool = new()
+			{
+				Boost = boolQuery.Boost,
+				MinimumShouldMatch = boolQuery.MinimumShouldMatch,
+				QueryName = boolQuery.QueryName,
+				Should = boolQuery.Should,
+				Must = boolQuery.Must.EagerConcat([clause]),
+				MustNot = boolQuery.MustNot,
+				Filter = boolQuery.Filter
+			}
+		};
 
 	private static Query CreateMustContainer(Query left, Query right) =>
 		CreateMustContainer([left, right]);

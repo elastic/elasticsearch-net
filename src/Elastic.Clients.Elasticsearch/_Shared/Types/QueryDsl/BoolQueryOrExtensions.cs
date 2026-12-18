@@ -3,7 +3,6 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Elastic.Clients.Elasticsearch.QueryDsl;
 
@@ -43,13 +42,11 @@ internal static class BoolQueryOrExtensions
 		// Left can merge but right's bool can not. instead of wrapping into a new bool we inject the whole bool into left
 		else if (leftCanMerge && !rightCanMerge && rightBool is not null)
 		{
-			leftBool.Should = leftBool.Should.AddIfNotNull(rightContainer).ToArray();
-			query = leftContainer;
+			query = CreateShouldContainer(leftBool.Should.EagerConcat([rightContainer]));
 		}
 		else if (rightCanMerge && !leftCanMerge && leftBool is not null)
 		{
-			rightBool.Should = rightBool.Should.AddIfNotNull(leftContainer).ToArray();
-			query = rightContainer;
+			query = CreateShouldContainer(rightBool.Should.EagerConcat([leftContainer]));
 		}
 
 		return query != null;
