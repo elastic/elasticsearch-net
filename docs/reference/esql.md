@@ -10,13 +10,13 @@ This page helps you understand and use [ES|QL](docs-content://explore-analyze/qu
 
 The recommended way to work with ES|QL is the [LINQ to ES|QL](linq-to-esql.md) provider, which lets you write type-safe C# LINQ queries that are automatically translated to ES|QL at runtime.
 
-For lower-level control, you can also use the Elasticsearch [ES|QL API](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-esql) directly: This is the most flexible approach, but it's also the most complex because you must handle results in their raw form.
+For lower-level control, you can also use the Elasticsearch [ES|QL API](https://www.elastic.co/docs/api/elasticsearch/group/endpoint-esql) directly: This is the most flexible approach, but it's also the most complex because you must handle results in their raw form.
 
 You can choose the precise format of results, such as JSON, CSV, or text.
 
 ## How to use the ES|QL API [esql-how-to]
 
-The [ES|QL query API](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-esql) allows you to specify how results should be returned. You can choose a [response format](docs-content://explore-analyze/query-filter/languages/esql-rest.md#esql-rest-format) such as CSV, text, or JSON, then fine-tune it with parameters like column separators and locale.
+The [ES|QL query API](https://www.elastic.co/docs/api/elasticsearch/group/endpoint-esql) allows you to specify how results should be returned. You can choose a [response format](docs-content://explore-analyze/query-filter/languages/esql-rest.md#esql-rest-format) such as CSV, text, or JSON, then fine-tune it with parameters like column separators and locale.
 
 The following example gets ES|QL results as CSV and parses them:
 
