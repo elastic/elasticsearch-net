@@ -14,13 +14,13 @@ public partial class AsyncSearch<TDocument>
 	/// Shortcut to the hits returned for this search.
 	/// </summary>
 	[JsonIgnore]
-	public IReadOnlyCollection<Core.Search.Hit<TDocument>> Hits => HitsMetadata.Hits;
+	public IReadOnlyCollection<Core.Search.Hit<TDocument>> Hits => HitsMetadata?.Hits ?? [];
 
 	/// <summary>
 	/// The source documents from the matching hits.
 	/// </summary>
 	[JsonIgnore]
-	public IReadOnlyCollection<TDocument> Documents => HitsMetadata.Hits.Select(s => s.Source).ToReadOnlyCollection();
+	public IReadOnlyCollection<TDocument> Documents => HitsMetadata?.Hits?.Select(s => s.Source).ToReadOnlyCollection() ?? [];
 
 	/// <summary>
 	/// The total number of hits returned for this search.
